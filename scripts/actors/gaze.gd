@@ -5,7 +5,11 @@ extends SkeletonModifier3D
 var target: Variant = null              ## a point in the world, or null
 var eager := 5.0                        ## how quickly they turn
 var eyes := Vector2.ZERO                ## what is left over for the eyes, -1..1
+var leapt := false                      ## they have just turned to something else (see Actor: that is when people blink)
 var _now := Vector2.ZERO
+var _was := Vector2.ZERO
+var _dart := Vector2.ZERO               # eyes are never still, not even when they look at one thing
+var _next := 0.0
 var _weight := 0.0
 var _neck := -1
 var _head := -1
@@ -28,9 +32,16 @@ func _process_modification_with_delta(delta: float) -> void:
 			want = Vector2(clampf(to.x, -1.15, 1.15), clampf(to.y, -0.65, 0.55)) - is_at
 			on = 1.0
 	_weight = move_toward(_weight, on, delta * eager * 0.6)
+	if on > 0.0 and want.distance_squared_to(_was) > 0.16:
+		leapt = true
+	_was = want
+	_next -= delta
+	if _next <= 0.0:
+		_next = randf_range(0.5, 2.4)
+		_dart = Vector2(randf_range(-0.16, 0.16), randf_range(-0.09, 0.09)) if randf() < 0.7 else Vector2.ZERO
 	_now = _now.lerp(want, 1.0 - exp(-delta * eager))
 	var turn := _now * _weight * 0.86
-	eyes = Vector2(clampf(_now.x * 0.5 + (want.x - _now.x) * 1.6, -1.0, 1.0), clampf(_now.y * 0.5 + (want.y - _now.y) * 1.6, -1.0, 1.0)) * _weight
+	eyes = Vector2(clampf(_now.x * 0.5 + (want.x - _now.x) * 1.6, -1.0, 1.0), clampf(_now.y * 0.5 + (want.y - _now.y) * 1.6, -1.0, 1.0)) * _weight + _dart * (0.6 if target != null else 1.0)
 	if turn.length_squared() < 0.00001:
 		return
 	for part: Array in [[_neck, 0.38], [_head, 0.62]]:

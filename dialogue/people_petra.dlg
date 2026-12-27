@@ -229,6 +229,33 @@ Sym (awe): Petra. That was thirty-nine words.
 Petra (flat): That's me done until March, then.
 
 
+=== Smoke ===
+when: hearts 2, from 9
+Petra's eyes are red.
+Petra (flat): Smoke.
+Sym (think): The fire isn't on.
+Petra: It was going to be.
+[wait 0.8]
+There's a drawing on the wall behind her. It's Petra, in chalk, and she's lifting up the moon. It says "FOR PETRA, BY ILO, FROM MEMORY".
+Petra (worry): The arms are wrong. They're not that big.
+Sym (soft): They are, Petra.
+[wait 1.0]
+She's hung it in the one place in the whole forge that the sparks can't get to. The good hammer used to hang there.
+
+
+=== The Latch ===
+when: friend button
+Petra's making something very small. She has to hold her breath for it.
+Sym (think): What's that?
+Petra: Latch.
+Sym: Who for?
+Petra (calm): Hedgehog.
+Sym (worry): Petra, a hedgehog can't open a latch.
+Petra (flat): No.
+[wait 0.8]
+Petra (soft): But now people have to knock.
+
+
 # --- any day
 
 === Petra small 1 ===
@@ -273,6 +300,22 @@ Petra (flat): Nobody.
 === Petra small 7 ===
 when: always
 Petra (calm): You're standing better. Than last year.
+
+
+=== Petra small 8 ===
+when: always
+Petra (calm): Joke.
+Sym (happy): Go on, then.
+Petra (flat): That was the warning. It isn't ready yet.
+
+
+=== Petra small 9 ===
+when: always, heard petra small 8
+Petra (calm): What's the difference between a horse and an anvil?
+Sym (think): I don't know.
+Petra (flat): Then you're not shoeing mine.
+[wait 0.8]
+The corner of her mouth moves. For Petra, that's rolling about on the floor.
 
 
 # --- things that can't wait

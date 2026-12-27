@@ -120,3 +120,56 @@ It's the fastest one she's ever given you.
 when: daily
 You sit there, side by side. An hour goes past, and it nods to you both.
 [wait 1.4]
+
+
+=== sit hiccups ===
+Sym (soft): It's so peaceful down here that you... *hic.*
+[wait 1.0]
+Sym (worry): Sorry. That you can hear your own... *hic.* Oh no.
+[light laugh]
+Sym (pout): It isn't funny. My father once had them for two... *hic!*
+[wait 1.4]
+[light danger]
+Sym (shock): AH!
+[wait 1.2]
+Sym (awe): ...They've gone.
+[light yes]
+Sym (laugh): You could have *warned* me!
+[light no]
+
+
+=== sit rabbit ===
+when: from 6
+She's made a small round patch of light on the sand. You hold your hand in front of it, and stick up two fingers.
+Sym (happy): What's that? It's a rabbit.
+[light no]
+Sym (think): A snail?
+[light no]
+Sym (worry): A... goat, seen from a long way off?
+[light no]
+[wait 0.8]
+Sym (flat): It's my hand.
+[light yes]
+
+
+=== sit bread ===
+when: from 7
+You break a bun in two, and put the bigger half down on her side.
+[wait 1.2]
+Eleven ducks come round the corner. They're very punctual.
+Sym (think): You're letting them have it, aren't you?
+[light yes]
+Sym (soft): Every time?
+[light yes]
+[wait 0.8]
+Next time you'll bring twelve buns.
+
+
+=== sit names for it ===
+when: from 24
+Sym (think): There's a word for when it's raining and the sun shines. There's a word for the skin on the milk.
+[wait 1.0]
+Sym (soft): There isn't one for this.
+[light steady]
+[wait 1.2]
+Sym (soft): No. I know. We don't need to tell anyone.

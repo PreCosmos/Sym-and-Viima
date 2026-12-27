@@ -103,7 +103,7 @@ cross, pout, think, tired, sleep, peace, laugh, sly, flat, wink, focus, shy (goe
 
 ### Gestures and poses
 
-Once: bow cheer chop eat facepalm hoe nod pick point shake shield shrug sow stretch
+Once: bow cheer chop eat facepalm glance hoe jump nod pick point rock scratch shake shield shrug sow stretch
 water wave
 
 Until they stop: carry carve clap cradle dance embrace feed float ground hammer hands

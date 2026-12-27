@@ -234,6 +234,32 @@ Maya (soft): I'd miss it. Isn't that ridiculous? I'd miss that bench.
 You look at the bench. There's a lot of room on it. There always is.
 
 
+=== One Before Meals ===
+when: autumn, from 6
+There's a row of small folded papers on the table. They're waiting to be collected.
+Sym (think): "Go outside, twice a day, with bread." That isn't medicine.
+Maya (calm): That one's for your father.
+Sym: "Lie down. No, properly." That's Doro. And this one? "One true sentence, before meals."
+Maya (sly): Kass.
+Sym (laugh): And does he take it?
+Maya (calm): On Tuesday he told me that he doesn't like travelling. He had to sit down afterwards. We're starting him on half a sentence.
+
+
+=== Cold Hands ===
+when: hearts 3
+It's a very small thing, and you've seen it a thousand times. Before Maya touches anybody, Maya holds both hands over the lamp.
+Sym (think): Why do you always do that? Even for the goat?
+Maya (calm): It's the first thing that one learns, and nobody ever thanks you for it. They only notice when you forget.
+[wait 0.8]
+Maya (soft): One person noticed. Once.
+[wait 0.8]
+Maya (soft): There wasn't anything left that I could do for her. I'd known that since the morning. I took her hand, and she said, "Oh, you've warmed them up."
+[wait 1.2]
+Maya (calm): I've never been thanked like that for anything that worked.
+[wait 0.8]
+You hold your hands over the lamp. You keep them there until they're as warm as bread.
+
+
 # --- any day
 
 === Maya small 1 ===
@@ -273,3 +299,16 @@ Maya (soft): Sit down a minute, if you like. You don't have to have anything.
 === Maya small 7 ===
 when: always, flag maya_well
 Maya (sly): Good morning, colleague. Your three o'clock's early. It's Kass. He's dying again.
+
+
+=== Maya small 8 ===
+when: always
+Maya (calm): Put your tongue out.
+[wait 0.6]
+Sym (worry): Is something wrong with it?
+Maya (happy): No. It's just very quiet in here when you do that.
+
+
+=== Maya small 9 ===
+when: always, evening
+Maya (tired): Eleven people today, and all of them had "nothing". It's going round.

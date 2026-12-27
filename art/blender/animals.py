@@ -192,7 +192,7 @@ class Beast:
             loop = name.endswith("_loop")
             rows, places, scales = {}, [], {}
             for f in range(frames + 1):
-                pose = fn((f % frames if loop else f) / frames)
+                pose = trailing(fn, f % frames if loop else f, frames, loop)
                 for b, B in s.solve(pose).items():
                     q = (R[b].transposed() @ B @ R[b]).to_quaternion()
                     r = rows.setdefault(b, [])
@@ -244,17 +244,40 @@ def aimed(a, b, base):
 
 
 # ===================================================================== movement
+def late(bone):
+    """How many frames a part of the body comes after the rest of it: whatever hangs, drags."""
+    if bone.startswith("Tail"):
+        return 1.6 * int("".join(c for c in bone if c.isdigit()) or 1)
+    return {"Neck": .5, "Head": 1.1, "Ear_L": 1.8, "Ear_R": 1.8, "Ear2_L": 3.4, "Ear2_R": 3.4, "Wing2_L": 1.3, "Wing2_R": 1.3}.get(bone, 0)
+
+
+def trailing(fn, f, frames, loop):
+    """The pose at frame f, in which ears, tails and heads are still where they were a moment ago."""
+    now, then = fn(f / frames), {}
+    for b in list(now):
+        back = min(late(b), frames * .16)
+        if back and isinstance(now[b], tuple):
+            when = f - back
+            when = when % frames if loop else max(0, when)
+            if when not in then:
+                then[when] = fn(when / frames)
+            now[b] = then[when].get(b, now[b])
+    return now
+
+
 def pulse(t, at, w=.04):
     d = (t - at + .5) % 1 - .5
     return math.exp(-(d / w) ** 2)
 
 
 def hold(t, *keys):
-    """Values that rest, then move on: hold(t, (0, a), (.4, b), ...)."""
+    """Values that rest, then move on: hold(t, (0, a), (.4, b), ...). They gather themselves first and swing a little past."""
     keys = list(keys) + [(keys[0][0] + 1, keys[0][1])]
     for (a, x), (b, y) in zip(keys, keys[1:]):
         if a <= t < b:
-            return lerp(x, y, smooth(b - min(.10, (b - a) * .8), b, t))
+            from_ = b - min(.10, (b - a) * .8)
+            u = min(1, max(0, (t - from_) / (b - from_)))
+            return lerp(x, y, smooth(0, 1, u) + 1.3 * u ** 3 * (1 - u) - .7 * u * (1 - u) ** 3)
     return keys[0][1]
 
 
@@ -297,6 +320,13 @@ def quad(b, *, walk, run, h, trot=False, ears=8, tail=(6, 14), nod=3, look=26, g
         g = pulse(t, .70, .015)
         rig_ears(p, (f * -ears * 2, f * -ears * 1.5), (g * -ears * 2, g * ears * 1.5))
         rig_tail(p, yaw=sway(t, 2) * tail[1], up=br * 1.5)
+        # The weight goes from one side to the other, and one foot is put down again where it stands better.
+        side = hold(t, (0, 1), (.36, -1), (.78, 1))
+        p["loc"] = (side * h * .014, 0, br * h * .004 - h * .004)
+        p["Hips"], p["Body"] = (0, side * 2.6, side * -1.4), (0, side * .8, 0)
+        for k, at in (("F_L", .315), ("B_R", .74)):
+            up_ = pulse(t, at, .022)
+            p["toe" + k] = (0, 0, up_ * lift * .55, up_ * 16)
         p["shut"] = max(pulse(t, .13, .012), pulse(t, .56, .012), pulse(t, .60, .012))
         return p
     b.clips["idle_loop"] = (120, idle)

@@ -30,6 +30,14 @@ var _eyes: Array = []                   # [bone, its rest scale, which local axi
 var _sun := 1.0
 var _sun_wait := 0.0
 var _lean := Vector2.ZERO
+var _sway := Vector2.ZERO               # into the turn, and forward when they stop
+var _sway_speed := Vector2.ZERO
+var _was_at := Vector3.INF
+var _was_yaw := 0.0
+var _went := 0.0
+var _squash := 0.0                      # breath and landings
+var _squash_speed := 0.0
+var _breath := randf() * TAU
 
 
 static func make(id: String) -> Critter:
@@ -72,6 +80,7 @@ func act(clip: String, pace := 1.0, blend := 0.25) -> void:
 	if not anim.has_animation(clip):
 		clip = "happy" if anim.has_animation("happy") else rest_clip
 	_busy = clip
+	_squash_speed -= 0.5 if clip in ["happy", "hop", "land", "startle"] else 0.0     # gathers itself first
 	anim.play(clip, blend, pace)
 	if anim.get_animation(clip).loop_mode == Animation.LOOP_NONE:
 		anim.seek(0.0)
@@ -113,7 +122,12 @@ func _process(delta: float) -> void:
 		if not has(clip):
 			clip = "idle"
 		if anim.current_animation != clip or not anim.is_playing():
+			var along := -1.0
+			if clip in ["walk", "run"] and anim.current_animation in ["walk", "run"]:
+				along = anim.current_animation_position / anim.current_animation_length
 			anim.play(clip, 0.25, pace)
+			if along >= 0.0:                    # the legs go on from where they are
+				anim.seek(along * anim.current_animation_length)
 		elif absf(anim.get_playing_speed() - pace) > 0.05:
 			anim.play(clip, -1, pace)
 	_stand(delta)
@@ -128,8 +142,35 @@ func _stand(delta: float) -> void:
 		var n := Land.normal(global_position.x, global_position.z).rotated(Vector3.UP, -global_rotation.y)
 		want = Vector2(atan2(n.z, n.y), -atan2(n.x, n.y)) * k
 	_lean = _lean.lerp(want, 1.0 - exp(-delta * 6.0))
-	body.rotation.x = _lean.x
-	body.rotation.z = _lean.y
+	_throw_about(delta)
+	body.rotation.x = _lean.x + _sway.x
+	body.rotation.z = _lean.y + _sway.y
+	body.scale = Vector3(1.0 - _squash * 0.5, 1.0 + _squash, 1.0 - _squash * 0.5)
+
+
+## Weight: it goes into the turn, carries on when they stop, and settles afterwards.
+func _throw_about(delta: float) -> void:
+	var step := clampf(delta, 0.001, 0.05)
+	var at := global_position
+	var yaw := global_rotation.y
+	if _was_at == Vector3.INF or at.distance_squared_to(_was_at) > 1.0:
+		_was_at = at
+		_was_yaw = yaw
+		_went = 0.0
+	var ahead := (at - _was_at).dot(global_basis.z.normalized()) / step
+	var turned := clampf(angle_difference(_was_yaw, yaw) / step, -5.0, 5.0)
+	var going := lerpf(_went, ahead, 1.0 - exp(-step * 12.0))
+	var push := clampf((going - _went) / step, -14.0, 14.0)
+	_went = going
+	_was_at = at
+	_was_yaw = yaw
+	var bank := 0.075 if flying else 0.030
+	var want := Vector2(clampf(push * 0.012, -0.15, 0.15), clampf(-turned * minf(absf(going), 6.0) * bank, -0.42 if flying else -0.17, 0.42 if flying else 0.17))
+	_sway_speed += ((want - _sway) * 90.0 - _sway_speed * 11.0) * step
+	_sway += _sway_speed * step
+	_breath = fposmod(_breath + step * (5.4 if speed > about.walk else 1.9), TAU)
+	_squash_speed += ((sin(_breath) * 0.008 - _squash) * 220.0 - _squash_speed * 13.0) * step
+	_squash = clampf(_squash + _squash_speed * step, -0.14, 0.10)
 
 
 func _look(delta: float) -> void:

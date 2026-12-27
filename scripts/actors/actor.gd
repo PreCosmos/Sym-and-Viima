@@ -37,6 +37,7 @@ var skeleton: Skeleton3D
 var gaze: Gaze
 var seat: Seat
 var arms: Arms
+var life: Life                          ## weight, breath and feet: everything that no clip can know
 ## The clip whose arms they keep while the rest of them does something else ("cradle").
 var carrying := "":
 	set(v):
@@ -49,6 +50,11 @@ var springs: SpringBoneSimulator3D
 var rest_clip := "idle"
 var walk_pace := 1.45                   ## metres a second at which the walk clip fits the ground
 var run_pace := 4.1
+var sprint_pace := 5.5
+## Clips that take steps, all of them beginning with the same foot: one can turn into another in mid-stride.
+const STRIDES := ["walk", "run", "sprint"]
+## What people do when they have been standing about for a while.
+const FIDGETS := ["glance", "rock", "scratch", "glance", "stretch"]
 var is_invi := false
 var presence := 1.0:
 	set(v):
@@ -99,6 +105,8 @@ var _clock := 0.0
 var _head := -1
 var _head_now := Vector3.ZERO
 var _changing := 0.0                    # how long ago they started to do something else
+var _bored := randf_range(5.0, 16.0)    # until they look about, or rock on their heels
+var _fidget := ""
 static var _heads := {}                 # who + clip -> where the head is on average
 
 
@@ -121,6 +129,7 @@ func _ready() -> void:
 		var k := skeleton.get_bone_global_rest(hip).origin.y / 0.859
 		walk_pace *= k
 		run_pace *= k
+		sprint_pace *= k
 	for m: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
 		_meshes.append(m)
 		m.layers = Valley.LAYER_BODIES
@@ -134,6 +143,8 @@ func _ready() -> void:
 	skeleton.add_child(seat)
 	arms = Arms.new()
 	skeleton.add_child(arms)
+	life = Life.new()
+	skeleton.add_child(life)
 	gaze = Gaze.new()
 	skeleton.add_child(gaze)
 	_head = skeleton.find_bone("Head")
@@ -156,6 +167,7 @@ func act(clip: String, pace := 1.0, blend := 0.22) -> void:
 		push_warning("%s cannot %s" % [who, clip])
 		return
 	_busy = clip
+	_fidget = ""
 	_changing = 0.0
 	if PROPS.has(clip) and carrying == "":
 		_fill_hands(clip)
@@ -188,7 +200,7 @@ func length_of(clip: String) -> float:
 ## Where the head is, or where it is about to be when they are just sitting down.
 func head() -> Vector3:
 	var clip := _busy if _busy != "" and not Seat.keeps(rest_clip, _busy) else rest_clip
-	var still_there := _changing > 0.4 and (anim.current_animation == clip or _busy != "" or speed > 0.15)
+	var still_there := _changing > 0.4 and (anim.current_animation == clip or _busy != "" or _fidget != "" or speed > 0.15)
 	return skeleton.global_transform * (_head_now if still_there else _head_in(clip))
 
 
@@ -225,6 +237,7 @@ func _head_in(clip: String) -> Vector3:
 func feel(mood: String) -> void:
 	_mood = MOODS.get(mood, MOODS.calm)
 	_red = BLUSHES.get(mood, 0.0)
+	life.mood = mood if MOODS.has(mood) else "calm"
 	_show_face(false)
 
 
@@ -328,6 +341,7 @@ func place_in(clip: String, bone: String) -> Transform3D:
 
 ## After jumping to another place, so that hair does not try to fly there.
 func settle() -> void:
+	life.settle()
 	if springs:
 		springs.reset()
 
@@ -340,21 +354,41 @@ func _process(delta: float) -> void:
 	if _busy == "" and anim:
 		var clip := rest_clip
 		var pace := 1.0
-		if speed > 2.6 and anim.has_animation("run"):
+		if speed > (4.5 if anim.current_animation == "sprint" else 4.9) * size and anim.has_animation("sprint"):
+			clip = "sprint"
+			pace = clampf(speed / (sprint_pace * size), 0.7, 1.5)
+		elif speed > (2.3 if anim.current_animation == "run" else 2.6) and anim.has_animation("run"):
 			clip = "run"
 			pace = clampf(speed / (run_pace * size), 0.6, 1.5)
 		elif speed > 0.15:
 			clip = "walk"
 			pace = clampf(speed / (walk_pace * size), 0.55, 1.7)
+		if clip == "idle":
+			_get_bored(delta)
+			if _fidget != "":
+				clip = _fidget
+		else:
+			_fidget = ""
 		if clip != _own_of and carrying == "":
 			_fill_hands(clip)
 		if anim.current_animation != clip:
 			_changing = 0.0
-			anim.play(clip, 0.25)
+			var along := -1.0                   # how far through a stride they are
+			if clip in STRIDES and anim.current_animation in STRIDES:
+				along = anim.current_animation_position / anim.current_animation_length
+			anim.play(clip, 0.35 if _fidget != "" else (0.18 if along >= 0.0 else 0.25))
+			if along >= 0.0:
+				anim.seek(along * anim.current_animation_length)
 		seat.keep = _changing < 0.4 and clip == rest_clip and seat.stays(clip)       # nobody hops when their hands come to rest
 		anim.speed_scale = 1.0
 		if anim.get_playing_speed() != pace:
 			anim.play(clip, -1, pace)
+	life.clip = anim.current_animation
+	life.talking = talking
+	life.pace = speed / size
+	if gaze.leapt:                          # eyes that jump to something new blink on the way
+		gaze.leapt = false
+		_blink = minf(_blink, 0.0)
 	_blink -= delta
 	if _blink < -0.16:
 		_blink = randf_range(1.6, 5.5) if randf() > 0.15 else 0.12
@@ -368,7 +402,26 @@ func _process(delta: float) -> void:
 		m.set_instance_shader_parameter("in_sun", move_toward(is_at if is_at != null else _sun, _sun, delta * 3.5))
 
 
+## Only somebody with nothing to do, nobody to look at and nothing in their hands gets bored.
+func _get_bored(delta: float) -> void:
+	if _fidget != "":
+		if gaze.target != null or talking:
+			_fidget = ""
+		return
+	_bored -= delta
+	if gaze.target != null or talking or carrying != "" or not _held.is_empty():
+		_bored = maxf(_bored, 4.0)
+	elif _bored < 0.0:
+		_bored = randf_range(7.0, 19.0)
+		var some: String = FIDGETS.pick_random()
+		if anim.has_animation(some) and not is_loop(some):
+			_fidget = some
+
+
 func _clip_over(clip: String) -> void:
+	if clip == _fidget:
+		_fidget = ""
+		return
 	if clip == _busy:
 		_busy = ""
 	acted.emit(clip)

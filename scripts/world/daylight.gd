@@ -36,6 +36,7 @@ var hour := 8.0
 var season := 0.0
 var overcast := 0.0
 var moonlit := 0.0                  # how much of the picture belongs to the moon: see grade.gd
+var sunny := 0.0                    # how much sun there is to catch on an edge: see grade.gd
 var lamps := 0.0                    # 0 day, 1 every window in the village is lit
 var shafts := true
 var heavenly := false               # there is nothing but sky: see scripts/story/wonders.gd
@@ -185,6 +186,7 @@ func show_hour(clock: float, season_at: float, lid := 0.0) -> void:
 	dark = Color(minf(dark.r / maxf(l.r, 0.02), 0.92), minf(dark.g / maxf(l.g, 0.02), 0.92), minf(dark.b / maxf(l.b, 0.02), 0.95))
 	RenderingServer.global_shader_parameter_set("shade_tint", dark.linear_to_srgb())
 	RenderingServer.global_shader_parameter_set("daylight", lit)
+	sunny = lit * (1.0 - lid * 0.85) if not heavenly else 0.0
 	lamps = clampf(1.0 - smoothstep(5.6, 6.9, h) * (1.0 - smoothstep(18.4, 20.0, h)) + smoothstep(0.75, 1.0, lid) * 0.5, 0.0, 1.0)
 	RenderingServer.global_shader_parameter_set("lamps", lamps)
 	RenderingServer.global_shader_parameter_set("season", fposmod(season_at, 4.0))
@@ -262,6 +264,7 @@ func show_hour(clock: float, season_at: float, lid := 0.0) -> void:
 ## Far below: no sky, no sun, only what one carries.
 func go_under() -> void:
 	moonlit = 0.0
+	sunny = 0.0
 	sun.light_energy = 0.10
 	sun.light_color = Color("7d8fe0")
 	sun.look_at_from_position(Vector3.ZERO, Vector3(-0.2, -1.0, -0.3))

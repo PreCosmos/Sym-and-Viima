@@ -19,6 +19,7 @@ var _speed := 0.0
 var _heading := 0.0
 var _last := Vector3.ZERO
 var _in_air := false
+var _falling := 0.0                      # how fast he comes down
 var _step := 0.0
 var _splash := 0.0
 
@@ -87,16 +88,19 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		if _in_air:
 			_in_air = false
+			var hard := clampf(-_falling, 0.0, 9.0)
+			actor.life.jolt(hard * 0.17, 14.0 if _speed > 1.0 else 5.0)
 			stepped.emit(surface(), 1.4)
 			actor.stop()
 		velocity.y = -0.5
 		if free and not working and Input.is_action_just_pressed("jump"):
 			velocity.y = 6.4 if Game.has_knack("bound") else 4.6
 			_in_air = true
-			actor.act("run", 0.35, 0.1)
+			actor.act("jump", actor.length_of("jump") * GRAVITY / (2.0 * velocity.y), 0.08)
 	else:
 		velocity.y -= GRAVITY * delta
 	_last = global_position
+	_falling = velocity.y
 	move_and_slide()
 	_stay_in_the_valley()
 	_give_way()

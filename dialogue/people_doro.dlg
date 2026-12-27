@@ -173,6 +173,43 @@ Doro sleeps for fourteen hours. The whole village walks on tiptoe. Petra hammers
 [give loaf 3]
 
 
+=== Gerald's Day Off ===
+when: winter, from 17
+The bakery door's shut. There's a chair in the place where Gerald usually sits.
+Sym (worry): Where's Gerald?
+Doro (calm): It's his day off.
+Sym (think): What does a loaf do on his day off?
+Doro (soft): Same as everybody. Lies down, and thinks about work.
+[wait 0.6]
+He's on the warm shelf over the oven. Somebody has put a tea towel over him, up to where his chin would be.
+
+
+=== She's Forty-One ===
+when: spring, from 30
+Doro (soft): Sh. She's eating.
+There's a jar on the counter. Something grey is breathing in it.
+Sym (worry): Who is she?
+Doro (happy): That's the sourdough. My gran started her. My mother fed her, and now I do. Every day. If I miss one, there'll be three generations of women standing round my bed.
+Sym (think): What does she eat?
+Doro (tired): Same as Ilo. Everything. And then she wants to know what's for supper.
+
+
+=== The Third Bun ===
+when: hearts 3, from 10, evening
+There are three buns on the window sill.
+Doro (calm): One for Ilo. One for me.
+Sym (think): And the other one?
+Doro (worry): I've miscounted.
+[wait 0.8]
+Doro (soft): I've been a baker for nineteen years, Sym. I can count to three.
+[wait 0.8]
+Sym (soft): What happens to it?
+Doro (calm): It's gone in the morning. It'll be a bird.
+Doro (soft): Kass says that gulls come this far inland sometimes. If they've got a reason to. He looked it up for me.
+[wait 0.6]
+Kass doesn't own a book about birds. But you've seen him, very early, with crumbs on his collar, looking like a man who has kept an appointment.
+
+
 # --- any day
 
 === Doro small 1 ===
@@ -212,6 +249,21 @@ She doesn't move. You think that she may already have gone.
 === Doro small 7 ===
 when: always
 Doro (soft): Not so loud. The rolls are nearly there.
+
+
+=== Doro small 8 ===
+when: always
+Doro (happy): Smell that! What does that smell of?
+Sym (worry): ...Burning?
+Doro (shock): THE ROLLS!
+[act doro cheer go]
+
+
+=== Doro small 9 ===
+when: always
+Doro (think): Did I just say something, or did I only think it?
+Sym: You didn't say anything.
+Doro (peace): Good. It was about you.
 
 
 # --- things that can't wait

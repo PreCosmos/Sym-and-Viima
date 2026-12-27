@@ -14,6 +14,7 @@ uniform vec4 litter : source_color = vec4(0.62, 0.42, 0.25, 1.0);
 
 varying vec3 at;
 varying float sky;
+varying float brush;      // shadows on the ground have edges that somebody painted
 varying float ao;
 
 // Leaves in autumn, petals in spring: one little oval per cell, some cells empty.
@@ -127,6 +128,12 @@ void fragment() {
 	c = mix(c, with_snow(c, n.y * (1.0 - 0.30 * on_path) * (1.0 - g.b * 0.18), 1.0 - small), dry);
 	c *= mix(1.0, 0.70, wetness * (1.0 - snow_amount) * dry * mix(0.6, 1.0, on_path));
 
+	brush = fine - 0.5;
+	// Washes of a warmer and a cooler colour, and dry strokes over them.
+	float wash = noise_at(p * 0.031 + 0.4);
+	float stroke = texture(valley_noise, vec2(p.x + p.y * 0.4, p.y * 1.6 - p.x * 0.7) * vec2(0.17, 0.46) + (wash - 0.5) * 1.3).g;
+	c *= mix(vec3(0.90, 0.93, 1.05), vec3(1.04, 1.01, 0.96), smoothstep(0.36, 0.64, wash));
+	c *= 1.0 + (smoothstep(0.55, 0.60, stroke) - smoothstep(0.42, 0.37, stroke)) * 0.038;
 	ao = mix(1.0, 0.62, g.b * smoothstep(0.7, 0.3, small)) * mix(0.90, 1.0, fine);
 	sky = cloud_at(p);
 	ALBEDO = c;
@@ -138,7 +145,7 @@ void fragment() {
 void light() {
 	float ndl = dot(NORMAL, LIGHT);
 	if (LIGHT_IS_DIRECTIONAL) {
-		DIFFUSE_LIGHT += scene_light(ndl, smoothstep(0.20, 0.80, ATTENUATION) * sky, ao, 0.10) * LIGHT_COLOR / PI;
+		DIFFUSE_LIGHT += scene_light(ndl, smoothstep(0.20, 0.80, ATTENUATION + brush * 0.55 * step(0.02, ATTENUATION)) * sky, ao, 0.10) * LIGHT_COLOR / PI;
 	} else {
 		DIFFUSE_LIGHT += smoothstep(-0.2, 0.5, ndl) * lamplight(ATTENUATION) * LIGHT_COLOR / PI;
 	}

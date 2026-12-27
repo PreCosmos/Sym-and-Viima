@@ -367,6 +367,8 @@ func _process(delta: float) -> void:
 	if cave.inside:
 		daylight.go_under()
 	cam.grade.night = daylight.moonlit
+	cam.grade.sun = daylight.sun.global_basis.z
+	cam.grade.sunny = daylight.sunny
 	if weather.flash > 0.01:
 		daylight.sun.light_energy += weather.flash * 1.6
 	weather.show_sky(sky, clock, Game.day, delta)

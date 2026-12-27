@@ -33,6 +33,8 @@ One a line, `#` for remarks. The list is in `tests/harness.gd`, and adding one i
 | `give pear 3` `hold pear` `coins 200` `hearts thea 3` `flag met_vima` | what he has |
 | `friends pear@50,20` `home feed_bowl 50 21` `crops` | animals, their things, and a garden in every stage |
 | `press interact` `hold_key up 3` `click Settings` | like somebody at the keyboard. The names of the keys are in `keys.gd` |
+| `key_down right` … `key_up right` `slow 0.2` | keeps a key down while pictures are taken, and time that passes more slowly |
+| `beast pear run 3` | an animal does something, wherever it is |
 | `open songbook` `open trade kass` `shut` | the pages |
 | `sleep` `wake` `cave` `dance` `fox` `ending` `front` `front finished` | the night, the morning, some special moments, and both title screens |
 | `year 1 56` | the automatic player (`tests/bot.gd`) |

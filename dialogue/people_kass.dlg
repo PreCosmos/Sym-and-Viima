@@ -204,6 +204,43 @@ Kass (glad_tears): Well. Then I'd better think of something good for tomorrow.
 It's the first time you've ever heard him say "tomorrow" and mean it.
 
 
+=== Your Own Hat ===
+when: autumn, from 5
+Kass (joy): Sym! I've got just the thing for you. It's a hat with a *history*. Four coins.
+Sym (think): I like it. It even fits.
+Kass (sly): As if it were made for you!
+[wait 0.6]
+Sym (flat): Kass. That's my hat.
+Kass (calm): Yes.
+Sym: You took it off my head.
+Kass (happy): And now you know what it's worth! Yesterday you'd have said it was *just a hat*. You're welcome.
+
+
+=== The Umbrella ===
+when: spring, rain
+Kass (happy): Nine years, and I've sold eleven umbrellas!
+Sym (bright): That isn't bad.
+Kass (worry): It's the same umbrella.
+[wait 0.6]
+Kass (think): They bring it back. They say that it's very good, and that it's no fun. You can't stand under an umbrella and tell people that you're soaked.
+
+
+=== Postcards ===
+when: hearts 3, from 16
+Kass (sly): Can you keep a secret? They're for when I've gone. I've got one ready for everybody.
+It's a bundle of postcards, tied up with string. They've been tied up for a long time. The string has left a mark.
+Sym (think): "Dear Doro. The bread here is terrible. You'd be delighted."
+Sym (laugh): "Dear Sym. Stand up straight." *Kass.*
+Kass (happy): You were thirteen!
+There's one at the bottom with nothing on it. It's got an anvil on the front. He must have drawn it himself. The anvil is smiling.
+[wait 0.8]
+Sym (soft): This one's empty.
+Kass (worry): It isn't empty. Look at it properly.
+You look at it properly. In the corner, very small, it says "Dear".
+Kass (soft): That took me nine years.
+Sym (soft): I think that it's finished.
+
+
 # --- any day
 
 === Kass small 1 ===
@@ -247,6 +284,20 @@ when: always
 Kass (think): Do you think that my moustache makes me look trustworthy?
 Sym: You haven't got a moustache.
 Kass (awe): I *knew* there was something.
+
+
+=== Kass small 8 ===
+when: always
+Kass (sly): I've got a riddle for you. What gets bigger, the more you take away from it?
+Sym (think): A hole?
+Kass (worry): I was going to say "my bill". But a hole's good. I'll use that.
+
+
+=== Kass small 9 ===
+when: always, evening
+Kass (stern): I've packed!
+Sym (think): That's one sock.
+Kass (calm): One has to begin somewhere.
 
 
 # --- things that can't wait

@@ -50,6 +50,11 @@ python tools/dev.py build windows         a game to give away
 - `RenderingServer.frame_post_draw` never comes in headless runs.
 - Shader instance uniforms are numbered by hand, and they are shared: 0 in_sun, 1 presence, 2 made, 3 eyes, 4 mouth, 5 gaze, 6 air,
   7 lit, 8 blush.
+- People move in layers: the clip (`art/blender/anims.py`), then `Seat`, `Arms`, `Life` (weight, breath, mood, feet on the slope) and `Gaze`, in
+  that order. A clip in which two people touch belongs in `Life.EXACT`, one without feet on the floor in `Life.NO_FEET`.
+- An upper arm turns *inwards* with a positive second number. Look at every new pose from the front too.
+- `scripts/world/grade.gd` paints the finished picture: brush, shade behind outlines, rim of sunlight, paper. It needs the depth, so whatever
+  is transparent (water, the Invi) has none of it.
 - Lamps go through `lamplight()` in the shaders, or whatever stands next to one burns out to white.
 - The camera and the paths see walls through `Village`. A new house needs its `wall`, `mark` and roof in `art/blender/village.py`.
 - Files that are read with `FileAccess` (`.dlg`, `.json`, `.bin`) have to be in `include_filter` in `export_presets.cfg`, or they are

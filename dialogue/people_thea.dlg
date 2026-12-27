@@ -188,6 +188,43 @@ Thea (glad_tears): Well.
 Thea (sly): Then I'll tell him the one about the bishop tonight. I'd been saving it. I didn't know how he'd take it.
 
 
+=== He Fidgets ===
+when: flag knows_oru, from 20
+Thea (calm): That's a good chair, that one across from me. I've had it covered twice.
+Sym (think): Why? Nobody's sat in it for forty-one years.
+Thea (flat): Twice, Sym.
+[wait 1.0]
+You both turn towards the chair.
+Thea (sly): He *fidgets*.
+
+
+=== What Do You Look Like ===
+when: hearts 3
+Thea (calm): Come here. I want to see how you've turned out.
+She puts both her hands on your face. They're dry, and they're quick, and they don't miss anything out.
+Thea (happy): There's your mother's forehead. It always looked as if it was just about to ask something. Your father's chin. It's waiting for it to stop.
+Sym (laugh): And the nose?
+Thea (soft): That's your own. You'll grow into it.
+[wait 0.8]
+Sym (soft): And what do you look like, Thea?
+Thea (calm): Me? Thirty-seven.
+[wait 0.8]
+Thea (sly): Brown hair, very good teeth. I haven't seen any evidence to the contrary.
+- You haven't changed a bit.
+    Thea (happy): *There's* a boy who'll go far.
+- It suits you.
+    Thea (soft): Yes. I think so too. I'd only just got used to her.
+
+
+=== The Shortest One ===
+when: spring, evening
+Sym (bright): Tell me a story.
+Thea (calm): There were once two people who said good night.
+[wait 1.0]
+Sym (think): What's the story in that?
+Thea (soft): Neither of them went home.
+
+
 # --- any day
 
 === Thea small 1 ===
@@ -227,6 +264,18 @@ when: always
 Thea (sly): Tell me what the sky's doing. And don't say "blue". Everybody says "blue".
 Sym (think): It looks as if it had been washed, and nobody's folded it yet.
 Thea (happy): There. That wasn't so hard.
+
+
+=== Thea small 8 ===
+when: always
+Thea (sly): Your shirt's on inside out.
+Sym (shock): How can you *possibly* know that?
+Thea (calm): I can't. But now you've looked, and that's nearly as good.
+
+
+=== Thea small 9 ===
+when: always, rain
+Thea (happy): Somebody's left a bucket out. Listen to that. It's the only one in the village who can keep time.
 
 
 # --- things that can't wait

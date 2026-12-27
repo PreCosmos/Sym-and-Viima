@@ -52,6 +52,8 @@ vec3 cel(vec3 n, vec3 l, float ao, float sun) {
 	float near = smoothstep(turn - edge_width - softness * 2.0, turn - softness, w) * sun;
 	float deep = smoothstep(0.10, 0.34, w);
 	vec3 shade = shade_tint.rgb * mix(0.80, 1.0, deep);
+	// The ground throws a little warmth back up into the side that lies in shade.
+	shade += vec3(0.085, 0.050, 0.020) * smoothstep(0.42, 0.05, w) * sun;
 	vec3 band = mix(shade, edge_tint.rgb, 0.55);
 	return mix(mix(shade, band, near), vec3(1.0), lit);
 }

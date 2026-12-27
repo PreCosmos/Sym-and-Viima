@@ -69,7 +69,15 @@ vec3 scene_light(float ndl, float sun, float ao, float soft) {
 	float lit = smoothstep(0.50 - soft, 0.50 + soft, w * mix(0.80, 1.0, ao)) * sun;
 	float full = mix(0.88, 1.0, smoothstep(0.62, 0.90, w));
 	vec3 shade = shade_tint.rgb * mix(0.62, 1.0, ao) * mix(0.86, 1.0, w);
-	return mix(shade, vec3(full), lit) * mix(0.90, 1.0, ao);
+	// Where paint is wet: the seam between light and shade is warmer and richer than either,
+	// and so is the rim of every shadow that something throws.
+	float hue = max(shade_tint.b - shade_tint.r, 0.0);               // by night both sides are blue, and so is the seam
+	float seam = 4.0 * lit * (1.0 - lit);
+	vec3 warm = mix(shade, vec3(1.0, 0.66, 0.46), 0.62);
+	// Creases go deeper and warmer instead of just darker.
+	shade *= mix(vec3(1.06, 0.92, 0.95), vec3(1.0), smoothstep(0.1, 0.9, ao));
+	vec3 c = mix(shade, vec3(full), lit);
+	return mix(c, max(c, warm), seam * 0.55 * smoothstep(0.02, 0.10, hue)) * mix(0.90, 1.0, ao);
 }
 
 // How much is left of a leaf right in front of the lens, or between the lens and

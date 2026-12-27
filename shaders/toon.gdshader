@@ -28,6 +28,7 @@ varying vec3 world_p;
 varying float sky;
 varying float ao;
 varying float on;
+varying float brush;                                    // where light turns to shade, the brush shows
 
 void vertex() {
 	vec3 wn = (MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz;
@@ -54,6 +55,7 @@ void fragment() {
 	vec3 q = world_p * stroke_size;
 	float s = texture(valley_noise, q.zy * vec2(1.0, 0.35)).g * k.x + texture(valley_noise, q.xz).g * k.y + texture(valley_noise, q.xy * vec2(1.0, 0.35)).g * k.z;
 	c *= 1.0 + (s - 0.5) * 2.0 * strokes;
+	brush = (s - 0.5) * smoothstep(0.0, 0.2, strokes);
 	if (grain > 0.0) {
 		float g = texture(valley_noise, UV * vec2(0.10, 1.9)).r * 0.55 + texture(valley_noise, UV * vec2(0.34, 5.3) + 0.4).g * 0.45;
 		c *= 1.0 + (g - 0.5) * 1.6 * grain;
@@ -88,7 +90,8 @@ void fragment() {
 void light() {
 	float ndl = dot(NORMAL, LIGHT);
 	if (LIGHT_IS_DIRECTIONAL) {
-		float sun = smoothstep(0.25, 0.75, ATTENUATION) * sky;
+		ndl += brush * 0.32;
+		float sun = smoothstep(0.25, 0.75, ATTENUATION + brush * 0.45 * step(0.02, ATTENUATION)) * sky;
 		float edge = smoothstep(0.64, 0.74, 1.0 - max(dot(NORMAL, VIEW), 0.0)) * smoothstep(0.0, 0.3, ndl) * sun;
 		DIFFUSE_LIGHT += (scene_light(ndl, sun, ao, softness) + edge * rim) * LIGHT_COLOR / PI;
 	} else {

@@ -237,6 +237,49 @@ Sym (soft): Why did you put it away?
 Father (calm): Didn't need it any more.
 
 
+=== Holds Me ===
+when: autumn, from 4
+Your father has made a chair. He sits down on it. He gets up. He sits down on it.
+Sym (think): Does it work?
+Father (calm): Holds me.
+Sym: That's what they're for.
+Father (think): No.
+[wait 0.8]
+Father (calm): Anybody can make one that you can sit down in. It's got to let you get up again.
+
+
+=== It's Not on the List ===
+when: from 8, hearts 1
+Your father's carrying a mallet across the workshop. Then he isn't.
+[sound thud]
+Father (shock): *HM!*
+[wait 0.8]
+Sym (awe): That's a new one.
+Father is standing on one leg, and looking at the ceiling with a great deal of interest.
+[wait 0.6]
+There are eleven on your list, and that wasn't any of them. You decide not to write it down. There are children in this village.
+
+
+=== Something Missing ===
+when: hearts 3, winter
+There's a pot on the stove. He makes it once every winter, out of her book, exactly the way it says.
+Father (think): There's something missing.
+You taste it.
+Sym (think): Salt?
+Father: No.
+Sym: Sage?
+Father: No. Tried that. Tried it with sage in the third year.
+[wait 1.0]
+Father (soft): She used to come in and taste it, and say, "There's something missing."
+[wait 1.2]
+Sym (soft): There's something missing, Dad.
+[wait 1.0]
+Father (glad_tears): Hm.
+You eat all of it. It's a very good soup.
+[rest 20]
+[hearts father 15]
+
+
 # --- any day
 
 === Father small 1 ===
@@ -288,6 +331,21 @@ Father (soft): Good.
 === Father small 7 ===
 when: always, evening
 Father (calm): Leave the lamp on when you go up. I'm not reading. I just like it on.
+
+
+=== Father small 8 ===
+when: always
+Father (calm): Made you a spoon.
+Sym (happy): Thanks! What's it for?
+Father (think): Hm.
+The sixth. You leave him to it.
+
+
+=== Father small 9 ===
+when: always, evening
+Father (calm): Talked to Petra today.
+Sym (happy): What about?
+Father: Didn't come up.
 
 
 # --- things that can't wait

@@ -192,6 +192,44 @@ Sym: Kass.
 Rhea (joy, sign): HA! It's like a sneeze!
 
 
+=== The Goat Is Sorry ===
+when: winter, heard we're not discussing the goat
+The goat's wearing a ribbon. It's still blue. So is the ribbon, by now.
+Rhea (sign): It wants to apologise.
+Sym (think): What for?
+Rhea gives you a list. It's as long as your arm.
+Sym (laugh): "The fence. The other fence. Doro's washing. Whatever it was that happened to the bench."
+Sym (think): And at the bottom it says "Kass's back". That's crossed out.
+Rhea (sly, sign): We talked about that one. It *isn't* sorry.
+
+
+=== A Rude One ===
+when: autumn, from 5
+Sym (sly): Teach me a rude one.
+Rhea (shock, sign): I'm a respectable woman!
+[wait 0.6]
+Rhea (sly, sign): Both hands. Like this. And at the end you've got to *mean* it.
+[act sym sign 3s]
+You practise it. You're getting quite good.
+On the other side of the square, your father puts down his plank. He looks at you for a while. Then he signs something back. It's short, and it's a great deal worse.
+Sym (shock): He *knows* that one?
+Rhea (happy, sign): Who do you think I got it from?
+
+
+=== In the Dark ===
+when: winter, hearts 2, evening
+Rhea (soft, sign): Do you know when I'm really deaf? When somebody blows out the lamp.
+You'd never thought of that. In the dark she can't see anybody's hands.
+Rhea (sign): I used to scream the house down. So my mother came and sat on my bed, and she talked into my palm. Give me yours. Shut your eyes.
+[wait 1.0]
+A finger moves in the middle of your hand. It's slow, and it's very light, and it stops after every word.
+Sym (soft): "Still." Something. "Still... here."
+[wait 1.0]
+Sym (soft): That's all?
+Rhea (soft, sign): Every night, for years. What else would you want to know in the dark?
+[fact Rhea's mother used to talk into her hand when the lamp was out. "Still here."]
+
+
 # --- any day
 
 === Rhea small 1 ===
@@ -228,6 +266,20 @@ Rhea (sly, sign): Stay a minute. It's just getting good. He's taken his hat off.
 when: always, flag rhea_word
 Rhea lifts one flat hand, and turns it, until it shines. She means: *is she well?*
 Sym (happy): She's very well.
+
+
+=== Rhea small 8 ===
+when: always
+Rhea (think, sign): Your eyebrows are saying something very different from your mouth.
+Sym (worry): What are they saying?
+Rhea (sly, sign): "Help."
+
+
+=== Rhea small 9 ===
+when: always
+Rhea (happy, sign): Kass has been telling me a story for an hour. He's forgotten that he's got his back to me.
+[wait 0.5]
+Rhea (soft, sign): Don't say anything. It's a very happy back.
 
 
 # --- things that can't wait

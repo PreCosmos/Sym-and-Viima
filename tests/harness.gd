@@ -191,6 +191,18 @@ func _order(what: String, rest: String) -> void:
 			await get_tree().create_timer(float(w[1])).timeout
 			Input.action_release(w[0])
 		"wake": await world.wake_up()
+		"key_down": Input.action_press(w[0])        # until key_up: to film somebody while they run
+		"key_up": Input.action_release(w[0])
+		"slow": Engine.time_scale = float(w[0])
+		"beast":                                   # beast pear run 3 : an animal does something, wherever it is, at that speed
+			var it: Critter = world.wild[w[0]].beast
+			world.wild[w[0]].set_process(false)
+			world.wild[w[0]].set_physics_process(false)
+			it.speed = float(w[2]) if w.size() > 2 else 0.0
+			if w[1] in ["walk", "run", "idle"]:
+				it.stop()
+			else:
+				it.act(w[1])
 		"ending":                                  # everything that has happened by the last night, and then the end
 			for b: Dictionary in Story.BEATS:
 				if b.id != "garden_night":

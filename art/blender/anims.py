@@ -271,39 +271,69 @@ def blend(a, b, w):
 
 
 # ==================================================================== movement
-def walk(F, frames=24, stride=1.45, swing=24, lift=.05, sway=.016, bob=.013):
-    """One foot rolls heel to toe while the other swings; matched to the ground."""
-    duty, front = .62, -.40
+# Everybody covers the same ground in the same time (1.45 m a second), and nobody does it the
+# same way. frames: how long two steps take. stoop: bent forward. roll: how much the shoulders
+# go along. toes: feet turned out. arms: held away from the body, bent: at the elbow.
+GAITS = {
+    "sym": dict(frames=24, swing=26, lift=.052, bob=.015, bounce=.5),
+    "vima": dict(frames=25, swing=17, lift=.040, sway=.020, bob=.010, roll=.8, width=.050, bent=-16, hand=9),
+    "ilo": dict(frames=18, swing=34, lift=.085, bob=.026, bounce=1.0, roll=1.2, stoop=-2),
+    "nim": dict(frames=19, swing=28, lift=.075, bob=.024, bounce=1.0, nod=3),
+    "thea": dict(frames=19, swing=8, lift=.022, bob=.006, sway=.024, stoop=9, roll=.6, bent=-44, toes=9, nod=2),
+    "sava": dict(frames=30, swing=8, lift=.030, bob=.006, sway=.010, stoop=-1, roll=.4, bent=-40),
+    "petra": dict(frames=26, swing=20, lift=.045, sway=.028, bob=.018, roll=1.5, width=.088, toes=8, arms=19, bent=-26),
+    "kass": dict(frames=25, swing=30, lift=.058, sway=.026, bob=.020, bounce=.7, roll=1.7, stoop=-3, toes=10, hand=12),
+    "doro": dict(frames=22, swing=22, lift=.036, sway=.030, bob=.014, roll=1.3, toes=9, arms=20, stoop=1),
+    "maya": dict(frames=25, swing=13, lift=.036, bob=.008, sway=.012, roll=.7, width=.052, bent=-28),
+    "rhea": dict(frames=23, swing=24, lift=.052, sway=.022, bob=.017, bounce=.6, roll=1.2, hand=12),
+    "father": dict(frames=27, swing=17, lift=.040, sway=.024, bob=.013, roll=1.2, stoop=3, toes=8, arms=16, width=.080),
+    "oru": dict(frames=28, swing=11, lift=.038, bob=.008, sway=.014, roll=.6, stoop=3, bent=-34),
+    "hask": dict(frames=28, swing=16, lift=.040, sway=.026, bob=.012, roll=1.2, toes=9, stoop=2),
+    "bel": dict(frames=24, swing=12, lift=.042, bob=.010, sway=.018, roll=.7, stoop=-2, width=.052),
+}
+
+
+def walk(F, frames=24, swing=24, lift=.05, sway=.016, bob=.013, bounce=0.0, stoop=0, roll=1.0, width=.066, toes=3, arms=13, bent=-22, hand=7, nod=0):
+    """One foot rolls heel to toe while the other swings; matched to the ground. The weight
+    leads, the shoulders answer the hips, and forearm and hand come after the arm."""
+    duty, stride = .62, 1.45 * frames / 24
+    front = -.276 * stride
 
     def foot(p):
         p %= 1
         if p < duty:
             y = front + stride * p
-            pitch = -20 * (1 - smooth(0, .085, p)) + 50 * smooth(.34, duty + .02, p) ** 1.5
+            pitch = -21 * (1 - smooth(0, .085, p)) + 50 * smooth(.34, duty + .02, p) ** 1.5
             return y, 0, pitch
         t = (p - duty) / (1 - duty)
         y = lerp(front + stride * duty, front, smooth(0, 1, t) * .72 + t * .28)
-        pitch = lerp(48, 58, smooth(0, .22, t)) if t < .22 else lerp(58, -20, smooth(.22, .92, t))
+        pitch = lerp(48, 58, smooth(0, .22, t)) if t < .22 else lerp(58, -21, smooth(.22, .92, t))
         return y, lift * math.sin(math.pi * t) ** 1.3 + .012 * math.sin(math.pi * t), pitch
+    wave = lambda x: math.cos(TAU * x)
     keys = []
     for i in range(frames + 1):
         p = i / frames
-        c, s = math.cos(TAU * p), math.sin(TAU * p)
-        k = dict(loc=(sway * math.sin(TAU * (p - .06)), -.010, -.020 - bob * math.cos(2 * TAU * (p - .06))),
-                 Hips=(3, -2.6 * s, -7 * c), Spine=(1, 1.6 * s, 6 * c), Chest=(1, 1.4 * s, 9 * c), Neck=(-1, 0, -4 * c), Head=(-3, -.6 * s, -4 * c))
-        for n, q, a in (("_L", p, c), ("_R", p + .5, -c)):
-            y, up, pitch = foot(q)
-            m = 1 if n == "_L" else -1
-            k["Step" + n] = step(.066, y, up, 0, pitch, (.05, -1, 0))
-            k["UpperArm" + n] = (-3 + swing * a, 13 * m, 0)
-            k["LowerArm" + n] = (-22 - 12 * (1 - a) * .5, 0, -6 * m)
-            k["Curl" + n] = .28
+        c, s = wave(p), math.sin(TAU * p)
+        late, later = wave(p - .035), wave(p - .06)
+        up = -math.cos(2 * TAU * (p - .06)) + bounce * .45 * math.cos(4 * TAU * (p - .02))
+        k = dict(loc=(sway * math.sin(TAU * (p - .06)), -.010, -.020 + bob * up),
+                 Hips=(3 + stoop * .25 + .8 * math.cos(2 * TAU * (p - .02)), -3.2 * s * roll, -7.5 * c), Spine=(1 + stoop * .35, 2.0 * s * roll, 6 * late),
+                 Chest=(1 + stoop * .40 - .9 * math.cos(2 * TAU * (p - .10)), 1.9 * s * roll, 9.5 * later * (.7 + .3 * roll)),
+                 Neck=(-1 - stoop * .3, 0, -4 * later), Head=(-3 - stoop * .4 + (.9 + nod) * math.cos(2 * TAU * (p - .15)), -.7 * s * roll, -4.5 * later))
+        for n, q, m in (("_L", p, 1), ("_R", p + .5, -1)):
+            y, z, pitch = foot(q)
+            a, fore, wrist = wave(q - .02), wave(q - .09), wave(q - .17)
+            k["Step" + n] = step(width, y, z, toes, pitch, (.05 + toes * .008, -1, 0))
+            k["UpperArm" + n] = (-3 - stoop * .5 + swing * a, arms * m, 0)
+            k["LowerArm" + n] = (bent - swing * .5 * (1 - fore) * .5, 0, -6 * m)
+            k["Hand" + n] = (hand * wrist, 0, 0)
+            k["Curl" + n] = .27 + .05 * fore
         keys.append((i, P(**k)))
     return keys
 
 
-def run(F, frames=16, stride=2.75):
-    duty, front = .30, -.33
+def run(F, frames=16, stride=2.75, duty=.30, lean=0, swing=44, high=1.0, fold=-82):
+    front = -.33
 
     def foot(p):
         p %= 1
@@ -311,20 +341,23 @@ def run(F, frames=16, stride=2.75):
             return front + stride * p, 0, -9 * (1 - smooth(0, .05, p)) + 56 * smooth(.12, duty + .01, p) ** 1.3
         t = (p - duty) / (1 - duty)
         y = sample([front + stride * duty, .62, .30, -.18, -.47, -.45, front], t)
-        up = sample([0, .20, .31, .24, .13, .06, 0], t)
+        up = sample([0, .20, .31, .24, .13, .06, 0], t) * high
         return y, up, sample([56, 84, 70, 26, 0, -10, -9], t)
+    wave = lambda x: math.cos(TAU * x)
     keys = []
     for i in range(frames + 1):
         p = i / frames
-        c, s = math.cos(TAU * (p - .04)), math.sin(TAU * (p - .04))
-        k = dict(loc=(.010 * s, -.02, -.040 + .034 * math.cos(2 * TAU * (p - .41))), Hips=(9, -2 * s, -9 * c), Spine=(6, 1 * s, 9 * c), Chest=(5, 1 * s, 15 * c),
-                 Neck=(-6, 0, -7 * c), Head=(-10, 0, -8 * c))
-        for n, q, a in (("_L", p, c), ("_R", p + .5, -c)):
-            y, up, pitch = foot(q)
-            m = 1 if n == "_L" else -1
-            k["Step" + n] = step(.055, y, up, 0, pitch, (.03, -1, 0))
-            k["UpperArm" + n] = (4 + 44 * a, 14 * m, 4 * m)
-            k["LowerArm" + n] = (-82 + 14 * a, 0, -10 * m)
+        c, s, late = wave(p - .04), math.sin(TAU * (p - .04)), wave(p - .08)
+        k = dict(loc=(.012 * s, -.02, -.040 + .036 * math.cos(2 * TAU * (p - .41))), Hips=(9 + lean * .4 + 1.5 * math.cos(2 * TAU * (p - .1)), -2.6 * s, -10 * c),
+                 Spine=(6 + lean * .3, 1.4 * s, 9 * c), Chest=(5 + lean * .3 - 1.6 * math.cos(2 * TAU * (p - .18)), 1.4 * s, 16 * late),
+                 Neck=(-6 - lean * .4, 0, -7 * late), Head=(-10 - lean * .5 + 1.8 * math.cos(2 * TAU * (p - .24)), 0, -8.5 * late))
+        for n, q, m in (("_L", p, 1), ("_R", p + .5, -1)):
+            y, z, pitch = foot(q)
+            a, fore = wave(q - .04), wave(q - .11)
+            k["Step" + n] = step(.055, y, z, 0, pitch, (.03, -1, 0))
+            k["UpperArm" + n] = (4 + swing * a, 14 * m, 4 * m)
+            k["LowerArm" + n] = (fold + 16 * fore, 0, -10 * m)
+            k["Hand" + n] = (9 * wave(q - .2), 0, 0)
             k["Curl" + n] = .62
         keys.append((i, P(**k)))
     return keys
@@ -379,7 +412,7 @@ def stance(kind):
     return {**w, **more}
 
 
-def clips(F, kind="loose"):
+def clips(F, kind="loose", who=""):
     H = lambda metres: F.drop(metres * F.k)
     S = stance(kind)
     plain = stance("loose")
@@ -455,11 +488,31 @@ def clips(F, kind="loose"):
     air = dict(UpperLeg_L=(-6, 2, 0), LowerLeg_L=(22, 0, 0), Foot_L=(26, 0, 0), UpperLeg_R=(6, 0, 0), LowerLeg_R=(12, 0, 0), Foot_R=(32, 0, 0))
     out = {
         # ------------------------------------------------------------ everyday
-        "idle_loop": [(0, P(**S)), (34, P(**{**S, "Chest": add(S["Chest"], (-1.6, 0, .6)), "Head": add(S["Head"], (.8, 0, 1.4)), "loc": add(S["loc"], (.003, 0, .003))})),
-                      (72, P(**{**S, "Head": add(S["Head"], (-.6, .6, -1.6)), "loc": add(S["loc"], (.006, 0, 0))})),
-                      (104, P(**{**S, "Chest": add(S["Chest"], (-1.6, 0, -.4)), "Head": add(S["Head"], (.4, 0, -.6)), "loc": add(S["loc"], (.002, 0, .003))})), (140, P(**S))],
-        "walk_loop": walk(F),
+        # The weight goes slowly from one leg to the other and back, and everything above it answers.
+        "idle_loop": [(0, P(**S)), (36, P(**nudge(S, Chest=(-1.6, 0, .6), Head=(.8, 0, 1.4), loc=(.003, 0, .003)))), (72, P(**nudge(S, Head=(-.6, .6, -1.6), loc=(.007, 0, 0)))),
+                      (112, P(**nudge(S, Hips=(0, -5.2, -7), Spine=(0, 4.0, 3), Chest=(-1.2, 2.6, 2), Neck=(0, -.8, 0), Head=(.6, -2.6, 4), loc=(.040, .002, .002)))),
+                      (150, P(**nudge(S, Hips=(0, -5.6, -7), Spine=(0, 4.2, 3), Chest=(.4, 2.8, 2), Neck=(0, -.8, 0), Head=(-1, -3.0, 6), loc=(.043, .002, -.001)))),
+                      (190, P(**nudge(S, Hips=(0, -5.0, -6), Spine=(0, 3.8, 2.6), Chest=(-1.2, 2.4, 1.6), Head=(1, -2.2, 0), loc=(.039, .002, .002)))),
+                      (232, P(**nudge(S, Chest=(-1.4, 0, -.4), Head=(.6, .4, -1.2), loc=(.002, 0, .003)))), (264, P(**S))],
+        "walk_loop": walk(F, **GAITS.get(who, {})),
         "run_loop": run(F),
+        "sprint_loop": run(F, 14, 3.2, .26, 9, 56, 1.12, -92),
+        # Off the ground: pushed off, gathered up, and already looking for the floor again.
+        "jump": [(0, P(loc=(0, -.02, .02), Hips=(7, 0, 0), Spine=(3, 0, 0), Chest=(-5, 0, 0), Head=(-9, 0, 0), UpperArm=(-46, 4, 0), LowerArm=(-46, 0, 0), Curl=.35,
+                       UpperLeg_L=(-20, 2, 0), LowerLeg_L=(34, 0, 0), Foot_L=(30, 0, 0), UpperLeg_R=(17, -2, 0), LowerLeg_R=(14, 0, 0), Foot_R=(46, 0, 0))),
+                 (6, P(loc=(0, -.01, .05), Hips=(9, 0, 0), Spine=(6, 0, 0), Chest=(3, 0, 0), Head=(-10, 0, 0), UpperArm=(-26, -20, 0), LowerArm=(-40, 0, 0), Curl=.22,
+                       UpperLeg_L=(-58, 3, 0), LowerLeg_L=(84, 0, 0), Foot_L=(16, 0, 0), UpperLeg_R=(-6, -2, 0), LowerLeg_R=(62, 0, 0), Foot_R=(34, 0, 0))),
+                 (12, P(loc=(0, .0, .02), Hips=(6, 0, 0), Spine=(7, 0, 0), Chest=(6, 0, 0), Head=(-4, 0, 0), UpperArm=(2, -30, 0), LowerArm=(-32, 0, 0), Curl=.12,
+                       UpperLeg_L=(-40, 3, 0), LowerLeg_L=(40, 0, 0), Foot_L=(-4, 0, 0), UpperLeg_R=(-22, -2, 0), LowerLeg_R=(46, 0, 0), Foot_R=(12, 0, 0))),
+                 (16, P(loc=(0, .01, .0), Hips=(6, 0, 0), Spine=(8, 0, 0), Chest=(7, 0, 0), Head=(-2, 0, 0), UpperArm=(8, -20, 0), LowerArm=(-30, 0, 0), Curl=.12,
+                       UpperLeg_L=(-30, 3, 0), LowerLeg_L=(24, 0, 0), Foot_L=(-6, 0, 0), UpperLeg_R=(-20, -2, 0), LowerLeg_R=(30, 0, 0), Foot_R=(2, 0, 0)))],
+        # What people do when they have nothing to do.
+        "glance": [(0, P(**S)), (14, P(**nudge(S, Chest=(0, 0, 7), Neck=(0, 0, 10), Head=(-3, 2, 24), loc=(.010, 0, 0)))), (40, P(**nudge(S, Chest=(0, 0, 8), Neck=(0, 0, 10), Head=(1, 3, 25), loc=(.011, 0, 0)))),
+                   (58, P(**nudge(S, Chest=(0, 0, -7), Neck=(0, 0, -9), Head=(-2, -3, -20), loc=(.022, 0, -.002)))), (84, P(**nudge(S, Chest=(0, 0, -8), Neck=(0, 0, -9), Head=(-5, -4, -21), loc=(.022, 0, -.002)))), (104, P(**S))],
+        "rock": [(0, P(**S)), (14, P(**nudge(S, Hips=(2, 0, 0), Chest=(-3, 0, 0), Head=(-3, 0, 0), loc=(0, -.020, .016), heel=16))), (24, P(**nudge(S, Hips=(2, 0, 0), Chest=(-3, 0, 0), Head=(-4, 2, 0), loc=(0, -.022, .018), heel=18))),
+                 (36, P(**nudge(S, Hips=(-1, 0, 0), Chest=(2, 0, 0), Head=(2, 0, 0), loc=(0, .010, -.012)))), (50, P(**nudge(S, Hips=(2, 0, 0), Chest=(-3, 0, 0), Head=(-3, -2, 0), loc=(0, -.020, .016), heel=16))), (72, P(**S))],
+        "scratch": [(0, up())] + [(t, up(Grab_R=grab(-.012 + .010 * q, -.140, -.105 + .012 * q, "Head", (.7, -.1, -1), fingers=(-.25, .30, .85), palm=(-.35, .75, -.25)), Curl_R=.50 + .16 * q, Head=(3 - 2 * q, 5, -4), Chest=(1, 0, 0), loc=(-.018, 0, -.006)))
+                                                for t, q in ((13, 0), (18, 1), (23, 0), (28, 1), (33, 0), (40, 0))] + [(54, up())],
         "talk_loop": [(0, up(Grab_R=both(.13, -.25, -.06), Curl_R=.18)), (14, up(Grab_R=both(.17, -.29, .02), Curl_R=.10, Head=(3, 3, 4), Chest=(1, 0, 3))),
                       (30, up(Grab_R=both(.12, -.25, -.05), Curl_R=.20, Head=(-1, 0, -3))), (46, up(Grab_R=both(.15, -.28, .0), Grab_L=both(.15, -.27, -.03), Curl=.12, Head=(3, -4, 2), Chest=(0, 0, -3))),
                       (62, up(Grab_R=both(.12, -.25, -.06), Grab_L=both(.13, -.23, -.10), Curl=.18)), (84, up(Grab_R=both(.13, -.25, -.06), Curl_R=.18))],
@@ -587,6 +640,46 @@ def add(a, b):
     return tuple(x + y for x, y in zip(a, b))
 
 
+def nudge(S, heel=0, **by):
+    """The same stance, a little different. heel lifts both heels off the floor."""
+    out = {**S, **{b: add(S.get(b, (0, 0, 0)), v) for b, v in by.items()}}
+    if heel:
+        for n in ("Step_L", "Step_R"):
+            g = S[n]
+            out[n] = (*g[:5], g[5] + heel, *g[6:])
+    return out
+
+
+# ============================================================ what makes it alive
+GESTURES = {"shrug": 1.0, "point": 1.0, "wave": .9, "nod": .8, "shake": .7, "bow": .7, "facepalm": 1.0, "stretch": .8, "shield": .6, "cheer": .6, "scratch": .7, "glance": .5}
+PAIRED = ("waltz_loop", "follow_loop", "kiss_loop", "embrace_loop")
+BY_THE_STEP = ("walk_loop", "run_loop", "sprint_loop", "jump")
+LATE = {"Spine": .5, "Chest": 1.1, "Neck": 1.9, "Head": 2.6}      # frames after the hips
+MOVES = TRUNK + ["loc"]
+
+
+def lively(name, keys):
+    """Nobody just starts to move. Before a gesture the body goes a little the other way, it gets
+    there with a little too much swing, and then it settles."""
+    k = GESTURES.get(name)
+    if not k or len(keys) < 3:
+        return keys
+    (t0, p0), (t1, p1), (t2, _) = keys[:3]
+    off = lambda p, q, by: {b: tuple(x + (y - x) * by for x, y in zip(p.get(b, (0, 0, 0)), q.get(b, (0, 0, 0)))) for b in MOVES if b in p or b in q}
+    out = [keys[0]]
+    if t1 - t0 >= 6:
+        out.append((t0 + round((t1 - t0) * .32), {**p0, **off(p0, p1, -.20 * k)}))
+    if t2 - t1 >= 8:
+        out += [(t1, {**p1, **off(p0, p1, 1 + .16 * k)}), (t1 + 5, p1)]
+    else:
+        out.append(keys[1])
+    out += keys[2:]
+    (ta, pa), (tb, pb) = out[-2:]
+    if tb - ta >= 11:                       # and on the way back it goes past the middle, once
+        out.insert(-1, (tb - 4, {**pb, **off(pa, pb, 1 + .10 * k)}))
+    return out
+
+
 # ================================================================ in between
 def slopes(ts, vs, loop):
     """Tangents that never overshoot a key (what Blender calls auto-clamped)."""
@@ -613,9 +706,10 @@ class Curve:
         return tuple(a * p + b * m + c * q + d * n for p, m, q, n in zip(s.vs[i], s.ms[i], s.vs[i + 1], s.ms[i + 1]))
 
 
-def tween(F, keys, loop):
+def tween(F, keys, loop, late=0.0):
     """Turn key poses into one pose per frame. Goals are blended as places, not
-    as angles, so a foot on the floor stays on the floor in between."""
+    as angles, so a foot on the floor stays on the floor in between. A movement begins in
+    the hips and arrives in the head: that is what `late` is for."""
     ts = [t for t, _ in keys]
     ps = [p for _, p in keys]
     for p in ps:                              # legs stand unless they were posed by angle
@@ -643,7 +737,10 @@ def tween(F, keys, loop):
         goals[b] = (near, Curve(ts, flat, loop), Curve(ts, [(1.0 if g else 0.0,) for g in have], loop))
     curl = {n: Curve(ts, [(p.get("Curl" + n, .16),) for p in ps], loop) for n in ("_L", "_R")}
     for f in range(int(ts[0]), int(ts[-1]) + 1):
-        out = {b: c(f) for b, c in cv.items()}
+        def at(b):
+            t = f - LATE.get(b, 0) * late
+            return ts[0] + (t - ts[0]) % (ts[-1] - ts[0]) if loop else max(ts[0], t)
+        out = {b: c(at(b)) for b, c in cv.items()}
         for b, (near, c, w) in goals.items():
             i = min(range(len(ts)), key=lambda j: abs(ts[j] - f))
             out[b] = rebuild(near[i], c(f))
@@ -669,18 +766,18 @@ def rebuild(g, v):
 COUPLE = ("waltz_loop", "follow_loop")      # made to fit one another, for Sym and Vima only
 
 
-def make_all(rig, stand="loose", only=None, couple=False):
+def make_all(rig, stand="loose", only=None, couple=False, who=""):
     F = Figure(rig)
     rig.animation_data_create()
     names = [b.name for b in rig.pose.bones]
     for pb in rig.pose.bones:
         pb.rotation_mode = "QUATERNION"
-    for name, keys in clips(F, stand).items():
+    for name, keys in clips(F, stand, who).items():
         if only and name.replace("_loop", "") not in only or name in COUPLE and not couple:
             continue
         loop = name.endswith("_loop")
         rows, places = {}, []
-        for f, pose in tween(F, keys, loop):
+        for f, pose in tween(F, lively(name, keys), loop, 0.0 if name in PAIRED + BY_THE_STEP else 1.0):
             Q, loc = F.solve(pose)
             places.append((f, F.rest["Hips"].transposed() @ loc))
             for b, B in Q.items():

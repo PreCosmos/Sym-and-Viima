@@ -203,6 +203,47 @@ Ilo: Thea says that children see more. And then they get bigger, and they stop l
 Ilo looks out over the roofs, to where the lake is, and waves. Just in case.
 
 
+=== The Case of the Tooth ===
+when: autumn, from 6
+Ilo (joy): Look! It's *gone!*
+There's a gap where one of the front teeth used to be. Ilo is showing it to you with a pencil.
+Ilo (focus): I put it under the pillow. As bait. And in the morning the tooth was gone, and there was a coin.
+Sym (think): Any clues?
+Ilo (stern): No footprints. No fingerprints. A bit of flour.
+[wait 0.6]
+Sym (soft): Flour.
+Ilo (think): So it's somebody who wants everyone to think that it was *Mum*.
+
+
+=== How Do You Stop Being Eight ===
+when: winter
+Ilo (think): When did you stop being eight?
+Sym: When I was nine.
+Ilo (worry): Did it hurt?
+Sym (laugh): No!
+[wait 0.8]
+Sym (soft): Not straight away.
+Ilo writes that down. Then Ilo looks at it, and crosses it out, and gives you half a biscuit.
+
+
+=== Things That Came Back ===
+when: hearts 3, from 14
+Ilo's notebook has fallen open. It's a list. It says "THINGS THAT CAME BACK".
+Sym (soft): "The heron. The sun (every time). Kass's hat. The cough. Rhea's goat (we tried)."
+Ilo (calm): It's only for things that nobody expected.
+Sym (think): You've left out the first line.
+[wait 0.8]
+Ilo (calm): I didn't leave it out. I'm keeping it free.
+[wait 1.0]
+Ilo (soft): It's just good practice. If somebody comes back and there's no room on the list, that'd be embarrassing for everyone.
+- (give Ilo your pencil, the good one)
+    Ilo (awe): This one's got a *rubber* on it.
+    Sym (soft): You won't need that end.
+- (sit down next to Ilo)
+    You sit there and look down the road together. There's nobody on it. It's a good road, though. You can see a long way.
+[hearts ilo 10]
+
+
 # --- any day
 
 === Ilo small 1 ===
@@ -240,6 +281,20 @@ Ilo (bright): I'm allowed to stay up until it's dark. And it doesn't *get* dark.
 === Ilo small 7 ===
 when: always, flag ilo_knows
 Ilo looks left. Ilo looks right. Then Ilo gives you a nod, very slowly, like a colleague.
+
+
+=== Ilo small 8 ===
+when: always
+Ilo (focus): If I say "don't look now", you've got to look *immediately*. Otherwise it doesn't work.
+
+
+=== Ilo small 9 ===
+when: always
+Ilo (stern): Where were you last night between six and seven?
+Sym (think): Having supper.
+Ilo (sly): *What* did you have?
+Sym: Soup.
+Ilo (flat): So did everybody. It's a conspiracy.
 
 
 # --- things that can't wait

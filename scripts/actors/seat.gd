@@ -7,7 +7,7 @@ extends SkeletonModifier3D
 ## Ways of sitting that leave the hands free for something else.
 const SEATS := ["sit", "ground", "kneel", "touch", "lounge", "tea", "knit", "carve", "weave", "write", "petal"]
 ## Things nobody can do sitting down.
-const ON_FEET := ["walk", "run", "bow", "chop", "hoe", "sow", "water", "dance", "waltz", "follow", "float", "sweep", "stretch", "lie", "knead"]
+const ON_FEET := ["walk", "run", "sprint", "jump", "glance", "rock", "bow", "chop", "hoe", "sow", "water", "dance", "waltz", "follow", "float", "sweep", "stretch", "lie", "knead"]
 
 var keep := false                       ## the legs stay where they are
 var _weight := 0.0

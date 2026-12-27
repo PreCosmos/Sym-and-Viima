@@ -2,13 +2,13 @@ class_name Settings
 ## What the player prefers, kept in user://settings.cfg.
 
 const QUALITY := {
-	"high": {"grass": 1.0, "mirror": 0.5, "shafts": true, "weather": 1.0, "msaa": 2, "shadows": 4096, "scale": 1.0, "soft": 1.0, "detail": 1.0, "splits": 4, "reach": 105.0},
-	"medium": {"grass": 0.75, "mirror": 0.35, "shafts": true, "weather": 0.8, "msaa": 1, "shadows": 4096, "scale": 0.9, "soft": 1.0, "detail": 0.8, "splits": 4, "reach": 90.0},
-	"low": {"grass": 0.45, "mirror": 0.0, "shafts": false, "weather": 0.5, "msaa": 0, "shadows": 2048, "scale": 0.75, "soft": 0.0, "detail": 0.5, "splits": 2, "reach": 55.0},
+	"high": {"grass": 1.0, "mirror": 0.5, "shafts": true, "weather": 1.0, "msaa": 2, "shadows": 4096, "scale": 1.0, "soft": 1.0, "detail": 1.0, "brush": 5.0, "splits": 4, "reach": 105.0},
+	"medium": {"grass": 0.75, "mirror": 0.35, "shafts": true, "weather": 0.8, "msaa": 1, "shadows": 4096, "scale": 0.9, "soft": 1.0, "detail": 0.8, "brush": 3.0, "splits": 4, "reach": 90.0},
+	"low": {"grass": 0.45, "mirror": 0.0, "shafts": false, "weather": 0.5, "msaa": 0, "shadows": 2048, "scale": 0.75, "soft": 0.0, "detail": 0.5, "brush": 0.0, "splits": 2, "reach": 55.0},
 }
 
 static var path := "user://settings.cfg"
-static var now := {"quality": "high", "fullscreen": false, "vsync": true, "music": 0.8, "effects": 0.9, "air": 0.8, "voices": 0.8, "words": 1.0, "look": 1.0, "invert": false, "beacon": true}
+static var now := {"quality": "high", "fullscreen": false, "vsync": true, "music": 0.8, "effects": 0.9, "air": 0.8, "voices": 0.8, "words": 1.0, "look": 1.0, "invert": false, "beacon": true, "paper": true}
 
 
 static func load_all() -> void:
@@ -71,6 +71,8 @@ static func apply(tree: SceneTree, world: World = null) -> void:
 		world.cam.upside_down = now.invert
 		world.cam.soften = q.soft
 		world.settings.beacon = now.beacon
+		world.cam.grade.paint = 1.0 if now.paper else 0.0
+		world.cam.grade.brush = q.brush
 		world.lake.set_mirror(q.mirror)
 		world.daylight.set_shadows(q.splits, q.reach)
 
@@ -101,7 +103,7 @@ static func page(v: VBoxContainer, world: World) -> void:
 		b.pressed.connect(func() -> void: change.call("quality", q))
 		pick.add_child(b)
 	row.call("Pictures (grass and weather change next time)", pick)
-	for t: Array in [["Fill the screen", "fullscreen"], ["Smooth frames (v-sync)", "vsync"], ["Show where the day goes on", "beacon"], ["Camera upside down", "invert"]]:
+	for t: Array in [["Fill the screen", "fullscreen"], ["Smooth frames (v-sync)", "vsync"], ["Painted on paper", "paper"], ["Show where the day goes on", "beacon"], ["Camera upside down", "invert"]]:
 		var c := CheckButton.new()
 		c.button_pressed = now[t[1]]
 		c.toggled.connect(func(on: bool) -> void: change.call(t[1], on))

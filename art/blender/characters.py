@@ -118,7 +118,7 @@ class Person:
             mod.object = rig
             obs.append(ob)
         tick("mesh")
-        anims.make_all(rig, sp.get("stand", "loose"), couple=s.name in ("sym", "vima"))
+        anims.make_all(rig, sp.get("stand", "loose"), couple=s.name in ("sym", "vima"), who=s.name)
         tick("animation")
         export(s.name, [rig] + obs, anims=True, sub="people", save_blend=blend)
         tick("export")

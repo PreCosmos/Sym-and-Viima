@@ -17,7 +17,7 @@ The year begins on the first morning of autumn and ends in the last night of sum
 | ![Sym and a deer called Pear](docs/screens/deer.jpg) | ![The garden in spring](docs/screens/garden.jpg) |
 | ![Letters in the mud, and a long beam of light that means laughter](docs/screens/letters.jpg) | ![The same village square in all four seasons](docs/screens/four_seasons.jpg) |
 
-- **A story in fifty scenes**, with 475 conversations. Some chapters are Vima's, and then you hold the mirror.
+- **A story in fifty scenes**, with 519 conversations. Some chapters are Vima's, and then you hold the mirror.
 - **A garden**, fifteen crops, and a seed that nobody has labelled.
 - **Twelve wild neighbours.** Build a home that suits them and somebody moves in. Feed them, and they teach you
   what they know: a badger digs nine tiles at once, an otter waters without a can.
