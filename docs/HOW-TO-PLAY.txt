@@ -1,0 +1,64 @@
+SYM AND VIMA {version}
+A cosy year in a valley by a lake. By PreCosmos, made together with Claude.
+
+
+TO START
+
+1. Unpack the whole zip, wherever you like. Nothing gets installed.
+2. Double-click "Sym and Vima.exe". The file "Sym and Vima.pck" has to stay next to it.
+
+Windows may say that it "protected your PC". It does that with programs it has never met,
+and this one has no paid certificate. If your zip comes from
+
+    https://github.com/PreCosmos/Sym-and-Viima
+
+choose "More info", then "Run anyway". If it comes from anywhere else, get it from there instead.
+
+
+WHAT IT NEEDS
+
+Windows 10 or 11 (64 bit), 300 MB of room, and a graphics card that knows Vulkan or Direct3D 12,
+as most of them have since about 2016.
+
+The first time, the game watches itself for a few seconds and picks the pictures that suit your
+computer. If it is still slow, choose "Low" in the settings.
+
+
+KEYS
+
+                                         Keyboard and mouse     Gamepad
+
+Walk, look around                        W A S D, mouse         left stick, right stick
+Run, hop                                 Shift, Space           RT, B
+Talk, pick up, open                      E                      A
+Use what is in your hand, give or eat it left click or F        X
+Choose what is in your hand              1 to 0, wheel          LB, RB
+Use a knack, choose another              Q, R                   Y, up
+Satchel, songbook                        Tab, J                 View, down
+Turn a piece before putting it down      T                      right
+Camera closer or further away            Ctrl and wheel
+Take a picture                           P
+Menu                                     Esc                    Menu
+
+
+GOOD TO KNOW
+
+- Nobody can fail, nothing dies in the garden, and nothing has to be hurried.
+- The game saves every morning, and when you choose "Save and leave" in the menu. If you just close
+  the window, the day you were in begins again.
+- Your year and your pictures are not in this folder, but in this one, which you can type into the
+  address bar of a folder window:  %APPDATA%\Godot\app_userdata\Sym and Vima
+  They stay there if you delete the game.
+
+
+SOMETHING IS ODD?
+
+Please say so, with the day it happened on: https://github.com/PreCosmos/Sym-and-Viima/issues
+Everybody can read what is written there.
+
+
+WHAT YOU MAY DO WITH IT
+
+Play it, copy it, give it away, change it. The code is under the MIT licence (LICENSE). Art, music and
+words are under CC BY-SA 4.0 (LICENSE-ASSETS.txt). CREDITS.md names everybody whose work is in here.
+FONT-LICENSES.txt and GODOT-LICENSE.txt belong to the fonts and to the engine.

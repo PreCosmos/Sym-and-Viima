@@ -9,7 +9,7 @@
 |---|---|
 | The code: `scripts/`, `shaders/`, `tests/`, `tools/`, and the scripts in `art/` | [MIT](LICENSE) |
 | Everything one can see, hear or read: `assets/`, `art/blend/`, `dialogue/`, `docs/`, `materials/` | [CC BY-SA 4.0](LICENSE-ASSETS.txt) |
-| The fonts in `assets/fonts/` | SIL Open Font License 1.1, see the files next to them |
+| The fonts in `assets/fonts/` | SIL Open Font License 1.1, see the files next to them. A finished game has them in `FONT-LICENSES.txt` |
 
 For CC BY-SA, name "Sym and Vima by PreCosmos" and link to this project.
 

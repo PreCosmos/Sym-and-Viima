@@ -19,7 +19,7 @@
     python tools/dev.py sounds [bell ...]
     python tools/dev.py everything            all of the above, in the right order
 
-    python tools/dev.py build [windows] [linux] [macos]     a game to give away, in build/
+    python tools/dev.py build [windows] [linux] [macos]     a game to give away, in build/, also as a zip
 
 Only Godot is needed to play and to change the story or the code. Blender is for models and
 sounds; Python's numpy and Pillow are for textures, music and contact sheets. If a program
@@ -32,6 +32,7 @@ import shutil
 import subprocess
 import sys
 import time
+import zipfile
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WINDOWS, MAC = sys.platform == "win32", sys.platform == "darwin"
@@ -286,11 +287,30 @@ def build(*platforms):
             print("Godot needs its export templates once: `edit`, then Editor > Manage Export Templates > Download and Install.")
         if code or not os.path.exists(os.path.join(folder, file)):
             return code or 1
-        for f in ("LICENSE", "LICENSE-ASSETS.txt", "CREDITS.md"):
-            shutil.copy(os.path.join(HERE, f), folder)
-        game("--headless", "--script", "tools/engine_license.gd", "--", "to=" + os.path.join(folder, "GODOT-LICENSE.txt").replace("\\", "/"), show=trouble)
-        print(f"{folder}: {sum(os.path.getsize(os.path.join(folder, f)) for f in os.listdir(folder)) / 1048576:.0f} MB, ready to zip and give away")
+        _papers(folder, p)
+        to = os.path.join(HERE, "build", f"Sym-and-Vima-{p}.zip")
+        with zipfile.ZipFile(to, "w", zipfile.ZIP_DEFLATED) as z:
+            for f in sorted(os.listdir(folder)):
+                z.write(os.path.join(folder, f), "Sym and Vima/" + f)
+        print(f"{to}: {os.path.getsize(to) / 1048576:.0f} MB, ready to give away")
     return 0
+
+
+def _papers(folder, platform):
+    """What has to be written next to a game that one gives away: whose work is in it, and how to play."""
+    def read(*parts):
+        with open(os.path.join(HERE, *parts), encoding="utf-8") as f:
+            return f.read()
+
+    for f in ("LICENSE", "LICENSE-ASSETS.txt", "CREDITS.md"):
+        shutil.copy(os.path.join(HERE, f), folder)
+    with open(os.path.join(folder, "FONT-LICENSES.txt"), "w", encoding="utf-8") as f:
+        f.write(("\n" + "=" * 60 + "\n\n").join(read(p) for p in sorted(glob.glob(os.path.join(HERE, "assets", "fonts", "*-OFL.txt")))))
+    game("--headless", "--script", "tools/engine_license.gd", "--", "to=" + os.path.join(folder, "GODOT-LICENSE.txt").replace("\\", "/"), show=trouble)
+    if platform == "windows":
+        number = next(l.split('"')[1] for l in read("project.godot").splitlines() if l.startswith("config/version="))
+        with open(os.path.join(folder, "HOW TO PLAY.txt"), "w", encoding="utf-8", newline="\r\n") as f:
+            f.write(read("docs", "HOW-TO-PLAY.txt").replace("{version}", number))
 
 
 COMMANDS = {"play": play, "edit": edit, "import": import_, "check": check, "test": test, "bot": bot, "scene": scene, "film": film, "models": models, "materials": materials,

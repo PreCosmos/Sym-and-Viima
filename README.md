@@ -30,8 +30,17 @@ It is free software, made with free software: [Godot](https://godotengine.org) a
 
 ## Play it
 
+**On Windows, [download the game](https://github.com/PreCosmos/Sym-and-Viima/releases/latest/download/Sym-and-Vima-windows.zip)**
+(215 MB), unpack all of it, and double-click `Sym and Vima.exe`. Nothing gets installed.
+
+Windows may say that it "protected your PC". It does that with programs it has never met, and this one has no paid
+certificate. Choose *More info*, then *Run anyway*.
+
+**On Linux and macOS**, or to look behind the scenes, play it with Godot:
+
 1. Install [Godot 4.8](https://godotengine.org/download). On Windows: `winget install GodotEngine.GodotEngine`
-2. Open `project.godot` with it. The first time, it reads all the pictures, models and music. That takes a few minutes.
+2. [Download the project](https://github.com/PreCosmos/Sym-and-Viima/archive/refs/heads/main.zip) (350 MB) and open
+   `project.godot` with it. The first time, it reads all the pictures, models and music. That takes a few minutes.
 3. Press **F5**.
 
 A graphics card is a good idea. The game looks at your computer when it first starts and chooses a quality
@@ -95,7 +104,7 @@ A year you have begun to play isn't part of the project. It is in
 | `python tools/dev.py scene 7 "Letters in the Mud"` | film a conversation, all of it on one sheet of pictures |
 | `python tools/dev.py bot` | somebody plays the whole year by themselves and complains about whatever doesn't work |
 | `python tools/dev.py models people:sym` | build a model again after changing its script |
-| `python tools/dev.py build` | a game for people who don't have Godot, in `build/` |
+| `python tools/dev.py build` | a game for people who don't have Godot, in `build/`, also as a zip |
 
 | Where | What |
 |---|---|
@@ -112,6 +121,14 @@ A year you have begun to play isn't part of the project. It is in
 Before the first `build`, Godot needs its export templates: open the project with `python tools/dev.py edit`, then
 *Editor > Manage Export Templates > Download and Install*. On Windows, the automatic player has been through the whole
 year. Linux and macOS builds come out of the same command, but nobody has tried them on a real machine yet.
+
+To publish a new version, raise the number in `project.godot` and `export_presets.cfg`, build, push, and then:
+
+```powershell
+gh release create v0.2.0 "build/Sym-and-Vima-windows.zip" --title "Sym and Vima 0.2.0" --generate-notes
+```
+
+The download link at the top of this page always leads to the newest version, as long as the zip keeps its name.
 
 Building music and noises again fetches about 1 GB of recordings into `art/.cache/`. That folder isn't part of the
 project and can be deleted at any time.
