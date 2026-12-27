@@ -1,0 +1,40 @@
+class_name Gaze
+extends SkeletonModifier3D
+## Turns somebody's neck, head and eyes towards a point, as far as a neck goes.
+
+var target: Variant = null              ## a point in the world, or null
+var eager := 5.0                        ## how quickly they turn
+var eyes := Vector2.ZERO                ## what is left over for the eyes, -1..1
+var _now := Vector2.ZERO
+var _weight := 0.0
+var _neck := -1
+var _head := -1
+
+
+func _process_modification_with_delta(delta: float) -> void:
+	var sk := get_skeleton()
+	if _head < 0:
+		_neck = sk.find_bone("Neck")
+		_head = sk.find_bone("Head")
+	var pose := sk.get_bone_global_pose(_head)
+	var ahead := pose.basis.orthonormalized() * sk.get_bone_global_rest(_head).basis.orthonormalized().inverse() * Vector3.BACK
+	var is_at := Vector2(atan2(ahead.x, ahead.z), asin(clampf(ahead.y, -1.0, 1.0)))
+	var want := Vector2.ZERO
+	var on := 0.0
+	if target != null:
+		var d: Vector3 = sk.global_transform.affine_inverse() * (target as Vector3) - (pose.origin + ahead * 0.05 + Vector3.UP * 0.06)
+		var to := Vector2(atan2(d.x, d.z), atan2(d.y, Vector2(d.x, d.z).length()))
+		if absf(to.x) < 2.0:
+			want = Vector2(clampf(to.x, -1.15, 1.15), clampf(to.y, -0.65, 0.55)) - is_at
+			on = 1.0
+	_weight = move_toward(_weight, on, delta * eager * 0.6)
+	_now = _now.lerp(want, 1.0 - exp(-delta * eager))
+	var turn := _now * _weight * 0.86
+	eyes = Vector2(clampf(_now.x * 0.5 + (want.x - _now.x) * 1.6, -1.0, 1.0), clampf(_now.y * 0.5 + (want.y - _now.y) * 1.6, -1.0, 1.0)) * _weight
+	if turn.length_squared() < 0.00001:
+		return
+	for part: Array in [[_neck, 0.38], [_head, 0.62]]:
+		var b: int = part[0]
+		var p := sk.get_bone_global_pose(b)
+		p.basis = Basis(Vector3.UP, turn.x * part[1]) * Basis(Vector3.RIGHT, -turn.y * part[1]) * p.basis
+		sk.set_bone_global_pose(b, p)

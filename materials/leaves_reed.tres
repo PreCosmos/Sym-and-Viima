@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/leaves.gdshader" id="1_xeimu"]
+[ext_resource type="Texture2D" path="res://materials/year_reed.tres" id="2_mbwtv"]
+
+[resource]
+resource_name = "leaves_reed"
+render_priority = 0
+shader = ExtResource("1_xeimu")
+shader_parameter/ramp = ExtResource("2_mbwtv")
+shader_parameter/sway = 0.3
+shader_parameter/spread = 0.2
+shader_parameter/drawing = 0.0
+shader_parameter/through = null
+shader_parameter/snow_from = null
+shader_parameter/ridge = null

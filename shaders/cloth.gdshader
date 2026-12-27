@@ -1,0 +1,67 @@
+shader_type spatial;
+render_mode cull_back, ambient_light_disabled, specular_disabled;
+// Skin, cloth, leather and metal. The rest position travels in UV + UV2.x, so
+// weave is mapped from three sides with no seams and does not swim when the
+// body moves.
+
+#include "actor.gdshaderinc"
+
+uniform sampler2D weave : filter_linear_mipmap_anisotropic, repeat_enable, hint_default_white;
+uniform float weave_scale = 14.0;
+uniform float weave_amount : hint_range(0.0, 1.0) = 0.0;
+uniform float gloss : hint_range(0.0, 1.0) = 0.0;
+uniform float gloss_size : hint_range(0.5, 0.999) = 0.93;
+uniform float dissolve : hint_range(0.0, 1.0) = 0.0;
+
+varying vec3 rest;
+varying float ao;
+
+void vertex() {
+	rest = vec3(UV, UV2.x);
+	ao = COLOR.a;
+}
+
+void fragment() {
+	if (faded(FRAGCOORD.xy, -VERTEX.z)) {
+		discard;
+	}
+	vec2 here = so_far((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
+	if (here.x < 0.5) {
+		discard;
+	}
+	EMISSION = BURN * here.y * here.y;
+	vec3 c = ink_free(COLOR.rgb) * tint.rgb;
+	if (weave_amount > 0.0) {
+		vec3 rn = cross(dFdx(rest), dFdy(rest));
+		rn = abs(rn) / max(length(rn), 1e-12);
+		rn = pow(rn, vec3(4.0));
+		rn /= max(rn.x + rn.y + rn.z, 1e-5);
+		float w = texture(weave, rest.yz * weave_scale).r * rn.x + texture(weave, rest.xz * weave_scale).r * rn.y
+				+ texture(weave, rest.xy * weave_scale).r * rn.z;
+		c *= 1.0 + (w - 0.5) * 2.0 * weave_amount;
+	}
+	ALBEDO = c;
+	ROUGHNESS = 1.0;
+	SPECULAR = 0.0;
+}
+
+void light() {
+	vec3 l = LIGHT;
+	if (LIGHT_IS_DIRECTIONAL) {
+		if (flatten_light > 0.0) {
+			vec3 up = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
+			l = normalize(l - up * dot(l, up) * flatten_light);
+		}
+		DIFFUSE_LIGHT += cel(NORMAL, l, ao, in_sun) * LIGHT_COLOR / PI;
+		float facing = 1.0 - max(dot(NORMAL, VIEW), 0.0);
+		float r = smoothstep(0.62, 0.70, facing) * smoothstep(0.42, 0.62, dot(NORMAL, l) * 0.5 + 0.5);
+		DIFFUSE_LIGHT += r * rim * mix(0.35, 1.0, in_sun) * ao * LIGHT_COLOR / PI;
+		if (gloss > 0.0) {
+			float h = dot(NORMAL, normalize(l + VIEW));
+			SPECULAR_LIGHT += smoothstep(gloss_size, gloss_size + 0.015, h) * gloss * in_sun * LIGHT_COLOR / PI;
+		}
+	} else {
+		float w = dot(NORMAL, l) * 0.5 + 0.5;
+		DIFFUSE_LIGHT += smoothstep(0.42, 0.56, w) * lamplight(ATTENUATION) * LIGHT_COLOR / PI;
+	}
+}

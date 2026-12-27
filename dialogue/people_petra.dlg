@@ -1,0 +1,335 @@
+# Petra, smith. Says things once.
+
+
+=== The Nicest Chat ===
+when: until 8
+Petra (flat): You want something?
+Sym: No, I was only...
+Petra: Good.
+[wait 1.6]
+[wait 1.6]
+Sym (worry): Well. I'll be off, then.
+Petra (calm): That's the nicest chat I've had all week.
+
+
+=== The Part with the Mistake ===
+when: autumn, from 2
+Petra: That's your mother's hoe.
+Sym: Do you know it?
+Petra (calm): I made the head. I was nineteen. There's a mistake in it.
+You turn the hoe over. There's a small dent close to the edge. It looks like a thumb.
+Sym (think): I can hardly see it.
+Petra: I wanted to make her a new one. She wouldn't give it back. She said that that was the part she liked.
+[wait 0.6]
+Petra (flat): I've made four hundred since then. No mistakes in any of them. Nobody's ever said anything.
+
+
+=== It's a Light ===
+when: day 9-11
+Sym: And what do you think that it is, out on the lake?
+Petra: A light.
+Sym: Kass says that it's smugglers.
+Petra (flat): Kass says a lot.
+[wait 0.6]
+Petra (think): It's got good rhythm.
+Sym (worry): What do you mean?
+Petra (calm): I hit things for a living. That's no reflection. Somebody's *working*.
+
+
+=== Nails ===
+when: autumn
+Petra's sitting in front of a heap of bent nails. She picks one up, taps it straight and puts it down.
+Sym (think): Wouldn't it be quicker to make new ones?
+Petra: Yes.
+Sym: Then why...
+Petra (calm): These know how it goes.
+
+
+=== Ten Words ===
+when: autumn, from 6
+Sym (sly): Father says that you've got ten words a day, and that you save them up for Sunday.
+Petra (flat): Eleven.
+
+
+=== Let Me See It ===
+when: winter, flag cured_petra, until 26
+Sym: How's the hand?
+Petra: Fine.
+Sym (stern): Let me see it.
+[wait 0.6]
+She holds it out to you, and looks the other way, like a horse.
+Sym (happy): It's healing.
+Petra (flat): I said that.
+[wait 0.6]
+Petra (soft): It smells of something. The salve.
+Sym: Lavender. Is that bad?
+Petra (calm): I've had men in here buying nails that they don't need.
+
+
+=== Scrap ===
+when: winter, from 20
+Something's lying on the anvil. It's a pair of skates. They're very small.
+Sym (soft): Who are those for?
+Petra: Nobody. It's scrap.
+Sym: It says "ILO" on them.
+Petra (flat): That's the *name* of the scrap.
+
+
+=== Stars ===
+when: winter, evening
+Petra hits the iron, and the sparks go right up to the roof.
+Sym (awe): They look like stars.
+Petra (flat): They're bits of iron.
+[wait 0.8]
+She hits it again. It wouldn't have needed that one.
+
+
+=== The Bell ===
+when: spring, from 30
+Petra (calm): Listen.
+[sound bell]
+She holds up a bell. It goes on ringing for a long time, and she doesn't say anything until it's stopped.
+Petra: That's not me. I only make the outside. What rings is the part that isn't there.
+Sym (awe): Petra, that's *beautiful*.
+Petra (flat): It's a bell. Three hundred and twenty coins.
+
+
+=== In the Bucket ===
+when: spring, errand kass_flowers
+There are flowers standing in the bucket where the red-hot iron goes.
+Sym (sly): Those are nice.
+Petra (flat): Somebody left them.
+Sym: Do you know who?
+Petra: They'd have died, otherwise.
+[wait 0.8]
+Petra (worry): Do they need... do you talk to them? Doro talks to things.
+Sym (soft): You could tell them that you're glad they came.
+Petra (flat): I'll give them some water.
+
+
+=== Horses ===
+when: spring, until 42
+Petra (calm): Shod a horse this morning.
+Sym: Whose?
+Petra: Came by with a tinker. Kicked. I told it a thing or two.
+Sym (worry): You shouted at it?
+Petra (soft): Quietly. In its ear.
+[wait 0.6]
+Petra (flat): If that gets about, I'll know who it was.
+
+
+=== It's Hot ===
+when: summer
+Petra: Hot.
+Sym (worry): You're standing next to a *fire*. Why don't you stop, until it's cooler?
+Petra (calm): Then who'd say to it that it's hot?
+
+
+=== Ask Better ===
+when: flag tea_poured, no flag knows_wish
+Sym (tired): I've got to guess what somebody wants. And I get it wrong every time.
+Petra: Ask.
+Sym: I can't. She can only say yes or no.
+Petra (flat): Ask *better*.
+
+
+=== Kass's Hats ===
+when: summer, from 47
+Petra's wearing a hat. It's a sun hat, and there's a flower on it. She looks at you as if it were your move.
+Sym (happy): That's a new...
+Petra: No.
+Sym (worry): I was only going to say that it...
+Petra (stern): *Sym.*
+[wait 0.8]
+Petra (soft): Is it straight?
+
+
+=== Anything I Can Hit ===
+when: day 56, urgent
+Petra (calm): You're in trouble.
+Sym (tired): Did Ilo tell you?
+Petra: You've walked past here three times. Your shoulders are up.
+[wait 0.6]
+Petra (soft): Is it something that I can hit?
+Sym (soft): No.
+Petra: Hm.
+[wait 0.8]
+Petra (calm): Then I'll leave the fire on. In case you think of something. All night, if you want.
+
+
+# --- friendship
+
+=== The Forty Steps Back ===
+when: hearts 2, from 6
+You've both been leaning against the wall, next to Kass's wheel. It's a very good wall for not saying anything.
+Petra (flat): It's mended.
+Sym (think): What is?
+Petra: The wheel.
+Sym (shock): Since *when*?
+Petra (calm): Eight years.
+[wait 1.0]
+Petra (soft): Took me one night. In the morning I picked it up and carried it over to him. Forty steps. I nearly had to put it down.
+Petra: He was sitting on his step with Doro's baby. He was teaching it how to whistle. It was *four months old*.
+[wait 0.8]
+Petra (soft): So I turned round.
+Sym (soft): You carried it all the way back?
+Petra (calm): The forty steps back were easy.
+[wait 1.0]
+Petra (stern): If he finds out that it's mended, he'll go. So he won't find out. Is that clear?
+- Quite clear.
+    Petra (flat): Good.
+- Petra, I think that he might want to stay.
+    Petra (sad): He says that he's leaving. Every day.
+    Sym (soft): Yes. *Every* day.
+    [wait 0.8]
+    She looks at the wheel for a long time.
+    Petra (think): Hm.
+[flag petra_told]
+
+
+=== Things to Say ===
+when: hearts 3
+A piece of paper has fallen out of Petra's apron. There's a list on it. Her handwriting looks as if it had been hit into shape.
+Sym (think): "Weather." "Did you sleep." "Hat."
+Petra (shock): Give me that.
+Sym (soft): What is it?
+[wait 0.8]
+Petra (worry): He talks. All the time. And then he stops, and looks at me, and it's my turn. And I haven't got anything *in*.
+Petra (sad): So I write some down. In the morning. When I get there, they've all been used up. He's said them himself.
+Sym (soft): I don't think that he's waiting for you to say something clever.
+Petra: What's he waiting for, then?
+Sym (soft): I think that he likes it when it's quiet and you're there. He hasn't got that anywhere else.
+[wait 1.0]
+Petra puts the paper into the fire. She thinks about it, and gets it out again with the tongs, and tears off the bottom part.
+Petra (flat): I'm keeping "hat".
+
+
+=== For Your Mother ===
+when: hearts 4
+Petra (calm): Here.
+She puts something in your hand. It's a small iron stake, with a loop at the top. It's for tying something up that grows tall.
+Sym (think): What's that for?
+Petra: Your mother ordered it. That last summer. For that tall thing by the wall. It was finished on the Thursday.
+[wait 1.0]
+Petra (sad): I should've brought it on the Wednesday.
+[wait 1.0]
+Sym (glad_tears): She'd have said...
+Petra (soft): "Something always comes late." I know. She told me that when she ordered it.
+[flag petra_stake]
+Sym (soft): I'll put it in this evening. It's going to need it.
+
+
+=== What It's Like to Be Quiet ===
+when: hearts 5
+Petra (calm): I used to think that there was something missing. In me. Everybody else opens their mouth, and out it comes.
+Sym (soft): There's nothing missing.
+Petra: No. I worked that out. It's with the bell. There's got to be a place where there's nothing, or else it won't ring.
+[wait 1.0]
+Sym (awe): Petra. That was thirty-nine words.
+Petra (flat): That's me done until March, then.
+
+
+# --- any day
+
+=== Petra small 1 ===
+when: always
+Petra (flat): Sym.
+[wait 1.0]
+That was it. It was meant kindly.
+
+
+=== Petra small 2 ===
+when: always
+Petra (calm): Hold this.
+You hold it. It's heavy. She goes away. She comes back.
+Petra (calm): Thanks.
+You never find out what it was.
+
+
+=== Petra small 3 ===
+when: always, rain
+Petra (flat): Rust weather.
+
+
+=== Petra small 4 ===
+when: always, snow
+Petra (calm): Come closer. It's warm here. I'm not saying that for *you*. You're standing in the snow.
+
+
+=== Petra small 5 ===
+when: always, summer
+Petra (flat): Don't touch that. Or that. That one's all right.
+[wait 0.5]
+Petra (calm): No, it isn't.
+
+
+=== Petra small 6 ===
+when: always, evening
+Petra (think): Is he in the square?
+Sym: Who?
+Petra (flat): Nobody.
+
+
+=== Petra small 7 ===
+when: always
+Petra (calm): You're standing better. Than last year.
+
+
+# --- things that can't wait
+
+=== Petra's Cough ===
+when: urgent, flag cough_round, no flag cured_petra, day 20
+Petra (flat): Cough.
+[wait 0.6]
+Sym (think): Did you just *say* "cough"?
+Petra (worry): No.
+She's holding the hammer in her left hand. You've known her all your life, and she isn't left-handed. The other one's behind her back.
+> What Petra needs
+
+
+=== What Petra needs ===
+when: never
+- (tea, for those who can't rest)
+    Petra drinks it in one go, as if it were a bet.
+    Petra (flat): Better. Goodbye.
+    She's picked up the cup with her left hand, too.
+    > What Petra needs
+- (tonic, for a real fever)
+    Sym: Let me feel your forehead.
+    Petra (stern): No.
+    You feel it anyway. It's a completely normal forehead. It's frowning at you.
+    > What Petra needs
+- (syrup, for a throat)
+    Sym: Say "ah".
+    Petra (flat): No.
+    Sym (think): That was a very clear "no". There's nothing wrong with your throat.
+    > What Petra needs
+- (salve, for burns)
+    Sym (soft): Show me your hand.
+    Petra: Which?
+    Sym (soft): The one that you're not showing me.
+    [wait 1.0]
+    It goes right across the palm. It must have been hurting her for days.
+    Sym (worry): Why did you *cough*?
+    Petra (sad): Thought that you'd look down my throat, and go away again.
+    [wait 0.6]
+    Petra (soft): I'm the smith. I'm supposed to know that it's hot.
+    You put the salve on. She doesn't make a sound. Then she says "ow", very quietly, about a minute too late.
+    [flag cured_petra]
+    [hearts petra 20]
+
+
+=== Petra Is Asked about Heavy Things ===
+when: urgent, flag has_questions, no flag answer_petra, no flag bread_told
+Sym (focus): Petra, what's the heaviest thing you ever carried?
+You look at the anvil. You look at the iron bars. She once lifted a cow.
+Petra (think): A wheel.
+Sym (think): A *wheel*? How far?
+Petra: Forty steps.
+[wait 1.0]
+Sym: Was it such a big one?
+Petra (soft): No.
+[wait 1.2]
+That's all you get. But she puts down the hammer, and she doesn't pick it up again for as long as you're there.
+[flag answer_petra]
+[fact Petra: a wheel. Forty steps. It wasn't even a big one.]

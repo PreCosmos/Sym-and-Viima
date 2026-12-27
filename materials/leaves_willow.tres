@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/leaves.gdshader" id="1_j2cpm"]
+[ext_resource type="Texture2D" path="res://assets/textures/leaf_willow.png" id="2_t4nrf"]
+[ext_resource type="Texture2D" path="res://materials/year_willow.tres" id="3_u4be8"]
+
+[resource]
+resource_name = "leaves_willow"
+render_priority = 0
+shader = ExtResource("1_j2cpm")
+shader_parameter/leaf_tex = ExtResource("2_t4nrf")
+shader_parameter/ramp = ExtResource("3_u4be8")
+shader_parameter/sway = 0.42
+shader_parameter/spread = 0.2
+shader_parameter/drawing = null
+shader_parameter/through = 0.75
+shader_parameter/snow_from = null
+shader_parameter/ridge = null

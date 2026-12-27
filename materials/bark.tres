@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline.tres" id="1_ifyi8"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="2_2ldj0"]
+
+[resource]
+resource_name = "bark"
+render_priority = 0
+next_pass = ExtResource("1_ifyi8")
+shader = ExtResource("2_2ldj0")
+shader_parameter/tint = null
+shader_parameter/rim = 0.12
+shader_parameter/strokes = 0.42
+shader_parameter/stroke_size = 0.9
+shader_parameter/softness = null
+shader_parameter/snow_take = null
+shader_parameter/drift = 0.85
+shader_parameter/glow = null
+shader_parameter/grain = null
+shader_parameter/lit = null
+shader_parameter/lamp_tone = null
+shader_parameter/room = null
+shader_parameter/sway = null
+shader_parameter/dissolve = null
+shader_parameter/withers = null

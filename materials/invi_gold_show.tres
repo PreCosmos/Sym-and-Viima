@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/invi.gdshader" id="1_bb178"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="2_csyf7"]
+
+[resource]
+resource_name = "invi_gold_show"
+render_priority = 1
+shader = ExtResource("1_bb178")
+shader_parameter/noise = ExtResource("2_csyf7")
+shader_parameter/warm = Color(1, 0.93333334, 0.76862746, 1)
+shader_parameter/cool = Color(1, 0.8745098, 0.6039216, 1)
+shader_parameter/bend = 0.028
+shader_parameter/line = 1.35
+shader_parameter/fade_from = 0.45
+shader_parameter/fade_to = -0.35
+shader_parameter/water = 0.3
+shader_parameter/left = null
+shader_parameter/floors = 1.0
+shader_parameter/sheen = null
+shader_parameter/veil = null
+shader_parameter/is_face = null
+shader_parameter/stroke = null
+shader_parameter/hair = null
+shader_parameter/eye_at = null
+shader_parameter/mouth_at = null

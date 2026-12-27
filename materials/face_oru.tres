@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline_face.tres" id="1_8rjal"]
+[ext_resource type="Shader" path="res://shaders/face.gdshader" id="2_noqei"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/oru_iris.png" id="3_p8h50"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/oru_line.png" id="4_g0a3m"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/oru_mask.png" id="5_ad5o8"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/oru_shade.png" id="6_y2rgu"]
+
+[resource]
+resource_name = "face_oru"
+render_priority = 0
+next_pass = ExtResource("1_8rjal")
+shader = ExtResource("2_noqei")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(1, 0.6117647, 0.5019608, 1)
+shader_parameter/edge_width = 0.03
+shader_parameter/softness = 0.012
+shader_parameter/turn = 0.42
+shader_parameter/occlusion = null
+shader_parameter/rim = 0.22
+shader_parameter/flatten_light = null
+shader_parameter/line_sheet = ExtResource("4_g0a3m")
+shader_parameter/mask_sheet = ExtResource("5_ad5o8")
+shader_parameter/iris_tex = ExtResource("3_p8h50")
+shader_parameter/shade_map = ExtResource("6_y2rgu")
+shader_parameter/eye_at = Vector3(0.0465, -0.018, 0.0355)
+shader_parameter/mouth_at = Vector3(0, -0.083, 0.022)
+shader_parameter/iris_size = null
+shader_parameter/iris_mid = null

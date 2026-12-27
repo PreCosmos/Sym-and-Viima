@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/invi.gdshader" id="1_xbbj2"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="2_0y3ch"]
+
+[resource]
+resource_name = "invi_mirror_show"
+render_priority = 1
+shader = ExtResource("1_xbbj2")
+shader_parameter/noise = ExtResource("2_0y3ch")
+shader_parameter/warm = Color(1, 0.9411765, 0.7529412, 1)
+shader_parameter/cool = Color(1, 0.8509804, 0.5411765, 1)
+shader_parameter/bend = 0.012
+shader_parameter/line = 1.9
+shader_parameter/fade_from = -8.0
+shader_parameter/fade_to = -9.0
+shader_parameter/water = 0.0
+shader_parameter/left = null
+shader_parameter/floors = null
+shader_parameter/sheen = null
+shader_parameter/veil = null
+shader_parameter/is_face = null
+shader_parameter/stroke = null
+shader_parameter/hair = null
+shader_parameter/eye_at = null
+shader_parameter/mouth_at = null

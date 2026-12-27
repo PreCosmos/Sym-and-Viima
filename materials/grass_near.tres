@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/grass.gdshader" id="1_qs35r"]
+
+[resource]
+resource_name = "grass_near"
+render_priority = 0
+shader = ExtResource("1_qs35r")
+shader_parameter/reach = 28.0
+shader_parameter/starts = null
+shader_parameter/tall = null

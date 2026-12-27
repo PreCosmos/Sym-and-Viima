@@ -1,0 +1,322 @@
+# Kass, trader, passing through. Came for a week, nine years ago.
+
+
+=== My Favourite Customer ===
+when: until 8
+Kass (joy): Sym! My favourite customer!
+Sym (think): You said that to Petra just now.
+Kass: And I meant it! I mean it every time. That's what makes it so exhausting.
+Kass (sly): Seeds? Rope? A lamp from the East? It doesn't work, but it doesn't work *beautifully*.
+Sym: Are you staying long, this time?
+Kass (stern): Me? I'm off tomorrow! I'm only waiting for the wheel.
+You look across at the forge, where his good wheel's leaning against the wall. It has been leaning there for so long that there's ivy on it. Somebody's *trimmed* the ivy.
+
+
+=== It Has to Settle ===
+when: autumn, from 3
+Sym (think): What's wrong with the wheel, exactly?
+Kass (focus): It's the hub. Or it's the rim. It's got a sort of a... you have to hear it. It's more of a *sound*.
+Sym: Has Petra had a look at it?
+Kass (worry): Petra says that it's got to settle.
+[wait 0.5]
+Kass (soft): So I'm letting it settle.
+
+
+=== It's Always Smugglers ===
+when: day 9-11
+Kass (sly): Smugglers.
+Sym: On our lake?
+Kass (stern): Signals! One long, two short! I know all about that. I was very nearly a smuggler myself, once.
+Sym (think): What went wrong?
+Kass (sad): You're not allowed to tell anybody.
+
+
+=== In the City ===
+when: autumn
+Kass (happy): In the city, Sym, people stand in a queue for an hour and don't even know what for!
+Sym (think): And what do they do when they get to the front?
+Kass: They buy it! And then they go home, and they ask each other what it is.
+[wait 0.5]
+Kass (soft): I sold a man a queue once. Just the queue. He was very satisfied.
+
+
+=== About the Goat ===
+when: autumn, from 12
+Kass (stern): I'd like to make a complaint about Rhea's goat.
+Sym: What's it done?
+Kass: It leant on me.
+He turns round. The whole of his back is blue.
+Sym (worry): It's... a very good colour on you.
+Kass (think): That's what Petra said.
+[wait 0.6]
+Kass (awe): *Petra* said that.
+
+
+=== One Can't Travel in the Snow ===
+when: winter, until 20
+Kass (happy): Well, that's that! It's snowed. One can't travel in the snow.
+Sym (think): You've got a sledge on the roof.
+[wait 0.6]
+Kass (worry): I'd ask you not to say that so loud.
+
+
+=== I Dreamt of the Sea ===
+when: winter, from 21
+Kass (soft): I dreamt about the sea.
+Sym: What's it like?
+Kass (think): It can't make up its mind. It comes in, and it goes out. You'd like to take it by the shoulders. "Stay, or go! What is it that you *want*?"
+[wait 1.0]
+Kass (worry): What are you looking at me like that for?
+
+
+=== What Sells in Winter ===
+when: winter
+Sym (think): What sells best in winter?
+Kass (sly): Company. I put a candle on the counter, and they all come and look at the buttons. For an hour. Nobody needs any buttons.
+Sym: And do they buy any?
+Kass (happy): One! So that they've got a reason to come back about the other one.
+
+
+=== The Roads Are Dry ===
+when: spring, until 38
+Kass (worry): The roads are dry.
+Sym (happy): That's good, isn't it?
+Kass: Yes. Very good. Dry as a bone. One could leave *tomorrow*.
+[wait 0.8]
+Kass (worry): Does it look like rain to you?
+Sym (soft): Terribly.
+Kass (glad_tears): You're a good lad.
+
+
+=== Discretion ===
+when: spring, errand kass_flowers
+Kass (worry): The flowers. Did she say anything?
+Sym: Petra? She's put them in the bucket where the red-hot iron goes.
+Kass (sad): Oh.
+Sym (sly): She does her hot iron in the other bucket now. She has to walk right across the yard for it.
+[wait 0.6]
+Kass (joy): *Oh!*
+
+
+=== I Know What Everybody Wants ===
+when: flag tea_poured, no flag knows_wish
+Sym (think): You're a trader. You must know what people want most.
+Kass (happy): It's my profession! Item one: shoes that fit. Item two: to have been right. Item three: a letter.
+Sym (focus): And if it's none of those?
+Kass (think): Then they want something that I haven't got on the wagon.
+[wait 0.6]
+Kass (soft): That's always the end of the conversation. They look at everything, and they say, "It's all very nice." And then they look over my shoulder.
+
+
+=== Half Price ===
+when: summer
+Kass (bright): Everything's half price today!
+Sym: Why?
+Kass (calm): Because I'm leaving tomorrow.
+Sym (think): But then it's *always* half price.
+Kass (worry): Not a word to Doro. She thinks that she's beaten me down.
+
+
+=== The Hat ===
+when: summer, until 52
+Sym: That's a good hat.
+Kass (soft): It's a wonderful hat. It belonged to a dreadful man. He'd turn up and be charming, and in the morning he'd be gone, and he'd owe you money.
+Sym (worry): What became of him?
+Kass (soft): He got a broken wheel.
+
+
+=== A Fair Price ===
+when: day 56, urgent
+Kass (soft): You look like a man who needs something that I haven't got.
+Sym (tired): The sun.
+Kass (think): Ah.
+He doesn't laugh. He actually turns round, and looks along the shelves.
+[wait 1.2]
+Kass (sad): I've got a lamp from the East. It doesn't work.
+Sym (soft): But it doesn't work beautifully.
+Kass (soft): I'd give it to you, you know. If I had it. I wouldn't even make a speech.
+
+
+# --- friendship
+
+=== The Goodbye, Rehearsed ===
+when: hearts 2, evening
+He's standing in front of the wheel with his hat in his hands. He hasn't seen you.
+Kass (worry): "Petra. It's been nine years. That's a long time for a week."
+Kass: No. "Petra. If you should ever happen to be on the road..." She's never on the road. She's got an *anvil*.
+[wait 0.6]
+Sym (soft): You could just stay.
+Kass (shock): How long have you been there?
+Sym: Since "marvellous wheel".
+[wait 0.8]
+Kass (sad): I don't know how it's done, Sym. Staying. I know eleven ways of saying goodbye. I've got one for the rain.
+Sym (soft): I think that you've been doing it for nine years.
+[wait 1.0]
+Kass (awe): Without any *practice*?
+
+
+=== The Map ===
+when: hearts 3
+Kass (happy): Look at this. Everywhere I've ever been. I drew it myself.
+It's a wonderful map. There are cities on it, and mountains, and a sea with a monster in it who looks a bit like Doro.
+Sym (think): Where are we?
+[wait 0.8]
+There's a hole in the middle. No, it isn't a hole. It's a place where the paper's still white. The roads go round it.
+Sym (soft): You've left us out.
+Kass (worry): It isn't finished.
+[wait 0.8]
+Kass (soft): It's a map of places that I've left. If I draw you in...
+Sym (soft): Leave it white.
+Kass (glad_tears): That's what I thought.
+
+
+=== Grease ===
+when: hearts 4
+There's something on Kass's sleeve. It's black, and it's shiny.
+Sym (think): Is that axle grease?
+Kass (worry): No.
+Sym: Kass. Are you greasing the *wheel*?
+[wait 1.0]
+Kass (soft): Every spring. So that it doesn't rust.
+Sym (awe): You *know*. You know that it's mended.
+Kass (soft): Eight years ago I went over there one night, to see how it was getting on. I ran my hand over it, in the dark. There was a new spoke in it, and it was *perfect*.
+[wait 0.8]
+Kass (soft): I didn't sleep. I lay there and I thought: she'll tell me in the morning. And then I'll have to go.
+Kass (glad_tears): And in the morning she looked me in the eye, and she said, "It's got to settle."
+[wait 1.0]
+Kass (stern): You mustn't *ever* tell her that I know. She'd be so embarrassed. She'd mend it.
+[flag kass_told]
+
+
+=== The Harbour ===
+when: hearts 5, flag kass_told
+Sym (soft): Ilo's father. You never met him, did you?
+Kass (calm): I met him every day at noon. For eight years.
+[wait 0.8]
+Kass (soft): I've grown very fond of him. He's a good deal better than I am. He'd never have left on purpose.
+[wait 0.6]
+Kass (worry): One day Ilo's going to ask me if it's true.
+Sym (soft): Ilo knows, Kass.
+[wait 1.2]
+Kass (tears): And comes *anyway*?
+Sym (soft): Every day at noon.
+Kass (glad_tears): Well. Then I'd better think of something good for tomorrow.
+It's the first time you've ever heard him say "tomorrow" and mean it.
+
+
+# --- any day
+
+=== Kass small 1 ===
+when: always
+Kass (joy): Sym! Look, don't buy anything. Just stand there and look as if you were *about* to.
+
+
+=== Kass small 2 ===
+when: always
+Kass (stern): I'm leaving tomorrow.
+Sym: Of course.
+Kass (worry): You might sound a bit more upset about it.
+Sym (sad): Oh *no*.
+Kass (happy): Thank you.
+
+
+=== Kass small 3 ===
+when: always, rain
+Kass (happy): Rain! What a pity. No travelling today. What a terrible, *terrible* pity. Tea?
+
+
+=== Kass small 4 ===
+when: always, snow
+Kass (calm): Snow. The wheels, you know. And the horse doesn't like it.
+Sym (think): You haven't got a horse.
+Kass: *That's* how much he doesn't like it.
+
+
+=== Kass small 5 ===
+when: always, summer
+Kass (bright): Hats! Three left! Sun hats! Rain hats! It's the same hat! It depends on *you*!
+
+
+=== Kass small 6 ===
+when: always, evening
+Kass (soft): Nice evening. Is Petra coming, do you know? I'm not asking. I'm just wondering how many cups there are.
+
+
+=== Kass small 7 ===
+when: always
+Kass (think): Do you think that my moustache makes me look trustworthy?
+Sym: You haven't got a moustache.
+Kass (awe): I *knew* there was something.
+
+
+# --- things that can't wait
+
+=== Kass and the Weather ===
+when: urgent, flag storm_coming, no flag warned_kass, day 11
+Sym (worry): Kass! There's a storm coming!
+Kass (joy): A *storm*? Wonderful! I've got eleven umbrellas!
+- Your awning, Kass.
+    Kass (happy): My awning's from the south! It's been through a sandstorm, two camels, and a...
+    He looks up at it. He looks at the ropes. He made those knots himself.
+    Kass (worry): ...What sort of a storm?
+- It's a big one. The wagon might roll.
+    Kass (awe): Roll? By itself? Away from here?
+    [wait 0.6]
+    Kass (worry): Help me with the ropes.
+- One *can't travel* in a storm.
+    Kass (think): No. That's true.
+    [wait 0.4]
+    Kass (joy): What a pity! I'd nearly packed! Help me with the ropes!
+You tie everything down that can be tied down. Kass ties himself to it as well, by mistake.
+[sound swing]
+[flag warned_kass]
+
+
+=== Kass's Cough ===
+when: urgent, flag cough_round, no flag cured_kass, day 20
+Kass (calm): Ah. Sym.
+[wait 1.0]
+You wait for the rest. There's always a rest.
+Sym (worry): Are you all right?
+Kass (tired): It's nothing.
+The last time he had a splinter, he dictated his will to you. There were four pages of it. Today he just sits there, with his hat on his knees.
+> What Kass needs
+
+
+=== What Kass needs ===
+when: never
+- (tea, for those who can't rest)
+    Kass (calm): That's kind.
+    He holds the cup, and doesn't drink. He doesn't say a word about the tea in the East. You've never been so worried in your life.
+    > What Kass needs
+- (tonic, for a real fever)
+    You put your hand on his forehead. It's burning.
+    Sym (stern): Kass, why didn't you *say* anything?
+    Kass (tired): I didn't want to make a fuss.
+    [wait 0.8]
+    Sym (worry): You made a fuss about a *plum*.
+    Kass (soft): Yes. But that was only a plum.
+    He takes the tonic. He makes a terrible face. You're so relieved that you could kiss him.
+    [flag cured_kass]
+    [hearts kass 20]
+- (syrup, for a throat)
+    Sym: Open your mouth.
+    His throat's fine. It's the only part of him that's had any rest.
+    > What Kass needs
+- (salve, for burns)
+    Kass (soft): I haven't burnt myself, Sym. I'm just warm.
+    Sym (worry): *How* warm?
+    > What Kass needs
+
+
+=== Kass Is Asked about Chairs ===
+when: urgent, flag has_questions, no flag answer_kass, no flag bread_told
+Sym (focus): Kass. How do you know which chair is yours?
+Kass (laugh): Chairs! You're asking *me*? A travelling man hasn't got a chair, my boy! A travelling man has got a *road*!
+He laughs, and shakes his head, and sits down. He doesn't look. He just lets himself fall, the way you'd fall into bed.
+[wait 0.8]
+It's the one that he always sits in. There's a cushion on it. It's got the shape of him.
+Kass (think): What are you looking at?
+Sym (soft): Nothing. Thank you. That was a very good answer.
+[flag answer_kass]
+[fact Kass: a travelling man hasn't got a chair. (He sat down in his.)]

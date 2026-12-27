@@ -1,0 +1,20 @@
+# Godot
+.godot/
+*.translation
+export_presets.local.cfg
+/build/
+
+# Blender
+*.blend1
+*.blend2
+__pycache__/
+art/.cache/
+
+# The book itself is not part of the game's source
+*.pdf
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

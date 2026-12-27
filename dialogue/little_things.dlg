@@ -1,0 +1,189 @@
+# Doors, sundials, the end of the day, and things that say a few words when you
+# look at them.
+
+
+=== at the door ===
+when: always
+The house is quiet. The kettle looks at you.
+- (sit down for an hour)
+    [flag door rest]
+- (go to bed, now, in broad daylight)
+    [flag door sleep]
+- (go out again)
+
+
+=== bedtime ===
+when: always
+if clock 22:
+    It's late. Even the kettle has gone to bed.
+else:
+    The day has been going on for quite some time.
+- (go to bed)
+    [flag door sleep]
+- (sit down for an hour)
+    [flag door rest]
+- (there's still something to do)
+
+
+=== too late ===
+when: always
+if snow:
+    It's midnight. You sit down in the snow, just for a second. It's surprisingly comfortable, and that's a bad sign.
+    The next thing you know is your father's coat, with your father in it, carrying you home.
+else:
+    It's midnight. You don't decide to lie down. The ground comes up and gets you.
+    Somebody carries you home. You're not asleep enough to miss it. You're old enough to be embarrassed about it, and you don't say a word.
+
+
+=== your feet did ===
+when: always
+You did not decide to come here. Your feet did.
+
+
+=== a sleeping animal ===
+when: always
+It's asleep. It's doing it very thoroughly.
+
+
+=== the sundial ===
+when: always
+if night:
+    At night the sundial has no opinion.
+else:
+    if sun:
+        The shadow says what time it is. Under it, in very small letters, somebody has carved, "I ONLY COUNT THE BRIGHT ONES."
+    else:
+        No sun, no shadow, no time. Kass says that this is why he's never late in winter.
+
+
+=== Not That Cave ===
+when: always
+The cave breathes out. It smells of stone, and of nobody.
+You remember that there was something very important that you had to do somewhere else.
+
+
+=== look at elun_arch ===
+when: always
+if flag everybody_sees:
+    The arch at the beginning of Elun. You know how to look now.
+else:
+    There's nothing here. It's only that, just at this spot, you always feel as if you ought to wipe your feet.
+
+
+=== look at elun_hall/middle ===
+when: always
+if snow:
+    Snow lies everywhere on this hill. It lies here as well. But here it's lying as if it had been told a story.
+else:
+    It's a bit of grass between two hills. When you stand still, you could swear that somebody has just stopped talking.
+
+
+=== look at bridge ===
+when: always
+if flag has_spring_water:
+    It's forty steps from here. You've counted them more often than you needed to.
+else:
+    Your father helped to build it. One plank is new. That's the one which you went through.
+
+
+=== look at hidden_spring/cup ===
+when: always
+if flag has_spring_water:
+    if today drank_spring:
+        You've had your share for today. It goes on coming out of the stone, without a sound.
+    else:
+        [pose sym touch]
+        [wait 0.7]
+        if winter:
+            It hasn't frozen. Everything around it has, and it simply hasn't noticed.
+        else:
+            You drink out of your hands. It's so cold that you know exactly where your teeth begin.
+        [rest 35]
+        [today drank_spring]
+        [pose sym idle]
+else:
+    Ferns, and behind the ferns a slab of rock. You must have come past here a thousand times. You're usually on your way somewhere.
+
+
+=== look at old_well/rope ===
+when: always
+if flag ilo_saved:
+    Petra has put a grating over it, and a padlock on the grating. There's a sign, in Ilo's handwriting: "I HAVE ALREADY LOOKED."
+else:
+    It's the old well. It was boarded up before you were born. The boards don't look as if they'd noticed that it's been a while.
+
+
+# --- the first words of some of the days
+
+=== waking 1 ===
+It's the first day of autumn. You know the way, and your boots do too. There's a gate behind the house that hasn't been open for seven years, and now it is.
+
+
+=== waking 6 ===
+There's a smell of bread, all the way to your bed. Doro must have opened the window on purpose.
+
+
+=== waking 8 ===
+It's raining. No sun, no voice. You notice that you've started to think of the weather as good manners and bad manners.
+
+
+=== waking 9 ===
+The whole village has heard about the light on the lake by now. Everybody has a theory, and they'd all like to be the first one to tell you.
+
+
+=== waking 15 ===
+It snowed in the night. Somebody has put a sheet over the valley, as people do with the furniture when they're going to be away for a while.
+There's no sun. You hadn't known that you check for it before you've even opened your eyes.
+
+
+=== waking 17 ===
+Still grey. That's the third day.
+
+
+=== waking 18 ===
+It's the fourth day. Your father has stopped asking why you look out of the window before you say good morning.
+
+
+=== waking 23 ===
+There's a footprint in the snow outside the house. Only one. It's yours. You were half asleep.
+
+
+=== waking 29 ===
+It's the first day of spring, and it's your birthday.
+There's a bowl on the table, with a candle in it. The candle is standing in a turnip. Next to it there are two strawberry plants, with their feet wrapped in newspaper.
+Your father is looking very hard out of the window.
+[give strawberry_seed 2]
+
+
+=== waking 33 ===
+Umbrella weather. Nobody in the village owns an umbrella. It's more of a mood.
+
+
+=== waking 41 ===
+It rained all night. If you stand in the doorway and hold your breath, you can hear the whole valley drinking.
+
+
+=== waking 43 ===
+The first day of summer. Somebody has left the light on.
+
+
+=== waking 49 ===
+It's hot. It's so hot that even the frog has stopped, in the middle of a verse.
+You lie awake, and make a list of things that anybody might want most in the whole world. You get to forty. None of them sounds like her.
+
+
+=== waking 50 ===
+There's thunder somewhere behind the mountain. It's mostly talk.
+
+
+=== waking 54 ===
+A few days. That's what you said to her. You said it as if you knew what a few days were for.
+
+
+=== waking 55 ===
+You dreamt that you had it in your hands, and that it wasn't even heavy. Then somebody asked you where you wanted to put it.
+
+
+=== waking 56 ===
+It's the last day of summer.
+There's something in the air. It's very quiet, and it isn't sad. It's like the breath that somebody takes before they say your name.

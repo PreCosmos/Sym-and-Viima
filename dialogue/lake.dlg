@@ -1,0 +1,64 @@
+# What happens when Sym walks down to the lake on an ordinary day.
+
+
+=== By the Water ===
+when: always
+[play lakeside]
+[light yes]
+if today visited:
+    Sym (happy): Me again.
+else:
+    if night:
+        Sym (soft): I saw the moon, and I thought I'd see if you were in.
+    else:
+        if morning:
+            Sym (happy): Good morning, Vima.
+        else:
+            Sym (happy): Hello, Vima.
+[today visited]
+> By the Water, still
+
+
+=== By the Water, still ===
+when: always
+- {not today asked} (ask her something)
+    [play ask]
+    [today asked]
+    > By the Water, still
+- {flag showed_apple and not today showed} (show her something from the satchel)
+    [play show]
+    [today showed]
+    > By the Water, still
+- {not today sat} (just sit together for a while)
+    [play sit]
+    [today sat]
+- (it's time to go)
+    if today sat:
+        Sym (soft): Tomorrow.
+    else:
+        Sym (happy): Tomorrow, then.
+    [light yes]
+
+
+=== The Dark Lake ===
+when: always
+[play lakeside]
+[act vima mirror 2s]
+if today visited:
+    Sym (soft): It's still me.
+else:
+    [play any lake_dark]
+[today visited]
+- {not today sat} (stay for a while)
+    [pose sym ground]
+    [pose vima ground]
+    [camera at -10.4,1.2,9.6 -12.9,0.7,4.0 42 2s]
+    [wait 1.6]
+    You sit there for an hour. It doesn't feel like sitting alone. You couldn't explain that to anybody, so it's lucky that nobody's asking.
+    [hours 1]
+    [rest 20]
+    [today sat]
+    [pose sym idle]
+    [pose vima idle]
+- (it's time to go)
+    Sym (soft): Tomorrow, then. If it's dry.

@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline_actor.tres" id="1_u5tc3"]
+[ext_resource type="Shader" path="res://shaders/cloth.gdshader" id="2_ught1"]
+
+[resource]
+resource_name = "skin"
+render_priority = 0
+next_pass = ExtResource("1_u5tc3")
+shader = ExtResource("2_ught1")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(1, 0.6117647, 0.5019608, 1)
+shader_parameter/edge_width = 0.03
+shader_parameter/softness = 0.012
+shader_parameter/turn = 0.42
+shader_parameter/occlusion = 0.55
+shader_parameter/rim = 0.26
+shader_parameter/flatten_light = null
+shader_parameter/weave_scale = null
+shader_parameter/weave_amount = null
+shader_parameter/gloss = null
+shader_parameter/gloss_size = null
+shader_parameter/dissolve = null

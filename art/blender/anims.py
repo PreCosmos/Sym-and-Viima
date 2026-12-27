@@ -1,0 +1,713 @@
+"""Every human animation.
+
+A clip is a list of (frame, pose). A pose maps a bone to (lean, side, turn) in
+degrees, measured in the body's own axes rather than each bone's:
+  lean  + bends the trunk forward, and swings a hanging arm or leg back
+  side  + tips the trunk to its left, and swings a hanging limb to the body's right
+  turn  + turns towards the body's left
+"loc" moves the hips (metres).
+
+Feet and hands are usually not posed by angle at all. They are told where to go
+and the knee or elbow follows (inverse kinematics), so feet stay planted while
+the body breathes and hands really touch what they hold:
+  Step=step(...)   where the sole of a foot rests
+  Grab=grab(...)   where a hand goes, and which way palm and fingers point
+  Curl=0..1        how closed the hand is
+
+A name without _L/_R applies to both sides, mirrored. Distances are for a grown
+person of ordinary height and are scaled to everyone else.
+"""
+from lib import *
+
+TRUNK = ["Hips", "Spine", "Chest", "Neck", "Head"]
+LIMBS = ["UpperArm", "LowerArm", "Hand", "UpperLeg", "LowerLeg", "Foot"]
+PAIRS = set(LIMBS) | {"Step", "Grab", "Curl"}
+LOOSE = {"UpperArm": (2, 15, 0), "LowerArm": (-14, 0, 0), "Curl": .16}
+RAD = math.radians
+
+
+def step(x=.086, y=.006, up=0.0, yaw=0.0, pitch=0.0, knee=(.16, -1, 0)):
+    """Sole on the floor below (x, y). pitch + lifts the heel, - lifts the toes."""
+    return ("sole", x, y, up, yaw, pitch, *knee)
+
+
+def ankle(x, y, z, yaw=0.0, pitch=0.0, knee=(.16, -1, 0)):
+    """For legs that are not standing: says where the ankle itself goes."""
+    return ("ankle", x, y, z, yaw, pitch, *knee)
+
+
+def grab(x, y, z, at="Chest", elbow=(.6, .7, -.5), fingers=None, palm=None, thumb=None, grip=False):
+    """Hand to a point measured from a bone ("Chest", "Head", "Hips") or from the
+    floor ("Root"). Give two of fingers/palm/thumb to aim the hand. With grip the
+    point is the middle of the fist, not the wrist."""
+    return ("grab", at, x, y, z, elbow, fingers, palm, thumb, grip)
+
+
+def mirror(g):
+    m = lambda v: None if v is None else (-v[0], v[1], v[2])
+    if g[0] == "grab":
+        return (*g[:2], -g[2], g[3], g[4], *(m(v) for v in g[5:9]), g[9])
+    return (g[0], -g[1], g[2], g[3], -g[4], g[5], -g[6], g[7], g[8])
+
+
+def other(b, r):
+    return r if b == "Curl" else mirror(r) if b in ("Step", "Grab") else (r[0], -r[1], -r[2])
+
+
+def P(base=LOOSE, **kw):
+    """A pose: relaxed arms, planted feet, and the changes on top."""
+    out = {}
+    for src in (base, kw):
+        for b, r in src.items():
+            if b in PAIRS:
+                out[b + "_L"], out[b + "_R"] = r, other(b, r)
+            elif b[:-2] in PAIRS and b.endswith("_R") and b[:-2] in ("Step", "Grab"):
+                out[b] = mirror(r)           # right hands and feet are written as if they were left ones
+            else:
+                out[b] = r
+    return out
+
+
+def flip(p):
+    """The same pose seen in a mirror."""
+    out = {}
+    for b, r in p.items():
+        if b == "loc":
+            out[b] = (-r[0], r[1], r[2])
+        elif b[-2:] in ("_L", "_R"):
+            out[b[:-2] + {"_L": "_R", "_R": "_L"}[b[-2:]]] = other(b[:-2], r)
+        else:
+            out[b] = (r[0], -r[1], -r[2])
+    return out
+
+
+def rot(x, y, z):
+    return Matrix.Rotation(RAD(z), 3, "Z") @ Matrix.Rotation(RAD(x), 3, "X") @ Matrix.Rotation(RAD(y), 3, "Y")
+
+
+def frame3(a, b):
+    """Right-handed axes from a direction and a second one roughly across it."""
+    a = Vector(a).normalized()
+    b = Vector(b)
+    b = (b - a * b.dot(a))
+    b = b.normalized() if b.length > 1e-6 else a.orthogonal().normalized()
+    return Matrix((a, b, a.cross(b))).transposed()
+
+
+class Figure:
+    """Measurements of one skeleton, and the solver that poses it."""
+
+    def __init__(s, rig):
+        bones = rig.data.bones
+        s.rest = {b.name: b.matrix_local.to_3x3() for b in bones}
+        h = s.h = {b.name: b.head_local.copy() for b in bones}
+        s.parent = {b.name: b.parent.name if b.parent else None for b in bones}
+        up, lo = h["LowerArm_L"] - h["UpperArm_L"], h["Hand_L"] - h["LowerArm_L"]
+        s.arm = (up.length + lo.length) / .445
+        s.k = h["UpperLeg_L"].z / .859
+        s.thigh = (h["LowerLeg_L"] - h["UpperLeg_L"]).length
+        s.shin = (h["Foot_L"] - h["LowerLeg_L"]).length
+        s.hip = h["UpperLeg_L"].z
+        # Angles in the poses were drawn for arms hanging 27 degrees out and
+        # straight; measure how this body's arms really hang.
+        a_up, a_lo = (math.degrees(math.atan2(v.x, -v.z)) for v in (up, lo))
+        fwd = math.degrees(math.atan2(-lo.y, -lo.z)) - math.degrees(math.atan2(-up.y, -up.z))
+        s.fix = {"UpperArm": (0, a_up - 25, 0), "LowerArm": (fwd * .5, -(a_up - a_lo) * .75, 0)}
+        s.hand = {}
+        for n, m in (("_L", 1), ("_R", -1)):
+            f = (bones["Tips" + n].tail_local - h["Hand" + n]).normalized()
+            t = bones["Thumb" + n].tail_local - h["Hand" + n]
+            t = (t - f * t.dot(f)).normalized()
+            s.hand[n] = (f, f.cross(t) * m, t)          # fingers, palm, thumb
+        s.tail = {b.name: b.tail_local.copy() for b in bones}
+        s.skirts = {}
+        for b in bones:
+            if b.name.startswith("Skirt"):
+                s.skirts.setdefault(b.name.rstrip("0123456789"), []).append(b.name)
+        s.fist = {n: grip_point(h["Hand" + n], h["Fingers" + n], s.hand[n][1]) for n in ("_L", "_R")}
+
+    def drop(s, height):
+        """loc.z that brings the hip joints to a height above the floor (metres, already scaled)."""
+        return (height - s.hip) / s.k
+
+    # ------------------------------------------------------------------ solving
+    def solve(s, pose):
+        """Local rotation of every bone, plus where the hips went."""
+        h, D, X, Q = s.h, {"Root": Matrix.Identity(3)}, {"Root": Vector()}, {}
+
+        def put(b, B):
+            p = s.parent[b]
+            D[b], X[b], Q[b] = D[p] @ B, X[p] + D[p] @ (h[b] - h[p]), B
+        loc = Vector(pose.get("loc", (0, 0, 0))) * s.k
+        put("Hips", rot(*pose.get("Hips", (0, 0, 0))))
+        X["Hips"] += loc
+        for b in TRUNK[1:]:
+            put(b, rot(*pose.get(b, (0, 0, 0))))
+        for n in ("_L", "_R"):
+            s.leg(n, pose, D, X, Q, put)
+            s.limb_arm(n, pose, D, X, Q, put)
+        for chain in s.skirts.values():
+            s.skirt(chain, D, X, Q, put)
+        return Q, loc
+
+    def skirt(s, chain, D, X, Q, put):
+        """Hanging cloth goes along with the thighs, then the shins, and lies down
+        where it meets the floor. The game adds the swinging on top of this."""
+        q = s.h[chain[0]] - s.h["Hips"]
+        a = math.atan2(q.x, -q.y)                          # 0 in front, + towards the left
+        front = (.5 + .5 * math.cos(a)) ** .8
+        left = .5 + .5 * max(-1, min(1, q.x / .07))
+        both = lambda bone: blend(Q[bone + "_R"], Q[bone + "_L"], left)
+        thigh, shin = blend(Matrix.Identity(3), both("UpperLeg"), front), blend(Matrix.Identity(3), both("LowerLeg"), front)
+        hip, knee = s.h["UpperLeg_L"].z, s.h["LowerLeg_L"].z
+        for b in chain:
+            z = s.tail[b].z
+            want = D["Hips"] @ blend(Matrix.Identity(3), thigh, smooth(hip + .06, hip - .14, z)) @ blend(Matrix.Identity(3), shin, smooth(knee + .08, knee - .10, z))
+            p = s.parent[b]
+            at = X[p] + D[p] @ (s.h[b] - s.h[p])
+            d = want @ (s.tail[b] - s.h[b])
+            room = .018 - at.z
+            if d.z < room:
+                flat = Vector((d.x, d.y, 0)) + (D["Hips"] @ Vector((q.x, q.y, 0))) * Vector((1, 1, 0)).length * .6
+                flat.z = 0
+                flat = flat.normalized() if flat.length > 1e-5 else Vector((0, 1, 0))
+                up = max(room, -d.length * .98)
+                e = flat * math.sqrt(max(1e-8, d.length ** 2 - up ** 2)) + Vector((0, 0, up))
+                want = d.rotation_difference(e).to_matrix() @ want
+            put(b, D[p].transposed() @ want)
+
+    def bend(s, a, b, c, P0, goal, pole, back):
+        """Two-bone limb a-b-c from P0 to goal. Returns both absolute rotations."""
+        u1, u2 = s.h[b] - s.h[a], s.h[c] - s.h[b]
+        l1, l2 = u1.length, u2.length
+        d = goal - P0
+        L = max(abs(l1 - l2) * 1.02 + .01, min(d.length, (l1 + l2) * .9985))
+        d = d.normalized() if d.length > 1e-6 else Vector((0, 0, -1))
+        p = Vector(pole)
+        p = p - d * p.dot(d)
+        p = p.normalized() if p.length > 1e-5 else d.orthogonal().normalized()
+        q = (l1 * l1 - l2 * l2 + L * L) / (2 * L)
+        K = P0 + d * q + p * math.sqrt(max(0, l1 * l1 - q * q))
+        hinge = p.cross(d)
+        h0 = u1.cross(Vector((0, back, 0)))
+        return tuple(frame3(w, hinge) @ frame3(u, h0).transposed() for w, u in ((K - P0, u1), (P0 + d * L - K, u2)))
+
+    def leg(s, n, pose, D, X, Q, put):
+        up, lo, ft = "UpperLeg" + n, "LowerLeg" + n, "Foot" + n
+        g = pose.get("Step" + n)
+        w = pose.get("w:Step" + n, 1.0 if g else 0.0)
+        A = s.h[ft]
+        fk = [rot(*pose.get(b, (0, 0, 0))) for b in (up, lo, ft)]
+        if w > 0:
+            kind, x, y, z, yaw, pitch = g[:6]
+            F = Matrix.Rotation(RAD(yaw), 3, "Z") @ Matrix.Rotation(RAD(pitch), 3, "X")
+            at = Vector((x, y, z)) * s.k
+            if kind == "sole":             # roll over the ball of the foot, or over the heel
+                ball = s.h["Toes" + n]
+                piv = Vector((ball.x, ball.y, 0)) if pitch > 0 else Vector((A.x, A.y + .045 * s.k, 0))
+                at += Matrix.Rotation(RAD(yaw), 3, "Z") @ (piv - Vector((A.x, A.y, 0))) + F @ (A - piv)
+            P0 = X["Hips"] + D["Hips"] @ (s.h[up] - s.h["Hips"])
+            U, Lw = s.bend(up, lo, ft, P0, at, g[6:9], 1)
+            ik = [D["Hips"].transposed() @ U, U.transposed() @ Lw, Lw.transposed() @ F]
+            fk = [blend(a, b, w) for a, b in zip(fk, ik)]
+        for b, B in zip((up, lo, ft), fk):
+            put(b, B)
+        put("Toes" + n, rot(-min(38, max(0, g[5]) * .75) * w, 0, 0) if g and g[0] == "sole" else rot(0, 0, 0))
+
+    def limb_arm(s, n, pose, D, X, Q, put):
+        m = 1 if n == "_L" else -1
+        cl, up, lo, hd = "Shoulder" + n, "UpperArm" + n, "LowerArm" + n, "Hand" + n
+        r = {b: pose.get(b, (0, 0, 0)) for b in (up, lo, hd)}
+        for b, f in (("UpperArm", s.fix["UpperArm"]), ("LowerArm", s.fix["LowerArm"])):
+            a = r[b + n]
+            r[b + n] = (a[0] + f[0], a[1] + f[1] * m, a[2])
+        C = D["Chest"]
+        fk = [C @ rot(*r[up])]
+        fk.append(fk[0] @ rot(*r[lo]))
+        fk.append(fk[1] @ rot(*r[hd]))
+        g, w = pose.get("Grab" + n), pose.get("w:Grab" + n, 0.0)
+        f0, p0, t0 = s.hand[n]
+        clav = rot(0, 0, 0)
+        for turn in range(2):
+            U, Lw, H = fk
+            if w > 0:
+                at, x, y, z, elbow, fingers, palm, thumb, grip = g[1:]
+                B = D[at]
+                k = s.k if at == "Root" else 1.0 if at == "Head" else s.arm
+                goal = X[at] + B @ (Vector((x, y, z)) * k)
+                aim = None
+                if fingers or palm or thumb:
+                    f, p, t = (None if v is None else B @ Vector(v) for v in (fingers, palm, thumb))
+                    if f is None:
+                        f = t.cross(p) if m > 0 else p.cross(t)
+                    if p is None:
+                        p = f.cross(t) * m
+                    aim = frame3(p, f) @ frame3(p0, f0).transposed()
+                if grip and aim:
+                    goal -= aim @ (s.fist[n] - s.h[hd])
+                P0 = X["Chest"] + C @ (s.h[cl] - s.h["Chest"] + clav @ (s.h[up] - s.h[cl]))
+                u, l = s.bend(up, lo, hd, P0, goal, B @ Vector(elbow), -1)
+                aim = aim or l @ rot(*r[hd])
+                U, Lw, H = blend(U, u, w), blend(Lw, l, w), blend(H, aim, w)
+            v = C.transposed() @ U @ (s.h[lo] - s.h[up]).normalized()
+            clav = rot(0, -24 * m * max(0, min(1.25, v.z + .30)), -13 * m * max(0, -v.y - .15))
+        put(cl, clav)
+        put(up, D[cl].transposed() @ U)
+        put(lo, U.transposed() @ Lw)
+        put(hd, Lw.transposed() @ H)
+        c = pose.get("Curl" + n, .16)
+        ax = f0.cross(p0)
+        put("Fingers" + n, Matrix.Rotation(RAD(78 * c), 3, ax))
+        put("Tips" + n, Matrix.Rotation(RAD(88 * c), 3, ax))
+        put("Thumb" + n, Matrix.Rotation(RAD(34 * c - 4), 3, ax))
+
+
+def grip_point(wrist, knuckle, palm):
+    return wrist.lerp(knuckle, .90) + palm * .024
+
+
+def blend(a, b, w):
+    return b if w >= 1 else a if w <= 0 else a.to_quaternion().slerp(b.to_quaternion(), w).to_matrix()
+
+
+# ==================================================================== movement
+def walk(F, frames=24, stride=1.45, swing=24, lift=.05, sway=.016, bob=.013):
+    """One foot rolls heel to toe while the other swings; matched to the ground."""
+    duty, front = .62, -.40
+
+    def foot(p):
+        p %= 1
+        if p < duty:
+            y = front + stride * p
+            pitch = -20 * (1 - smooth(0, .085, p)) + 50 * smooth(.34, duty + .02, p) ** 1.5
+            return y, 0, pitch
+        t = (p - duty) / (1 - duty)
+        y = lerp(front + stride * duty, front, smooth(0, 1, t) * .72 + t * .28)
+        pitch = lerp(48, 58, smooth(0, .22, t)) if t < .22 else lerp(58, -20, smooth(.22, .92, t))
+        return y, lift * math.sin(math.pi * t) ** 1.3 + .012 * math.sin(math.pi * t), pitch
+    keys = []
+    for i in range(frames + 1):
+        p = i / frames
+        c, s = math.cos(TAU * p), math.sin(TAU * p)
+        k = dict(loc=(sway * math.sin(TAU * (p - .06)), -.010, -.020 - bob * math.cos(2 * TAU * (p - .06))),
+                 Hips=(3, -2.6 * s, -7 * c), Spine=(1, 1.6 * s, 6 * c), Chest=(1, 1.4 * s, 9 * c), Neck=(-1, 0, -4 * c), Head=(-3, -.6 * s, -4 * c))
+        for n, q, a in (("_L", p, c), ("_R", p + .5, -c)):
+            y, up, pitch = foot(q)
+            m = 1 if n == "_L" else -1
+            k["Step" + n] = step(.066, y, up, 0, pitch, (.05, -1, 0))
+            k["UpperArm" + n] = (-3 + swing * a, 13 * m, 0)
+            k["LowerArm" + n] = (-22 - 12 * (1 - a) * .5, 0, -6 * m)
+            k["Curl" + n] = .28
+        keys.append((i, P(**k)))
+    return keys
+
+
+def run(F, frames=16, stride=2.75):
+    duty, front = .30, -.33
+
+    def foot(p):
+        p %= 1
+        if p < duty:
+            return front + stride * p, 0, -9 * (1 - smooth(0, .05, p)) + 56 * smooth(.12, duty + .01, p) ** 1.3
+        t = (p - duty) / (1 - duty)
+        y = sample([front + stride * duty, .62, .30, -.18, -.47, -.45, front], t)
+        up = sample([0, .20, .31, .24, .13, .06, 0], t)
+        return y, up, sample([56, 84, 70, 26, 0, -10, -9], t)
+    keys = []
+    for i in range(frames + 1):
+        p = i / frames
+        c, s = math.cos(TAU * (p - .04)), math.sin(TAU * (p - .04))
+        k = dict(loc=(.010 * s, -.02, -.040 + .034 * math.cos(2 * TAU * (p - .41))), Hips=(9, -2 * s, -9 * c), Spine=(6, 1 * s, 9 * c), Chest=(5, 1 * s, 15 * c),
+                 Neck=(-6, 0, -7 * c), Head=(-10, 0, -8 * c))
+        for n, q, a in (("_L", p, c), ("_R", p + .5, -c)):
+            y, up, pitch = foot(q)
+            m = 1 if n == "_L" else -1
+            k["Step" + n] = step(.055, y, up, 0, pitch, (.03, -1, 0))
+            k["UpperArm" + n] = (4 + 44 * a, 14 * m, 4 * m)
+            k["LowerArm" + n] = (-82 + 14 * a, 0, -10 * m)
+            k["Curl" + n] = .62
+        keys.append((i, P(**k)))
+    return keys
+
+
+# ==================================================================== the clips
+def waltz(lead, frames=120, A=.19, S=.16):
+    """A box step on the spot, six beats: one leads, the other does the same half a turn later,
+    so two people facing each other always move together. The hands wait for the other's."""
+    keys = []
+    for i in range(0, frames + 1, 5):
+        u = (i / frames + (0 if lead else .5)) % 1 * 6
+        if i == frames:
+            u = 0 if lead else 3
+        e = lambda a, b: smooth(a, b, u)
+        hop = lambda a: math.sin(math.pi * (u - a) / .9) if a < u < a + .9 else 0
+        cx, cy = -S * (e(1, 2) - e(4, 5)) + S / 2, -A * (e(0, 1) - e(3, 4)) + A / 2
+        v, way = u % 3, 1 if u < 3 else -1
+        rise = smooth(.6, 1.7, v) * (1 - smooth(2.45, 3, v))
+        k = dict(loc=(cx, cy, -.050 + .044 * rise), Hips=(0, 0, 3 * way * rise), Spine=(1, 3.2 * way * rise, -1.5 * way * rise), Chest=(-3 if lead else -5, 2.6 * way * rise, 0),
+                 Neck=(1, 0, 0), Head=(7, 5, 5) if lead else (-4, 7, 9),
+                 Step_L=step(.075 - S * (e(2, 2.9) - e(4, 4.9)) + S / 2, -A * (e(0, .9) - e(4, 4.9)) + A / 2, .030 * (hop(0) + hop(2) + hop(4)), 5, 20 * rise),
+                 Step_R=step(.075 + S * (e(1, 1.9) - e(5, 5.9)) - S / 2, -A * (e(1, 1.9) - e(3, 3.9)) + A / 2, .030 * (hop(1) + hop(3) + hop(5)), 5, 20 * rise))
+        if lead:            # her hand lies in his left one, his right one is on her back
+            k.update(Grab_L=grab(.280, -.190, .085, elbow=(.55, .35, -1), fingers=(.30, -.62, .72), palm=(-.15, -.62, .72)), Curl_L=.30,
+                     Grab_R=grab(.166, -.385, -.050, elbow=(1, -.1, -.45), fingers=(-.45, -.86, .12), palm=(-.86, .45, 0)), Curl_R=.24)
+        else:               # and hers is on his shoulder
+            k.update(Grab_R=grab(.346, -.185, .115, elbow=(.55, .35, -1), fingers=(.45, -.80, .14), palm=(.05, -.10, -1)), Curl_R=.34,
+                     Grab_L=grab(.160, -.322, .222, elbow=(1, -.1, -.55), fingers=(-.05, -.97, -.10), palm=(0, .10, -1)), Curl_L=.26)
+        keys.append((i, P(**k)))
+    return keys
+
+
+def stance(kind):
+    """How somebody stands when nothing is happening. It says a lot about them."""
+    w = dict(loc=(-.020, .004, -.010), Hips=(0, 3, 5), Spine=(0, -2.5, -2), Chest=(-1, -2, -2), Head=(1, 1.5, -1),
+             Step_L=step(.128, -.050, 0, 13, 0, (.28, -1, 0)), Step_R=step(.080, .016, 0, 3),
+             UpperArm_L=(-3, 13, 0), LowerArm_L=(-24, 0, -6), UpperArm_R=(5, -14, 0), LowerArm_R=(-15, 0, 4))
+    more = {
+        "loose": {},
+        "strap": dict(Grab_L=grab(.092, -.158, .028, elbow=(.8, .25, -.9), fingers=(-.72, .10, .68), palm=(.1, 1, .1)), Curl_L=.72),
+        "soft": dict(Hips=(0, 2, 3), Grab_L=grab(.030, -.170, -.215, elbow=(1, .55, -.1), fingers=(-.72, -.10, -.66), palm=(-.2, .9, -.3)), Curl_L=.22,
+                     Grab_R=grab(.026, -.194, -.222, elbow=(1, .55, -.1), fingers=(-.72, -.06, -.66), palm=(-.2, .9, -.3)), Curl_R=.25),
+        "clasp": dict(Hips=(0, 1, 2), Grab_L=grab(.034, -.176, -.196, elbow=(1, .45, -.35), fingers=(-.93, -.18, -.32), palm=(-.10, .90, .42)), Curl_L=.52,
+                      Grab_R=grab(.030, -.208, -.186, elbow=(1, .45, -.35), fingers=(-.93, .10, -.34), palm=(-.10, .94, -.30)), Curl_R=.58),
+        "proud": dict(Grab=grab(.172, -.055, -.155, elbow=(1, .35, .05), fingers=(-.35, -.70, -.55), palm=(-1, .1, 0)), Curl=.30, Chest=(-4, -2, -2), Head=(-3, 1.5, -1)),
+        "fold": dict(Grab_L=grab(-.070, -.222, .040, elbow=(1, -.15, -.50), fingers=(-.86, .50, .10), palm=(.42, .90, 0)), Curl_L=.46,
+                     Grab_R=grab(-.052, -.158, .004, elbow=(1, -.05, -.60), fingers=(-.90, .36, .24), palm=(.30, .95, .1)), Curl_R=.30),
+        "behind": dict(Grab_L=grab(.035, .175, -.215, elbow=(1, .6, .1), fingers=(-.75, .05, -.62), palm=(0, 1, 0)), Curl_L=.35,
+                       Grab_R=grab(.020, .195, -.200, elbow=(1, .6, .1), fingers=(-.75, .05, -.62), palm=(0, 1, 0)), Curl_R=.35, Chest=(-3, -2, -2)),
+    }[kind]
+    return {**w, **more}
+
+
+def clips(F, kind="loose"):
+    H = lambda metres: F.drop(metres * F.k)
+    S = stance(kind)
+    plain = stance("loose")
+    legs = {k: v for k, v in plain.items() if k in ("loc", "Hips", "Step_L", "Step_R")}
+    up = lambda **k: P(**{**plain, **k})            # standing at ease, doing something
+
+    # Sitting on the ground with the knees up, arms resting across them.
+    low = dict(loc=(0, .06, H(.112)), Hips=(-15, 0, 0), Spine=(15, 0, 0), Chest=(13, 0, 0), Neck=(-2, 0, 0), Head=(-9, 0, 0),
+               Step_L=step(.100, -.400, 0, 6, 0, (.13, -1, .4)), Step_R=step(.118, -.445, 0, 9, 0, (.20, -1, .4)))
+    ground = lambda **k: P(**{**low, **dict(Grab_L=grab(.010, -.420, .392, "Root", (1, .1, .25), fingers=(-.72, -.55, -.42), palm=(-.35, .35, -.85)), Curl_L=.30,
+                                            Grab_R=grab(.032, -.446, .358, "Root", (1, .1, .25), fingers=(-.62, -.55, -.52), palm=(-.35, .35, -.85)), Curl_R=.34), **k})
+    # Leaning back on the hands, one leg stretched out.
+    lounge = lambda **k: P(**{**dict(loc=(0, -.02, H(.112)), Hips=(-27, 0, 0), Spine=(6, 0, 0), Chest=(7, 0, 0), Head=(4, 0, 0),
+                                     Step_L=step(.110, -.440, 0, 8, 0, (.20, -1, .4)), Step_R=ankle(.120, -.770, .085, 16, -68, (.3, -.2, 1)),
+                                     Grab=grab(.250, .285, .055, "Root", (.35, .9, .2), fingers=(.55, .80, -.12), palm=(0, -.1, -1)), Curl=.04), **k})
+    # On a bench or a stool, 44 cm high.
+    seat = lambda **k: P(**{**dict(loc=(0, .10, H(.535)), Hips=(-5, 0, 0), Spine=(5, 0, 0), Chest=(3, 0, 0), Head=(-1, 0, 0), Step_L=step(.105, -.330, 0, 4), Step_R=step(.110, -.300, 0, 7),
+                                   Grab=grab(.100, -.265, .608, "Root", (.8, .6, .1), fingers=(-.25, -.85, -.42), palm=(-.1, .1, -1)), Curl=.20), **k})
+    # On one knee, reaching for the ground or the water.
+    one_knee = dict(loc=(0, .03, F.drop(F.thigh + .052 * F.k)), Spine=(10, 0, 3), Chest=(9, 0, 2), Head=(2, 0, 0),
+                    Step_L=step(.120, -.300, 0, 6, 0, (.22, -1, .3)), Step_R=ankle(.092, .425, .108, -4, 68, (0, -.8, -1)))
+    kneel = lambda **k: P(**{**one_knee, **dict(Grab_L=grab(.115, -.330, .492, "Root", (.8, .5, 0), fingers=(-.45, -.75, -.40), palm=(-.1, 0, -1)), Curl_L=.22,
+                                                Grab_R=grab(.060, -.420, .150, "Root", (.9, .5, .2), fingers=(.05, -.62, -.70), palm=(-.35, .45, -.55)), Curl_R=.20), **k})
+
+    touch = lambda **k: P(**{**dict(loc=(0, .06, H(.300)), Hips=(14, 0, 0), Spine=(24, 0, 4), Chest=(22, -7, 10), Neck=(-9, 0, 0), Head=(-13, 0, -4),
+                                    Step_L=step(.125, -.255, 0, 8, 0, (.34, -1, .3)), Step_R=ankle(.105, .160, .125, -2, 54, (.18, -1, -.4)),
+                                    Grab_L=grab(.150, -.345, .445, "Root", (.9, .5, 0), fingers=(-.50, -.72, -.42), palm=(-.1, 0, -1)), Curl_L=.24,
+                                    Grab_R=grab(.010, -.610, -.085, "Root", (.9, .4, .5), fingers=(-.10, -.99, -.03), palm=(0, 0, -1)), Curl_R=.03), **k})
+
+    # Down on one knee, bent over something that lies in both hands.
+    bent = lambda **k: P(**{**one_knee, **dict(Hips=(6, 0, 0), Spine=(16, 0, 0), Chest=(15, 0, 0), Neck=(8, 0, 0), Head=(14, 0, 0),
+                                               Grab=grab(.092, -.428, .800, "Root", (.8, .5, -.2), fingers=(-.42, -.84, .34), palm=(-.30, -.05, .95)), Curl=.22), **k})
+    # Something long and precious in the crook of the left arm.
+    cradle = lambda **k: up(**{**dict(Grab_L=grab(-.050, -.250, -.120, elbow=(1, .35, -.55), fingers=(-.92, -.30, .20), palm=(.10, .30, .95)), Curl_L=.58,
+                                      Grab_R=grab(.030, -.285, .020, elbow=(1, .15, -.75), fingers=(-.80, -.05, .60), palm=(.10, .98, .15)), Curl_R=.34, Head=(6, 3, 9), Chest=(-2, -1, 0)), **k})
+    # Two of these, a hand's breadth apart, and their lips meet.
+    kiss = lambda **k: up(**{**dict(Grab_L=grab(.092, -.300, .235, elbow=(.9, .2, -.8), fingers=(-.30, -.45, .84), palm=(-.92, .10, -.25)), Curl_L=.16,
+                                    Grab_R=grab(.020, -.355, -.110, elbow=(1, .1, -.3), fingers=(-.86, .34, .12), palm=(0, 1, 0)), Curl_R=.16, Spine=(4, 0, 0), Chest=(1, 0, 0), Neck=(4, -8, 0), Head=(-3, 19, 0)), **k})
+
+    # Something small in the right hand, on its way to the mouth and back.
+    bite = lambda y, z, **k: up(**{**dict(Grab_R=grab(-.004, y, z, "Head", (.75, -.05, -1), fingers=(-.62, .22, .66), palm=(-.30, .92, -.20)), Curl_R=.40), **k})
+    chew = lambda **k: up(**{**dict(Grab_R=grab(.060, -.265, -.235, "Head", (.8, .4, -.8), fingers=(-.45, -.45, .70), palm=(-.55, .60, .50)), Curl_R=.40), **k})
+
+    def haft(x, y, z, a, apart=.30, side=1.0):
+        """Both hands on a long handle: the right one at (x, y, z), the handle pointing along a."""
+        a = Vector(a).normalized()
+        q = Vector((x, y, z)) - a * apart
+        return dict(Grab_R=grab(-x, y, z, "Root", (.9, .5, -.5), thumb=(-a.x, a.y, a.z), palm=(-side, .25, 0), grip=True),
+                    Grab_L=grab(q.x, q.y, q.z, "Root", (.9, .5, -.5), thumb=tuple(a), palm=(-side, .25, 0), grip=True), Curl=.95)
+    brace = dict(Step_L=step(.120, -.190, 0, 4), Step_R=step(.110, .130, 0, 16))
+    wide = dict(Step_L=step(.150, -.080, 0, 8), Step_R=step(.150, .060, 0, 14))
+    tool = lambda *a, **k: P(**{**brace, **haft(*a), **k})
+    one = lambda x, y, z, thumb, palm=(-1, 0, 0), at="Root", elbow=(.9, .5, -.5): grab(x, y, z, at, elbow, thumb=thumb, palm=palm, grip=True)
+
+    chin = grab(-.012, -.140, -.105, "Head", (.7, -.1, -1), fingers=(-.25, .30, .85), palm=(-.35, .75, -.25))
+    under = grab(-.075, -.190, .010, elbow=(1, .1, -.7), fingers=(-.95, 0, .10), palm=(0, .55, .8))
+    think = lambda **k: up(**{**dict(Grab_R=chin, Curl_R=.55, Grab_L=under, Curl_L=.25), **k})
+    heart = grab(-.030, -.132, .060, elbow=(1, .1, -.8), fingers=(-.88, 0, .42), palm=(0, 1, .1))
+    both = lambda x, y, z, **k: grab(x, y, z, elbow=(.8, .6, -.7), fingers=k.get("fingers", (-.15, -.95, .1)), palm=k.get("palm", (-.2, 0, 1)))
+    sign = lambda **k: up(**{**dict(Grab=both(.11, -.27, .02, fingers=(-.35, -.75, .4), palm=(-.9, .2, 0)), Curl=.12), **k})
+    leaf = lambda x, y, z: grab(x, y, z, elbow=(.9, .5, -.6), fingers=(-.45, -.62, .55), palm=(-.35, .75, .3))
+    read = lambda **k: up(**{**dict(Grab_L=grab(.060, -.275, -.010, elbow=(.8, .5, -.7), fingers=(-.55, -.70, .30), palm=(-.45, .30, .85)), Curl_L=.38, Grab_R=leaf(.055, -.262, -.020), Curl_R=.20,
+                                    Chest=(6, 0, 0), Neck=(4, 0, 0), Head=(14, 0, -2)), **k})
+    shiver = lambda q: up(loc=(.0035 * q, 0, -.020), Hips=(4, 0, 0), Spine=(6, 0, 0), Chest=(8, 0, 1.0 * q), Neck=(4, 0, 0), Head=(9, .6 * q, -1.6 * q), UpperArm=(0, 0, 0), Curl=.30,
+                          Grab_L=grab(-.078, -.206, .052 + .002 * q, elbow=(.9, -.15, -.62), fingers=(-.84, .52, .14), palm=(.44, .89, 0)),
+                          Grab_R=grab(-.060, -.152, .012 - .002 * q, elbow=(.9, -.05, -.70), fingers=(-.88, .38, .28), palm=(.32, .94, .1)),
+                          Step_L=step(.070, -.012, 0, 2, 0, (0, -1, 0)), Step_R=step(.070, .012, 0, 2, 0, (0, -1, 0)))
+    lie = lambda **k: P(**{**dict(loc=(0, 0, H(.105)), Hips=(-90, 0, 0), Chest=(3, 0, 0), Neck=(6, 0, 0), Head=(8, 0, 0), UpperLeg=(0, -3, 0), LowerLeg=(2, 0, 0), Foot=(30, 0, 0),
+                                  Grab_L=grab(.020, -.150, -.120, elbow=(1, .5, -.3), fingers=(-.85, .1, -.35), palm=(0, 1, 0)), Grab_R=grab(.060, -.140, -.040, elbow=(1, .5, -.3), fingers=(-.85, .1, -.2), palm=(0, 1, 0))), **k})
+    tray = lambda **k: up(**{**dict(Grab=grab(.110, -.300, -.120, elbow=(.7, .8, -.7), fingers=(-.25, -.9, .15), palm=(-.35, 0, 1)), Curl=.30), **k})
+    cup = dict(Grab_L=grab(.044, -.235, -.030, elbow=(1, .2, -.7), fingers=(-.55, -.75, .25), palm=(-1, .15, .1)), Grab_R=grab(.044, -.240, -.040, elbow=(1, .2, -.7), fingers=(-.55, -.75, .25), palm=(-1, .15, .1)), Curl=.42)
+    mir = lambda **k: up(**{**dict(Grab=grab(.092, -.285, .015, elbow=(.8, .5, -.8), thumb=(-.10, -.35, .95), palm=(-1, -.15, 0)), Curl=.50, Head=(5, 0, 0)), **k})
+    air = dict(UpperLeg_L=(-6, 2, 0), LowerLeg_L=(22, 0, 0), Foot_L=(26, 0, 0), UpperLeg_R=(6, 0, 0), LowerLeg_R=(12, 0, 0), Foot_R=(32, 0, 0))
+    out = {
+        # ------------------------------------------------------------ everyday
+        "idle_loop": [(0, P(**S)), (34, P(**{**S, "Chest": add(S["Chest"], (-1.6, 0, .6)), "Head": add(S["Head"], (.8, 0, 1.4)), "loc": add(S["loc"], (.003, 0, .003))})),
+                      (72, P(**{**S, "Head": add(S["Head"], (-.6, .6, -1.6)), "loc": add(S["loc"], (.006, 0, 0))})),
+                      (104, P(**{**S, "Chest": add(S["Chest"], (-1.6, 0, -.4)), "Head": add(S["Head"], (.4, 0, -.6)), "loc": add(S["loc"], (.002, 0, .003))})), (140, P(**S))],
+        "walk_loop": walk(F),
+        "run_loop": run(F),
+        "talk_loop": [(0, up(Grab_R=both(.13, -.25, -.06), Curl_R=.18)), (14, up(Grab_R=both(.17, -.29, .02), Curl_R=.10, Head=(3, 3, 4), Chest=(1, 0, 3))),
+                      (30, up(Grab_R=both(.12, -.25, -.05), Curl_R=.20, Head=(-1, 0, -3))), (46, up(Grab_R=both(.15, -.28, .0), Grab_L=both(.15, -.27, -.03), Curl=.12, Head=(3, -4, 2), Chest=(0, 0, -3))),
+                      (62, up(Grab_R=both(.12, -.25, -.06), Grab_L=both(.13, -.23, -.10), Curl=.18)), (84, up(Grab_R=both(.13, -.25, -.06), Curl_R=.18))],
+        "sign_loop": [(0, sign()), (7, sign(Grab_R=both(.05, -.30, .16, fingers=(-.2, -.3, .95), palm=(0, -1, 0)), Curl_R=.0, Head=(-3, 5, 0))), (13, sign(Grab=both(.16, -.32, .07, palm=(0, -.4, 1)), Curl=.0, Head=(4, 0, 0), Chest=(3, 0, 0))),
+                      (20, sign(Grab=both(.035, -.27, .05, fingers=(-.6, -.6, .4), palm=(-1, 0, 0)), Curl=.65)), (27, sign(Grab_L=both(.05, -.26, .02, palm=(0, 0, 1)), Grab_R=both(.03, -.29, .13, palm=(0, .3, -1)), Curl_L=.0, Curl_R=.35, Head=(0, -6, 5))),
+                      (34, sign(Grab_R=grab(-.02, -.135, .05, elbow=(1, .1, -.8), fingers=(-.9, 0, .3), palm=(0, 1, 0)), Head=(3, 4, 0))), (42, sign(Grab=both(.15, -.30, .15, fingers=(0, -.4, .9), palm=(0, -1, .2)), Curl=.05, Head=(-5, 0, 0), Chest=(-3, 0, 0))),
+                      (50, sign(Grab=both(.08, -.31, .02, fingers=(-.5, -.8, 0), palm=(0, 0, -1)), Curl=.3)), (58, sign())],
+        "think_loop": [(0, think(Head=(7, 6, 6))), (54, think(Head=(-4, 8, -7), Chest=(-2, 0, 0))), (108, think(Head=(7, 6, 6)))],
+        "shrug": [(0, up()), (8, up(Grab=grab(.255, -.180, -.020, elbow=(.5, .8, -.6), fingers=(.55, -.80, .2), palm=(.1, 0, 1)), Curl=.10, Chest=(-3, 0, 0), Head=(4, 9, 0), loc=(-.02, 0, .004))),
+                  (22, up(Grab=grab(.250, -.180, -.025, elbow=(.5, .8, -.6), fingers=(.55, -.80, .2), palm=(.1, 0, 1)), Curl=.12, Chest=(-3, 0, 0), Head=(3, 8, 0), loc=(-.02, 0, .002))), (34, up())],
+        "point": [(0, up()), (8, up(Grab_R=grab(.10, -.44, .16, elbow=(.8, .3, -.9), fingers=(0, -1, .05), palm=(-.7, 0, -.7)), Curl_R=.10, Chest=(2, 0, 9), Head=(-1, 0, -5))),
+                  (30, up(Grab_R=grab(.10, -.43, .155, elbow=(.8, .3, -.9), fingers=(0, -1, .05), palm=(-.7, 0, -.7)), Curl_R=.10, Chest=(2, 0, 9), Head=(-1, 0, -5))), (42, up())],
+        "wave": [(0, up()), (9, up(Grab_R=grab(.27, -.12, .40, elbow=(1, .2, -.7), fingers=(.30, -.1, .95), palm=(0, -1, 0)), Curl_R=.04, Head=(-3, 6, 0), Chest=(0, -3, 0))),
+                 (15, up(Grab_R=grab(.17, -.14, .42, elbow=(1, .2, -.7), fingers=(-.28, -.1, .95), palm=(0, -1, 0)), Curl_R=.04, Head=(-3, 6, 0))), (21, up(Grab_R=grab(.27, -.12, .40, elbow=(1, .2, -.7), fingers=(.30, -.1, .95), palm=(0, -1, 0)), Curl_R=.04, Head=(-3, 6, 0))),
+                 (27, up(Grab_R=grab(.18, -.14, .42, elbow=(1, .2, -.7), fingers=(-.25, -.1, .95), palm=(0, -1, 0)), Curl_R=.04, Head=(-3, 5, 0))), (40, up())],
+        "nod": [(0, up()), (6, up(Head=(17, 0, 0), Neck=(4, 0, 0))), (12, up(Head=(-3, 0, 0))), (18, up(Head=(12, 0, 0))), (26, up())],
+        "shake": [(0, up()), (6, up(Head=(3, 0, 24))), (13, up(Head=(3, 0, -24))), (20, up(Head=(3, 0, 18))), (28, up())],
+        "bow": [(0, up()), (13, up(Hips=(14, 0, 0), Spine=(14, 0, 0), Chest=(10, 0, 0), Head=(12, 0, 0), Grab_R=heart, Curl_R=.12, loc=(0, .05, -.006))), (24, up(Hips=(14, 0, 0), Spine=(14, 0, 0), Chest=(10, 0, 0), Head=(12, 0, 0), Grab_R=heart, Curl_R=.12, loc=(0, .05, -.006))), (40, up())],
+        "laugh_loop": [(0, up(Spine=(-3, 0, 0), Chest=(-6, 0, 0), Head=(-14, 4, 0), Grab_R=grab(-.02, -.145, -.09, elbow=(1, .2, -.5), fingers=(-.95, 0, -.1), palm=(0, 1, 0)), Curl_R=.25)), (6, up(Spine=(1, 0, 0), Chest=(0, 0, 0), Head=(-7, 4, 0), loc=(-.02, 0, -.016), Grab_R=grab(-.02, -.145, -.09, elbow=(1, .2, -.5), fingers=(-.95, 0, -.1), palm=(0, 1, 0)), Curl_R=.25)),
+                       (12, up(Spine=(-3, 0, 0), Chest=(-6, 0, 0), Head=(-14, -3, 0), Grab_R=grab(-.02, -.145, -.09, elbow=(1, .2, -.5), fingers=(-.95, 0, -.1), palm=(0, 1, 0)), Curl_R=.25)), (18, up(Spine=(1, 0, 0), Chest=(0, 0, 0), Head=(-7, -3, 0), loc=(-.02, 0, -.016), Grab_R=grab(-.02, -.145, -.09, elbow=(1, .2, -.5), fingers=(-.95, 0, -.1), palm=(0, 1, 0)), Curl_R=.25)),
+                       (24, up(Spine=(-3, 0, 0), Chest=(-6, 0, 0), Head=(-14, 4, 0), Grab_R=grab(-.02, -.145, -.09, elbow=(1, .2, -.5), fingers=(-.95, 0, -.1), palm=(0, 1, 0)), Curl_R=.25))],
+        "sad_loop": [(0, up(Spine=(6, 0, 0), Chest=(9, 0, 0), Head=(20, 0, 3), UpperArm=(-6, 17, 0), LowerArm=(-10, 0, 0))), (50, up(Spine=(8, 0, 0), Chest=(10, 0, 0), Head=(23, 0, -2), UpperArm=(-8, 17, 0), LowerArm=(-10, 0, 0), loc=(-.02, 0, -.014))),
+                     (100, up(Spine=(6, 0, 0), Chest=(9, 0, 0), Head=(20, 0, 3), UpperArm=(-6, 17, 0), LowerArm=(-10, 0, 0)))],
+        "facepalm": [(0, up()), (9, up(Grab_R=grab(-.045, -.170, .050, "Head", (.8, -.2, -1), fingers=(-.45, .25, .85), palm=(0, 1, .1)), Curl_R=.12, Head=(16, 0, 0), Chest=(5, 0, 0))), (32, up(Grab_R=grab(-.045, -.170, .046, "Head", (.8, -.2, -1), fingers=(-.45, .25, .85), palm=(0, 1, .1)), Curl_R=.14, Head=(18, 0, 3), Chest=(6, 0, 0))), (46, up())],
+        "stretch": [(0, up()), (16, up(Grab=grab(.09, -.02, .56, elbow=(1, .1, -.1), fingers=(-.3, .1, 1), palm=(0, -.6, .6)), Curl=.35, Chest=(-9, 0, 0), Spine=(-4, 0, 0), Head=(-12, 0, 0), loc=(-.01, 0, .003))),
+                    (36, up(Grab=grab(.08, .01, .57, elbow=(1, .1, -.1), fingers=(-.3, .1, 1), palm=(0, -.6, .6)), Curl=.35, Chest=(-11, 5, 0), Spine=(-4, 4, 0), Head=(-10, 5, 0), loc=(-.01, 0, .003))), (56, up())],
+        "sing_loop": [(0, up(Grab_R=heart, Curl_R=.15, Chest=(-4, 0, 0), Head=(-7, 5, 0))), (40, up(Grab_R=heart, Curl_R=.15, Grab_L=both(.20, -.26, .02), Curl_L=.08, Chest=(-7, 0, 2), Head=(-13, -5, 0), loc=(.004, 0, -.004))),
+                      (80, up(Grab_R=heart, Curl_R=.15, Chest=(-4, 0, 0), Head=(-7, 5, 0)))],
+        "clap_loop": [(0, up(Grab=grab(.095, -.270, .070, elbow=(.9, .3, -.7), fingers=(-.25, -.45, .85), palm=(-1, 0, .1)), Curl=.05, Head=(-2, 3, 0))), (5, up(Grab=grab(.022, -.275, .075, elbow=(.9, .3, -.7), fingers=(-.05, -.45, .88), palm=(-1, 0, .1)), Curl=.05, Head=(-1, 3, 0), loc=(-.02, 0, -.014))),
+                      (10, up(Grab=grab(.095, -.270, .070, elbow=(.9, .3, -.7), fingers=(-.25, -.45, .85), palm=(-1, 0, .1)), Curl=.05, Head=(-2, 3, 0)))],
+        # --------------------------------------------------------------- work
+        "hoe": [(0, tool(-.05, -.30, 1.04, (.05, -.55, .84))), (9, tool(-.04, -.17, 1.60, (0, .62, .78), Spine=(-6, 0, 0), Chest=(-8, 0, 0), Head=(5, 0, 0), loc=(0, .035, .004))),
+                (14, tool(-.03, -.545, .700, (0, -.56, -.83), Hips=(10, 0, 0), Spine=(17, 0, 0), Chest=(15, 0, 0), Head=(-12, 0, 0), loc=(0, -.03, -.095))),
+                (20, tool(-.03, -.500, .730, (0, -.52, -.85), Hips=(10, 0, 0), Spine=(17, 0, 0), Chest=(16, 0, 0), Head=(-10, 0, 0), loc=(0, -.01, -.100))), (30, tool(-.05, -.30, 1.04, (.05, -.55, .84)))],
+        "chop": [(0, tool(-.05, -.30, 1.06, (.1, -.5, .86))), (9, tool(-.15, -.04, 1.55, (-.28, .72, .64), Spine=(-3, 0, -12), Chest=(-5, 0, -18), Head=(3, 0, 26), loc=(-.03, .04, .0))),
+                 (14, tool(-.01, -.525, .780, (.12, -.88, -.46), Hips=(10, 0, 4), Spine=(15, 0, 6), Chest=(13, 0, 8), Head=(-12, 0, -10), loc=(.02, -.03, -.100))),
+                 (20, tool(-.01, -.515, .775, (.12, -.88, -.47), Hips=(10, 0, 4), Spine=(15, 0, 7), Chest=(14, 0, 8), Head=(-10, 0, -10), loc=(.02, -.02, -.105))), (31, tool(-.05, -.30, 1.06, (.1, -.5, .86)))],
+        "water": [(0, up(Curl_R=.95)), (10, P(**{**brace, **dict(Grab_R=one(.09, -.330, .980, (0, -1, .05)), Curl_R=.95, Grab_L=grab(-.045, -.360, .915, "Root", (.9, .4, -.4), fingers=(-.75, -.45, .1), palm=(-.4, 0, .9)), Curl_L=.3, Spine=(5, 0, 0), Chest=(6, 0, 0), Head=(9, 0, 0))})),
+                  (20, P(**{**brace, **dict(Grab_R=one(.14, -.370, 1.000, (0, -.80, -.60)), Curl_R=.95, Grab_L=grab(-.090, -.400, .900, "Root", (.9, .4, -.4), fingers=(-.75, -.45, .1), palm=(-.4, 0, .9)), Curl_L=.3, Spine=(8, 0, -4), Chest=(8, 0, -5), Head=(11, 0, 0))})),
+                  (32, P(**{**brace, **dict(Grab_R=one(.02, -.370, 1.000, (0, -.80, -.60)), Curl_R=.95, Grab_L=grab(.030, -.400, .900, "Root", (.9, .4, -.4), fingers=(-.75, -.45, .1), palm=(-.4, 0, .9)), Curl_L=.3, Spine=(8, 0, 4), Chest=(8, 0, 5), Head=(11, 0, 0))})), (44, up(Curl_R=.95))],
+        "pick": [(0, up()), (10, P(loc=(0, .055, H(.400)), Hips=(12, 0, 0), Spine=(15, 0, 0), Chest=(12, 0, 0), Head=(-4, 0, 0), Step_L=step(.115, -.120, 0, 8, 0, (.32, -1, 0)), Step_R=step(.105, .150, 0, 10, 46, (.34, -1, 0)),
+                                   Grab=grab(.050, -.430, .110, "Root", (.8, .5, .3), fingers=(-.15, -.70, -.70), palm=(-.7, .5, -.4)), Curl=.20)),
+                 (17, P(loc=(0, .055, H(.402)), Hips=(12, 0, 0), Spine=(14, 0, 0), Chest=(12, 0, 0), Head=(-3, 0, 0), Step_L=step(.115, -.120, 0, 8, 0, (.32, -1, 0)), Step_R=step(.105, .150, 0, 10, 46, (.34, -1, 0)),
+                        Grab=grab(.040, -.410, .150, "Root", (.8, .5, .3), fingers=(-.15, -.70, -.70), palm=(-.7, .5, -.4)), Curl=.55)), (28, up(Grab=grab(.055, -.260, 1.11, "Root", (.8, .6, -.4), fingers=(-.3, -.85, .2), palm=(-.5, 0, .85)), Curl=.35, Head=(8, 0, 0))), (40, up())],
+        "sow": [(0, tray(Curl_R=.5)), (8, up(Grab_L=grab(.060, -.230, -.080, elbow=(.8, .6, -.7), fingers=(-.6, -.7, .1), palm=(0, 0, 1)), Grab_R=one(.02, -.260, .00, (0, -.3, 1), at="Chest"), Curl_R=.6, Curl_L=.35, Head=(8, 0, 4))),
+                (15, up(Grab_L=grab(.060, -.230, -.080, elbow=(.8, .6, -.7), fingers=(-.6, -.7, .1), palm=(0, 0, 1)), Grab_R=grab(.24, -.360, -.060, elbow=(.8, .5, -.6), fingers=(.3, -.85, -.3), palm=(-.2, -.2, -1)), Curl_R=.05, Curl_L=.35, Head=(9, 0, -6), Chest=(6, 0, -8))), (30, up())],
+        "carry_loop": [(0, tray()), (40, tray(loc=(-.018, .004, -.014), Head=(3, 0, 1))), (80, tray())],
+        "hammer_loop": [(0, P(**wide, Grab_R=one(.09, -.40, 1.03, (0, -.93, .28)), Grab_L=grab(.06, -.41, .985, "Root", fingers=(-.8, -.45, -.1), palm=(0, .1, -1)), Curl_R=.95, Curl_L=.35, Spine=(8, 0, 0), Chest=(5, 0, 0), Head=(12, 0, 0))),
+                        (12, P(**wide, Grab_R=one(.16, -.20, 1.44, (0, .25, .97)), Grab_L=grab(.06, -.41, .985, "Root", fingers=(-.8, -.45, -.1), palm=(0, .1, -1)), Curl_R=.95, Curl_L=.35, Spine=(3, 0, -4), Chest=(2, 0, -6), Head=(14, 0, 8))),
+                        (17, P(**wide, Grab_R=one(.08, -.41, 1.015, (0, -.96, .22)), Grab_L=grab(.06, -.41, .985, "Root", fingers=(-.8, -.45, -.1), palm=(0, .1, -1)), Curl_R=.95, Curl_L=.35, Spine=(10, 0, 3), Chest=(7, 0, 3), Head=(11, 0, 0), loc=(0, 0, -.018))),
+                        (32, P(**wide, Grab_R=one(.09, -.40, 1.03, (0, -.93, .28)), Grab_L=grab(.06, -.41, .985, "Root", fingers=(-.8, -.45, -.1), palm=(0, .1, -1)), Curl_R=.95, Curl_L=.35, Spine=(8, 0, 0), Chest=(5, 0, 0), Head=(12, 0, 0)))],
+        "knead_loop": [(0, P(**brace, Grab=grab(.075, -.330, 1.000, "Root", (.8, .6, .1), fingers=(-.15, -.88, -.42), palm=(-.1, -.3, -1)), Curl=.35, Spine=(8, 0, 0), Chest=(5, 0, 0), Head=(10, 0, 0))),
+                       (12, P(**brace, Grab_L=grab(.080, -.445, .985, "Root", (.8, .6, .1), fingers=(-.15, -.88, -.42), palm=(-.1, -.3, -1)), Grab_R=grab(.070, -.300, 1.010, "Root", (.8, .6, .1), fingers=(-.15, -.88, -.42), palm=(-.1, -.3, -1)), Curl=.35, Spine=(13, 0, -4), Chest=(8, 0, -4), Head=(8, 0, 3), loc=(0, -.03, -.012))),
+                       (24, P(**brace, Grab=grab(.075, -.330, 1.000, "Root", (.8, .6, .1), fingers=(-.15, -.88, -.42), palm=(-.1, -.3, -1)), Curl=.35, Spine=(8, 0, 0), Chest=(5, 0, 0), Head=(10, 0, 0))),
+                       (36, P(**brace, Grab_R=grab(.080, -.445, .985, "Root", (.8, .6, .1), fingers=(-.15, -.88, -.42), palm=(-.1, -.3, -1)), Grab_L=grab(.070, -.300, 1.010, "Root", (.8, .6, .1), fingers=(-.15, -.88, -.42), palm=(-.1, -.3, -1)), Curl=.35, Spine=(13, 0, 4), Chest=(8, 0, 4), Head=(8, 0, -3), loc=(0, -.03, -.012))),
+                       (48, P(**brace, Grab=grab(.075, -.330, 1.000, "Root", (.8, .6, .1), fingers=(-.15, -.88, -.42), palm=(-.1, -.3, -1)), Curl=.35, Spine=(8, 0, 0), Chest=(5, 0, 0), Head=(10, 0, 0)))],
+        "weave_loop": [(0, seat(Grab=both(.13, -.32, -.02, fingers=(-.2, -.95, .1), palm=(-.3, 0, -1)), Head=(9, 0, 0))), (15, seat(Grab_L=both(.20, -.33, .0, palm=(-.3, 0, -1)), Grab_R=both(-.02, -.33, -.02, palm=(-.3, 0, -1)), Curl_R=.5, Head=(9, 0, 7), Chest=(5, 0, 5))),
+                       (30, seat(Grab=both(.13, -.32, -.02, fingers=(-.2, -.95, .1), palm=(-.3, 0, -1)), Head=(9, 0, 0))), (45, seat(Grab_R=both(.20, -.33, .0, palm=(-.3, 0, -1)), Grab_L=both(-.02, -.33, -.02, palm=(-.3, 0, -1)), Curl_L=.5, Head=(9, 0, -7), Chest=(5, 0, -5))),
+                       (60, seat(Grab=both(.13, -.32, -.02, fingers=(-.2, -.95, .1), palm=(-.3, 0, -1)), Head=(9, 0, 0)))],
+        "knit_loop": [(0, seat(Grab_L=both(.085, -.265, -.055, fingers=(-.6, -.7, .1), palm=(-.5, .1, -.8)), Grab_R=both(.085, -.265, -.055, fingers=(-.6, -.7, .1), palm=(-.5, .1, -.8)), Curl=.55, Head=(15, 0, 0), Chest=(8, 0, 0))),
+                      (7, seat(Grab_L=both(.080, -.275, -.040, fingers=(-.6, -.7, .2), palm=(-.5, .1, -.8)), Grab_R=both(.100, -.260, -.065, fingers=(-.6, -.7, 0), palm=(-.5, .1, -.8)), Curl=.55, Head=(15, 0, 1), Chest=(8, 0, 0))),
+                      (14, seat(Grab_L=both(.100, -.260, -.065, fingers=(-.6, -.7, 0), palm=(-.5, .1, -.8)), Grab_R=both(.080, -.275, -.040, fingers=(-.6, -.7, .2), palm=(-.5, .1, -.8)), Curl=.55, Head=(15, 0, -1), Chest=(8, 0, 0))),
+                      (21, seat(Grab_L=both(.085, -.265, -.055, fingers=(-.6, -.7, .1), palm=(-.5, .1, -.8)), Grab_R=both(.085, -.265, -.055, fingers=(-.6, -.7, .1), palm=(-.5, .1, -.8)), Curl=.55, Head=(15, 0, 0), Chest=(8, 0, 0)))],
+        "carve_loop": [(0, seat(Grab_L=grab(.050, -.250, -.175, elbow=(1, .4, -.4), fingers=(-.7, -.6, .1), palm=(-.3, .2, .9)), Curl_L=.4, Grab_R=one(.045, -.255, -.075, (-.5, -.8, .1), (0, .2, -1), at="Chest"), Curl_R=.9, Head=(17, 0, 0), Chest=(10, 0, 0))),
+                       (11, seat(Grab_L=grab(.050, -.250, -.175, elbow=(1, .4, -.4), fingers=(-.7, -.6, .1), palm=(-.3, .2, .9)), Curl_L=.4, Grab_R=one(.030, -.345, -.090, (-.5, -.8, .1), (0, .2, -1), at="Chest"), Curl_R=.9, Head=(17, 0, 2), Chest=(12, 0, 3))),
+                       (26, seat(Grab_L=grab(.050, -.250, -.175, elbow=(1, .4, -.4), fingers=(-.7, -.6, .1), palm=(-.3, .2, .9)), Curl_L=.4, Grab_R=one(.045, -.255, -.075, (-.5, -.8, .1), (0, .2, -1), at="Chest"), Curl_R=.9, Head=(17, 0, 0), Chest=(10, 0, 0)))],
+        "sweep_loop": [(0, tool(-.07, -.200, 1.225, (.30, -.28, -.91), -.38, Chest=(5, 0, 5), Head=(8, 0, 5))), (17, tool(-.13, -.215, 1.215, (-.12, -.34, -.93), -.38, Chest=(7, 0, -8), Head=(8, 0, -7), loc=(-.03, 0, -.01))), (34, tool(-.07, -.200, 1.225, (.30, -.28, -.91), -.38, Chest=(5, 0, 5), Head=(8, 0, 5)))],
+        # ----------------------------------------------------------- resting
+        "sit_loop": [(0, seat()), (45, seat(Chest=(1, 0, 0), Head=(0, 0, 4))), (90, seat())],
+        "ground_loop": [(0, ground()), (50, ground(Chest=(11.4, 0, 0), Head=(-8, 0, -3))), (100, ground())],
+        "lounge_loop": [(0, lounge()), (55, lounge(Chest=(5, 0, 0), Head=(1, 3, 6))), (110, lounge())],
+        "tea_loop": [(0, ground(**cup, Spine=(10, 0, 0), Chest=(8, 0, 0))), (50, ground(**cup, Spine=(10, 0, 0), Chest=(6.5, 0, 0), Head=(-6, 0, 3))), (100, ground(**cup, Spine=(10, 0, 0), Chest=(8, 0, 0)))],
+        "write_loop": [(0, ground(Grab_L=grab(.075, -.290, .440, "Root", (1, .2, 0), fingers=(-.8, -.5, .1), palm=(-.2, .3, .9)), Grab_R=one(.030, -.300, .510, (.15, .35, .9), (-.4, -.3, -.8)), Curl_R=.75, Head=(12, 0, 0))),
+                       (9, ground(Grab_L=grab(.075, -.290, .440, "Root", (1, .2, 0), fingers=(-.8, -.5, .1), palm=(-.2, .3, .9)), Grab_R=one(.012, -.305, .505, (.15, .35, .9), (-.4, -.3, -.8)), Curl_R=.75, Head=(12, 0, 2))),
+                       (20, ground(Grab_L=grab(.075, -.290, .440, "Root", (1, .2, 0), fingers=(-.8, -.5, .1), palm=(-.2, .3, .9)), Grab_R=one(-.008, -.300, .510, (.15, .35, .9), (-.4, -.3, -.8)), Curl_R=.75, Head=(12, 0, 3))),
+                       (30, ground(Grab_L=grab(.075, -.290, .440, "Root", (1, .2, 0), fingers=(-.8, -.5, .1), palm=(-.2, .3, .9)), Grab_R=one(.030, -.300, .510, (.15, .35, .9), (-.4, -.3, -.8)), Curl_R=.75, Head=(12, 0, 0)))],
+        "lie_loop": [(0, lie()), (55, lie(Chest=(1.5, 0, 0))), (110, lie())],
+        "kneel_loop": [(0, kneel()), (45, kneel(Chest=(8, 0, 2), Head=(3, 0, 2))), (90, kneel())],
+        "feed_loop": [(0, kneel(Spine=(5, 0, 2), Chest=(4, 0, 5), Grab_R=grab(.085, -.525, .560, "Root", (.8, .4, -.7), fingers=(-.05, -.98, -.10), palm=(-.10, 0, 1)), Curl_R=.18, Head=(5, 0, -3))),
+                      (45, kneel(Spine=(5, 0, 2), Chest=(3, 0, 5), Grab_R=grab(.085, -.528, .565, "Root", (.8, .4, -.7), fingers=(-.05, -.98, -.10), palm=(-.10, 0, 1)), Curl_R=.18, Head=(4, 0, -1))),
+                      (90, kneel(Spine=(5, 0, 2), Chest=(4, 0, 5), Grab_R=grab(.085, -.525, .560, "Root", (.8, .4, -.7), fingers=(-.05, -.98, -.10), palm=(-.10, 0, 1)), Curl_R=.18, Head=(5, 0, -3)))],
+        "pet_loop": [(0, kneel(Spine=(8, 0, 2), Chest=(6, 0, 4), Grab_R=grab(.060, -.500, .480, "Root", (.8, .5, -.2), fingers=(-.10, -.92, -.30), palm=(0, -.15, -1)), Curl_R=.18, Head=(10, 0, 0))),
+                     (14, kneel(Spine=(8, 0, 2), Chest=(5, 0, 4), Grab_R=grab(.050, -.400, .455, "Root", (.8, .5, -.2), fingers=(-.10, -.88, -.42), palm=(0, -.25, -1)), Curl_R=.22, Head=(10, 0, 0))),
+                     (30, kneel(Spine=(8, 0, 2), Chest=(6, 0, 4), Grab_R=grab(.060, -.500, .480, "Root", (.8, .5, -.2), fingers=(-.10, -.92, -.30), palm=(0, -.15, -1)), Curl_R=.18, Head=(10, 0, 0)))],
+        # Right down on one heel, one hand laid flat on the water, the other on the knee.
+        "touch_loop": [(0, touch()), (50, touch(Chest=(23.5, -7, 10), Head=(-11, 0, -4), Curl_R=.06)), (100, touch())],
+        # ------------------------------------------------------------- moments
+        "read_loop": [(0, read()), (48, read(Chest=(4, 0, 0), Head=(13, 0, -4))), (66, read(Head=(13, 0, 3), Grab_R=leaf(-.030, -.262, .010), Curl_R=.35)), (76, read(Head=(12, 0, 5), Grab_R=leaf(.060, -.275, .045), Curl_R=.35)), (86, read(Head=(14, 0, 5))), (120, read())],
+        "shiver_loop": [(f, shiver((-1, 1)[f // 2 % 2] * (1 if f % 24 < 14 else .35))) for f in range(0, 48, 2)] + [(48, shiver(-1))],
+        "offer_loop": [(0, up(Grab=both(.050, -.330, -.010), Curl=.26, Head=(5, 0, 0), Spine=(3, 0, 0))), (36, up(Grab=both(.050, -.340, -.004), Curl=.26, Head=(3, 0, 0), Spine=(4, 0, 0))), (72, up(Grab=both(.050, -.330, -.010), Curl=.26, Head=(5, 0, 0), Spine=(3, 0, 0)))],
+        "eat": [(0, up()), (11, bite(-.235, -.085, Head=(2, 0, 0))), (16, bite(-.205, -.080, Head=(9, 0, 0), Neck=(5, 0, 0), Chest=(1, 0, 0))), (21, bite(-.215, -.085, Head=(3, 0, 3), Neck=(2, 0, 0))),
+                (31, chew(Head=(-1, 2, 3))), (38, chew(Head=(3, -1, 0))), (45, chew(Head=(0, 2, -2))), (52, chew(Head=(3, 0, 1))), (66, up())],
+        "shield": [(0, up()), (4, up(Grab_R=grab(.02, -.250, .055, "Head", (1, -.2, -.6), fingers=(-.75, 0, .65), palm=(0, -1, 0)), Grab_L=grab(.10, -.300, .15, elbow=(1, .1, -.6), fingers=(-.2, -.35, .9), palm=(0, -1, 0)), Curl=.05, Chest=(-9, 0, 0), Spine=(-6, 0, 0), Head=(12, 0, 14), Step_R=step(.110, .230, 0, 14, 24), loc=(0, .07, -.045))),
+                   (34, up(Grab_R=grab(.02, -.245, .050, "Head", (1, -.2, -.6), fingers=(-.75, 0, .65), palm=(0, -1, 0)), Grab_L=grab(.10, -.295, .14, elbow=(1, .1, -.6), fingers=(-.2, -.35, .9), palm=(0, -1, 0)), Curl=.08, Chest=(-7, 0, 0), Spine=(-5, 0, 0), Head=(10, 0, 12), Step_R=step(.110, .230, 0, 14, 20), loc=(0, .06, -.040))), (52, up(Head=(4, 0, 0)))],
+        "cheer": [(0, up()), (6, P(**wide, UpperArm=(20, 20, 0), LowerArm=(-60, 0, 0), Curl=.8, loc=(0, 0, -.11), Spine=(10, 0, 0))), (12, P(Step=step(.10, .0, .10, 4, 38), Grab=grab(.20, -.05, .52, elbow=(1, .1, -.2), fingers=(.15, 0, 1), palm=(-.4, -1, 0)), Curl=.75, Head=(-10, 0, 0), Chest=(-6, 0, 0), loc=(0, 0, .13))),
+                  (19, P(**wide, Grab=grab(.20, -.08, .47, elbow=(1, .1, -.2), fingers=(.15, 0, 1), palm=(-.4, -1, 0)), Curl=.75, Head=(-7, 0, 0), loc=(0, 0, -.07))), (25, P(Step=step(.10, .0, .06, 4, 34), Grab=grab(.20, -.05, .52, elbow=(1, .1, -.2), fingers=(.15, 0, 1), palm=(-.4, -1, 0)), Curl=.75, Head=(-10, 0, 0), loc=(0, 0, .085))),
+                  (31, P(**wide, loc=(0, 0, -.05))), (42, up())],
+        "dance_loop": [(0, P(Step_L=step(.15, -.03, .07, 10, 30), Step_R=step(.07, .02, 0, 8), loc=(-.045, 0, -.02), Hips=(0, 7, 8), Chest=(0, -10, -4), Head=(0, 8, 0), Grab_L=grab(.27, -.12, .22, elbow=(.7, .5, -.7), fingers=(.5, -.2, .8), palm=(0, -.7, .5)), Grab_R=grab(.17, -.17, -.12, elbow=(1, .5, -.2), fingers=(-.4, -.7, -.3), palm=(-1, 0, 0)))),
+                       (8, P(Step=step(.09, 0, 0, 8), loc=(0, 0, -.045), Grab=grab(.22, -.17, .06, elbow=(1, .5, -.5), fingers=(.2, -.7, .5), palm=(-.6, 0, .5)))),
+                       (16, flip(P(Step_L=step(.15, -.03, .07, 10, 30), Step_R=step(.07, .02, 0, 8), loc=(-.045, 0, -.02), Hips=(0, 7, 8), Chest=(0, -10, -4), Head=(0, 8, 0), Grab_L=grab(.27, -.12, .22, elbow=(.7, .5, -.7), fingers=(.5, -.2, .8), palm=(0, -.7, .5)), Grab_R=grab(.17, -.17, -.12, elbow=(1, .5, -.2), fingers=(-.4, -.7, -.3), palm=(-1, 0, 0))))),
+                       (24, P(Step=step(.09, 0, 0, 8), loc=(0, 0, -.045), Grab=grab(.22, -.17, .06, elbow=(1, .5, -.5), fingers=(.2, -.7, .5), palm=(-.6, 0, .5)))),
+                       (32, P(Step_L=step(.15, -.03, .07, 10, 30), Step_R=step(.07, .02, 0, 8), loc=(-.045, 0, -.02), Hips=(0, 7, 8), Chest=(0, -10, -4), Head=(0, 8, 0), Grab_L=grab(.27, -.12, .22, elbow=(.7, .5, -.7), fingers=(.5, -.2, .8), palm=(0, -.7, .5)), Grab_R=grab(.17, -.17, -.12, elbow=(1, .5, -.2), fingers=(-.4, -.7, -.3), palm=(-1, 0, 0))))],
+        "waltz_loop": waltz(True), "follow_loop": waltz(False),
+        "embrace_loop": [(0, up(Grab_L=grab(-.02, -.335, .115, elbow=(1, -.2, -.3), fingers=(-.88, .30, .25), palm=(0, 1, 0)), Grab_R=grab(-.01, -.330, -.030, elbow=(1, -.2, -.3), fingers=(-.88, .30, .05), palm=(0, 1, 0)), Curl=.14, Spine=(4, 0, 0), Head=(7, 9, 10))),
+                         (55, up(Grab_L=grab(-.02, -.330, .115, elbow=(1, -.2, -.3), fingers=(-.88, .30, .25), palm=(0, 1, 0)), Grab_R=grab(-.01, -.325, -.030, elbow=(1, -.2, -.3), fingers=(-.88, .30, .05), palm=(0, 1, 0)), Curl=.16, Spine=(5, 0, 0), Head=(9, 10, 10), loc=(-.018, 0, -.013))),
+                         (110, up(Grab_L=grab(-.02, -.335, .115, elbow=(1, -.2, -.3), fingers=(-.88, .30, .25), palm=(0, 1, 0)), Grab_R=grab(-.01, -.330, -.030, elbow=(1, -.2, -.3), fingers=(-.88, .30, .05), palm=(0, 1, 0)), Curl=.14, Spine=(4, 0, 0), Head=(7, 9, 10)))],
+        "cradle_loop": [(0, cradle()), (50, cradle(Chest=(-3.6, -1, 0), Head=(8, 3, 11), loc=(-.018, .004, -.012))), (100, cradle())],
+        "petal_loop": [(0, bent()), (45, bent(Chest=(16, 0, 0), Head=(13.4, 0, 0))), (90, bent())],
+        "raise_loop": [(0, up(Grab=grab(.300, -.250, .130, elbow=(.95, .25, -.75), fingers=(.34, -.42, .84), palm=(-.22, -.62, .75)), Curl=.10, Chest=(-4, 0, 0), Head=(-5, 0, 0))),
+                       (55, up(Grab=grab(.312, -.256, .158, elbow=(.95, .25, -.75), fingers=(.38, -.40, .83), palm=(-.24, -.60, .76)), Curl=.08, Chest=(-5.5, 1, 0), Head=(-6, 2, 0), loc=(0, 0, .004))),
+                       (110, up(Grab=grab(.300, -.250, .130, elbow=(.95, .25, -.75), fingers=(.34, -.42, .84), palm=(-.22, -.62, .75)), Curl=.10, Chest=(-4, 0, 0), Head=(-5, 0, 0)))],
+        "kiss_loop": [(0, kiss()), (60, kiss(Spine=(4.6, 0, 0), loc=(-.019, .003, -.012), Head=(-3.4, 19.6, 0))), (120, kiss())],
+        "reach_loop": [(0, up(Grab_R=grab(.060, -.400, .235, elbow=(.8, .2, -1), fingers=(-.12, -.90, .35), palm=(-.92, -.1, .1)), Curl_R=.12, Spine=(2, 0, 2), Chest=(1, 0, 5), Head=(1, -4, 0))), (45, up(Grab_R=grab(.060, -.410, .240, elbow=(.8, .2, -1), fingers=(-.12, -.90, .35), palm=(-.92, -.1, .1)), Curl_R=.10, Spine=(3, 0, 2), Chest=(1, 0, 5), Head=(2, -5, 0))),
+                       (90, up(Grab_R=grab(.060, -.400, .235, elbow=(.8, .2, -1), fingers=(-.12, -.90, .35), palm=(-.92, -.1, .1)), Curl_R=.12, Spine=(2, 0, 2), Chest=(1, 0, 5), Head=(1, -4, 0)))],
+        "hands_loop": [(0, up(Grab=grab(.085, -.330, -.120, elbow=(.8, .5, -.7), fingers=(-.15, -.92, -.1), palm=(-.35, .1, .9)), Curl=.42, Head=(4, 0, 0))), (50, up(Grab=grab(.085, -.334, -.115, elbow=(.8, .5, -.7), fingers=(-.15, -.92, -.1), palm=(-.35, .1, .9)), Curl=.44, Head=(2, 2, 0), Chest=(-2, -2, -2))), (100, up(Grab=grab(.085, -.330, -.120, elbow=(.8, .5, -.7), fingers=(-.15, -.92, -.1), palm=(-.35, .1, .9)), Curl=.42, Head=(4, 0, 0)))],
+        "wish_loop": [(0, up(Grab=grab(.028, -.205, .040, elbow=(1, .2, -.8), fingers=(-.10, -.25, .95), palm=(-1, 0, 0)), Curl=.10, Head=(8, 0, 0))), (50, up(Grab=grab(.028, -.205, .046, elbow=(1, .2, -.8), fingers=(-.10, -.25, .95), palm=(-1, 0, 0)), Curl=.10, Head=(6, 0, 0), Chest=(-2.5, -2, -2))), (100, up(Grab=grab(.028, -.205, .040, elbow=(1, .2, -.8), fingers=(-.10, -.25, .95), palm=(-1, 0, 0)), Curl=.10, Head=(8, 0, 0)))],
+        "mirror_loop": [(0, mir()), (45, mir(Head=(3, 0, 3), Chest=(-2.5, -2, -2))), (90, mir())],
+        "float_loop": [(0, P(**air, Grab=grab(.225, -.120, -.170, elbow=(.7, .8, -.4), fingers=(.25, -.55, -.75), palm=(-.6, -.2, -.6)), Curl=.10, Head=(3, 0, 0), loc=(0, 0, -.018))), (50, P(**{**air, "UpperLeg_L": (-3, 2, 0), "LowerLeg_L": (28, 0, 0)}, Grab=grab(.250, -.130, -.130, elbow=(.7, .8, -.4), fingers=(.35, -.55, -.65), palm=(-.6, -.2, -.6)), Curl=.06, Chest=(-2, 0, 0), loc=(0, 0, .022))),
+                       (100, P(**air, Grab=grab(.225, -.120, -.170, elbow=(.7, .8, -.4), fingers=(.25, -.55, -.75), palm=(-.6, -.2, -.6)), Curl=.10, Head=(3, 0, 0), loc=(0, 0, -.018)))],
+    }
+    return out
+
+
+def add(a, b):
+    return tuple(x + y for x, y in zip(a, b))
+
+
+# ================================================================ in between
+def slopes(ts, vs, loop):
+    """Tangents that never overshoot a key (what Blender calls auto-clamped)."""
+    n = len(ts)
+    d = [(vs[i + 1] - vs[i]) / (ts[i + 1] - ts[i]) for i in range(n - 1)]
+    out = []
+    for i in range(n):
+        a = d[i - 1] if i else (d[-1] if loop else 0)
+        b = d[i] if i < n - 1 else (d[0] if loop else 0)
+        out.append(0.0 if a * b <= 0 else 2 * a * b / (a + b))
+    return out
+
+
+class Curve:
+    def __init__(s, ts, vs, loop):
+        s.ts, s.vs = ts, [tuple(map(float, v)) for v in vs]
+        s.ms = list(zip(*(slopes(ts, [v[j] for v in s.vs], loop) for j in range(len(s.vs[0])))))
+
+    def __call__(s, t):
+        i = max(0, min(len(s.ts) - 2, next((k for k in range(len(s.ts)) if s.ts[k] > t), len(s.ts)) - 1))
+        h = s.ts[i + 1] - s.ts[i]
+        u = max(0, min(1, (t - s.ts[i]) / h))
+        a, b, c, d = 2 * u ** 3 - 3 * u ** 2 + 1, (u ** 3 - 2 * u ** 2 + u) * h, -2 * u ** 3 + 3 * u ** 2, (u ** 3 - u ** 2) * h
+        return tuple(a * p + b * m + c * q + d * n for p, m, q, n in zip(s.vs[i], s.ms[i], s.vs[i + 1], s.ms[i + 1]))
+
+
+def tween(F, keys, loop):
+    """Turn key poses into one pose per frame. Goals are blended as places, not
+    as angles, so a foot on the floor stays on the floor in between."""
+    ts = [t for t, _ in keys]
+    ps = [p for _, p in keys]
+    for p in ps:                              # legs stand unless they were posed by angle
+        for n in ("_L", "_R"):
+            if "Step" + n not in p and not any(b + n in p for b in ("UpperLeg", "LowerLeg", "Foot")):
+                g = step(*[v / F.k for v in F.h["Foot_L"][:2]])
+                p["Step" + n] = g if n == "_L" else mirror(g)
+    cv = {}
+    for b in TRUNK + ["loc"] + [x + n for x in LIMBS for n in ("_L", "_R")]:
+        if any(b in p for p in ps):
+            cv[b] = Curve(ts, [p.get(b, (0, 0, 0)) for p in ps], loop)
+    goals = {}
+    for b in ("Step_L", "Step_R", "Grab_L", "Grab_R"):
+        have = [p.get(b) for p in ps]
+        if not any(have):
+            continue
+        near = [g or have[min((j for j in range(len(ps)) if have[j]), key=lambda j: abs(ts[j] - ts[i]))] for i, g in enumerate(have)]
+        kinds = {g[:2] if g[0] == "grab" else g[0] for g in near}
+        if len(kinds) > 1 and b[0] == "G":
+            raise ValueError(f"{b}: a hand cannot change what it is measured from within a clip: {kinds}")
+        flat = [numbers(g) for g in near]
+        size = {len(f) for f in flat}
+        if len(size) > 1:
+            raise ValueError(f"{b}: aim the hand the same way in every key of a clip")
+        goals[b] = (near, Curve(ts, flat, loop), Curve(ts, [(1.0 if g else 0.0,) for g in have], loop))
+    curl = {n: Curve(ts, [(p.get("Curl" + n, .16),) for p in ps], loop) for n in ("_L", "_R")}
+    for f in range(int(ts[0]), int(ts[-1]) + 1):
+        out = {b: c(f) for b, c in cv.items()}
+        for b, (near, c, w) in goals.items():
+            i = min(range(len(ts)), key=lambda j: abs(ts[j] - f))
+            out[b] = rebuild(near[i], c(f))
+            out["w:" + b] = w(f)[0]
+        for n, c in curl.items():
+            out["Curl" + n] = c(f)[0]
+        yield f, out
+
+
+def numbers(g):
+    if g[0] != "grab":
+        return g[1:]
+    return (*g[2:5], *g[5], *(x for v in g[6:9] if v is not None for x in v))
+
+
+def rebuild(g, v):
+    if g[0] != "grab":
+        return (g[0], *v)
+    it = iter(v[6:])
+    return (*g[:2], *v[:3], tuple(v[3:6]), *(None if q is None else (next(it), next(it), next(it)) for q in g[6:9]), g[9])
+
+
+COUPLE = ("waltz_loop", "follow_loop")      # made to fit one another, for Sym and Vima only
+
+
+def make_all(rig, stand="loose", only=None, couple=False):
+    F = Figure(rig)
+    rig.animation_data_create()
+    names = [b.name for b in rig.pose.bones]
+    for pb in rig.pose.bones:
+        pb.rotation_mode = "QUATERNION"
+    for name, keys in clips(F, stand).items():
+        if only and name.replace("_loop", "") not in only or name in COUPLE and not couple:
+            continue
+        loop = name.endswith("_loop")
+        rows, places = {}, []
+        for f, pose in tween(F, keys, loop):
+            Q, loc = F.solve(pose)
+            places.append((f, F.rest["Hips"].transposed() @ loc))
+            for b, B in Q.items():
+                R = F.rest[b]
+                q = (R.transposed() @ B @ R).to_quaternion()
+                r = rows.setdefault(b, [])
+                if r and r[-1][1].dot(q) < 0:
+                    q.negate()
+                r.append((f, q))
+        act = bpy.data.actions.new(name)
+        act.use_fake_user = True
+        slot = act.slots.new(id_type="OBJECT", name="Rig")
+        bag = act.layers.new("Layer").strips.new(type="KEYFRAME").channelbag(slot, ensure=True)
+
+        def write(path, i, pts, group):
+            fc = bag.fcurves.new(path, index=i, group_name=group)
+            fc.keyframe_points.add(len(pts))
+            fc.keyframe_points.foreach_set("co", [x for p in pts for x in p])
+            fc.keyframe_points.foreach_set("interpolation", [1] * len(pts))
+            fc.update()
+        for b, r in rows.items():
+            for i in range(4):
+                write(f'pose.bones["{b}"].rotation_quaternion', i, [(f, q[i]) for f, q in r], b)
+        for i in range(3):
+            write('pose.bones["Hips"].location', i, [(f, p[i]) for f, p in places], "Hips")
+        rig.animation_data.action = act
+        rig.animation_data.action_slot = slot
+    if "idle_loop" in bpy.data.actions:
+        rig.animation_data.action = bpy.data.actions["idle_loop"]
+        rig.animation_data.action_slot = bpy.data.actions["idle_loop"].slots[0]

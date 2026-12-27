@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/ground.gdshader" id="1_xygne"]
+
+[resource]
+resource_name = "ground"
+render_priority = 0
+shader = ExtResource("1_xygne")
+shader_parameter/path_a = null
+shader_parameter/path_b = null
+shader_parameter/sand = null
+shader_parameter/rock_a = null
+shader_parameter/rock_b = null
+shader_parameter/litter = null

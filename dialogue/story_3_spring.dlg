@@ -1,0 +1,671 @@
+# Spring: seven questions, one answer that wasn't one, a fever, and forty-one
+# years of cold tea. What the village says to the seven questions is in people_*.dlg.
+
+
+=== Seven Questions from Nobody ===
+[play lakeside]
+Sym (happy): Good morning! The peas are up. And so is the badger, and he isn't happy about it.
+[light again]
+She isn't in the mood for peas. The light has gone straight up the beach to the letters, and it's tapping its foot.
+Sym (think): You want to ask *me* something?
+[light yes]
+Sym: One thing?
+[light no]
+Sym: Two?
+[light no]
+Sym (worry): How many have you *got*?
+[light again]
+[light again]
+[light danger]
+Sym (laugh): Seven. Wait, I'll get a pencil.
+[fade out 0.8]
+[hours 3]
+[pose sym write]
+[pose vima ground]
+[camera two vima sym]
+[fade in 0.8]
+It takes until the afternoon. You write all of them down in the back of the songbook. By the third one you've stopped making jokes.
+[camera close sym 1.1]
+Sym (think): "Do you dream in colour?"
+Sym: "Does bread taste as warm as it smells?"
+Sym: "Why do you say good morning when it's raining?"
+Sym: "How do you know which chair is yours?"
+Sym (soft): "What's the heaviest thing you ever carried?"
+Sym (soft): "What is it like when it's quiet?"
+[wait 0.6]
+Sym (soft): "Can a hand remember another hand, after letting go?"
+[camera two vima sym]
+[wait 0.8]
+Sym (soft): You've had these for a while.
+[light yes]
+Sym (think): I could answer them. But then you'd only have mine. I'm just one person, and I hate turnips. I'm not *typical*.
+Sym (bright): I'll ask around! I won't tell them who wants to know.
+[light yes]
+Sym (focus): So. Bread, that's Doro. Dreams... Thea. Quiet, that's Rhea. Petra for heavy things. Ilo can explain good mornings. And chairs... chairs is Kass.
+The last one is still there, at the bottom of the page. You know who that one's for. You've known since you wrote it down.
+[pose sym idle]
+[pose vima idle]
+[flag has_questions]
+[fact Seven questions. Doro: bread. Thea: dreams. Rhea: quiet. Petra: heavy things. Ilo: good mornings. Kass: chairs. And Father.]
+
+
+=== How Warm Bread Smells ===
+[play lakeside]
+Sym (happy): I've got answers! Some of them are even about the questions.
+[light again]
+if flag answer_thea:
+    Sym: Do we dream in colour. Thea says: "I'm blind, child. That's the only place where I do."
+    Sym (soft): She said that hers are mostly green.
+    [light steady]
+if flag answer_ilo:
+    Sym: Why do we say good morning when it's raining. Ilo says it isn't a report. It's a *request*.
+    [light laugh]
+if flag answer_petra:
+    Sym: The heaviest thing Petra ever carried is a wheel. She carried it forty steps. She didn't say why that one was heavy.
+    [light confused]
+    Sym (think): No. I'm still working on that.
+if flag answer_kass:
+    Sym (soft): How do you know which chair is yours. Kass laughed, and said that a travelling man hasn't got one. And then he sat down in the one he always sits in.
+    [light yes]
+if flag answer_rhea:
+    Sym (happy): What's it like when it's quiet. Rhea says, "You tell me, I've never had anything else." And then she said it's like snow. It isn't empty. It's only that everything's been covered up very carefully.
+    [light steady]
+if flag answer_doro:
+    Sym: And Doro says no. Bread never tastes as warm as it smells. She says that's how she's made a living.
+[wait 0.4]
+[hold sym loaf]
+Sym (sly): But I didn't want to just take her word for it.
+[act sym offer 4s]
+Sym (think): It's an hour old. If you tear it open... there. See the steam? That smells like somebody's left a light on for you.
+[sound eat]
+Sym (happy): And it's warm, and then it's a bit sour, and then it's gone and you want it back.
+Sym (think): She's right. It's not as warm as it smells. It's *nearly*. I think that's why people take a second slice.
+[light again]
+Sym (laugh): You just want to watch me eat.
+[light yes]
+[hold sym nothing]
+[wait 0.6]
+if flag answer_father:
+    Sym (soft): There's one left. If a hand can remember another hand.
+    Sym (soft): I asked my father. He didn't say anything. He just held up his own, and showed me the place where her ring used to be cold.
+else:
+    Sym (soft): There's one left. If a hand can remember another hand. I didn't ask anybody about that one.
+[light off]
+[wait 0.8]
+[walk sym -12.0,5.5 slowly]
+[place sym -12.0,4.92,190]
+[pose sym touch]
+[place vima -13.1,4.0,48]
+[camera at -13.7,1.35,2.7 -12.1,0.34,4.8 40]
+You kneel down and lay your hand on the water, flat, the way you'd put it on somebody's back.
+[wait 0.6]
+[act vima reach 5s]
+[light at -12.4,4.0]
+[light steady]
+The light comes over the lake and lies down on top of it. Five fingers of it. You can't feel a thing.
+[camera at -9.9,0.95,3.9 -12.2,0.38,4.5 40]
+You stay like that until your arm goes to sleep.
+Sym (soft): I'll let you know.
+[light off]
+[wait 0.6]
+[pose sym idle]
+[flag bread_told]
+[shown loaf 2]
+[fact Bread is not as warm as it smells. It's nearly.]
+
+
+=== That Was Not an Answer ===
+[play lakeside]
+Sym (bright): Nice weather.
+[light yes]
+Sym: The peas are doing well.
+[light yes]
+Sym (worry): I saw a heron.
+[light confused]
+Sym (pout): I've got a question. I've had it since the Long Table. It's all Rhea's fault.
+- (ask her)
+    Sym (worry): Right. So.
+- (ask her about herons)
+    Sym (shy): Do you... like herons?
+    [light confused]
+    Sym (pout): No. That wasn't it.
+- (go home)
+    [walk sym -10.7,13.4]
+    [wait 0.6]
+    You go home. You get as far as the first bend.
+    [walk sym lake run]
+    You come back.
+[camera close sym]
+Sym (shy): Are you beautiful?
+[wait 0.4]
+[camera close vima]
+[feel vima shock]
+[light no]
+The lake is dark. It's a very particular sort of dark. It's looking at its shoes.
+[camera close sym]
+Sym (stern): That was not an answer.
+[camera behind sym light]
+[light confused]
+Sym: You said no before I'd even *finished*. You didn't think about it at all.
+[light confused]
+[camera two vima sym]
+Sym (think): Have you ever seen yourself?
+[light no]
+Sym: But you've got a *mirror*.
+[camera close vima 1.15]
+[light no]
+[wait 1.0]
+A mirror with nobody in it. She's been holding it up for you all year.
+[camera close sym]
+Sym (soft): And nobody's ever told you.
+[light no]
+[wait 0.6]
+Sym (soft): Then I will decide you are.
+[camera close vima]
+[feel vima glad_tears]
+[act vima hands 5s]
+[wait 2.4]
+[camera behind sym light]
+[light laugh]
+It's the long one. But it wobbles, halfway across the lake, and it takes her a while to finish it.
+[camera auto vima sym]
+Sym (happy): It's decided. There's nothing you can do about it. I've written it down.
+[light yes]
+[flag beautiful_asked]
+[fact She is beautiful. (Decided on the sixth day of spring.)]
+
+
+=== Maya Sits Down ===
+[fade out 0.1]
+[hour 7.2]
+[weather grey]
+[quiet 1]
+[place maya healer/seat]
+[pose maya sit]
+[place sym near maya]
+[camera auto sym maya]
+[fade in 1.0]
+Maya is sitting down.
+You've known Maya for eleven years. You have never seen Maya sit down before noon.
+Maya (tired): Good morning. What do you see?
+Sym (worry): You're sitting down.
+Maya: That's furniture. What do you *see*?
+[wait 0.5]
+Sym (worry): Your hands are shaking. You're grey here, and too red here. There's a cup, and you haven't drunk from it. The stove isn't lit.
+Maya (soft): Go on.
+Sym: Your breath catches, right at the top. You've been up all night with somebody. No. You've been up all night with yourself.
+Maya: Very good. And what will you do?
+Sym (stern): I'll go and get Maya.
+[camera close sym]
+[wait 1.0]
+It was out before you could stop it. It has been the right answer for eleven years.
+[camera close maya]
+Maya (soft): Maya's busy.
+[wait 0.8]
+[camera close sym]
+Sym (tears): I know what this is.
+Maya (soft): Yes.
+Sym (tears): It's the grey fever. It's what *she* had.
+[camera close maya]
+Maya (soft): You were fifteen. You sat on that step there, and you didn't ask me why. You asked me what it was called. I thought: that one. I want to teach that one.
+Sym (sad): There's nothing for it. You said so.
+Maya (calm): I said that *I* had nothing for it. That's a different sentence.
+[wait 0.6]
+Maya (tired): The key is on the hook. There'll be people at the door by eight. They will want me.
+Maya (soft): Give them you.
+[flag maya_ill]
+[fact Maya has the grey fever. There's nobody else.]
+[fade out 1.0]
+[place sym home/door]
+[clock 9]
+
+
+=== The Healer's Apprentice ===
+[fade out 0.6]
+[music healer]
+[place sym 99.5,3.7,-25]
+[place kass 98.8,5.1,155]
+[place ilo 97.7,5.7,140]
+[place petra 96.7,6.4,140]
+[camera two sym kass 0.5]
+[fade in 0.8]
+The key turns on the third try. There's a queue already.
+[camera auto sym kass]
+Kass (worry): I'll wait for Maya.
+Sym (worry): Maya's ill. There's me.
+Kass (think): I see. Is it going to hurt?
+- Yes.
+    Kass (shock): Maya always says no!
+    Sym (calm): Maya's lying.
+    Kass (glad_tears): I KNEW it!
+- No.
+    Kass (stern): You said that exactly the way Maya says it.
+    Sym (sly): Look, a customer.
+    Kass (bright): Where? OW!
+    Kass (awe): Even *that* was the same.
+- Kass, it's a splinter.
+    Kass (sad): That's what they told my grandfather.
+    Sym (worry): Why, what happened to him?
+    Kass (sad): He'd got a splinter.
+[act sym pick go]
+It's out before he has finished being brave. He looks at his thumb with real respect, and then he gives a bit of the same look to you.
+[walk kass 90,8 go]
+[walk ilo 98.7,5.0]
+[turn ilo sym]
+[camera auto sym ilo]
+Ilo (soft): I haven't got a sickness. I've got a question.
+Ilo (worry): Is Maya going to die?
+- No.
+    Ilo (sad): You said that too quickly.
+    [wait 0.6]
+    Sym (soft): Yes. I did.
+    Sym (soft): I don't know, Ilo.
+- I don't know.
+    Ilo (soft): Thank you. Everybody else said no. They all said it much too quickly.
+- Not if I can help it.
+    Ilo (think): *Can* you help it?
+    Sym (soft): I don't know yet.
+Ilo (soft): Maya says that if you tell somebody a true thing, you have to give them something to do as well. Or else it just sits there.
+Sym (think): Can you count?
+Ilo (stern): Obviously.
+Sym: Go and sit by the bed, and count the breaths. When the sand runs out, write down the number and turn the glass over. I need every single number.
+Ilo (focus): *Every* single number.
+[walk ilo 98.8,1.2 go]
+[walk petra 98.7,5.0]
+[turn petra sym]
+[camera auto sym petra]
+Petra (flat): Door squeaks.
+Sym (tired): Petra, I haven't got time for the door today.
+Petra: You don't need time. *I* need time. Sick people hate a squeak.
+She has already got the pin out.
+[fade out 0.9]
+[leave everybody]
+[hour 19.6]
+[place father healer/door]
+[pose father ground]
+[place sym near father]
+[camera auto sym father]
+[fade in 1.0]
+Twenty-two people, if you count the goat. Doro brought soup. Rhea has been sitting with Maya since noon and holding one hand, because you can talk that way even when somebody's eyes are shut.
+Your father is on the step.
+Father: Go and sleep.
+Sym (tired): Somebody's got to stay with...
+Father (soft): I know how to do this part.
+[wait 1.2]
+[fade out 0.9]
+[pose father idle]
+[leave father]
+[hour 22.2]
+[place sym healer/seat]
+[pose sym sit]
+[put hand_lantern 99.62,-4.42,0,+0.62 l1]
+[act sym read 90s]
+[feel sym focus]
+[camera on sym 24]
+[fade in 0.9]
+You don't sleep. You take all of Maya's notebooks out to the bench, and somewhere after ten o'clock you find the page. You know the date.
+Sym (soft): "Sixth day. It will not break. Cold water from under stone would do it, the kind that has never seen the sun. There is none in this valley. I have looked every night."
+[wait 0.6]
+There's another line under it, and it's smaller.
+[camera close sym]
+Sym (tears): "I have not told the boy what would have helped. It is of no use to him. It is of no use to me."
+[fade out 0.9]
+[remove l1]
+[pose sym idle]
+[hour 22.4]
+[place sym lake]
+[place vima shore]
+[music lake_grey]
+[camera auto vima sym]
+[fade in 0.8]
+Sym (worry): Vima! Is there cold water in this valley? From under stone? *Anywhere?*
+[act vima mirror 3s]
+[wait 2.0]
+It's dark. That means no. Or else it means clouds.
+Sym (focus): The other way round, then. Is there *no* cold water from under stone?
+[act vima shake go]
+[wait 1.8]
+Sym (awe): So it isn't true that there's none.
+[wait 0.5]
+Sym (sad): Or else there's nobody...
+Sym (stern): No. I've decided that already. I'm not deciding it twice.
+[look sym dawn]
+Sym (soft): I need tomorrow to be sunny. I need one hour. I've never asked for anything.
+Nobody up there says yes. Nobody says no either.
+[flag apprentice_day]
+[fact Cold water from under stone would break the fever. Maya looked for it for six nights, seven years ago.]
+[fade out 1.2]
+[place sym home/door]
+[clock 22.6]
+
+
+=== A Spring Nobody Mentioned ===
+[play lakeside]
+[light yes]
+Sym (worry): Is there...
+[light yes]
+Sym: Cold? From under...
+[light yes]
+Sym (glad_tears): Show me. No, wait.
+You're crying. It's not very useful. You do it anyway, for about as long as it takes to tie a boot.
+Sym (stern): Show me.
+[play lead -22,16.6 -34,14.2 -45,8.4 -53,-1.6 -55.2,-13 -51.6,-25 -43.6,-34 -32.6,-39.6 -21,-41.2 -18.4,-46.6 -18.7,-50.4]
+[fade out 0.4]
+[place sym -18.05,-51.9,90]
+[pose sym kneel]
+[light at -16.95,-51.7]
+[camera at -20.9,1.9,-48.9 -16.9,0.55,-51.9 42]
+[camera drift 0.10,-0.03,-0.02]
+[fade in 0.7]
+Behind the ferns there's a slab of rock, and under the slab there's a place that you've walked past all your life.
+[pose sym touch]
+[camera at -17.0,1.25,-49.1 -17.4,0.66,-51.9 44]
+The water comes out of the stone without any sound. That's why nobody ever mentioned it. It never mentioned itself.
+[act sym feed 2s]
+[wait 1.0]
+[camera at -16.35,0.62,-51.95 -17.75,0.62,-51.85 56]
+Sym (shock): It's so *cold*. I can feel every single tooth.
+[sound fill]
+[hold sym flask]
+You fill the flask. And then you go on kneeling there.
+[pose sym kneel]
+[camera at -16.4,0.92,-52.35 -17.95,1.0,-51.85 38]
+Sym (sad): It's forty steps from the bridge.
+Sym (tears): It was here the whole time.
+[camera at -20.0,1.25,-50.5 -17.0,0.62,-51.9 40]
+[light steady]
+[wait 1.0]
+Sym (soft): You'd have told us. All of you would have. If you'd had anything to tell us with.
+[light yes]
+[wait 0.6]
+[camera at -16.9,1.1,-50.0 -17.95,0.98,-51.9 38]
+Sym (soft): I know. I *know*. I'm not cross. There's nobody to be cross with. I did look.
+[wait 0.4]
+[pose sym idle]
+[camera at -17.0,1.35,-49.7 -18.0,1.42,-51.85 38]
+Sym (stern): Right. Maya.
+[fade out 0.7]
+[place sym -10.5,14.0,160]
+[place vima -12.0,12.6,60]
+[camera auto vima sym]
+[fade in 0.5]
+[light at -11.0,11.0]
+The light comes along with you, all the way back around the lake. There's one more question. It has been in your pocket for weeks.
+Sym (worry): Vima, it's nothing to do with... it's just that I'll never dare to ask it on a good day.
+Sym (soft): Thea puts out two cups. Every evening. We all look at our boots and don't say anything.
+Sym (soft): Is there somebody in the other chair?
+[wait 0.8]
+[light yes]
+Sym (awe): *Really?* Every evening?
+[light yes]
+Sym (awe): Since when?
+She runs back to the letters for that one. You have to walk quite fast.
+[play letters FORTY ONE YEARS]
+Sym (awe): Has he... has it got a name?
+[play letters ORU]
+You write it on the back of your hand, so as not to drop it on the way.
+[flag knows_chair]
+[flag has_spring_water]
+[hold sym nothing]
+[fact There's a spring under a slab of rock, forty steps from the bridge.]
+[fade out 0.7]
+[place sym 96.5,5.2,120]
+[clock 15]
+
+
+=== Maya Stands Up ===
+[fade out 0.5]
+[music healer]
+[place sym healer/door]
+[camera close sym]
+[fade in 0.6]
+The door doesn't squeak any more. The bed is empty.
+[wait 0.6]
+[feel sym shock]
+The bed is *empty*.
+[place maya healer/table]
+[pose maya knead]
+[turn sym maya]
+[put flask 101.35,1.80,0,+0.985 f1]
+[camera at 99.2,1.5,0.6 101.05,1.12,1.95 42]
+[wait 0.6]
+Maya is standing at the table, wrapped in a blanket, holding on to the edge with one hand and grinding something with the other.
+[place sym near maya]
+[camera auto sym maya]
+Sym (shock): You should be lying down!
+Maya (tired): Very probably. Who told you that?
+Sym (cross): *You* did!
+Maya: That's sound advice.
+Maya goes on standing.
+[wait 0.4]
+Maya (think): What was in the cup?
+Sym: Water.
+Maya: I've been drinking water for sixty years. It has never sat me up in bed and slapped me.
+Sym (soft): It comes from under a rock. Up past the bridge.
+[wait 0.6]
+Maya (soft): There's no spring past the bridge. I looked for it.
+Sym (soft): I know. I read it.
+[wait 1.0]
+Neither of you says anything. The pestle has stopped.
+Sym (soft): I had some help. My instinct's got a name.
+Maya (happy): I was wondering when you'd introduce us.
+[fade out 0.8]
+[pose maya idle]
+[hours 1]
+[fade in 0.8]
+You tell Maya everything. The mirror, and the mud, and the soup, and the fox. It takes an hour. In all that time Maya only asks one single question.
+Maya (soft): And who looks after *her*?
+[wait 0.6]
+Sym (think): I...
+Nobody's ever asked you that before. It takes you a moment to notice that you've got an answer.
+Sym (soft): I'm trying to.
+Maya nods, as if that were a treatment.
+[walk maya 98.0,2.6]
+[turn maya lake]
+[camera on maya -30]
+Maya walks to the edge of the yard, on two rather uncertain feet, and looks down the valley to where the lake is. And bows.
+[act maya bow]
+Maya (soft): Thank you, colleague.
+[light at 97.2,3.5]
+[light yes]
+A small round light comes on, on the grass by Maya's slippers. It's shaking a little.
+[wait 0.8]
+[camera auto sym maya]
+Sym (sad): Maya. It was there. When she... it was there the whole time.
+Maya (sad): Yes.
+Sym (sad): What do you do with that?
+Maya (soft): I don't know yet. I've only had it for one night longer than you have.
+[wait 0.6]
+Maya (soft): We could not know together, if you like.
+[fade out 0.4]
+[place maya 98.3,3.0,60]
+[place sym 98.575,3.158,240]
+[pose maya embrace]
+[pose sym embrace]
+[feel sym peace]
+[feel maya peace]
+[camera at 98.05,1.5,6.0 98.44,1.16,3.08 32]
+[camera drift 0.04,0,0.02]
+[fade in 0.5]
+[wait 3.2]
+[snapshot maya]
+[fade out 0.6]
+[remove f1]
+[pose maya idle]
+[pose sym idle]
+[flag maya_well]
+[flag maya_knows]
+[hearts maya 100]
+[coins 150]
+[fact Maya called her "colleague".]
+
+
+=== Two Cups ===
+[fade out 0.5]
+[weather sun]
+[hour 17.5]
+[place thea cottage/rocker]
+[pose thea sit]
+[place oru cottage/guest]
+[pose oru sit]
+[place sym 86.4,-22.0,180]
+[put cup 86.55,-23.55 c1]
+[camera at 88.9,1.6,-20.2 86.4,0.9,-23.6 42]
+[fade in 0.8]
+Thea has just put out the cups.
+[camera auto sym thea]
+Thea (happy): Sit down, child. Not there.
+Sym (soft): I know. That's why I've come.
+Her hand stops above the teapot.
+Thea (stern): Careful, now.
+Sym (soft): Why do you always put out two?
+Thea (flat): Because one looks like a mistake.
+[wait 0.6]
+Sym (soft): Thea. There's somebody in that chair.
+[camera close thea]
+[wait 1.4]
+Thea (stern): That's not a thing to be kind about, Sym. If you're being kind, you stop it right now.
+[camera over sym thea]
+Sym: I'm not being kind. I asked somebody who can see him.
+[camera close sym]
+Sym (soft): He comes every evening. He's been coming for forty-one years.
+[camera close thea]
+[wait 1.2]
+Thea (soft): Forty-one.
+[camera at 87.95,1.28,-22.55 85.8,1.02,-23.4 34]
+[camera drift -0.03,0,0.01]
+Thea (tears): That was the year my eyes went. I was sitting here, feeling sorry for myself at the top of my voice. And then all at once I wasn't alone.
+Thea (soft): That's all. Nobody said a word. It was only that the chair wasn't... empty. So I put out a cup. What else do you do?
+[camera over sym thea]
+Thea (sad): I never told anyone. You get to a certain age, and people start counting your cups.
+[camera close sym]
+Sym (soft): His name is Oru.
+[camera close thea]
+[wait 0.8]
+Thea (awe): Oru.
+She says it the way you'd put your foot on a stair in the dark.
+[wait 0.8]
+[camera at 85.95,1.34,-22.6 87.4,1.24,-23.45 27]
+[feel oru glad_tears]
+[wait 2.2]
+[camera at 87.95,1.28,-22.55 85.8,1.02,-23.4 30]
+Thea (worry): Is he... is he usually on time?
+[camera auto sym thea]
+Sym (happy): Early. He stands by the fence until you've put the kettle on. So as not to be a bother.
+[wait 0.6]
+[camera close thea]
+Thea (laugh): Forty-one years I've been talking to a *chair*!
+Thea (glad_tears): And the chair was a *gentleman*!
+[wait 0.8]
+[walk sym 84.3,-21.6 slowly go]
+[turn thea oru]
+[look thea oru]
+[camera at 86.75,1.42,-20.7 86.62,1.0,-23.5 40 2s]
+Thea (soft): Good evening, Oru. I'm sorry about the tea. It must be stone cold every time. I never knew when to pour it.
+[act oru reach 9s]
+[light at 86.75,-23.4]
+[light yes]
+A small spot of light comes all the way up from the lake, and settles on the rim of the second cup.
+Sym (soft): That's a yes.
+Thea (soft): What did I ask him?
+Sym (happy): I think he's been saving it up.
+[wait 0.8]
+Thea (happy): You can go home now, child. We've got some catching up to do. He's very quiet, so I had better start.
+[snapshot two_cups]
+[flag knows_oru]
+[hearts thea 120]
+[fact The chair is a gentleman. His name is Oru.]
+[fade out 1.2]
+[place sym 84.2,-19.4,0]
+[remove c1]
+[clock 17]
+
+
+=== Blossom Night ===
+[fade out 0.6]
+[hour 19.6]
+[music blossom]
+[put garland 82.2,3.7,4 g1]
+[put garland 80.6,13.9,-6 g2]
+[place father 77.6,8.4,90]
+[pose father clap]
+[place doro square/seat_b]
+[pose doro sit]
+[place maya square/seat_a]
+[pose maya sit]
+[place thea 83.4,10.4,200]
+[pose thea dance]
+[place rhea 80.4,10.8,150]
+[pose rhea dance]
+[place ilo 81.6,6.0,40]
+[pose ilo dance]
+[place petra 85.0,7.2,250]
+[place kass 83.7,6.8,70]
+[place sym 79.2,12.8,130]
+[camera at 80.0,1.75,18.3 81.9,1.75,7.0 52]
+[camera drift 0.07,0,-0.04]
+[fade in 1.2]
+When all the trees are in bloom at once, nobody in the village gets any work done anyway. So somebody made it a holiday.
+[camera auto kass petra]
+Kass (worry): Petra. Would you... it's only that there's music.
+Petra (flat): I don't dance.
+Kass (happy): Neither do I. And I'm leaving tomorrow.
+Petra (think): Then we'd better be quick.
+[pose kass dance]
+[pose petra dance]
+[camera on thea]
+Thea is dancing with one arm held out in front of her, as if there were somebody on the end of it. People smile, and make room. They make room for two.
+[camera on father]
+Your father is clapping along. He's half a beat behind, and he always has been. Your mother used to say that he was dancing with the echo.
+[camera auto rhea sym]
+[pose rhea idle]
+[turn rhea sym]
+Rhea dances barefoot, so that the drum can come up through her heels.
+Rhea (sly, sign): Where's yours?
+Sym (soft): Down by the lake.
+Rhea (cross, sign): Then what on earth are you doing up *here*?
+[wait 0.5]
+[fade out 0.8]
+[leave everybody]
+[music lake]
+[hour 20.8]
+[place sym -12.2,9.3,232]
+[place vima -14.0,7.9,52]
+[camera auto vima sym]
+[fade in 1.0]
+You can still hear the drum from here. Only just.
+Sym (worry): I don't know how to do this.
+[light laugh]
+Sym (cross): Nor do you!
+[light no]
+Sym (laugh): All right. Nobody knows. That makes it easier.
+[wait 0.4]
+[act sym bow]
+Sym (soft): May I?
+[light yes]
+[play dance]
+[quiet 1.5]
+[place sym -12.75,8.85,234]
+[place vima -13.42,8.36,54]
+[camera auto vima sym]
+When you stop, it's quiet. The music up in the village has been over for a while. Neither of you had noticed.
+[wait 0.6]
+Sym (soft): Vima?
+[light yes]
+[camera over vima sym]
+Sym (shy): If you'd been there tonight. If everybody could have seen you, and there'd been a whole square full of people...
+[camera close sym]
+Sym (soft): I'd still have asked you.
+[music lake]
+[camera at -13.04,1.5,9.9 -13.6,1.36,8.36 30]
+[feel vima glad_tears]
+[wait 1.0]
+[light steady]
+[wait 0.8]
+[snapshot blossom]
+[flag danced]
+[fact We danced. Nobody won.]
+[light off]
+[fade out 1.2]
+[place sym 60.8,8.6,0]
+[clock 22.5]

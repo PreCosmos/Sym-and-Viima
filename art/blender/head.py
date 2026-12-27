@@ -1,0 +1,193 @@
+"""An anime head, defined by its silhouettes, with painted eyes and mouth on top.
+
+The skull is stacked from horizontal slices. For each height (metres from the
+centre of the head) PROFILE gives the half width, how far the face reaches
+forward, how far the back reaches backward, and where the slice is widest.
+"""
+from lib import *
+
+#            z      width   front    back   widest at
+PROFILE = [(.1450, .0010, -.0090, .0110, .010), (.1425, .0270, .0190, .0400, .010), (.1340, .0540, .0480, .0700, .011),
+           (.1160, .0800, .0785, .0980, .013), (.0880, .1000, .1010, .1200, .015), (.0540, .1110, .1130, .1320, .016),
+           (.0200, .1145, .1172, .1330, .016), (-.0080, .1130, .1162, .1250, .015), (-.0300, .1085, .1150, .1110, .012),
+           (-.0500, .1012, .1155, .0930, .006), (-.0680, .0905, .1150, .0700, -.004), (-.0840, .0770, .1128, .0440, -.016),
+           (-.0980, .0610, .1092, .0150, -.030), (-.1100, .0445, .1040, -.0130, -.044), (-.1200, .0290, .0975, -.0360, -.055),
+           (-.1270, .0155, .0905, -.0530, -.066), (-.1305, .0012, .0755, -.0740, -.075)]
+EYE_X, EYE_Z, EYE_S = .0470, -.0185, .0410     # centre and half size of a painted eye
+MOUTH_Z, MOUTH_S = -.0830, .0220
+MAP_W, MAP_H = .28, .34                        # metres covered by the face textures
+
+
+def spline(rows, z):
+    """Smooth lookup down the profile table (which runs top to bottom)."""
+    for i in range(len(rows) - 1):
+        if rows[i][0] >= z >= rows[i + 1][0]:
+            break
+    p0, p1, p2, p3 = rows[max(i - 1, 0)], rows[i], rows[i + 1], rows[min(i + 2, len(rows) - 1)]
+    h = p2[0] - p1[0]
+    t = (z - p1[0]) / h
+    out = []
+    for k in range(1, len(p1)):
+        m1 = (p2[k] - p0[k]) / ((p2[0] - p0[0]) or 1) * h
+        m2 = (p3[k] - p1[k]) / ((p3[0] - p1[0]) or 1) * h
+        out.append((2 * t ** 3 - 3 * t * t + 1) * p1[k] + (t ** 3 - 2 * t * t + t) * m1
+                   + (-2 * t ** 3 + 3 * t * t) * p2[k] + (t ** 3 - t * t) * m2)
+    return out
+
+
+def bump(x, z, cx, cz, sx, sz_up, sz_dn=None):
+    sz = sz_up if z > cz else (sz_dn or sz_up)
+    return math.exp(-((x - cx) / sx) ** 2 - ((z - cz) / sz) ** 2)
+
+
+class Head:
+    def __init__(s, origin, scale=1.0, jaw=1.0, chin=0.0, cheeks=1.0, nose=1.0, wide=1.0, age=0.0):
+        s.o, s.k = Vector(origin), scale
+        s.jaw, s.chin, s.cheeks, s.nose, s.wide, s.age = jaw, chin, cheeks, nose, wide, age
+        s.surface = MB("surface")
+        s.loft(s.surface, "#ffffff", 72, 64)
+        s.tree = bvh(s.surface)
+
+    def slice(s, z, phi):
+        W, F, B, yw = spline(PROFILE, z)
+        low = smooth(-.03, -.11, z)
+        W *= s.wide * lerp(1.0, s.jaw, low)
+        front = math.cos(phi) > 0
+        nf = lerp(2.0, 2.45, smooth(.09, .0, z)) - .45 * low
+        e = 2 / (nf if front else 2.12)
+        sx, cx = math.sin(phi), math.cos(phi)
+        x = math.copysign(abs(sx) ** e, sx) * W
+        y = yw - (F + yw) * abs(cx) ** e if front else yw + (B - yw) * abs(cx) ** e
+        zz = z - s.chin * low
+        if front and y < -.02:
+            ax = abs(x)
+            y -= s.nose * (.0115 * bump(ax, z, 0, -.0530, .0095, .0170, .0062) + .0032 * bump(ax, z, 0, -.028, .010, .020))
+            y += .0042 * bump(ax, z, EYE_X, -.016, .026, .020)                         # shallow sockets
+            y -= .0026 * bump(ax, z, 0, -.0800, .021, .0085)                           # lips
+            y += .0024 * bump(ax, z, 0, -.0935, .020, .0070)
+            y -= .0030 * s.cheeks * bump(ax, z, .062, -.054, .024, .020)
+        return Vector((x, y, zz))
+
+    def loft(s, mb, col, rows, segs, w=None, mat="skin"):
+        zs = []
+        top, bot = PROFILE[0][0], PROFILE[-1][0]
+        for i in range(rows + 1):
+            t = i / rows
+            u = .5 - .5 * math.cos(math.pi * lerp(.04, .985, t))        # tighter at both ends
+            zs.append(lerp(top, bot, lerp(t, u, .75)))
+        rings = []
+        for z in reversed(zs):
+            rings.append([s.o + s.slice(z, TAU * j / segs + math.pi) * s.k for j in range(segs)])
+        base = mb.rings(rings, col, mat, True, True, w)
+        # Clean anime shading needs calm normals: mostly those of a plain egg.
+        mb.custom_normals = True
+        first = base[0][0]
+        true = vertex_normals(mb)
+        for i in range(first, len(mb.v)):
+            p = (mb.v[i] - s.o) / s.k
+            mb.uv[i] = (p.x / MAP_W + .5, p.z / MAP_H + .5)
+            mb.uv2[i] = (p.y, 0.0)
+            egg = Vector((p.x / .114 ** 2, (p.y - .006) / .126 ** 2, (p.z - .012) / .150 ** 2)).normalized()
+            under = smooth(-.112, -.128, p.z) + smooth(.0, .05, p.y) * smooth(-.05, -.08, p.z)
+            n = egg.lerp(Vector((egg.x * .4, egg.y * .3, -1)).normalized(), min(1, under)).normalized()
+            if p.y < -.05:                 # let the nose catch the light
+                n = n.lerp(true[i], .55 * bump(abs(p.x), p.z, 0, -.052, .013, .018)).normalized()
+            mb.n[i] = n
+        return base
+
+    def at(s, x, z, off=0.0):
+        """Point on the face in front of (x, z), lifted by `off`."""
+        p, n, _, _ = s.tree.ray_cast(s.o + Vector((x, -1, z)) * s.k, Y)
+        if p is None:
+            p, n, _, _ = s.tree.find_nearest(s.o + Vector((x, -.05, z)) * s.k)
+        return p + (-n if n.y > 0 else n) * off * s.k
+
+    def out(s, d, off=0.0):
+        """Point where a ray from the centre leaves the skull."""
+        d = Vector(d).normalized()
+        c = s.o + Vector((0, .008, .012)) * s.k
+        p, n, _, _ = s.tree.ray_cast(c + d * .5 * s.k, -d)
+        return p + d * off * s.k
+
+    def brow(s, mb, k, col, thick=1.0, arch=1.0, length=1.0):
+        """Tapered brush stroke above one eye, on its own bone."""
+        bone = {"Brow_L" if k > 0 else "Brow_R": 1}
+        n = 18
+        path = catmull([(.0200, 0, .0240), (.0350, 0, .0275 + .001 * arch), (.0540, 0, .0285 + .0028 * arch), (.0200 + .0555 * length, 0, .0200)], n)
+        rows = []
+        for i, p in enumerate(path):
+            t = (path[min(i + 1, n)] - path[max(i - 1, 0)]).normalized()
+            q = Vector((-t.z, 0, t.x))
+            w = sample([.0009, .0030, .0036, .0026, .0004], i / n) * thick
+            row = []
+            for e in (-1, -.35, .35, 1):
+                r = p + q * e * w
+                row.append(mb.vert(s.at(r.x * k, r.z, .0024 + .0012 * (1 - abs(e))), col, bone))
+            rows.append(row)
+        for i in range(n):
+            for j in range(3):
+                q = (rows[i][j], rows[i + 1][j], rows[i + 1][j + 1], rows[i][j + 1])
+                mb.face(q if k > 0 else q[::-1], "brow")
+
+
+def ears(mb, head, verts, faces, face_sets, skin, scale=.80):
+    """Borrow the sculpted ears from the base body and seat them on this skull."""
+    used = [f for f, g in zip(faces, face_sets) if g == 29]
+    for k in (1, -1):
+        fs = [f for f in used if all(verts[i][0] * k > 0 for i in f)]
+        ids = sorted({i for f in fs for i in f})
+        pts = [Vector(verts[i]) for i in ids]
+        lo = Vector([min(p[a] for p in pts) for a in range(3)])
+        hi = Vector([max(p[a] for p in pts) for a in range(3)])
+        mid = (lo + hi) / 2
+        inner = lo.x if k > 0 else hi.x
+        R = euler(0, 0, -10 * k)
+        remap = {}
+        for i, p in zip(ids, pts):
+            q = Vector((p.x - inner, p.y - mid.y, p.z - mid.z)) * scale
+            q = R @ Vector((q.x * .62, q.y * .92, q.z * .88))
+            c = mix(skin, shade(skin, .80), smooth(.012, -.002, abs(q.x)) * .6)
+            remap[i] = mb.vert(head.o + (Vector((.1030 * k, .014, -.016)) + q) * head.k, c, {"Head": 1})
+        for f in fs:
+            mb.face([remap[i] for i in f], "skin")
+        # normals follow the ear itself
+        acc = {remap[i]: Vector() for i in ids}
+        for f in fs:
+            a, b, c = (mb.v[remap[i]] for i in f[:3])
+            nn = (b - a).cross(c - a)
+            for i in f:
+                acc[remap[i]] += nn
+        for i, nn in acc.items():
+            mb.n[i] = nn.normalized() if nn.length > 0 else Vector((k, 0, 0))
+
+
+def shade_map(head, hair, path, n=512):
+    """Shadow of the hair on the face, for light from the person's left (red),
+    from the front (green) and from their right (blue)."""
+    import numpy as np
+    tree = bvh(hair)
+    out = np.ones((n, n, 3), dtype=np.float32)
+    dirs = []
+    for az in (42, 0, -42):
+        a, e = math.radians(az), math.radians(46)
+        dirs.append(Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))))
+    cast, front = tree.ray_cast, head.tree.ray_cast
+    for j in range(n):
+        z = (1 - (j + .5) / n - .5) * MAP_H
+        if not -.15 < z < .15:
+            continue
+        for i in range(n):
+            x = ((i + .5) / n - .5) * MAP_W
+            if abs(x) > .122:
+                continue
+            p = front(head.o + Vector((x, -1, z)) * head.k, Y)[0]
+            if p is None:
+                continue
+            for c, d in enumerate(dirs):
+                if cast(p + d * .003, d, .30)[0] is not None:
+                    out[j, i, c] = 0
+    k = np.exp(-np.linspace(-2, 2, 11) ** 2)
+    k /= k.sum()
+    for ax in (0, 1):
+        out = sum(np.roll(out, s_ - 5, ax) * w for s_, w in enumerate(k))
+    write_png(path, (np.clip(out, 0, 1) * 255).astype(np.uint8))

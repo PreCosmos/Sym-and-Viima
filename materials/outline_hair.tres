@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/outline_actor.gdshader" id="1_1x0yt"]
+
+[resource]
+resource_name = "outline_hair"
+render_priority = 0
+shader = ExtResource("1_1x0yt")
+shader_parameter/width = 1.5
+shader_parameter/ink = null
+shader_parameter/keep = 0.5
+shader_parameter/use_normal = null
+shader_parameter/dark = null

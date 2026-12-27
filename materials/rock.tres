@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline.tres" id="1_p1hii"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="2_s28a7"]
+
+[resource]
+resource_name = "rock"
+render_priority = 0
+next_pass = ExtResource("1_p1hii")
+shader = ExtResource("2_s28a7")
+shader_parameter/tint = null
+shader_parameter/rim = 0.05
+shader_parameter/strokes = 0.34
+shader_parameter/stroke_size = 0.3
+shader_parameter/softness = null
+shader_parameter/snow_take = 0.0
+shader_parameter/drift = null
+shader_parameter/glow = null
+shader_parameter/grain = null
+shader_parameter/lit = null
+shader_parameter/lamp_tone = null
+shader_parameter/room = null
+shader_parameter/sway = null
+shader_parameter/dissolve = null
+shader_parameter/withers = null

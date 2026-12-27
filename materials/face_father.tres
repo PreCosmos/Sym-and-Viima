@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline_face.tres" id="1_3hnps"]
+[ext_resource type="Shader" path="res://shaders/face.gdshader" id="2_s0owk"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/father_iris.png" id="3_ag0oc"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/father_line.png" id="4_d2wwj"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/father_mask.png" id="5_oai8d"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/father_shade.png" id="6_rtjdt"]
+
+[resource]
+resource_name = "face_father"
+render_priority = 0
+next_pass = ExtResource("1_3hnps")
+shader = ExtResource("2_s0owk")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(1, 0.6117647, 0.5019608, 1)
+shader_parameter/edge_width = 0.03
+shader_parameter/softness = 0.012
+shader_parameter/turn = 0.42
+shader_parameter/occlusion = null
+shader_parameter/rim = 0.22
+shader_parameter/flatten_light = null
+shader_parameter/line_sheet = ExtResource("4_d2wwj")
+shader_parameter/mask_sheet = ExtResource("5_oai8d")
+shader_parameter/iris_tex = ExtResource("3_ag0oc")
+shader_parameter/shade_map = ExtResource("6_rtjdt")
+shader_parameter/eye_at = Vector3(0.0475, -0.018, 0.034)
+shader_parameter/mouth_at = Vector3(0, -0.083, 0.022)
+shader_parameter/iris_size = null
+shader_parameter/iris_mid = null

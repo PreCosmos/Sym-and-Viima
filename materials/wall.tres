@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline.tres" id="1_yy8ec"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="2_n5hax"]
+
+[resource]
+resource_name = "wall"
+render_priority = 0
+next_pass = ExtResource("1_yy8ec")
+shader = ExtResource("2_n5hax")
+shader_parameter/tint = null
+shader_parameter/rim = 0.0
+shader_parameter/strokes = 0.16
+shader_parameter/stroke_size = 0.3
+shader_parameter/softness = 0.02
+shader_parameter/snow_take = null
+shader_parameter/drift = null
+shader_parameter/glow = null
+shader_parameter/grain = null
+shader_parameter/lit = null
+shader_parameter/lamp_tone = null
+shader_parameter/room = null
+shader_parameter/sway = null
+shader_parameter/dissolve = null
+shader_parameter/withers = null

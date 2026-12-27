@@ -1,0 +1,286 @@
+# Doro, baker. Hasn't slept since the harvest. Shouts by day, whispers to the
+# dough by night.
+
+
+=== Is It Today ===
+when: until 8
+Doro (tired): Is it today?
+Sym: It's today.
+Doro (worry): *Still?*
+[wait 0.6]
+Doro (happy): Sym! You're up! Have some bread. Not that one. That one's got a name.
+Sym (think): What's it called?
+Doro (soft): Gerald. He didn't rise. I couldn't bring myself to say anything to him.
+
+
+=== Gerald ===
+when: autumn, from 4
+Sym (worry): Is that still Gerald?
+Doro (stern): Don't *look* at him like that. He's doing his best.
+Sym: He's completely hard.
+Doro (calm): He keeps the door open. Do you know how many people come in here just because the door's open?
+[wait 0.5]
+Doro (soft): He's done more for this business than any baguette.
+
+
+=== I Always Wave ===
+when: day 9-11
+Doro (tired): A light? On the lake? I see lights all the time. I've been up since Tuesday.
+Sym (worry): And what do you do about them?
+Doro (calm): I wave. It's only polite.
+
+
+=== Counting Loaves ===
+when: autumn
+Doro (focus): Forty-four, forty-five, forty-six... what did you want?
+Sym: Nothing. Good morning.
+Doro (cross): Now I've lost count.
+Sym (worry): You were at forty-six.
+Doro (glad_tears): You *listened*! Nobody's listened to me count since my wedding!
+
+
+=== The Whole Truth about Bread ===
+when: autumn, from 6
+Sym (think): Why did you become a baker?
+Doro (think): You put flour and water in a bowl, and you go away, and you come back, and it's *bigger*.
+[wait 0.6]
+Doro (soft): Do you know anything else that's like that? That you go away from, and it gets on with it?
+Sym (happy): Turnips.
+Doro (stern): I'm being *serious*, Sym.
+
+
+=== Somebody Put Flour Everywhere ===
+when: winter, snow
+Doro (shock): Who's spilt the flour?
+Sym (worry): Doro. That's snow.
+Doro (think): It's all over the *street*.
+Sym (soft): Yes. It's done that itself.
+[wait 0.8]
+Doro (peace): Oh, thank heaven. I'd started to sweep it in.
+
+
+=== The Lamp in the Window ===
+when: winter
+Sym: You've lit the lamp. It's four in the afternoon.
+Doro (calm): It's dark, isn't it?
+Sym (think): Who's it for?
+Doro (soft): Whoever's looking.
+[wait 0.6]
+Doro (tired): I saw one once, when I was walking home. It was snowing, and I was... it doesn't matter. It was only somebody's kitchen. They'll never know.
+
+
+=== Overheard ===
+when: winter, clock 21
+You hear the voice before you've even got to the door. It's very quiet and very tender.
+Doro (soft): There you go, my darling. Take your time. Nobody's in a hurry. You're going to be so *big*.
+[wait 0.8]
+Sym (soft): Good evening, Doro.
+Doro (stern): WHAT ARE YOU LOOKING AT? IT'S *DOUGH!*
+
+
+=== Who Ate the Blue One ===
+when: winter, from 22
+Doro (stern): Somebody's eaten the blue bun.
+Sym: Why was it blue?
+Doro (worry): Rhea lent me a bowl.
+Sym (worry): One of her *dye* bowls?
+You both turn round, very slowly. Kass is on the other side of the street. He waves. His teeth are the colour of the evening sky.
+
+
+=== There's a Frog in It ===
+when: spring, from 34, until 42
+Doro (think): The dough's looking at me.
+Sym (worry): What do you mean?
+Doro: I was kneading it, and it *looked* at me. And then it jumped out of the window.
+[wait 0.6]
+Sym (think): Doro. Have you seen Ilo's tadpoles?
+Doro (calm): No. Why? Has Ilo lost any?
+
+
+=== Blossom Buns ===
+when: day 38-42
+Doro (happy): They're for Blossom Night. There's a flower in every single one of them.
+Sym (think): Do they taste of flowers?
+Doro: They taste of soap. But people *cry*. Every year. They bite into them, and they look up at the trees, and they cry.
+Sym (soft): Maybe it's the soap.
+Doro (stern): Get out.
+
+
+=== I've Moved into the Cellar ===
+when: summer
+Doro (tired): I've moved into the cellar. It's too hot next to the oven.
+Sym: And who's looking after the oven?
+Doro (calm): Gerald.
+
+
+=== Sleep ===
+when: flag tea_poured, no flag knows_wish
+Sym (think): What do you wish for most in the...
+Doro (flat): Sleep.
+Sym (worry): I hadn't finished the...
+Doro: Sleep. Next question. *Sleep.*
+
+
+=== Two Loaves for the Road ===
+when: day 56, urgent
+Doro (soft): Ilo says that you've got a big day.
+Sym (tired): It looks more like a small one.
+Doro (stern): Here. That's two loaves. You can't do anything on an empty stomach. Not anything big, and not anything small, and not anything *silly*.
+[give loaf 2]
+[wait 0.5]
+Doro (soft): I don't know what it is that you do down there by the lake. I'm too tired to ask. But you whistle on the way home. So whatever it is, take it some bread.
+
+
+# --- friendship
+
+=== The First Loaf ===
+when: hearts 2
+Doro (happy): Do you want to know who Gerald was named after?
+Sym: He's *named* after somebody?
+Doro (soft): My husband. The first loaf that I ever made for him, you could have built a church with it.
+Doro: He ate it. He ate the whole thing. It took him until the evening. And then he put down his knife, and he said, "Doro, that's a loaf that you can rely on."
+[wait 0.8]
+Doro (soft): The next day I got up at three. I've never really gone back to bed.
+
+
+=== He's a Terrible Liar ===
+when: hearts 3
+Doro (soft): Kass tells Ilo stories. About a man in a harbour.
+Sym (soft): I know. Ilo told me.
+Doro (calm): Gerald went out one morning, for herring. I was going to tell him that evening that there'd be a third one. I'd made a cake. There wasn't even any wind that day.
+[wait 1.0]
+Doro (soft): Kass has never met him. He came by with that wagon two weeks later. He asked me once what Gerald's laugh had been like. That's all. He's never asked for anything else.
+[wait 0.6]
+Doro (glad_tears): He gets it exactly right, you know. The laugh. I stand there at the counter at noon with my hands in the dough, and I hear it from over there.
+Sym (soft): Have you ever said anything to him?
+Doro (sly): I overcharge him for buns. He thinks that I haven't noticed. That I've noticed.
+
+
+=== Doro Sleeps ===
+when: hearts 4, clock 17
+Doro (tired): I only want to shut my eyes for a moment. Can you just keep an eye on it? You needn't *do* anything. When it smells of bread, take it out.
+Sym (stern): Go to bed.
+Doro (worry): But the dough's got to be talked to. Every hour. You have to tell it that it's...
+Sym (soft): A good dough. I know. Go on.
+[fade out 0.8]
+[hours 2]
+[fade in 0.8]
+It smells of bread. You've told eleven loaves that they're lovely. By the fourth one you'd started to mean it.
+You take them out. One of them hasn't risen.
+[wait 0.6]
+Sym (soft): It's all right. Somebody's got to hold the door.
+Doro sleeps for fourteen hours. The whole village walks on tiptoe. Petra hammers with a cushion on the anvil.
+[give loaf 3]
+
+
+# --- any day
+
+=== Doro small 1 ===
+when: always
+Doro (tired): Good evening.
+Sym: It's morning.
+Doro (calm): I say one of them, and you say the other. Between us we've got it covered.
+
+
+=== Doro small 2 ===
+when: always
+Doro (stern): You're too thin. Take a bun. *Two.* Don't argue, I've got a rolling pin.
+
+
+=== Doro small 3 ===
+when: always, rain
+Doro (happy): Rain's good. Everybody wants a warm bun and somebody to complain to. I do both.
+
+
+=== Doro small 4 ===
+when: always, snow
+Doro (soft): Come and stand by the oven for a minute. You needn't buy anything. You can hold this.
+
+
+=== Doro small 5 ===
+when: always, summer
+Doro (tired): It's so hot that the butter's gone to visit the neighbours.
+
+
+=== Doro small 6 ===
+when: always, evening
+Doro (tired): I'm going to bed now.
+[wait 0.8]
+She doesn't move. You think that she may already have gone.
+
+
+=== Doro small 7 ===
+when: always
+Doro (soft): Not so loud. The rolls are nearly there.
+
+
+# --- things that can't wait
+
+=== Doro and the Weather ===
+when: urgent, flag storm_coming, no flag warned_doro, day 11
+Sym (worry): Doro! The flour's got to come in! There's a storm coming!
+Doro looks up at the sky. It's as blue as a plate.
+Doro (tired): Is it here already? I can't see it.
+- It'll be here this afternoon.
+    Doro (think): And how do you know that?
+- My knee says so.
+    Doro (flat): You're twenty-two. You haven't got a knee yet.
+- If I'm wrong, I'll carry every bag back out again.
+    Doro (focus): *All* of them?
+    Sym: All of them.
+[wait 0.4]
+Doro looks at your face. She's got three children. Two of them are grown up, and one of them's Ilo. She knows what it looks like when somebody's making something up.
+Doro (stern): ILO! THE FLOUR! And don't ask why, or we'll be here all day!
+Doro (soft): I'll bet you a bun that it stays dry.
+[sound swing]
+[flag warned_doro]
+
+
+=== Doro's Cough ===
+when: urgent, flag cough_round, no flag cured_doro, day 20
+[sound cough]
+Doro (tired): It's only... it's only the flour.
+Sym (worry): How long have you had that?
+Doro (think): What day is it?
+There's flour on her nose. She's got both arms round a sack, and she's leaning on it like you'd lean on a friend. In the middle of the cough she yawns.
+> What Doro needs
+
+
+=== What Doro needs ===
+when: never
+- (tea, for those who can't rest)
+    Doro (worry): Tea? I've got no time for tea. You have to *sit down* for tea.
+    Sym (soft): Yes.
+    [wait 0.8]
+    Doro (tired): ...Oh.
+    She sits down on the sack. She holds the cup in both hands. By the third sip she's stopped being able to say what she was going to say.
+    [flag cured_doro]
+    [hearts doro 20]
+- (tonic, for a real fever)
+    You put your hand on her forehead. It's exactly as warm as somebody who's been standing next to an oven since Tuesday.
+    Doro (happy): Am I done?
+    Sym (think): Nearly.
+    > What Doro needs
+- (syrup, for a throat)
+    Doro (happy): Ooh, that's lovely. Is that thyme? That'd go with *plums*.
+    She coughs again. A small cloud comes out. Your syrup's going into a cake.
+    > What Doro needs
+- (salve, for burns)
+    Doro (calm): Where do you want me to put it?
+    Sym (worry): I haven't thought about that.
+    > What Doro needs
+
+
+=== Doro Is Asked about Bread ===
+when: urgent, flag has_questions, no flag answer_doro, no flag bread_told
+Sym (focus): Doro. Does bread taste as warm as it smells?
+Doro stops kneading. It's as if somebody had stopped the sea.
+Doro (awe): Who wants to know that?
+Sym (worry): Somebody who's never had any.
+[wait 1.0]
+Doro (soft): No.
+Doro (soft): No. It never does. It smells of coming home, and then you bite into it, and it's bread. It's very good bread. But for one second you'd thought that it was going to be *everything*.
+[wait 0.6]
+Doro (sly): That's how I make my living. They all come back the next day and try again.
+[flag answer_doro]
+[fact Doro: no. It never tastes as warm as it smells. That's how she makes a living.]

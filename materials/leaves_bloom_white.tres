@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/leaves.gdshader" id="1_0hqby"]
+[ext_resource type="Texture2D" path="res://materials/year_bloom_white.tres" id="2_kttaj"]
+
+[resource]
+resource_name = "leaves_bloom_white"
+render_priority = 0
+shader = ExtResource("1_0hqby")
+shader_parameter/ramp = ExtResource("2_kttaj")
+shader_parameter/sway = 0.05
+shader_parameter/spread = 0.1
+shader_parameter/drawing = 0.0
+shader_parameter/through = 0.4
+shader_parameter/snow_from = null
+shader_parameter/ridge = null

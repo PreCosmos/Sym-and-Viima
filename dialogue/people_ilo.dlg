@@ -1,0 +1,296 @@
+# Ilo, eight, investigator. Nobody in here says "he" or "she" about Ilo: nobody
+# in the village ever thought of asking, and Ilo has it down as an open case.
+
+
+=== Two Hundred and Twelve Steps ===
+when: until 8
+Ilo (focus): It's two hundred and twelve steps from your house to ours. Did you know that?
+Sym: I didn't.
+Ilo: But if somebody's after me, it's only a hundred and ninety.
+Sym (worry): Who's after you?
+Ilo (think): That's what I'm investigating.
+
+
+=== The Moon Is Following Me ===
+when: autumn, from 3
+Ilo (stern): The moon's following me.
+Sym: Everybody thinks that.
+Ilo: I walked to the wagon, and it came too. I walked back, and it came back.
+- It follows me as well.
+    Ilo (think): At the *same time*?
+    Sym: Yes.
+    Ilo (awe): Then it's got a *lot* to do.
+- What do you think it wants?
+    Ilo (think): I think it wants to know where I live.
+    Sym: And does it know by now?
+    Ilo (worry): I went home by a different way.
+
+
+=== Everybody's Theory ===
+when: day 9-11
+Ilo (focus): I'm collecting theories about the light on the lake. Mum says that she sees lights all the time and she just waves.
+Ilo: Kass says smugglers. Rhea says it's somebody *talking*. Your dad said "On". And Petra said, "It's a light."
+Sym (worry): And Thea?
+Ilo (stern): Thea laughed. For a *very long time*. I've put that down as evidence.
+Sym: And what about you? What's your theory?
+Ilo (sly): I can't tell you. You're a suspect.
+
+
+=== Do Worms Have a Front ===
+when: autumn, from 5
+Ilo (think): Have worms got a front?
+Sym: I think so. One end's a bit more pointed.
+Ilo: I asked this one. It went *that* way. And then I asked it again, and it went the *other* way.
+Sym (think): Maybe it didn't understand the question.
+Ilo (stern): Or it's got something to hide.
+
+
+=== A List of Holes ===
+when: autumn, flag ilo_saved
+Ilo (sad): I'm not allowed to look into holes till I'm nine.
+Sym: How long is that?
+Ilo (focus): A hundred and eleven days. I've made a list of holes. For then.
+Sym (worry): Is the well on it?
+Ilo (soft): No. I've *finished* that one.
+
+
+=== That's What He'd Say ===
+when: winter, until 24
+Ilo (focus): There's a man who goes to the lake every day. I've been following his footprints for a week.
+Sym (think): Really?
+Ilo: He's tall. He's got a hole in his left boot. And he always stops at the third tree and does his hair.
+Sym (worry): Ilo, that's me.
+Ilo (sly): That's what he'd *say*.
+
+
+=== Where the White Goes ===
+when: winter
+Ilo (think): When the snow melts. Where does the white go?
+- Into the birches.
+    Ilo (awe): That's why there are more of them every year!
+- Into Thea's hair.
+    Ilo (focus): She said that it's from worrying about *me*.
+    Sym: That can be white as well.
+- I don't know.
+    Ilo (happy): Good! Nobody knows! That means I can be *first*.
+
+
+=== Things That Are True ===
+when: winter, from 16
+Ilo (bright): I've started a list of things that are true. I've got four.
+Ilo (focus): One. It's always in the *other* pocket.
+Ilo: Two. If a grown-up says "we'll see", they've already seen.
+Ilo: Three. Soup is only hot when you're hungry.
+Sym: And four?
+Ilo (soft): If you talk to somebody in the dark, it isn't as dark.
+[wait 0.5]
+Ilo (stern): I haven't got any evidence for four. I just know it.
+
+
+=== In the Mixing Bowl ===
+when: spring, until 36
+Ilo (happy): Do you want to see something? They're in Mum's big mixing bowl.
+Sym (worry): What's in your mum's big mixing bowl?
+Ilo: Forty-one tadpoles.
+Sym (shock): Does she *know*?
+Ilo (focus): She was asleep standing up. I asked her if it was all right, and she nodded.
+Sym (think): And what's she baking with now?
+Ilo (worry): She hasn't noticed yet.
+
+
+=== The Museum ===
+when: spring, from 35
+Ilo (stern): Entrance is one button.
+Sym: What for?
+Ilo (bright): For the Museum of Evidence! It's got a stone that looks like Kass, and a stone that *doesn't* look like Kass, so that you can compare them.
+Ilo: And it's got a feather that isn't from a bird.
+Sym (worry): What's it from, then?
+Ilo (soft): That's the best thing in the museum. Nobody knows.
+You pay with the second button of your shirt. It's worth it.
+
+
+=== Ask Her about My Tooth ===
+when: spring, flag ilo_knows
+Ilo (sly): Can you ask her something? From me?
+Sym (soft): Who?
+Ilo (flat): *You* know who.
+[wait 0.4]
+Ilo: Ask her where my tooth is. I put it under my pillow, and in the morning there was a coin there. I want to know where the *tooth* went.
+- She says that it's in good hands.
+    Ilo (think): You haven't asked her yet.
+    Sym (worry): No.
+    Ilo (stern): You can't just make it up. That's how *legends* happen.
+- I'll ask.
+    Ilo (happy): Good. And ask her if she's got a tooth fairy as well. And if she's got *teeth*.
+
+
+=== The Sundial Is Wrong ===
+when: summer, until 50
+Ilo (cross): The sundial says that I've shrunk.
+Sym: How can a sundial say that?
+Ilo: I measured my shadow in spring, and it went up to *there*. And today it only goes up to *here*.
+Sym (think): It's noon, Ilo. In summer. They're all short at noon.
+Ilo (awe): *Everybody's?*
+[wait 0.5]
+Ilo (sly): So right now I'm as tall as Petra.
+
+
+=== It's a Dog ===
+when: flag tea_poured, no flag knows_wish
+Sym (think): Ilo. If somebody wished for something, and you had to guess what it was...
+Ilo (flat): A dog.
+Sym: She... they'd have said no to that already, I think.
+Ilo: Did you *ask*?
+Sym (worry): Not in so many words.
+Ilo (stern): Then it's a dog. It's always a dog.
+
+
+=== The Second Best Acorn ===
+when: day 56, urgent
+Ilo (soft): Mum says that you've got to do something important today.
+Sym (tired): Does it show?
+Ilo (focus): You've put your shirt on inside out. That's evidence.
+Ilo holds something out to you. It's an acorn. It's been polished.
+Ilo: That's for luck. It's my second best one.
+Sym (soft): Thank you. What about the best one?
+Ilo (worry): I need that one *myself*. It's a really good one.
+[give acorn]
+[wait 0.5]
+Ilo (soft): If you see her... tell her that I still haven't written it down.
+
+
+# --- friendship
+
+=== Four Hundred and Six ===
+when: hearts 2, flag ilo_knows
+Ilo (focus): I tried it. I took a mirror, and I let the light go round on the wall. As long as I could.
+Sym (soft): How many times?
+Ilo: Sixty. Then my arm fell off.
+[wait 0.6]
+Ilo (awe): She did it four hundred and six times. And I'd told her that I was all right *way* before that. I lied, and she just went on.
+Sym (soft): How do you know that she knew?
+Ilo (soft): Because she went slower.
+
+
+=== The Man with the Laugh ===
+when: hearts 3
+Every day at noon Ilo goes over to the wagon. You've never asked what for.
+Ilo (calm): Kass tells me about the sea. And about my dad.
+Sym (soft): Does Kass know your dad?
+Ilo: He met him once, in a harbour. He's told me about it forty times.
+[wait 0.5]
+Ilo (think): It's different every time. Sometimes it's raining, and sometimes there's a monkey. Once my dad had got a wooden leg, and the next day he hadn't.
+Sym (worry): And... doesn't that bother you?
+Ilo (soft): No. If it was the same every time, that'd only mean that it was *true*.
+Sym (think): And this way?
+Ilo (soft): This way he has to think of a new one every day. Just for me.
+
+
+=== When I'm Nine ===
+when: hearts 4, from 40
+Ilo (soft): When I'm nine, will it stop?
+Sym: Will what stop?
+Ilo: Thea says that children see more. And then they get bigger, and they stop looking. When does it stop? I want to be there.
+- It didn't stop for me. It just took a break.
+    Ilo (think): How long?
+    Sym (soft): About seven years.
+    Ilo (worry): That's nearly as long as I've *been*.
+    Sym (soft): I know. But then somebody said hello.
+- It only stops if you do.
+    Ilo (focus): So I just have to not stop.
+    Sym: Yes.
+    Ilo (happy): I'm *really good* at that.
+Ilo looks out over the roofs, to where the lake is, and waves. Just in case.
+
+
+# --- any day
+
+=== Ilo small 1 ===
+when: always
+Ilo (focus): I can't talk right now. I'm being inconspicuous.
+
+
+=== Ilo small 2 ===
+when: always
+Ilo (stern): Where were you yesterday between two and four?
+Sym: In the garden.
+Ilo (think): That's what the *snail* said.
+
+
+=== Ilo small 3 ===
+when: always, rain
+Ilo (happy): I've counted the rain. I got to eight hundred, and then somebody asked me what I wanted for lunch.
+
+
+=== Ilo small 4 ===
+when: always, snow
+Ilo (joy): If you lie down in it, it writes down that you were there!
+
+
+=== Ilo small 5 ===
+when: always, friend hurry
+Ilo (awe): I've been watching the tortoise for an hour. It *blinked*. I've got it in writing.
+
+
+=== Ilo small 6 ===
+when: always, summer
+Ilo (bright): I'm allowed to stay up until it's dark. And it doesn't *get* dark. I've found a mistake in the rules.
+
+
+=== Ilo small 7 ===
+when: always, flag ilo_knows
+Ilo looks left. Ilo looks right. Then Ilo gives you a nod, very slowly, like a colleague.
+
+
+# --- things that can't wait
+
+=== Ilo's Cough ===
+when: urgent, flag cough_round, no flag cured_ilo, day 20
+[sound cough]
+Ilo (stern): It's not a *cough*. It's my throat. It's cold on the inside.
+Sym (think): On the inside.
+Ilo has got a spoon in one hand. There's a hole in the snow by the wall, with very neat edges. Something's been *excavating*.
+Sym (worry): Ilo. Are you eating the snow?
+Ilo (focus): Only to find out where it comes from. The bottom's older.
+> What Ilo needs
+
+
+=== What Ilo needs ===
+when: never
+- (tea, for those who can't rest)
+    Ilo (cross): That's for *grown-ups*. It tastes like a wet hedge.
+    Sym: How do you know what a wet hedge tastes like?
+    Ilo looks at you with pity.
+    > What Ilo needs
+- (tonic, for a real fever)
+    You feel Ilo's forehead. It's cool, and there's a smear of jam on it.
+    Ilo (bright): Am I dying?
+    Sym: No.
+    Ilo (sad): *Oh.*
+    > What Ilo needs
+- (syrup, for a throat)
+    Ilo opens up like a young bird. It takes three spoons.
+    Ilo (happy): It's going down! I can feel exactly where it is! It's *here*! Now it's here!
+    Sym (stern): And no more snow.
+    Ilo (think): What about icicles?
+    [flag cured_ilo]
+    [hearts ilo 20]
+- (salve, for burns)
+    Ilo (awe): Can I have that for the *museum*?
+    Sym: No.
+    > What Ilo needs
+
+
+=== Ilo Is Asked about Mornings ===
+when: urgent, flag has_questions, no flag answer_ilo, no flag bread_told
+Sym (focus): I need an expert. Why do we say good morning when it's raining?
+Ilo (stern): That's easy. You've been thinking about it wrong.
+Sym: Have I?
+Ilo (focus): You think that it's a *report*. "Good morning! I've looked, and it's good!" But it isn't.
+[wait 0.5]
+Ilo: It's a *request*.
+[wait 0.8]
+Sym (awe): ...
+Ilo (calm): You say it to the morning. And then you see what it does.
+[flag answer_ilo]
+[fact Ilo: "good morning" isn't a report. It's a request.]

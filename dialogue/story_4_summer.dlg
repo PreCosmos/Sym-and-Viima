@@ -1,0 +1,808 @@
+# Summer: what does she want most in the whole world?
+# From "Berry Tea" on there is a guess (or three) on almost every day.
+
+
+=== Berry Tea ===
+[fade out 0.3]
+[put flat_stone -12.62,5.60,20 s1]
+[put cup -12.46,5.56,60,+0.17 c1]
+[put cup -12.80,5.66,200,+0.165 c2]
+[place sym -11.75,6.15,215]
+[pose sym ground]
+[place vima -13.55,5.95,140]
+[pose vima ground]
+[camera at -12.0,0.95,3.2 -12.65,0.42,5.8 42]
+[fade in 1.0]
+Two cups on one flat stone. One of them is for drinking, and the other one is for manners. You learnt that from Thea.
+[camera auto vima sym]
+Sym (happy): It's berry. It's Doro's recipe. It tastes like the last day of a holiday.
+[light steady]
+Sym (soft): It's nearly a year. Did you know that?
+Sym: You told me about the storm. You found Ilo. You found the water.
+Sym (pout): You told me that I had a hole in the back of my trousers. *Kass* had known about it for a week.
+[light laugh]
+Sym (soft): And I've told you about apples.
+[wait 0.6]
+Sym (worry): I've been adding it up. It doesn't come out even.
+[light confused]
+[camera close sym]
+Sym (soft): What do you desire most in this world? Tell me, and I will bring it.
+[wait 0.6]
+[camera close vima]
+[feel vima shock]
+[wait 1.6]
+The lake doesn't do anything at all for a while.
+[camera auto vima sym]
+Sym (worry): You can spell it, if you like. The mud's a bit dry, but I could fetch some...
+[light no]
+Sym (think): You don't want to spell it.
+[light no]
+Sym (awe): You want me to *guess*?
+[wait 0.6]
+[light yes]
+Sym (sly): Is that because you like watching me get things wrong?
+[light laugh]
+Sym (happy): Fine! I'm very good at guessing. I got your name, and that only took me one morning and every name there is.
+- Is it gold?
+    [light no]
+    Sym (happy): Good. I haven't got any.
+- Is it a crown?
+    [light laugh]
+    Sym (think): No. It would keep sliding off. I don't even know *what* it would slide off.
+- Is it this tea?
+    [light yes]
+    Sym (joy): It IS?
+    [light laugh]
+    Sym (flat): I said "most".
+Sym (happy): I'll get there. I've got all summer.
+[camera at -11.9,0.80,3.7 -12.65,0.40,5.7 46]
+[wait 0.8]
+[snapshot tea]
+[fade out 0.5]
+[remove c2]
+[place sym -12.0,4.92,190]
+[pose sym touch]
+[hold sym cup]
+[place vima -13.4,5.5,140]
+[pose vima idle]
+[camera at -13.7,1.35,2.7 -12.1,0.34,4.8 40]
+[fade in 0.6]
+Before you go, you pour the second cup into the lake. It seems like the politest thing to do with it.
+[sound water]
+[ring -12.1,4.1]
+[wait 1.4]
+[fade out 0.6]
+[remove c1]
+[remove s1]
+[place sym lake]
+[flag tea_poured]
+[shown tea 1]
+[fact What does she want most in the whole world? She won't spell it. I have to guess.]
+
+
+=== Not Gold ===
+[play lakeside]
+[act sym read 9s]
+Sym (bright): I've been asking for advice. I didn't say what it's for. I've got a list!
+[light again]
+Sym (think): It's a rather strange list.
+- (try Kass's idea)
+    Sym: Kass says that everybody wants gold. And that the ones who say they don't are only bargaining.
+    [light no]
+    Sym (sly): I'll tell him that you're bargaining.
+- (try Petra's idea)
+    Sym: Petra said, "A good hammer."
+    [light confused]
+    Sym (happy): I know. But she thought about it for *ages*.
+- (try Doro's idea)
+    Sym: Doro says, eight hours' sleep, all in one piece.
+    [light no]
+    Sym: Then she'd like to know if she can have yours.
+- (try Ilo's idea)
+    Sym: Ilo thinks you'd like to know how deep the lake is.
+    [light confused]
+    Sym (happy): It's thirty-one Ilos. I've been told. There was a rope.
+Sym (focus): All right. Now one of mine.
+- A ship?
+    [light no]
+    Sym: I've never seen one. I think you draw a house, and then you make it nervous.
+- A throne?
+    [light laugh]
+    Sym (laugh): No. We'd never get it down the path.
+- A feast?
+    Sym (bright): Everything at once, on one table! You'd only have to look at...
+    Sym (worry): Sorry. Is that the worst thing that I've ever said?
+    [light no]
+    Sym (soft): That's kind of you.
+[wait 0.4]
+Sym (soft): I'm glad that it isn't gold. *Anybody* could bring you gold.
+[flag guessed_1]
+You write "gold" on the list, and cross it out. It looks better that way.
+
+
+=== Not a Horse Either ===
+[play lakeside]
+Sym (joy): It's come UP!
+[light confused]
+Sym (joy): The seed! The one in the corner! The one without a label!
+[light steady]
+Sym (joy): It's got two leaves! It's the middle of summer, and everything else is as tall as my chin, and it's *this* big! It ought to be ashamed of itself!
+[light laugh]
+Sym (soft): My father went and looked at it. He wiped his hands first.
+[wait 0.8]
+Sym (focus): Right. Guesses.
+- A horse?
+    Sym: You'd be so *fast*. You could...
+    Sym (think): What would people think, though? A horse going past at full gallop with nobody on it.
+    [light laugh]
+    Sym (laugh): Petra would try to shoe it.
+    [light no]
+- A book?
+    Sym: One of your own. You wouldn't have to read over somebody's shoulder, and wait until they turn the page.
+    [light no]
+    Sym (think): That was a slow no. There was something in that one.
+- A garden?
+    Sym: You can have mine.
+    [light no]
+    Sym (soft): You can have it anyway.
+Sym (think): Is it to travel? To go anywhere you like?
+[light no]
+Sym (think): No. You can do that already. You could have gone anywhere. All this time.
+[light yes]
+[wait 0.6]
+[camera close sym]
+Sym (soft): And you're *here*.
+[light steady]
+[wait 0.8]
+[camera auto vima sym]
+Sym (worry): Is it... music?
+[light no]
+It goes dark. But then a glow comes back, low and slow, and takes a very long time to go out.
+Sym (soft): That was a no. But it was a no with something in it.
+[flag guessed_2]
+[fact It isn't music. But that was a no with something in it.]
+
+
+=== A Name Everyone Remembers ===
+[play lakeside]
+[music rain]
+It's pouring. You've come anyway, with something tucked away under your vest.
+[act vima mirror 2s]
+Sym (think): No sun. So whatever I say, you've got to say no.
+[wait 0.6]
+[camera two vima sym]
+Sym (sly): Is it a hat?
+[act vima shake go]
+[wait 1.4]
+Sym (flat): You see, that's not a proper test. *I'd* like a hat.
+[act vima laugh 3s]
+[wait 0.6]
+[camera close sym]
+Sym (soft): I'll do one anyway. Is it that everybody should know your name? So that they'd still be saying it in a thousand years?
+[camera close vima]
+[act vima shake go]
+[wait 1.8]
+[camera auto vima sym]
+Sym (soft): I know it. That's one. I know that one isn't very many.
+[camera close vima]
+[feel vima glad_tears]
+[act vima nod go]
+[wait 1.6]
+[camera wide sym 150]
+You look behind you. There's nobody there but the weather.
+[camera auto vima sym]
+Sym (worry): Vima. Since you can't laugh today.
+Sym (worry): I write songs. I've never told that to anybody.
+Under your vest there's the songbook. It's quite dry. You aren't.
+- (sing it)
+    You sing it to the rain. You get one line wrong, and go back, and get it wrong again in exactly the same way.
+- (read it out, very fast)
+    You start to read it out like a shopping list. By the second line it isn't a shopping list any more.
+- (only hum it)
+    You only hum it. That's cowardly. It's also, you think, not bad.
+[camera close sym]
+Sym (soft, sing): *I learned you like a ladder, one rung and then the next,*
+Sym (soft, sing): *your letters in the mud, your light upon the text.*
+[camera close vima]
+[feel vima glad_tears]
+[act vima hands 6s]
+[wait 2.6]
+[camera two vima sym]
+Sym (worry): That's all there is, so far.
+[wait 0.8]
+Sym (happy): It's a good thing that you can't say anything. I'd never have dared.
+[walk sym -10.8,13.0 go]
+[wait 1.4]
+[turn vima -10.8,13.0]
+[camera at -14.6,1.15,2.6 -12.6,0.95,7.5 40]
+[camera drift -0.05,0,-0.04]
+[pose vima hands]
+[wait 3.2]
+[fade out 1.0]
+[pose vima idle]
+[flag sang]
+[fact I sang to the lake. It was raining, so nobody heard.]
+
+
+=== The Shape of a House ===
+[play lakeside]
+[light again]
+Sym (happy): Good morning! Again what? I haven't said anything yet.
+[light again]
+Sym (think): Again... the list?
+[light no]
+[light again]
+[wait 0.4]
+[camera close sym]
+Sym (worry): Oh, no.
+[light yes]
+Sym (shock): No! That was in the *rain*! You can't just listen to things that people say in the *rain*!
+[light laugh]
+[light again]
+Sym (pout): ...
+[camera two vima sym]
+[act sym sing 8s]
+You sing it, in broad daylight, from the beginning. You get the same line wrong.
+[light steady]
+[wait 0.6]
+Sym (focus): *Anyway.* Today's guess needs a stick.
+[fade out 0.4]
+[light off]
+[place sym -11.60,8.45,232]
+[pose sym touch]
+[place vima -14.1,5.6,35]
+[look vima -13.1,7.3]
+[look sym -13.1,7.3]
+[camera at -13.8,2.1,10.5 -13.0,0.1,7.0 46]
+[play house 1]
+[fade in 0.6]
+You draw it in the sand. It's a house. You draw the way a healer does. The bones are all in the right place.
+[play house 2]
+Sym (focus): That's the door. I know that you don't need it. But people like to knock.
+[play house 3]
+Sym: The stove. The table. And here's a window. It looks out over the lake, so that you can see if anybody's there.
+[camera close sym]
+Sym: That's a chair.
+[camera at -13.4,2.0,9.9 -12.9,0.0,7.8 46]
+[play house 4]
+[wait 1.2]
+[play house 5]
+Sym (soft): That's another chair.
+[wait 0.8]
+[light at -13.79,5.6]
+[light steady 0.34]
+[light at -13.79,6.5 1.0s]
+The light comes up out of the water. It could go in anywhere.
+[light at -13.79,7.75 1.1s]
+It goes in by the door.
+[light at -13.0,7.65 0.8s]
+[light at -12.75,7.58 0.5s]
+[light at -12.45,7.70 0.5s]
+[light at -12.75,8.0 0.6s]
+[light at -13.05,7.75 0.6s]
+It goes once around the table.
+[light at -12.75,7.45 0.7s]
+It looks out of the window for a while.
+[wait 1.0]
+[light at -12.42,7.76 0.9s]
+And then it sits down in the second chair.
+[wait 1.0]
+[camera close sym]
+[feel sym awe]
+[wait 0.8]
+Sym (soft): Is it a house?
+[camera at -13.4,2.0,9.9 -12.9,0.0,7.8 46]
+[light no]
+Sym (soft): But you liked it.
+[light yes 0.6]
+[wait 0.6]
+[pose sym idle]
+[light at -12.8,0.6]
+[turn sym light]
+[camera auto vima sym]
+Sym (think): So it isn't anything that I could bump my head on.
+[camera close sym]
+Sym (think): Is it... to be heard?
+[light shaken]
+Sym (shock): What was *that*?
+[light no]
+Sym (awe): That was nearly a yes. It got as far as the door.
+[flag guessed_3]
+[fact To be heard: nearly.]
+[camera at -14.6,2.0,9.9 -13.0,0.1,7.2 44]
+[camera drift -0.05,0.02,0.03]
+You leave the house where it is. By the next morning all the ducks are walking around it.
+
+
+=== The Mirror Shook ===
+[play lakeside]
+You haven't made a single joke so far today, and she has noticed.
+[light confused]
+Sym (soft): Good morning. No, I'm all right.
+[wait 0.4]
+Sym (worry): I've got a guess. I've had it for a week. I've been guessing other things so that I wouldn't have to.
+Sym (worry): If it's the right one, I don't know where I'd get it. I don't think there's a shop.
+- (ask it)
+    [wait 0.4]
+- It can wait.
+    [light no]
+    Sym (soft): No. You're right. It can't.
+[camera close sym]
+Sym (soft): Is it a body?
+[camera at -10.3,2.2,9.6 -12.8,-0.2,0.0 48]
+[light shaken]
+The light breaks. It goes all over the lake in pieces, like a plate that somebody has dropped in the next room.
+[camera close vima]
+[feel vima tears]
+[wait 1.2]
+Sym (shock): Vima?
+[camera at -10.3,2.2,9.6 -12.8,-0.2,0.0 48]
+It goes dark. And then it goes on being dark.
+[camera auto vima sym]
+Sym (worry): Was that a no?
+[light no]
+[camera at -15.8,1.5,3.6 -12.4,1.0,6.2 40]
+Dark means no. You try to work out which question that was the answer to.
+[wait 0.8]
+[camera close sym]
+Sym (sad): I shouldn't have asked you that. It's like asking somebody who's starving if it's bread that they want.
+[pose sym ground]
+[camera at -9.9,1.15,8.9 -12.6,0.7,4.8 42]
+[wait 0.6]
+Sym (soft): I'll just sit here for a bit. You don't have to do anything about it.
+[wait 1.6]
+[walk vima -12.95,6.35 slowly]
+[pose vima ground]
+[turn vima light]
+[wait 1.2]
+[light at -12.5,4.9]
+[light steady 0.4]
+[light at -12.42,5.95 2.2s]
+After a long time, something small and gold comes up over the sand, and sits down next to your hand.
+[wait 1.6]
+[fade out 1.4]
+[light off]
+[pose vima idle]
+[pose sym idle]
+[flag mirror_shook]
+[fact I asked if it was a body. The light broke.]
+
+
+=== What Vima Did Not Say ===
+[fade out 0.1]
+[hour 23.3]
+[music title]
+[place doro bakery/oven]
+[pose doro knead]
+[place kass 71.2,22.9,60]
+[place petra forge/seat]
+[camera eyes 81.0,8.4,194]
+[fade in 1.8]
+I walk through his village at night sometimes. I hope that's all right. I always wipe my feet.
+Doro (soft): There you go. You're a good dough. You are. You're a *lovely* dough.
+She says that every night. In the daytime she shouts at everybody. It's the same thing, only louder.
+[play walk 73.6,19.4 2.6 Down the street]
+[camera at 73.1,1.52,24.4 71.2,1.44,22.9 34]
+Kass (happy): Petra! What a marvellous wheel! No. Petra, as you know, I'm a man of the road. No, no.
+Kass (sad): Petra. I'd like to say goodbye, and I'd like you to stop me.
+Kass (pout): *No.*
+He's been practising that goodbye for nine years. He's getting worse at it.
+[fade out 0.8]
+[leave everybody]
+[hour 1.0]
+[place sym 60,20]
+[camera at 47.35,0.62,26.35 46.45,0.14,25.45 34]
+[camera at 47.25,0.58,26.25 46.46,0.16,25.46 32 9s]
+[fade in 1.2]
+And then I came to the garden. There's something in the corner by the wall, with four leaves on it and a very stubborn look.
+I know what that is. I was there when there were others.
+[camera at 47.9,1.35,27.3 45.9,0.75,24.9 46]
+[camera at 48.3,1.55,27.7 45.9,0.85,24.9 48 12s]
+A woman used to stand here. Every summer she stood in front of this same patch of dirt, when there was nothing in it to look at. "It's late," she used to say. "It's always late. Wait for it."
+I used to come and stand next to her. I knew that she didn't mean me. I only liked to pretend.
+[wait 0.8]
+[place sym 48.3,26.7,70]
+[pose sym lie]
+[put list 48.0,26.60,62,+0.27 the_list]
+[camera eyes 49.0,28.7,222]
+[look vima sym]
+And there he was. He'd fallen asleep beside it, on the ground, with the list on his chest.
+I read it. *Gold. Ship. Horse. House.* Everything was crossed out. The last line said *a body*, and he'd crossed that one out so lightly that you could still read it.
+[camera at 46.9,1.35,28.3 47.85,0.18,26.6 36]
+I held my hand over his hair. Not *on* it. I know how that goes.
+So this is what I didn't say to him. I didn't say yes.
+[place nim 48.9,25.6,300]
+[show nim 1.2]
+Nim (think): Why didn't you?
+Vima: *Nim!* You're supposed to be in Elun!
+Nim (bright): I followed you. Why didn't you say yes?
+[camera close nim]
+Vima: Because he'd try.
+Nim (think): Why is that bad?
+Vima: Because he can't do it. Nobody can. He'd go up every mountain there is, and he'd come back with his hands empty, and then he'd say that he was *sorry*.
+Vima: And he'd go on being sorry until he was old.
+Nim (think): Then why don't you wish for something easy?
+Vima: Because he'd know. He always knows when it's only a polite yes.
+[wait 0.8]
+Nim (bright): Then why don't you wish for something that's *so* hard that he has to stop?
+[wait 1.4]
+I looked at Nim for quite a while. Sometimes I think that Nim is older than all the rest of us.
+[fade out 1.0]
+[hour 5.5]
+[remove nim]
+[camera eyes 49.9,28.7,120]
+[hour 7.0 10s]
+[fade in 1.6]
+What's the one thing that nobody could ever carry home?
+[wait 1.2]
+And it wouldn't even be a lie. It's the only thing that ever let me speak. If I had that, I'd never have to be dark again. Not in the rain, and not in the winter.
+I could tell him good night.
+[wait 1.0]
+It was a very good plan. It was clever, and it was kind, and it was true.
+I was so proud of it that I didn't notice what was wrong with it.
+[fade out 1.6]
+
+
+=== The Moon, the Stars, the Sea ===
+[play lakeside]
+You've run out of things with handles.
+Sym (tired): I've been thinking too small. Is it the moon?
+[light no]
+Sym (happy): Good. I'd only got as far as the ladder.
+- The stars?
+    Sym (think): I could bring them one at a time. I'd start with the small ones.
+    [light no]
+    Sym (happy): And I had already chosen the first one.
+- The sea?
+    Sym: I've never seen it. Kass says that it's like a field that can't make up its mind.
+    [light no]
+    Sym (soft): We could go there, though. One day. You could show me the way.
+    [light yes]
+    [flag promised_sea]
+    [fact We're going to see the sea. One day.]
+- The end of the world?
+    Sym: Kass has been there. He says there's an inn.
+    [light laugh]
+    [light no]
+Sym (tired): Summer, then. All of it. Summer for ever.
+[light no]
+Sym (think): No. You'd miss the soup.
+[light laugh]
+[wait 0.6]
+Sym (soft): More time?
+[wait 0.6]
+[light confused]
+[camera close sym]
+Sym (soft): Yes. Me too.
+[wait 0.8]
+[camera auto vima sym]
+Sym (tired): I said that I had all summer. There are five days of it left.
+[pose sym ground]
+[camera at -9.9,1.15,4.3 -12.5,0.42,6.2 40]
+Sym (stern): I'm not giving up. I'm only sitting down while I don't.
+[light steady]
+[wait 1.0]
+[fade out 0.8]
+[pose sym idle]
+[flag guessed_4]
+
+
+=== The Whole Sky ===
+[play lakeside]
+Sym (tired): Is it an aardvark?
+[light no]
+Sym (tired): I'm doing it in alphabetical order now. Is it an abacus?
+[light no]
+Sym (flat): I don't even know what that is. Kass had one.
+[light confused]
+Sym (cross): I'm supposed to be *good* at this!
+[feel vima worry]
+Sym (cross): It's the one thing that I'm any good at! I ask people things, and I listen, and then I find out what's wrong with them!
+[camera close sym]
+Sym (sad): And you're the one person I'd most like to... and I can't *find* it.
+[light steady]
+[wait 0.8]
+The light does something new.
+[turn sym -27,13.5]
+[camera at -9.4,2.0,5.3 -24.0,2.4,12.0 44]
+[camera at -9.4,2.0,5.3 -24.0,5.0,12.0 46 6s]
+[light climb -27,13.5 7.6]
+It goes over the reeds and up the trunk of the big willow. It climbs through the leaves, and then it goes straight off the top.
+[look sym -27,13.5,0,16]
+[camera at -13.6,0.9,7.6 -11.7,1.75,5.9 34]
+Sym (think): Up?
+[look vima sym]
+[camera auto vima sym]
+[light yes]
+[camera at -11.3,0.7,8.5 -12.3,2.9,3.6 54]
+[look sym -12,-30,0,34]
+Sym (awe): Is it the *sky*? The whole sky?
+[light no]
+[camera close vima]
+[act vima shake go]
+But it was in such a hurry. It's the kind of no that you say to somebody who's got one hand on the right door.
+[camera auto vima sym]
+Sym (awe): I'm close.
+[light yes]
+[camera close sym]
+Sym (joy): I'm CLOSE!
+[camera at -14.5,2.2,4.0 -9.0,0.9,8.8 44]
+[walk sym 6,14 run go]
+[wait 1.0]
+You run all the way home. You don't know why. There isn't anything at home. It's just that you can't be close and stand still.
+[fade out 0.8]
+[place sym home/door]
+[flag guessed_5]
+[fact It's up.]
+
+
+=== The Sun ===
+[fade out 0.6]
+[hour 4.9]
+[quiet 2]
+[place sym -11.9,6.1,120]
+[pose sym ground]
+[place vima -13.4,5.4,115]
+[pose vima ground]
+[camera at -16.2,1.15,8.1 -11.2,1.55,5.6 50]
+[fade in 1.4]
+You haven't slept. You don't remember walking here, either. Your feet must have thought of it by themselves.
+Sym (tired): I've been through everything. I've been through the whole world, and then I went through it again, backwards.
+Sym (tired): I haven't got anything left, Vima. I'm only sitting here.
+[wait 0.6]
+[music lake]
+[hour 7.3 8.5s]
+[wait 8.0]
+And then it gets light. It comes up behind the hill, the way it has done on every single day of your life. It lands on the water right in front of you, and you have to put up your hand.
+[act sym shield go]
+[wait 2.6]
+[camera at -9.5,0.90,4.0 -11.9,0.74,6.1 26]
+[feel sym calm]
+You've been sitting here for a whole year with that in your eyes.
+[camera at -10.35,0.98,4.95 -11.9,0.74,6.1 25 4s]
+[wait 1.2]
+[feel sym awe]
+[wait 1.6]
+Sym (awe): The Sun?
+[light at -11.2,2.4]
+[camera at -15.6,3.1,11.0 -11.4,0.75,3.6 46]
+[light circle 1.4]
+[pose sym idle]
+It's a circle. It's perfectly round, and it doesn't shake at all.
+[wait 1.0]
+[camera close sym]
+Sym (soft): The *Sun*.
+[light off]
+[light at light]
+[light yes]
+Sym (laugh): Of course it is. Of *course* it is! It's how you talk! And every time that some silly cloud comes along, you have to stop right in the middle of a...
+[wait 0.5]
+Sym (glad_tears): You want to be able to say things when it's raining.
+[light yes]
+Sym (laugh): I was going to get you a *horse*!
+[light laugh]
+[wait 0.6]
+[look sym dawn]
+[feel sym calm]
+[hour 7.6 6s]
+[camera at -14.7,0.75,7.9 -11.4,2.2,5.8 58]
+And then you stop laughing, and look at it. It's a very long way up.
+[wait 0.8]
+[camera close sym]
+Sym (soft): How can I bring you the Sun?
+There's no light for that. It isn't a yes or no.
+[camera close vima]
+[feel vima sad]
+[wait 1.6]
+[look sym vima]
+[camera close sym]
+Sym (calm): All right.
+[light confused]
+Sym (calm): Give me a few days.
+[camera close vima]
+[feel vima shock]
+[wait 1.6]
+[flag knows_wish]
+[fact She wants the Sun.]
+[light off]
+[fade out 1.2]
+[clock 7.4]
+
+
+=== How to Carry It ===
+[play meet father home/bench]
+Sym (think): Dad. How do you carry light?
+Your father doesn't ask what for. He never does. He puts down the plane, and clears the bench with his arm.
+Father: How much of it?
+Sym (worry): All of it.
+Father: Hm.
+That's a new one as well. You've stopped counting.
+- (try the polished bowl)
+    It's the best one he has. He has oiled it until it looks like a pond, and the sun sits in the bottom of it like a coin. You carry it three steps into the shade. Then it's a bowl.
+- (try the lump of amber)
+    There's light in it, all right. It's been in there for forty million years, and it doesn't look as if it means to come out.
+- (try the glass float)
+    It throws a bright little sun on to the wall. You both look at it. A cloud goes by, and then you're both looking at a wall.
+[hours 2]
+- (light a candle)
+    It's warm, and it's even the right colour. But nobody would ever sit up all night to see it rise.
+- (bring out the big mirror)
+    It works beautifully. It works for exactly as long as you don't need it.
+Sym (sad): A flame can warm, but it can't rise. And a mirror can borrow light, but it can't keep it.
+Sym (sad): I told her that I'd bring her *anything*. And she asked me for the Sun.
+Father (calm): That's the one who doesn't eat.
+Sym: Yes.
+[wait 1.0]
+He picks up a cloth, and puts it down again.
+Father (calm): Your mother asked me for the sea, once.
+Sym (shock): What did you *do*?
+Father: Made her a bowl. Blue wood. Had to send away for it.
+Father (soft): It wasn't the sea. She knew that, she wasn't daft. She put it on the windowsill and looked at it, and she said, "There you are."
+[wait 1.0]
+Father (think): I don't think it's the thing they want. Mostly.
+Father (soft): I think they want to see you coming down the road with your arms full.
+[camera close sym]
+[wait 1.2]
+[camera two sym father]
+Sym (soft): That's the most I've ever heard you say.
+Father (worry): Hm.
+He looks a bit alarmed about it himself.
+[wait 0.6]
+Father (calm): That thing in the corner's as high as your chin. It's got a head on it. Won't open.
+Sym (soft): It's late.
+Father (soft): It'll come.
+[hearts father 40]
+[fact Father: "I think they want to see you coming down the road with your arms full."]
+
+
+=== What a Healer Does ===
+[fade out 0.6]
+[hour 22.4]
+[music night]
+[place sym home/roof]
+[pose sym ground]
+[camera at 52.0,1.6,21.0 61.9,5.7,4.5 30]
+[fade in 1.8]
+From the ridge of the workshop roof you can see the whole valley, and nobody can see you. Everybody knows that you do it.
+[camera at 60.75,3.55,7.00 61.55,4.58,4.6 34]
+[look sym 40,20,0,14]
+You've got a list of everything that isn't the Sun. It's a long list. It's very thorough.
+[place maya 62.6,4.5,10,7.8]
+[pose maya ground]
+[wait 0.8]
+Maya (calm): Your father says that you're on the roof. He said it as if it were weather.
+[look sym maya]
+Sym (shock): You came up the *ladder*?
+[camera at 61.95,3.10,8.2 61.98,4.80,4.5 40]
+Maya (flat): The ladder and I have agreed not to talk about it.
+[wait 0.8]
+[look maya 40,-20,0,30]
+Maya sits there and looks at the stars, like somebody who has got nowhere to be.
+[look sym 58,14,0,6.5]
+Sym (sad): I've promised somebody something that can't be done.
+[look maya sym]
+Maya (calm): Yes. That's usually how it starts.
+[wait 0.6]
+[camera at 60.75,3.55,7.00 61.55,4.58,4.6 34]
+Sym (sad): Some wounds cannot be closed. You taught me that.
+[camera at 63.35,3.55,7.00 62.45,4.53,4.6 34]
+Maya (soft): Some wounds cannot be closed.
+[camera at 60.75,3.55,7.00 61.55,4.58,4.6 34]
+[look sym maya]
+Sym: Then what does a healer do?
+[camera at 63.35,3.55,7.00 62.45,4.53,4.6 34]
+Maya (soft): Stays beside them.
+[camera at 60.75,3.55,7.00 61.55,4.58,4.6 34]
+Sym (tears): What if staying is not enough?
+[camera at 63.35,3.55,7.00 62.50,4.53,4.6 28]
+[wait 0.8]
+Maya (soft): Then you give what the wound is truly asking for. Not what its words appear to demand.
+[wait 1.4]
+[camera at 61.95,3.10,8.2 61.98,4.80,4.5 40]
+Sym (sad): How do you know which is which?
+Maya (sly): You've known for months. You were only hoping that it was something easier.
+[wait 1.0]
+[camera at 60.75,3.55,7.00 61.50,4.58,4.6 28]
+[look sym -13,5]
+Sym (think): She wants to never have to go quiet again.
+Sym (think): She says "good morning", and nobody says it back. She's been saying it all her life.
+[wait 0.6]
+[camera at 63.35,3.55,7.00 62.50,4.53,4.6 28]
+Maya (soft): Is that the Sun?
+[camera at 60.75,3.55,7.00 61.50,4.58,4.6 28]
+[look sym maya]
+Sym (soft): I don't know. It's the same shape.
+[wait 0.8]
+[camera at 60.2,3.0,9.4 62.10,5.15,4.4 40]
+Maya gets up, one part after another.
+[pose maya idle]
+Maya (tired): Help me down. I've got two good knees, and I'd like to get both of them home.
+[wait 0.4]
+Maya (soft): And Sym. Nobody stands by a lake for a year because of the weather.
+[snapshot roof]
+[flag roof_talk]
+[hearts maya 40]
+[fact Give what the wound is truly asking for, not what its words appear to demand.]
+[fade out 1.2]
+[place sym home/door]
+[clock 22.6]
+
+
+=== She Waits ===
+[fade out 0.1]
+[hour 6.25]
+[music title]
+[place vima -12.0,5.8,120]
+[pose vima ground]
+[feel vima sad]
+[place nim -10.0,8.8,250]
+[place bel -8.6,10.6,235]
+[place hask -7.7,9.6,240]
+[place sava -10.2,10.8,220]
+[camera at -13.9,0.9,6.9 -11.4,1.15,5.5 46]
+I had a very good plan.
+I would say the one thing that nobody in the world could do. He'd laugh, and he'd stop. And then we would go on the way we were. He'd bring me apples, and I'd tell him about the weather.
+[camera drift 0.02,0.004,-0.011]
+[fade in 2.4]
+So I said it. And he put up his hand against the light, and looked at it for a long time. And then he said, "Give me a few days."
+[wait 0.8]
+That was three days ago.
+[camera at -10.35,0.98,4.55 -11.95,0.86,5.8 32]
+I'd been so afraid that he would come back with his hands empty. I never thought about what it's like if he doesn't come back at all.
+[wait 0.8]
+[camera at -13.7,1.25,3.6 -9.6,1.15,9.4 42]
+They'd all come down to the lake. I hadn't asked them to. The Invi have never gone anywhere together before, and it isn't far, and they'd got lost twice.
+[walk nim -11.55,6.6 slowly]
+[turn nim vima]
+[pose nim ground]
+[camera at -9.95,0.95,4.75 -11.72,0.74,6.22 38]
+Nim (bright): Is he coming?
+Vima (sad): I don't know.
+Nim (worry): Why don't you know?
+Vima (soft): Because it can't be done, Nim. I made quite sure of that.
+[camera at -11.12,0.80,5.18 -11.55,0.66,6.6 30]
+Nim (think): Why?
+[wait 1.0]
+[camera at -10.45,0.96,4.75 -11.95,0.86,5.8 30]
+I've answered every why that Nim ever had. I hadn't got anything for that one.
+[walk bel -10.3,7.9 go]
+[walk hask -9.6,7.5]
+[turn bel vima]
+[turn hask vima]
+[camera at -12.6,1.35,5.0 -9.9,1.45,7.8 38]
+Bel (soft): Hask moved the king.
+[camera at -10.45,0.96,4.75 -11.95,0.86,5.8 30]
+Vima (shock): He *what*?
+[camera at -12.6,1.35,5.0 -9.9,1.45,7.8 38]
+Hask (calm): He wasn't so heavy, in the end.
+[look bel hask]
+Bel (glad_tears): It was a Tuesday. I let him.
+[wait 0.8]
+[place sava -13.6,8.2,150]
+[camera at -15.4,1.25,8.0 -11.5,0.95,5.5 44]
+[walk sava -12.42,5.1 slowly]
+[turn sava 120]
+[pose sava ground]
+And Sava came over, and sat down very exactly next to me.
+[camera at -10.75,0.92,4.0 -12.2,0.80,5.45 36]
+Sava (soft): Mine asked me every summer. What did yours ask?
+Vima (soft): The same thing.
+Sava (calm): And you told him?
+Vima (worry): I told him *something*.
+[look sava vima]
+Sava (soft): Was it true?
+[wait 0.6]
+Vima (sad): Yes. That's what's so awful about it.
+Sava (soft): Then that's one more than I ever told mine.
+[wait 0.8]
+[look vima dawn]
+[look sava dawn]
+[look nim dawn]
+[look bel dawn]
+[look hask dawn]
+[camera at -13.9,0.9,6.9 -11.4,1.15,5.5 46]
+[hour 7.4 7s]
+[wait 1.4]
+Sava (calm): Now we wait. We're very good at it.
+[wait 5.0]
+[fade out 2.2]

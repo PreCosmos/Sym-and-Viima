@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/invi_stone_show.tres" id="1_bukb3"]
+[ext_resource type="Shader" path="res://shaders/invi.gdshader" id="2_j4x7x"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="3_p88n0"]
+
+[resource]
+resource_name = "invi_stone"
+render_priority = 0
+next_pass = ExtResource("1_bukb3")
+shader = ExtResource("2_j4x7x")
+shader_parameter/noise = ExtResource("3_p88n0")
+shader_parameter/warm = null
+shader_parameter/cool = null
+shader_parameter/bend = 0.028
+shader_parameter/line = 1.35
+shader_parameter/fade_from = 0.45
+shader_parameter/fade_to = -0.35
+shader_parameter/water = 0.3
+shader_parameter/left = null
+shader_parameter/floors = 1.0
+shader_parameter/sheen = null
+shader_parameter/veil = true
+shader_parameter/is_face = null
+shader_parameter/stroke = null
+shader_parameter/hair = null
+shader_parameter/eye_at = null
+shader_parameter/mouth_at = null

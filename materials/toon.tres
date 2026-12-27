@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline.tres" id="1_j2eds"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="2_b5jgc"]
+
+[resource]
+resource_name = "toon"
+render_priority = 0
+next_pass = ExtResource("1_j2eds")
+shader = ExtResource("2_b5jgc")
+shader_parameter/tint = null
+shader_parameter/rim = null
+shader_parameter/strokes = null
+shader_parameter/stroke_size = null
+shader_parameter/softness = null
+shader_parameter/snow_take = null
+shader_parameter/drift = null
+shader_parameter/glow = null
+shader_parameter/grain = null
+shader_parameter/lit = null
+shader_parameter/lamp_tone = null
+shader_parameter/room = null
+shader_parameter/sway = null
+shader_parameter/dissolve = null
+shader_parameter/withers = null

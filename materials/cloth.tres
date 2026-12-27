@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline_actor.tres" id="1_bt5mt"]
+[ext_resource type="Shader" path="res://shaders/cloth.gdshader" id="2_0xdsp"]
+[ext_resource type="Texture2D" path="res://assets/textures/weave_linen.png" id="3_vaqn4"]
+
+[resource]
+resource_name = "cloth"
+render_priority = 0
+next_pass = ExtResource("1_bt5mt")
+shader = ExtResource("2_0xdsp")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(1, 0.70980394, 0.54901963, 1)
+shader_parameter/edge_width = null
+shader_parameter/softness = null
+shader_parameter/turn = 0.5
+shader_parameter/occlusion = null
+shader_parameter/rim = null
+shader_parameter/flatten_light = null
+shader_parameter/weave = ExtResource("3_vaqn4")
+shader_parameter/weave_scale = null
+shader_parameter/weave_amount = 0.1
+shader_parameter/gloss = null
+shader_parameter/gloss_size = null
+shader_parameter/dissolve = null

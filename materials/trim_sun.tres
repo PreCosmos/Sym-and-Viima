@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/trim.gdshader" id="1_mxl4w"]
+[ext_resource type="Texture2D" path="res://assets/textures/motif_sun.png" id="2_m0npj"]
+
+[resource]
+resource_name = "trim_sun"
+render_priority = 0
+shader = ExtResource("1_mxl4w")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(1, 0.70980394, 0.54901963, 1)
+shader_parameter/edge_width = null
+shader_parameter/softness = null
+shader_parameter/turn = null
+shader_parameter/occlusion = null
+shader_parameter/rim = null
+shader_parameter/flatten_light = null
+shader_parameter/motif = ExtResource("2_m0npj")
+shader_parameter/thread = Color(0.9254902, 0.6509804, 0.18431373, 1)
+shader_parameter/gloss = null

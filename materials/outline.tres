@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/outline.gdshader" id="1_povrl"]
+
+[resource]
+resource_name = "outline"
+render_priority = 0
+shader = ExtResource("1_povrl")
+shader_parameter/width = null
+shader_parameter/ink = null
+shader_parameter/keep = null
+shader_parameter/smooth_uv2 = true
+shader_parameter/dissolve = null

@@ -1,0 +1,104 @@
+# Things that Sym says to the lake when it can't answer. He can't see her. We can.
+
+
+=== About the hat ===
+Sym (happy): I've got the hat on today. You'll have to imagine it. It's a hat like a pudding.
+[act vima laugh 3s]
+[wait 1.2]
+Sym (sly): I bet that you're laughing.
+[wait 0.6]
+Sym (soft): I'm going to say that you're laughing.
+
+
+=== About the bowl ===
+Sym (worry): I broke a bowl. It was one of the good ones. My father picked up the two halves, and he looked at them, and he said, "Hm."
+Sym (think): It was the third one. "At least now we know what's inside."
+[act vima nod go]
+Sym (soft): He's glued it. It's got a line down the middle now. He says he likes it better.
+
+
+=== About getting up ===
+Sym (tired): I don't have anything to tell you today. I got up, and I did things, and then it got dark.
+[wait 0.6]
+Sym (soft): I came to tell you that.
+[feel vima soft]
+[act vima reach 4s]
+[wait 1.2]
+
+
+=== About Kass and the goat ===
+Sym (happy): Rhea's goat is blue. We're not allowed to ask. Kass asked.
+Sym (laugh): So now there's a bit of Kass that's blue as well.
+[act vima laugh 3s]
+[wait 1.0]
+
+
+=== About leeks ===
+Sym (think): I've decided to like leeks. It's a decision. You can just make it, and then you eat one, and it's over.
+[wait 0.6]
+Sym (flat): It doesn't work with turnips. I tried.
+[act vima shake go]
+
+
+=== About being answered ===
+Sym (think): Do you know what's strange? When you can answer, I ask you all sorts of rubbish. And now that you can't, I keep having really *good* questions.
+[act vima cheer go]
+Sym (soft): I'll write them down. I'll have forgotten by then why they were so good.
+
+
+=== About the dark ===
+when: winter
+Sym (soft): It gets dark at five now. Doro lights the lamp in the window before anybody's even late.
+Sym (soft): I asked her who it's for. She said, "Whoever's looking."
+[feel vima soft]
+[act vima nod go]
+[wait 0.8]
+
+
+=== About rain ===
+when: rain
+Sym (happy): It's good for the garden, at least. I went and told the leeks that it's nothing personal.
+Sym (soft): I told myself, too. It works better on the leeks.
+[act vima laugh 2s]
+
+
+=== About his mother ===
+when: from 8
+Sym (soft): When I was little I thought that she had gone to live in the lake. Nobody had told me that. I just thought that somebody ought to be living in it.
+[feel vima tears]
+[wait 1.0]
+Sym (soft): So I used to come here and tell it things. I'd forgotten about that. I've only just remembered.
+[act vima reach 5s]
+[wait 1.6]
+
+
+=== About practising ===
+Sym (worry): I've been practising what I'd say, if I ever met you. Properly, I mean. On a road, say.
+Sym (worry): "Hello." That's as far as I've got.
+[act vima wave go]
+[wait 1.2]
+
+
+=== About spring ===
+when: spring
+Sym (happy): Everything's coming up at once. It's like a room full of people who all start talking at the same moment.
+Sym (think): I expect that it's always like that for you.
+[act vima nod go]
+
+
+=== About the guess ===
+when: flag tea_poured, no flag knows_wish
+Sym (tired): I'm not going to guess today. It wouldn't be fair. You'd have to say no, and I'd have to believe it.
+[wait 0.6]
+Sym (soft): I just came to see if you're here. I know you are. I came to see anyway.
+[act vima nod go]
+[feel vima soft]
+
+
+=== About nothing ===
+when: daily
+Sym (soft): Hello, Vima. It's a dark one again.
+[act vima mirror 2s]
+[wait 0.8]
+Sym (soft): Nothing to report. I just didn't want you to think that nobody was coming.
+[act vima nod go]

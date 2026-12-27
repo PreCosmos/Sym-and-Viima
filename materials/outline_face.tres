@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/outline_actor.gdshader" id="1_xtdfl"]
+
+[resource]
+resource_name = "outline_face"
+render_priority = 0
+shader = ExtResource("1_xtdfl")
+shader_parameter/width = 1.7
+shader_parameter/ink = null
+shader_parameter/keep = null
+shader_parameter/use_normal = true
+shader_parameter/dark = null

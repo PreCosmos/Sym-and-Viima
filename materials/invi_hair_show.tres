@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/invi.gdshader" id="1_woqc5"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="2_kddj7"]
+
+[resource]
+resource_name = "invi_hair_show"
+render_priority = 1
+shader = ExtResource("1_woqc5")
+shader_parameter/noise = ExtResource("2_kddj7")
+shader_parameter/warm = null
+shader_parameter/cool = null
+shader_parameter/bend = null
+shader_parameter/line = null
+shader_parameter/fade_from = null
+shader_parameter/fade_to = null
+shader_parameter/water = null
+shader_parameter/left = null
+shader_parameter/floors = null
+shader_parameter/sheen = null
+shader_parameter/veil = null
+shader_parameter/is_face = null
+shader_parameter/stroke = null
+shader_parameter/hair = 1.0
+shader_parameter/eye_at = null
+shader_parameter/mouth_at = null

@@ -1,0 +1,10 @@
+[gd_resource type="GradientTexture1D" format=3]
+
+[sub_resource type="Gradient" id="Gradient_xslbd"]
+offsets = PackedFloat32Array(0, 0.1, 0.22, 0.3, 0.47, 0.54, 0.65, 0.8, 1)
+colors = PackedColorArray(0.6392157, 0.64705884, 0.28235295, 1, 0.7882353, 0.56078434, 0.23529412, 1, 0.5764706, 0.4117647, 0.24705882, 0.7, 0.47843137, 0.38431373, 0.28235295, 0.45, 0.47843137, 0.42352942, 0.29803923, 0.45, 0.6392157, 0.8352941, 0.38431373, 0.9, 0.45490196, 0.7411765, 0.34509805, 1, 0.30980393, 0.6313726, 0.3137255, 1, 0.6392157, 0.64705884, 0.28235295, 1)
+
+[resource]
+resource_name = "year_fern"
+gradient = SubResource("Gradient_xslbd")
+width = 512

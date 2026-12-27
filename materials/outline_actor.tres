@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/outline_actor.gdshader" id="1_ucafm"]
+
+[resource]
+resource_name = "outline_actor"
+render_priority = 0
+shader = ExtResource("1_ucafm")
+shader_parameter/width = null
+shader_parameter/ink = null
+shader_parameter/keep = null
+shader_parameter/use_normal = null
+shader_parameter/dark = null

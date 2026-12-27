@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/water.gdshader" id="1_6gfwt"]
+
+[resource]
+resource_name = "water"
+render_priority = 0
+shader = ExtResource("1_6gfwt")
+shader_parameter/mirror_on = null
+shader_parameter/sky_tone = null
+shader_parameter/shallow = null
+shader_parameter/deep = null
+shader_parameter/sand = null
+shader_parameter/weed = null
+shader_parameter/sun_dir = null
+shader_parameter/sun_tone = null
+shader_parameter/glitter = null
+shader_parameter/road = null
+shader_parameter/ripple = null
+shader_parameter/rain = null
+shader_parameter/ice = null
+shader_parameter/answer = null
+shader_parameter/answer_tone = null
+shader_parameter/broken = null
+shader_parameter/dancing = null
+shader_parameter/whole = null
+shader_parameter/endless = null
+shader_parameter/rings = null

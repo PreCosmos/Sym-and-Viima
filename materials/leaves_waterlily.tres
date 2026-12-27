@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/leaves.gdshader" id="1_sxrol"]
+[ext_resource type="Texture2D" path="res://materials/year_waterlily.tres" id="2_85k7p"]
+
+[resource]
+resource_name = "leaves_waterlily"
+render_priority = 0
+shader = ExtResource("1_sxrol")
+shader_parameter/ramp = ExtResource("2_85k7p")
+shader_parameter/sway = 0.0
+shader_parameter/spread = 0.2
+shader_parameter/drawing = 0.0
+shader_parameter/through = 0.3
+shader_parameter/snow_from = null
+shader_parameter/ridge = null

@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/leaves.gdshader" id="1_tf4y6"]
+[ext_resource type="Texture2D" path="res://assets/textures/leaf_birch.png" id="2_xo8dg"]
+[ext_resource type="Texture2D" path="res://materials/year_birch.tres" id="3_3233x"]
+
+[resource]
+resource_name = "leaves_birch"
+render_priority = 0
+shader = ExtResource("1_tf4y6")
+shader_parameter/leaf_tex = ExtResource("2_xo8dg")
+shader_parameter/ramp = ExtResource("3_3233x")
+shader_parameter/sway = 0.22
+shader_parameter/spread = null
+shader_parameter/drawing = null
+shader_parameter/through = 0.75
+shader_parameter/snow_from = null
+shader_parameter/ridge = null

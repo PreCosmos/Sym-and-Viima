@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/flower.gdshader" id="1_5pqb0"]
+
+[resource]
+resource_name = "flower_aster"
+render_priority = 0
+shader = ExtResource("1_5pqb0")
+shader_parameter/reach = null
+shader_parameter/weeks = Vector4(3.6, 3.9, 4.45, 4.8)
+shader_parameter/patch_seed = 5.0
+shader_parameter/patch_size = 0.52

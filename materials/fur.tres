@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline_actor.tres" id="1_u6gni"]
+[ext_resource type="Shader" path="res://shaders/cloth.gdshader" id="2_1srdw"]
+[ext_resource type="Texture2D" path="res://assets/textures/weave_wool.png" id="3_5r4c4"]
+
+[resource]
+resource_name = "fur"
+render_priority = 0
+next_pass = ExtResource("1_u6gni")
+shader = ExtResource("2_1srdw")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(1, 0.6039216, 0.41568628, 1)
+shader_parameter/edge_width = null
+shader_parameter/softness = null
+shader_parameter/turn = 0.46
+shader_parameter/occlusion = null
+shader_parameter/rim = 0.34
+shader_parameter/flatten_light = null
+shader_parameter/weave = ExtResource("3_5r4c4")
+shader_parameter/weave_scale = 9.0
+shader_parameter/weave_amount = 0.07
+shader_parameter/gloss = null
+shader_parameter/gloss_size = null
+shader_parameter/dissolve = null

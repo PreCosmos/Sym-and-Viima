@@ -1,0 +1,461 @@
+# Things that Sym can ask her on any day when she has a voice. The title is the
+# question. Three of them are on offer at a time, and each one happens once.
+
+
+=== Do you sleep? ===
+[light no]
+Sym (think): Never? What do you do all night?
+[light confused]
+Sym (laugh): Right. Do you go for walks?
+[light yes]
+Sym: In the village?
+[light yes]
+Sym (worry): Do you look in at the windows?
+[wait 1.0]
+[light yes]
+Sym (shock): I talk in my sleep!
+[light yes]
+Sym (worry): What do I... no. No, don't tell me.
+[light laugh]
+[fact She has heard me talking in my sleep.]
+
+
+=== Can you walk through walls? ===
+[light yes]
+Sym (awe): So you can just go straight into any house you like?
+[light yes]
+Sym: Do you?
+[light no]
+Sym (think): You use the *door*?
+[light yes]
+Sym (happy): Do you wipe your feet?
+[light yes]
+Sym (laugh): You haven't got anything *on* them!
+[light confused]
+Sym (soft): No. You're right. That isn't what it's about.
+
+
+=== Can you smell things? ===
+[light no]
+Sym (worry): Not even bread?
+[light no]
+Sym (sad): Not even *Kass*?
+[light laugh]
+Sym (focus): All right. I'll have to get a lot better at describing. Bread smells the way a hand feels on the back of your neck, when you're small, and it's somebody nice.
+[light again]
+Sym (soft): On the back of your neck. When you're small.
+[light steady]
+
+
+=== Have you ever been cold? ===
+[light no]
+Sym (bright): Do you want me to tell you what it's like?
+[light yes]
+- It's like being shouted at by the air.
+    [light laugh]
+- It starts at the edges, and it wants to know where you keep the middle.
+    [light steady]
+- It's horrible, and then somebody gives you soup.
+    [light yes]
+    Sym (think): I think that cold might have been invented by soup.
+Sym (soft): It isn't all bad. You always know exactly how far you go.
+
+
+=== Can the deer see you? ===
+[light confused]
+Sym: You don't know either?
+[light no]
+Sym (think): When he lies down here by the water, he always leaves a gap between us. A big one. As if he were making room.
+[wait 0.6]
+Sym (soft): I thought that he didn't like my boots.
+[light steady]
+
+
+=== Are there a lot of you? ===
+[light yes]
+Sym (bright): More than there are of us?
+[light no]
+Sym: Fewer?
+[light no]
+Sym (awe): The *same*? Exactly the same?
+[light yes]
+Sym (think): Thea says that it's like shoes.
+[light laugh]
+Sym (soft): I wonder which one is mine.
+[wait 1.0]
+[light off]
+She doesn't say anything to that. But then it wasn't really a question.
+
+
+=== When is your birthday? ===
+[light confused]
+Sym (shock): You don't know when your *birthday* is?
+[light no]
+Sym (worry): Don't you have them?
+[light no]
+Sym (stern): That's terrible. You can have half of mine. It's the first day of spring. There's a turnip involved, but you get used to it.
+[light yes]
+Sym (happy): You take the morning. I never know what to do with the morning.
+[flag shares_birthday]
+[fact Half of my birthday is hers now. She gets the morning.]
+
+
+=== Do you like my father? ===
+[light yes]
+Sym (happy): He'd like you too. He wouldn't say so. He'd say "Hm", and then he'd mend something of yours that wasn't broken.
+[light yes]
+Sym (think): Has he already got a "Hm" for you?
+[light yes]
+Sym (laugh): Which one? No, wait. I'll find out.
+
+
+=== Do you know any jokes? ===
+[light yes]
+Sym (joy): Tell me one!
+[light yes]
+[light no]
+[light again]
+[light no]
+[light yes]
+[wait 0.6]
+Sym (worry): Was that all of it?
+[light laugh]
+Sym (laugh): You're laughing at your own joke!
+[light yes]
+Sym (happy): I'm sure that it was very good.
+You tell it to Kass later on. Kass says that he's heard it before.
+
+
+=== Is there a monster in the lake? ===
+[wait 1.4]
+Sym (worry): That's a long time to think about it.
+[light yes]
+Sym (shock): Yes there *is*, or yes it's a long time?
+[light laugh]
+Sym (pout): I *swim* in there!
+[light yes]
+
+
+=== Had you seen me before that morning with the deer? ===
+[light yes]
+Sym (worry): When I was little?
+[light yes]
+Sym: Was I a strange child?
+[light yes]
+Sym (laugh): You could have waited a moment with that one.
+[wait 0.4]
+Sym (soft): So why that morning? What was different?
+[wait 0.8]
+if flag mud_done:
+    The light moves up to the letters. It's a short one.
+    [play letters YOU SAID THANK YOU]
+    [camera auto vima sym]
+    Sym (think): To the *deer*?
+    [light yes]
+    Sym (soft): Doesn't everybody?
+    [light no]
+else:
+    [light confused]
+    Sym (soft): Never mind. You can tell me when we've got a better way.
+
+
+=== Where did you get the mirror? ===
+when: flag mud_done
+[light confused]
+Sym: Is it yours?
+[wait 0.8]
+[light no]
+Sym (think): Did somebody lend it to you?
+[wait 0.6]
+[light no]
+Sym (awe): Vima. Did you *steal* it?
+[wait 1.0]
+[light yes]
+Sym (shock): Off a wall?
+[light yes]
+Sym (awe): And did you run?
+[light yes]
+[wait 0.4]
+Sym (soft): Nobody's ever stolen anything for me.
+[light laugh]
+[fact The mirror is stolen. She ran.]
+
+
+=== Is it heavy, that mirror? ===
+[light yes]
+Sym (worry): Does your arm get tired?
+[light yes]
+Sym (worry): We could stop for a while. If you'd like to put it...
+[light no]
+Sym (soft): That was very fast.
+[light yes]
+
+
+=== Do the Invi have a king? ===
+[light no]
+Sym: Is there somebody who's in charge?
+[light yes]
+Sym (think): And does everybody do what they're told?
+[light laugh]
+Sym (happy): It's the same with us and Maya. Maya only has to raise one eyebrow, and then we all go on doing it, but very *quietly*.
+
+
+=== Can you sit on a chair? ===
+[light yes]
+Sym (think): But how? You'd go straight through it.
+[light no]
+Sym: Do you hold on?
+[light no]
+Sym (awe): Do you just *decide* to?
+[light yes]
+Sym (soft): That's wonderful. I'm going to try that with getting up in the morning.
+
+
+=== Are you ever bored with me? ===
+[light no]
+Sym (happy): I hadn't got to the question mark yet.
+[light no]
+Sym (laugh): All right! All right.
+
+
+=== Can you hear what people are thinking? ===
+[light no]
+Sym (happy): Oh, good.
+[light laugh]
+Sym (worry): Why's that funny?
+[light confused]
+Sym (pout): I wasn't thinking anything.
+[light laugh]
+
+
+=== Is Doro asleep at the moment? ===
+[light no]
+Sym: Is she ever?
+[wait 0.6]
+[light no]
+Sym (think): Once, at harvest time, she fell asleep standing up, and nobody noticed until somebody paid.
+
+
+=== Is Kass really going to leave tomorrow? ===
+[light laugh]
+Sym (laugh): No.
+[light no]
+Sym (soft): Does he know that?
+[light confused]
+
+
+=== What do you look like? ===
+when: no flag beautiful_asked
+[light confused]
+Sym (focus): I'll do it bit by bit. Have you got hair?
+[light yes]
+Sym: Long?
+[light yes]
+Sym: Is it tidy?
+[light laugh]
+Sym (happy): I'll put down "no". Have you got a nose?
+[light yes]
+Sym: Is it a good one?
+[light confused]
+Sym (think): No, you're right. Nobody knows that about their own. I'll just put down "nose".
+[fact Vima: long hair (not tidy). Nose.]
+
+
+=== Is my hair all right? ===
+[light no]
+Sym (worry): Is it very bad?
+[wait 0.6]
+[light laugh]
+Sym (pout): You could have said that before I went to see the whole village.
+[light yes]
+
+
+=== Would you like me to read to you? ===
+[light yes]
+Sym (happy): It's Kass's blue book. He says it's a novel. It's mostly about tides.
+You read to her until the light has gone over to the other side of the lake. Nothing happens in it at all, for sixty pages. The water comes in, and the water goes out.
+Sym (soft): Is this boring?
+[light no]
+Sym (soft): No. I don't think so either.
+[hours 1]
+
+
+=== Do you like turnips? ===
+[light laugh]
+Sym (stern): It isn't funny. I've got nine of them.
+[light laugh]
+Sym (worry): They *trust* me.
+
+
+=== Do you know what happens to people? Afterwards? ===
+when: from 8, hearts father 1
+[wait 0.8]
+[light no]
+Sym (soft): No. Nobody's told you either.
+[light no]
+[wait 0.6]
+Sym (sad): I thought that you might have seen something. I'd just have liked to know that she got there all right.
+[light at -12.1,5.3]
+[light steady]
+The light comes in to the shore and stays by your knee. It doesn't try to say anything. It's good at that.
+[wait 1.2]
+
+
+=== Which season do you like best? ===
+when: from 29
+Sym (bright): Spring?
+[light no]
+Sym: Summer?
+[light no]
+Sym (worry): Not *winter*. You couldn't say a word the whole time!
+[light no]
+Sym (happy): Autumn, then! Because of the colours?
+[light no]
+Sym: Because of the pears?
+[light no]
+Sym (think): Just because of... last autumn?
+[light yes]
+Sym (soft): Yes. That was a good one.
+
+
+=== Are you afraid of anything? ===
+when: from 15
+[light yes]
+Sym (soft): The dark?
+[light no]
+Sym: Storms? The badger?
+[light no]
+Sym (think): Is it something big?
+[light no]
+Sym: Is it something that could happen today?
+[light yes]
+[wait 0.8]
+Sym (soft): Is it that one day I just don't come?
+[wait 1.0]
+[light yes]
+Sym (soft): I'm afraid of that as well. That I come, and it's sunny, and it's dark.
+[light steady]
+[wait 0.8]
+Sym (happy): Well. At least there are two of us now.
+[fact We're both afraid of the same thing.]
+
+
+=== Are you happy? ===
+when: flag cave_open, from 24
+[light again]
+Sym (soft): Are you *happy*?
+[wait 0.6]
+The light goes up to the letters. It takes its time, as if it were looking for something that somebody else had written.
+[play letters ASK ME AGAIN TOMORROW]
+[camera auto vima sym]
+Sym (awe): That's what it said in the cave.
+[light yes]
+Sym (soft): Do you know who wrote that?
+[light yes]
+Sym (soft): Did it... was it a good story?
+[wait 0.8]
+[light yes]
+Sym (soft): Then I will. I'll ask you again tomorrow.
+[flag asks_again]
+
+
+=== And are you happy today? ===
+when: flag asks_again, daily, from 25
+[light yes]
+Sym (happy): Good. I only wanted to know.
+
+
+=== What does it feel like, when you say yes? ===
+when: from 20
+[light confused]
+Sym (soft): No, that's not a yes or no. Is it like talking?
+[light no]
+Sym: Is it like waving?
+[light no]
+Sym (think): Is it like... when you've had your hands in your pockets, and then you take them out, because there's somebody coming that you know?
+[wait 0.6]
+[light steady]
+Sym (soft): I thought so. It looks like that.
+
+
+=== Can you do a rabbit? ===
+when: flag fox_given
+[light confused]
+Sym (bright): With the light. If you hold your hands like this, there's a rabbit on the wall.
+[light no]
+Sym (worry): Oh. No. You'd need hands that are in the way of something.
+[wait 0.6]
+Sym (happy): I'll do the rabbit. You hold the sun.
+[act sym hands 5s]
+[light steady]
+There's a rabbit on the sand. It's got one ear too many. She laughs at it until it falls over.
+[light laugh]
+
+
+=== Would you mind if I went away for a week? ===
+[light danger]
+Sym (shock): That's the *danger* one!
+[light danger]
+Sym (laugh): I'm not going anywhere! I only wanted to see what you'd say!
+[wait 0.8]
+[light off]
+Sym (soft): Sorry. That was a stupid thing to ask.
+[light yes]
+
+
+=== Did you hear what Rhea said about me? ===
+when: from 6
+[light yes]
+Sym (think): But you can't have *heard* it. She signs.
+[light yes]
+Sym (awe): Can you *read* signing?
+[light yes]
+Sym (joy): Then Rhea can talk to you! But you can't talk to Rhea. And I can talk to Rhea about you, but if you want to say something back, then I have to...
+Sym (think): I'm going to need to draw this.
+[light laugh]
+
+
+=== Do you want to know a secret? ===
+when: from 9
+[light yes]
+Sym (soft): When I was nine I told everybody that the brook had taken my shoe. It hadn't. I'd thrown it in. I wanted to see if anybody would come and look for it.
+[light yes]
+Sym (soft): My mother did. She was in there up to her waist. She never found it. She said that it was the best shoe-hunting she'd had in years.
+[wait 0.6]
+[light steady]
+
+
+=== Can you see the stars in the daytime? ===
+[light yes]
+Sym (awe): So they're always there.
+[light yes]
+Sym (think): And everybody goes to bed at night and thinks that somebody's just switched them on.
+[light laugh]
+Sym (soft): I'll be thinking about that all day now. I'll be standing in the leeks, and there'll be *stars*.
+
+
+=== Do you have a favourite word? ===
+when: flag mud_done
+[light yes]
+Sym (bright): Can you spell it?
+[light yes]
+[play letters AGAIN]
+[camera auto vima sym]
+Sym (laugh): Of course it is.
+Sym (soft): Again.
+[light again]
+Sym (happy): *Again.*
+[light laugh]
+
+
+=== Do you think that I'm any good at this? ===
+when: from 14
+[light yes]
+Sym (worry): I don't mean the talking. I mean healing people.
+[light yes]
+Sym (soft): I only ever notice the ones that I'm not good at.
+[wait 0.8]
+[light yes]
+Sym (think): Is that a yes, I do? Or a yes, you know?
+[light yes]
+Sym (laugh): That's no help at all.

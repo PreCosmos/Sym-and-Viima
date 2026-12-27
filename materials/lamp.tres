@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="1_0ifly"]
+
+[resource]
+resource_name = "lamp"
+render_priority = 0
+shader = ExtResource("1_0ifly")
+shader_parameter/tint = null
+shader_parameter/rim = null
+shader_parameter/strokes = 0.0
+shader_parameter/stroke_size = null
+shader_parameter/softness = null
+shader_parameter/snow_take = 0.0
+shader_parameter/drift = null
+shader_parameter/glow = null
+shader_parameter/grain = null
+shader_parameter/lit = 1.9
+shader_parameter/lamp_tone = Color(1, 0.8156863, 0.47843137, 1)
+shader_parameter/room = null
+shader_parameter/sway = null
+shader_parameter/dissolve = null
+shader_parameter/withers = null

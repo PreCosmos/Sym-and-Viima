@@ -1,0 +1,10 @@
+[gd_resource type="GradientTexture1D" format=3]
+
+[sub_resource type="Gradient" id="Gradient_jave1"]
+offsets = PackedFloat32Array(0, 0.12, 0.25, 0.47, 0.56, 0.8, 1)
+colors = PackedColorArray(0.7529412, 0.72156864, 0.3764706, 1, 0.8392157, 0.72156864, 0.39607844, 1, 0.79607844, 0.69803923, 0.4862745, 1, 0.7607843, 0.6784314, 0.47843137, 0.9, 0.6627451, 0.8117647, 0.42352942, 1, 0.45490196, 0.7176471, 0.3529412, 1, 0.7529412, 0.72156864, 0.3764706, 1)
+
+[resource]
+resource_name = "year_reed"
+gradient = SubResource("Gradient_jave1")
+width = 512

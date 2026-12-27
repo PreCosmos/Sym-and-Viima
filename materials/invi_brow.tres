@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/invi_brow_show.tres" id="1_ygj8v"]
+[ext_resource type="Shader" path="res://shaders/invi.gdshader" id="2_sg8hb"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="3_j3gn8"]
+
+[resource]
+resource_name = "invi_brow"
+render_priority = 0
+next_pass = ExtResource("1_ygj8v")
+shader = ExtResource("2_sg8hb")
+shader_parameter/noise = ExtResource("3_j3gn8")
+shader_parameter/warm = null
+shader_parameter/cool = null
+shader_parameter/bend = 0.0
+shader_parameter/line = null
+shader_parameter/fade_from = null
+shader_parameter/fade_to = null
+shader_parameter/water = null
+shader_parameter/left = null
+shader_parameter/floors = null
+shader_parameter/sheen = null
+shader_parameter/veil = true
+shader_parameter/is_face = null
+shader_parameter/stroke = 1.0
+shader_parameter/hair = null
+shader_parameter/eye_at = null
+shader_parameter/mouth_at = null

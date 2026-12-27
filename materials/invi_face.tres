@@ -1,0 +1,32 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/invi_face_show.tres" id="1_f84yy"]
+[ext_resource type="Shader" path="res://shaders/invi.gdshader" id="2_ny4f2"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/vima_line.png" id="3_t0gbe"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/vima_mask.png" id="4_knyaq"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="5_v52hx"]
+
+[resource]
+resource_name = "invi_face"
+render_priority = 0
+next_pass = ExtResource("1_f84yy")
+shader = ExtResource("2_ny4f2")
+shader_parameter/noise = ExtResource("5_v52hx")
+shader_parameter/warm = null
+shader_parameter/cool = null
+shader_parameter/bend = null
+shader_parameter/line = null
+shader_parameter/fade_from = null
+shader_parameter/fade_to = null
+shader_parameter/water = null
+shader_parameter/left = null
+shader_parameter/floors = null
+shader_parameter/sheen = null
+shader_parameter/veil = true
+shader_parameter/is_face = true
+shader_parameter/stroke = null
+shader_parameter/hair = null
+shader_parameter/line_sheet = ExtResource("3_t0gbe")
+shader_parameter/mask_sheet = ExtResource("4_knyaq")
+shader_parameter/eye_at = null
+shader_parameter/mouth_at = null

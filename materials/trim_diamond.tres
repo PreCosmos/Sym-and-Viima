@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/trim.gdshader" id="1_4oi8k"]
+[ext_resource type="Texture2D" path="res://assets/textures/motif_diamond.png" id="2_oeich"]
+
+[resource]
+resource_name = "trim_diamond"
+render_priority = 0
+shader = ExtResource("1_4oi8k")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(0.8509804, 0.6039216, 0.4392157, 1)
+shader_parameter/edge_width = null
+shader_parameter/softness = null
+shader_parameter/turn = null
+shader_parameter/occlusion = null
+shader_parameter/rim = null
+shader_parameter/flatten_light = null
+shader_parameter/motif = ExtResource("2_oeich")
+shader_parameter/thread = Color(0.9529412, 0.8901961, 0.72156864, 1)
+shader_parameter/gloss = null

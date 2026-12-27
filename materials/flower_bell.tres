@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/flower.gdshader" id="1_mbari"]
+
+[resource]
+resource_name = "flower_bell"
+render_priority = 0
+shader = ExtResource("1_mbari")
+shader_parameter/reach = null
+shader_parameter/weeks = Vector4(2.1, 2.35, 2.9, 3.2)
+shader_parameter/patch_seed = 3.0
+shader_parameter/patch_size = 0.46

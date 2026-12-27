@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/grass.gdshader" id="1_db6y6"]
+
+[resource]
+resource_name = "grass_far"
+render_priority = 0
+shader = ExtResource("1_db6y6")
+shader_parameter/reach = 150.0
+shader_parameter/starts = 58.0
+shader_parameter/tall = 1.15

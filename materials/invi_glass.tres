@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/invi_glass_show.tres" id="1_my0ue"]
+[ext_resource type="Shader" path="res://shaders/invi.gdshader" id="2_tmjla"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="3_8u13g"]
+
+[resource]
+resource_name = "invi_glass"
+render_priority = 0
+next_pass = ExtResource("1_my0ue")
+shader = ExtResource("2_tmjla")
+shader_parameter/noise = ExtResource("3_8u13g")
+shader_parameter/warm = Color(1, 0.9411765, 0.7529412, 1)
+shader_parameter/cool = null
+shader_parameter/bend = 0.012
+shader_parameter/line = 0.6
+shader_parameter/fade_from = -8.0
+shader_parameter/fade_to = -9.0
+shader_parameter/water = 0.0
+shader_parameter/left = null
+shader_parameter/floors = null
+shader_parameter/sheen = 1.0
+shader_parameter/veil = true
+shader_parameter/is_face = null
+shader_parameter/stroke = null
+shader_parameter/hair = null
+shader_parameter/eye_at = null
+shader_parameter/mouth_at = null

@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.glb binary
+*.blend binary
+*.png binary
+*.jpg binary
+*.ogg binary
+*.wav binary
+*.ttf binary
+*.res binary
+*.ico binary
+*.bin binary
+*.cmd text eol=crlf

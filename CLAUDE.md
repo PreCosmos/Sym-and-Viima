@@ -1,0 +1,57 @@
+# Working on Sym and Vima
+
+A cosy, cel-shaded 3D life sim in Godot 4.8 (GDScript, Forward+), told over one year from autumn to summer. Read
+[README.md](README.md) for what is where, [docs/DESIGN.md](docs/DESIGN.md) for how it is meant, and
+[docs/WRITING.md](docs/WRITING.md) before touching any dialogue.
+
+## What matters most here
+
+- **The look comes first.** Anime, cel-shaded, as good as it can possibly be. Never judge a picture without looking at it:
+  film it (`python tools/dev.py scene …`, [docs/FILMING.md](docs/FILMING.md)) and check faces, hands, poses and what
+  is cut off at the edges. Poses have to look natural.
+- **The Invi are ethereal, nearly invisible.** A thin glowing contour, the light bending behind them, a few motes.
+  Never solid, never blue ghosts. Sym doesn't see Vima until the ending, and nothing may give it away earlier.
+- **People talk like people.** Short lines, humour with something underneath, everybody in their own voice. Nobody
+  explains the theme. British spelling, no long dashes, about 190 characters at most.
+- Pronouns: Maya, Sava, Ilo, Nim, Bel and Hask have none in the dialogue. Write around it.
+- Nobody can fail, and the story can't be missed.
+- The book *Fantasia II* and its author's name stay out of the repository.
+
+## Commands
+
+```
+python tools/dev.py check                 compiles everything, a second or two. After every change
+python tools/dev.py test                  rules and story, a few seconds. After every change to rules or dialogue
+python tools/dev.py scene <day> "<title>" what a conversation looks like
+python tools/dev.py film orders.txt       anything else
+python tools/dev.py bot 1 56              the whole year, about a quarter of an hour. Before publishing
+python tools/dev.py import                after adding files, and after adding a class_name
+python tools/dev.py models village:forge  after changing art/blender/village.py. Also people:sym, animals:pear, nature:oak_a, items
+python tools/dev.py materials             after changing tools/make_materials.gd, or materials of models look wrong
+python tools/dev.py build windows         a game to give away
+```
+
+## How it is put together
+
+- `scripts/core/game.gd` (autoload `Game`) holds everything the game remembers and all the rules, without any
+  pictures, so that tests can play a year in a second. The world, the hud and the story listen to its signals.
+- `scripts/story/story.gd` decides which of the fifty scenes happens when (`BEATS`). The words and stage directions are in `dialogue/*.dlg`,
+  read by `playbook.gd`, performed by `teller.gd` and `world_stage.gd`. What one plays instead of reads is in `interludes.gd`.
+- `scripts/world/world.gd` builds the valley and lets time pass. The land itself is data from `art/make_world.py`.
+- Everything in `assets/models` and `materials` is generated. Change the script in `art/` or `tools/`, never the result.
+  A Blender material called `toon` becomes `res://materials/toon.tres` while a model is being imported (`tools/toon_import.gd`).
+- People and houses face −Y in Blender, which is +Z in Godot: yaw 0 looks south, 90 east, 180 north.
+
+## Things that have bitten before
+
+- Lambdas in GDScript copy local variables. To count something in one, use an array or a member.
+- Values from `Dictionary`, `Array` and autoloads need an explicit type (`var n: int = d.x`).
+- In `--script` runs the name `Game` doesn't exist. Tools that need it are scenes (see `tools/make_portraits.tscn`).
+- `RenderingServer.frame_post_draw` never comes in headless runs.
+- Shader instance uniforms are numbered by hand, and they are shared: 0 in_sun, 1 presence, 2 made, 3 eyes, 4 mouth, 5 gaze, 6 air,
+  7 lit, 8 blush.
+- Lamps go through `lamplight()` in the shaders, or whatever stands next to one burns out to white.
+- The camera and the paths see walls through `Village`. A new house needs its `wall`, `mark` and roof in `art/blender/village.py`.
+- Files that are read with `FileAccess` (`.dlg`, `.json`, `.bin`) have to be in `include_filter` in `export_presets.cfg`, or they are
+  missing in the finished game.
+- Saves of tests stay away from the player's: every automatic start has `--test`.

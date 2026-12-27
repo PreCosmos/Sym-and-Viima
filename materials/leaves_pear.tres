@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/leaves.gdshader" id="1_wit0u"]
+[ext_resource type="Texture2D" path="res://assets/textures/leaf_blossom.png" id="2_osnd5"]
+[ext_resource type="Texture2D" path="res://materials/year_pear.tres" id="3_rk6cu"]
+
+[resource]
+resource_name = "leaves_pear"
+render_priority = 0
+shader = ExtResource("1_wit0u")
+shader_parameter/leaf_tex = ExtResource("2_osnd5")
+shader_parameter/ramp = ExtResource("3_rk6cu")
+shader_parameter/sway = null
+shader_parameter/spread = 0.2
+shader_parameter/drawing = null
+shader_parameter/through = null
+shader_parameter/snow_from = null
+shader_parameter/ridge = null

@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/leaves.gdshader" id="1_ow02f"]
+[ext_resource type="Texture2D" path="res://assets/textures/leaf_oak.png" id="2_an46w"]
+[ext_resource type="Texture2D" path="res://materials/year_oak.tres" id="3_2ane6"]
+
+[resource]
+resource_name = "leaves_oak"
+render_priority = 0
+shader = ExtResource("1_ow02f")
+shader_parameter/leaf_tex = ExtResource("2_an46w")
+shader_parameter/ramp = ExtResource("3_2ane6")
+shader_parameter/sway = null
+shader_parameter/spread = 0.7
+shader_parameter/drawing = null
+shader_parameter/through = null
+shader_parameter/snow_from = null
+shader_parameter/ridge = null

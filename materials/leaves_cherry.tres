@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/leaves.gdshader" id="1_s85f4"]
+[ext_resource type="Texture2D" path="res://assets/textures/leaf_blossom.png" id="2_3nffb"]
+[ext_resource type="Texture2D" path="res://materials/year_cherry.tres" id="3_i6is4"]
+
+[resource]
+resource_name = "leaves_cherry"
+render_priority = 0
+shader = ExtResource("1_s85f4")
+shader_parameter/leaf_tex = ExtResource("2_3nffb")
+shader_parameter/ramp = ExtResource("3_i6is4")
+shader_parameter/sway = null
+shader_parameter/spread = 0.12
+shader_parameter/drawing = null
+shader_parameter/through = null
+shader_parameter/snow_from = null
+shader_parameter/ridge = null

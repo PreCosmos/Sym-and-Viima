@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="1_e8yh4"]
+
+[resource]
+resource_name = "toon_plain"
+render_priority = 0
+shader = ExtResource("1_e8yh4")
+shader_parameter/tint = null
+shader_parameter/rim = null
+shader_parameter/strokes = null
+shader_parameter/stroke_size = null
+shader_parameter/softness = null
+shader_parameter/snow_take = null
+shader_parameter/drift = null
+shader_parameter/glow = null
+shader_parameter/grain = null
+shader_parameter/lit = null
+shader_parameter/lamp_tone = null
+shader_parameter/room = null
+shader_parameter/sway = null
+shader_parameter/dissolve = null
+shader_parameter/withers = null

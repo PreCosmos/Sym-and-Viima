@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline_face.tres" id="1_yj0nv"]
+[ext_resource type="Shader" path="res://shaders/face.gdshader" id="2_0d1fq"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/maya_iris.png" id="3_0g08j"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/maya_line.png" id="4_icxam"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/maya_mask.png" id="5_db41n"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/maya_shade.png" id="6_i3fw3"]
+
+[resource]
+resource_name = "face_maya"
+render_priority = 0
+next_pass = ExtResource("1_yj0nv")
+shader = ExtResource("2_0d1fq")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(1, 0.6117647, 0.5019608, 1)
+shader_parameter/edge_width = 0.03
+shader_parameter/softness = 0.012
+shader_parameter/turn = 0.42
+shader_parameter/occlusion = null
+shader_parameter/rim = 0.22
+shader_parameter/flatten_light = null
+shader_parameter/line_sheet = ExtResource("4_icxam")
+shader_parameter/mask_sheet = ExtResource("5_db41n")
+shader_parameter/iris_tex = ExtResource("3_0g08j")
+shader_parameter/shade_map = ExtResource("6_i3fw3")
+shader_parameter/eye_at = Vector3(0.0465, -0.0185, 0.037)
+shader_parameter/mouth_at = Vector3(0, -0.083, 0.022)
+shader_parameter/iris_size = null
+shader_parameter/iris_mid = null
