@@ -23,7 +23,7 @@ The year begins on the first morning of autumn and ends in the last night of sum
   what they know: a badger digs nine tiles at once, an otter waters without a can.
 - **Eight villagers** with their own hours, their own troubles and their own opinions about bread.
 - **56 days**, each with its own weather. When there is no sun, she can't answer.
-- Nobody can fail, nobody dies in the garden, and nothing has to be hurried.
+- Nobody can fail, nothing dies in the garden, and nothing has to be hurried.
 - Twenty-two pieces of music that all grow out of the same four notes.
 
 It is free software, made with free software: [Godot](https://godotengine.org) and [Blender](https://www.blender.org).
@@ -107,7 +107,14 @@ A year you have begun to play isn't part of the project. It is in
 | [`art/`](art) | The scripts that build the models, textures, icons, the valley itself, the music and the noises |
 | [`assets/`](assets), [`materials/`](materials) | What those scripts have built. The game only needs this |
 | [`tests/`](tests), [`tools/`](tools) | Tests, the automatic player, and `dev.py` |
-| [`docs/DESIGN.md`](docs/DESIGN.md) | How the game is meant |
+| [`docs/`](docs) | [How the game is meant](docs/DESIGN.md), [how people talk](docs/WRITING.md), and [how to take pictures of it all](docs/FILMING.md) |
+
+Before the first `build`, Godot needs its export templates: open the project with `python tools/dev.py edit`, then
+*Editor > Manage Export Templates > Download and Install*. On Windows, the automatic player has been through the whole
+year. Linux and macOS builds come out of the same command, but nobody has tried them on a real machine yet.
+
+Building music and noises again fetches about 1 GB of recordings into `art/.cache/`. That folder isn't part of the
+project and can be deleted at any time.
 
 The models in `art/blend/` can be opened in Blender, to look at or to borrow from. But they are written by the scripts
 in `art/blender/`, and the next build writes them again. So change the script, or give your own version
