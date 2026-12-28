@@ -118,7 +118,7 @@ class Person:
             mod.object = rig
             obs.append(ob)
         tick("mesh")
-        anims.make_all(rig, sp.get("stand", "loose"), couple=s.name in ("sym", "vima"), who=s.name)
+        anims.make_all(rig, sp.get("stand", "loose"), couple=s.name in ("sym", "vima"), who=s.name, body=s.b)
         tick("animation")
         export(s.name, [rig] + obs, anims=True, sub="people", save_blend=blend)
         tick("export")
@@ -579,11 +579,13 @@ def wear_sym(s):
     ve.relax(.4)
     ve.relax(.3)
     cover = ve.bvh()
-    sh.limit(b.tree, lambda p: .0125 if cover.find_nearest(p)[3] < .020 and abs(p.x) < J["shoulder_L"].x else None)
+    sh.limit(b.tree, lambda p: .0110 if cover.find_nearest(p)[3] < .036 and abs(p.x) < J["shoulder_L"].x else None)
+    sh.limit(b.tree, lambda p: .0050 if p.z > nk.z - .012 and Vector((p.x, p.y - nk.y, 0)).length < .088 else None)       # tucked under the neckerchief
     sh.emit(mb, lambda p, n: linen, near, soft_n=2, back=False)
-    ve.emit(mb, lambda p, n: mix(teal, "#386570", smooth(nk.z, waist, p.z)), near, soft_n=2, thick=.0042, inner="#d9b98a")
+    ve.part, ribs = ["trunk"] * len(ve.v), lambda p: b.weight_on("trunk", p)       # stays where the ribs are, whatever the arms do
+    ve.emit(mb, lambda p, n: mix(teal, "#386570", smooth(nk.z, waist, p.z)), ribs, soft_n=2, thick=.0042, inner="#d9b98a")
     for r in ve.loops():
-        trim(mb, ve, r, .0165, deep, near, "trim_leaf", repeat=.052, lift=.0034, smooth_n=5)
+        trim(mb, ve, r, .0165, deep, ribs, "trim_leaf", repeat=.052, lift=.0034, smooth_n=5)
     st = sh.bvh()
     skin_of = lambda x, z, tree=None: ((tree or st).ray_cast(Vector((x, -1, z)), Y, 2)[0] or Vector((x, y0 - .1, z)))
     # button band down the shirt
@@ -628,13 +630,16 @@ def wear_sym(s):
                  * (1 + .040 * math.sin(a * 11 + math.sin(a * 3) * 1.5) * smooth(0, .6, t)))
     ta = W.drape(ta, lambda p: smooth(waist - .044, waist - .026, p.z), frames=26, stiff=10, bend=.6, mass=.2, extra=(tr,))
     tb = ta.bvh()
-    names = []
-    for i in range(6):
-        a = TAU * i / 6
-        d = Vector((math.sin(a), -math.cos(a), 0))
-        s.chains[f"Skirt{chr(65 + i)}"] = ("Hips", [tb.ray_cast(axis(z) + d * .4, -d, .4)[0] or axis(z) + d * .17 for z in (waist - .03, waist - .10, tail + .035)])
-        names.append(f"Skirt{chr(65 + i)}")
-    sw = s.skirt_w(waist - .015, names, reach=.10)
+    trouser = tr.bvh()
+
+    def sw(p):                          # too short to swing by itself: it rides on the trousers, and hangs across between the legs
+        q = trouser.find_nearest(p)[0] or p
+        k = .5 + .5 * smooth(0, .055, abs(p.x))
+        out = {}
+        for x, share in ((q.x, k), (-q.x, 1 - k)):
+            for n, v in near(Vector((x, q.y, q.z - (.085 if p.y < y0 else .02) * smooth(waist - .03, waist - .10, p.z)))).items():
+                out[n] = out.get(n, 0) + v * share
+        return top4(out)
     ta.emit(mb, lambda p, n: mix(linen, "#ecdcbd", smooth(waist - .06, tail, p.z)), sw, soft_n=3)
     for r in ta.loops():
         if ta.v[r[0]].z < waist - .08:
@@ -689,21 +694,36 @@ def wear_sym(s):
     def over(deg):                      # a point on top of the shoulder, seen from inside it
         d = Vector((0, -math.sin(math.radians(deg)), math.cos(math.radians(deg))))
         h = outer.ray_cast(core + d * .20, -d, .20)[0]
-        return (h or core + d * .08) + d * .0048
+        return (h or core + d * .08) + d * .0088
     line = ((.080, nk.z - .030), (.066, nk.z - .075), (.042, nk.z - .130), (.008, nk.z - .190))
     low = ((-22, .115), (-42, .068), (-60, .026), (-74, -.012))
-    front, rear = ([over(k) for k in ((0, 28, 52) if dy < 0 else (0, -28, -52))] + [hug(Vector((x, y0 + dy, z)), .0050) for x, z in line]
+    front, rear = ([over(k) for k in ((0, 28, 52) if dy < 0 else (0, -28, -52))] + [hug(Vector((x, y0 + dy, z)), .0088) for x, z in line]
                    + [hug(Vector((math.sin(math.radians(a)) * .1, y0 + math.copysign(math.cos(math.radians(a)) * .1, dy), waist + z)), .0050) for a, z in low] for dy in (-.1, .1))
     for path in (front, rear):          # leather does not follow every wrinkle
         for _ in range(2):
             path[1:-1] = [(path[i - 1] + path[i] * 2 + path[i + 1]) / 4 for i in range(1, len(path) - 1)]
         for i in range(4, len(path)):
-            q = hug(path[i], .0042)
+            q = hug(path[i], .0084)
             if (q - axis(q.z)).length > (path[i] - axis(path[i].z)).length:
                 path[i] = q
+        fine = catmull(path[:6], 26)    # over the shoulder every step has to lie on top
+        for i, p in enumerate(fine):
+            o = Vector((p.x, core.y, core.z - .02))
+            d = Vector((0, p.y - o.y, p.z - o.z))
+            far, d = d.length, d.normalized()
+            h = outer.ray_cast(o + d * .20, -d, .20)[0]
+            if h and (h - o).length + .0084 > far:
+                fine[i] = h + d * .0084
+        path[:6] = fine
     bag = Vector((-(hx + .036), y0 - .004, waist - .118))
+    def slung(p):                       # it lies on the waistcoat, so it goes where the waistcoat goes
+        k = smooth(waist - .02, waist + .05, p.z)
+        w = {n: v * (1 - k) for n, v in near(p).items()}
+        for n, v in ribs(p).items():
+            w[n] = w.get(n, 0) + v * k
+        return {n: v for n, v in w.items() if v > .001}
     for pts, dy in ((front, -.045), (rear, .045)):
-        strap(mb, pts + [bag + Vector((.012, dy, .085)), bag + Vector((.004, dy * 1.2, .040))], .0115, .0024, "#9c6338", near, lambda p: Vector((p.x * smooth(nk.z, nk.z - .10, p.z), p.y - y0, lerp(.10, .16, smooth(nk.z - .10, nk.z, p.z)))).normalized(), "leather", 56)
+        strap(mb, pts + [bag + Vector((.012, dy, .085)), bag + Vector((.004, dy * 1.2, .040))], .0115, .0030, "#9c6338", slung, lambda p: Vector((p.x * smooth(nk.z, nk.z - .10, p.z), p.y - y0, lerp(.10, .16, smooth(nk.z - .10, nk.z, p.z)))).normalized(), "leather", 96)
     bw = {"Hips": .8, "UpperLeg_R": .2}
     sb = Soft(.0058, .016)
     sb.slab(bag, (.026, .078, .058), "#a4683a", r=.018, taper=(.80, .95))
@@ -728,8 +748,8 @@ def wear_sym(s):
     for i in range(n_ + 1):
         a = TAU * i / n_
         f = max(0, math.cos(a)) ** 1.5
-        lp.append(Vector((math.sin(a) * .066, nk.y - .002 - math.cos(a) * .062, nk.z + .034 - .036 * f - .004 * math.cos(2 * a))))
-        rad.append(.0195 + .0065 * f + .002 * math.sin(a * 3))
+        lp.append(Vector((math.sin(a) * .070, nk.y - .002 - math.cos(a) * .067, nk.z + .031 - .036 * f - .004 * math.cos(2 * a))))
+        rad.append(.0225 + .0065 * f + .002 * math.sin(a * 3))
     sc.limb(lp, rad, "#df7c35", n=36)
     kn = Vector((.010, nk.y - .096, nk.z - .012))
     sc.egg(kn, (.0165, .0135, .0150), "#cf6a2b", k=.006)
@@ -747,6 +767,7 @@ def wear_sym(s):
 def boots(s, top, col, sole, cuff, straps=True):
     """Soft leather boots modelled around each leg."""
     b, J, mb = s.b, s.b.J, s.body
+    fs = s.sp.get("body", {}).get("foot", 1.0)
     for n, sg in (("_L", 1), ("_R", -1)):
         A, B, T = J["ankle" + n], J["ball" + n], J["toe" + n]
         cs, rs = [], []
@@ -758,10 +779,10 @@ def boots(s, top, col, sole, cuff, straps=True):
             rs.append(float(np.hypot(q[:, 0] - m[0], q[:, 1] - m[1]).mean()) + lerp(.016, .012, i / 5))
         f = Soft(.0062, .030)
         f.limb(cs, rs, col)
-        f.limb([cs[-1], (A.x, A.y + .010, .070)], [rs[-1], .042], col)
-        f.egg((A.x, A.y + .024, .044), (.038, .040, .044), col)
-        f.limb([(A.x, A.y + .004, .074), (lerp(A.x, B.x, .5), lerp(A.y, B.y, .5), .062), (B.x, B.y, .046)], [.041, .037, .039], col)
-        f.egg((T.x - .004 * sg, T.y + .034, .038), (.0425, .056, .036), col)
+        f.limb([cs[-1], (A.x, A.y + .010, .070)], [rs[-1], .042 * fs], col)
+        f.egg((A.x, A.y + .024, .044), (.038 * fs, .040 * fs, .044), col)
+        f.limb([(A.x, A.y + .004, .074), (lerp(A.x, B.x, .5), lerp(A.y, B.y, .5), .062), (B.x, B.y, .046)], [.041 * fs, .037 * fs, .039 * fs], col)
+        f.egg((T.x - .004 * sg, T.y + .034, .038 * fs ** .5), (.0425 * fs, .056 * fs, .036 * fs ** .5), col)
         f.slab((A.x, A.y - .05, -.086), (.2, .3, .1), None, op="-", k=.006, r=.002)
         f.slab((cs[0].x, cs[0].y, top + .095), (.2, .2, .1), None, op="-", k=.004, r=.002)
         f.warp = lambda q, A=A: .0030 * np.sin(q[..., 2] * 230 + q[..., 0] * 40) * np.exp(-((q[..., 2] - .118) / .035) ** 2) * (q[..., 1] < A.y + .02)

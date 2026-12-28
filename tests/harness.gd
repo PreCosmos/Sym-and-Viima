@@ -11,6 +11,9 @@ var _ears: AudioEffectRecord
 var _heard := ""
 
 
+var _frame := Vector2i(1600, 900)      # how big the pictures are
+
+
 func _ready() -> void:
 	var file := ""
 	var size := ""
@@ -22,7 +25,8 @@ func _ready() -> void:
 			"size": size = kv[1]
 	if size != "" and DisplayServer.get_name() != "headless":
 		var wh := size.split("x")
-		DisplayServer.window_set_size(Vector2i(int(wh[0]), int(wh[1])))
+		_frame = Vector2i(int(wh[0]), int(wh[1]))
+		DisplayServer.window_set_size(_frame)
 	Game.new_year(7)
 	world.veil.color.a = 0.0
 	world.awake = true
@@ -241,6 +245,7 @@ func _order(what: String, rest: String) -> void:
 			get_parent().call("_title")
 		"title": world.hud.card(rest.get_slice("|", 0), rest.get_slice("|", 1))
 		"say": print(rest)
+		"playing": print("%s: %s" % [rest, Sound.song()])      # playing anything : which music is playing
 		"where": print("sym %s  cam %s  clock %.2f  hint %s" % [world.player.global_position, world.cam.global_position, Game.clock, world._spot.get("words", "-")])
 		_: push_error("harness: what is '%s'?" % what)
 
@@ -293,6 +298,11 @@ func _scene_photos(every: String, title: String) -> void:
 func _photo(name_: String) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
+	if DisplayServer.window_get_size() != _frame:          # some desktops snap windows to whatever they like
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		DisplayServer.window_set_size(_frame)
+		for i in 4:
+			await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
 	img.save_png(out.path_join(name_ + ".png"))

@@ -40,9 +40,14 @@ def base():
 
 
 class Body:
-    """male 0..1, height scale, leg scale, belly, and overall slimness of limbs."""
+    """A mixture of the two base meshes (male 0..1), and then everything in which people really differ.
 
-    def __init__(s, male=0.0, height=1.0, leg=1.0, belly=0.0, slim=1.0, shoulders=1.0, neck=None):
+    Lengths: height, leg, torso, arm, neck_len. Widths: shoulders, chest, waist, hips, and how deep the ribs are.
+    Thickness round the bone: upper (arm), fore, thigh, calf, and slim for all four at once.
+    hand and foot are scales, belly and bust are how far they stand out. Everything is 1 (or 0) for an ordinary person."""
+
+    def __init__(s, male=0.0, height=1.0, leg=1.0, belly=0.0, slim=1.0, shoulders=1.0, neck=None, torso=1.0, arm=1.0, neck_len=1.0,
+                 chest=1.0, deep=1.0, waist=1.0, hips=1.0, seat=1.0, upper=1.0, fore=1.0, thigh=1.0, calf=1.0, hand=1.0, foot=1.0, bust=0.0, traps=0.0, room=.045):
         b = base()
         s.faces, s.sets = b["faces"], b["sets"]
         v = b["female"] * (1 - male) + b["male"] * male
@@ -51,31 +56,146 @@ class Body:
         for f, g in zip(s.faces, s.sets):
             for i in f:
                 s.vsets[i].add(int(g))
-        arm = np.array([bool(x & ARM) for x in s.vsets])
+        arms = np.array([bool(x & ARM) for x in s.vsets])
         dead = np.array([bool(x & HEAD_SETS) for x in s.vsets])
+        throat = np.array([NECK in x for x in s.vsets])
         s.v = v
         hip = s.ring(THIGH, WAIST)[2]
-        # legs: stretch below the hip, carry everything above along
-        z = v[:, 2].copy()
-        low = (z < hip) & ~arm
-        v[:, 2] = np.where(low, z * leg, z + hip * (leg - 1))
-        if shoulders != 1.0:
-            k = 1 + (shoulders - 1) * np.clip((np.abs(v[:, 0]) - .05) / .06, 0, 1)
-            up = np.clip((v[:, 2] - hip * leg - .12) / .15, 0, 1) if not arm.all() else 1
-            v[:, 0] *= 1 + (k - 1) * np.where(arm, 1, up)
+        collar = s.ring(NECK, CHEST)[2]
+        ball = s.ring(CHEST, DELTOID, 1)                         # where the arm leaves the trunk
+        chin = s.ring(NECK, 46)[2]
+        x, y, z = v[:, 0].copy(), v[:, 1].copy(), v[:, 2].copy()
+        side = np.sign(x)
+        out = np.abs(x)
+        up = lambda a, b, q: (lambda t: t * t * (3 - 2 * t))(np.clip((q - a) / (b - a), 0, 1))
+        hill = lambda c, w: np.exp(-((z - c) / w) ** 2)
+        trunk = ~arms & ~dead
+        # Widths, in the proportions of the base mesh: a soft hill for each of hips, waist and ribs.
+        rib, middle = collar - .15, hip + .17
+        wide = 1 + ((hips - 1) * hill(hip - .015, .105) + (waist - 1) * hill(middle, .075) + (chest - 1) * hill(rib, .105)) * trunk
+        # legs move apart with the hips and come together again at the knee
+        x = x * np.where((z < hip - .015) & ~arms, 1 + (hips - 1) * up(hip - .42, hip - .015, z), wide) if hips != 1 or waist != 1 or chest != 1 else x
+        mid = -.005
+        fore_aft = 1 + ((deep - 1) * hill(rib, .12) + (waist - 1) * .8 * hill(middle, .08) + ((seat - 1) * 1.0 + (hips - 1) * .35) * hill(hip - .015, .10)) * trunk
+        y = mid + (y - mid) * fore_aft
+        # Shoulders: the arms are carried outwards whole, the trunk stretches to meet them.
+        dx = (shoulders - 1) * ball[0]
+        reach = up(.045, ball[0] * .96, out) * np.where(arms, 1, up(rib - .13, collar - .055, z)) * ~dead * ~(throat & (z > collar + .02))
+        x = x + side * dx * reach + side * (chest - 1) * .45 * ball[0] * np.where(arms, 1, 0)
+        if traps:                                               # the slope between neck and shoulder
+            z = z + traps * .05 * np.exp(-((out - .085) / .045) ** 2) * up(collar - .10, collar - .01, z) * ~dead * ~(throat & (z > collar + .03))
+        if bust:
+            g = np.exp(-((out - .072) / .050) ** 2 - ((z - (rib - .035)) / .060) ** 2) * trunk * (y < 0)
+            y = y - bust * .055 * g
         if belly:
-            zc = hip * leg + .12
-            g = np.exp(-((v[:, 2] - zc) / .13) ** 2) * ~arm
-            v[:, 0] *= 1 + belly * .55 * g
-            v[:, 1] = np.where(v[:, 1] < 0, v[:, 1] * (1 + belly * 1.5 * g), v[:, 1] * (1 + belly * .35 * g))
-        s.v = v * height
+            g = hill(hip + .115, .125) * trunk
+            x = x * (1 + belly * .50 * g)
+            y = np.where(y < 0, y * (1 + belly * 1.45 * g), y * (1 + belly * .30 * g))
+        # Heights: legs below the hip, the trunk between hip and collar, the neck up to the chin.
+        z0 = z.copy()
+        low = (z0 < hip) & ~arms
+        lift = hip * (leg - 1)
+        grown = lift + (np.minimum(z0, collar) - hip) * (torso - 1) + np.clip((z0 - collar) / (chin - collar), 0, 1) * (chin - collar) * (neck_len - 1) * (throat | dead)
+        carried = lift + (ball[2] - hip) * (torso - 1)
+        near = np.where(arms, up(ball[0] - .03, ball[0] + .05, out), 0)
+        z = np.where(low, z0 * leg, z0 + grown * (1 - near) + carried * near)
+        s.v = np.stack([x, y, z], 1)
+        s.limbs(arm, dict(upper=upper * slim, fore=fore * slim, thigh=thigh * slim, calf=calf * slim), hand, foot)
+        mid = np.array([i for i, x in enumerate(s.vsets) if x & {THIGH, WAIST} and abs(b["female"][i][0]) < .002])
+        s.crotch = float(s.v[mid][:, 2].min())
+        for i, x in enumerate(s.vsets):                         # thick thighs touch, but neither goes into the other
+            if x & {THIGH, CALF}:
+                sd = np.sign(b["female"][i][0])
+                s.v[i][0] = sd * max(s.v[i][0] * sd, .005 * smooth(s.crotch - .005, s.crotch - .04, s.v[i][2]))
+        s.hold_off(room)
+        s.v = s.v * height
+        s.crotch *= height
         s.h = height
-        if slim != 1.0:
-            s.slim(slim)
         s.dead = dead
         s.chin_z = float(s.ring(NECK, 46)[2])
         s.find_joints()
         s.shape_neck(neck or lerp(.0425, .0520, male))
+
+    def limbs(s, arm, fat, hand, foot):
+        """Length and thickness of arms and legs, each round its own bent axis; then hands and feet."""
+        for sd in (1, -1):
+            for sets, ends, (k0, k1), long in (
+                    ({UPPER, FORE}, ((DELTOID, UPPER), (UPPER, FORE), (FORE, PALM)), (fat["upper"], fat["fore"]), arm),
+                    ({THIGH, CALF}, ((THIGH, WAIST), (THIGH, CALF), (CALF, ANKLE)), (fat["thigh"], fat["calf"]), 1.0)):
+                a, m, b = (s.ring(p, q, sd) for p, q in ends)
+                a2, m2 = a, a + (m - a) * long
+                b2 = m2 + (b - m) * long
+                ids = np.array([i for i, x in enumerate(s.vsets) if x & sets and s.v[i][0] * sd > 0])
+                P = s.v[ids]
+                best = None
+                for q0, q1, r0, r1, u0 in ((a, m, a2, m2, 0.0), (m, b, m2, b2, .5)):
+                    d = q1 - q0
+                    t = np.clip(((P - q0) @ d) / (d @ d), 0, 1)
+                    c, c2 = q0 + d * t[:, None], r0 + (r1 - r0) * t[:, None]
+                    e = np.linalg.norm(P - c, axis=1)
+                    if best is None:
+                        best = [e, c, c2, u0 + t * .5]
+                    else:
+                        w = e < best[0]
+                        best = [np.where(w, e, best[0]), np.where(w[:, None], c, best[1]), np.where(w[:, None], c2, best[2]), np.where(w, u0 + t * .5, best[3])]
+                _, c, c2, u = best
+                st = lambda p, q, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - p) / (q - p), 0, 1))
+                k = k0 + (k1 - k0) * st(.40, .62, u)
+                last = hand if long is arm and sets == {UPPER, FORE} else lerp(1, foot, .5)
+                k = 1 + (k - 1) * st(0, .20, u)
+                k = k + (last - k) * st(.84, 1.0, u)
+                moved = c2 + (P - c) * k[:, None]
+                if sets == {UPPER, FORE}:                      # everything beyond the wrist goes along
+                    rest = np.array([i for i, x in enumerate(s.vsets) if x & HAND and s.v[i][0] * sd > 0 and not x & sets])
+                    s.v[rest] = b2 + (s.v[rest] - b) * hand
+                else:
+                    rest = np.array([i for i, x in enumerate(s.vsets) if x & (FEET | {ANKLE}) and s.v[i][0] * sd > 0 and not x & sets])
+                    q = s.v[rest] - b
+                    j = 1 + (foot - 1) * np.clip(1 - (s.v[rest][:, 2] / b[2]), 0, 1) ** .5
+                    s.v[rest] = b + q * np.stack([j, j, np.ones(len(rest))], 1)
+                s.v[ids] = moved
+
+    def hold_off(s, room):
+        """Arms hang clear of the hips, however wide those are, or sleeves would be sewn into the skirt."""
+        arms = np.array([bool(x & ARM) for x in s.vsets])
+        s.swung = {1: 0.0, -1: 0.0}
+        for sd in (1, -1):
+            c = (s.ring(CHEST, DELTOID, sd) + s.ring(DELTOID, UPPER, sd)) / 2
+            mine = np.array([i for i, x in enumerate(s.vsets) if x & ARM and s.v[i][0] * sd > 0])
+            for _ in range(12):
+                P = s.v[mine]
+                need = 0
+                for z in np.arange(P[:, 2].min(), c[2] - .22, .02):
+                    a, b = P[np.abs(P[:, 2] - z) < .012], s.v[~arms & (np.abs(s.v[:, 2] - z) < .012)]
+                    if len(a) and len(b):
+                        need = max(need, ((b[:, 0] * sd).max() + room - (a[:, 0] * sd).min()) / (c[2] - z))
+                if need < .008:
+                    break
+                s.swung[sd] += min(need, .10) * sd
+                d = P - c
+                t = np.clip(np.linalg.norm(d, axis=1) / .13, 0, 1)
+                t = t * t * (3 - 2 * t) * min(need, .10) * sd
+                s.v[mine] = c + np.stack([d[:, 0] * np.cos(t) - d[:, 2] * np.sin(t), d[:, 1], d[:, 0] * np.sin(t) + d[:, 2] * np.cos(t)], 1)
+
+    def girth(s):
+        """How far the trunk reaches from its axis, by height (0 hips, 1 neck) and direction. For hands that rest on it."""
+        lo, hi = s.J["hips"].z, s.J["neck"].z
+        keep = np.array([not x & (ARM | HEAD_SETS) for x in s.vsets])
+        v = s.v[keep]
+        out = np.zeros((13, 24))
+        for i in range(13):
+            z = lo + (hi - lo) * (i / 12 * 1.25 - .25)
+            r = v[np.abs(v[:, 2] - z) < .022 * s.h]
+            a = np.arctan2(r[:, 0], -r[:, 1])
+            d = np.hypot(r[:, 0], r[:, 1])
+            for j in range(24):
+                t = -math.pi + math.tau * j / 24
+                w = np.abs((a - t + math.pi) % math.tau - math.pi)
+                m = w < .22
+                out[i, j] = d[m].max() if m.any() else 0
+            row = out[i]
+            row[row == 0] = row[row > 0].mean() if (row > 0).any() else .12
+        return lo, hi, out
 
     def ring(s, a, b, side=0):
         ids = [i for i, x in enumerate(s.vsets) if a in x and b in x and (side == 0 or s.v[i][0] * side > 0)]
@@ -84,26 +204,6 @@ class Body:
     def zone(s, sets, side=0):
         ids = [i for i, x in enumerate(s.vsets) if x & sets and (side == 0 or s.v[i][0] * side > 0)]
         return s.v[ids]
-
-    def slim(s, k):
-        """Thin the limbs around their own axes."""
-        for side in (1, -1):
-            for sets, a, m, b in (({UPPER, FORE}, s.ring(DELTOID, UPPER, side), s.ring(UPPER, FORE, side), s.ring(FORE, PALM, side)),
-                                  ({THIGH, CALF}, s.ring(THIGH, WAIST, side), s.ring(THIGH, CALF, side), s.ring(CALF, ANKLE, side))):
-                for i, x in enumerate(s.vsets):
-                    if x & sets and s.v[i][0] * side > 0:
-                        p = s.v[i]
-                        best = None
-                        for q0, q1, u0 in ((a, m, 0.0), (m, b, .5)):       # nearest point on the bent axis
-                            d = q1 - q0
-                            t = min(1.0, max(0.0, np.dot(p - q0, d) / np.dot(d, d)))
-                            c = q0 + d * t
-                            e = np.linalg.norm(p - c)
-                            if best is None or e < best[0]:
-                                best = (e, c, u0 + t * .5)
-                        _, c, u = best
-                        f = lerp(1, k, smooth(0, .22, u) * smooth(1, .90, u))
-                        s.v[i] = c + (p - c) * f
 
     def shape_neck(s, r):
         """A slender column that disappears inside the drawn head."""
@@ -140,14 +240,17 @@ class Body:
             J["elbow" + n] = V3(s.ring(UPPER, FORE, side))
             J["wrist" + n] = V3(s.ring(FORE, PALM, side))
             fing = s.zone(FINGERS, side)
-            z = np.sort(fing[:, 2])
-            top, tip = fing[fing[:, 2] > z[int(len(z) * .88)]].mean(0), fing[fing[:, 2] < z[int(len(z) * .10)]].mean(0)
+            along = lambda p: p[:, 2] * math.cos(s.swung[side]) - p[:, 0] * math.sin(s.swung[side])      # up the arm, however it hangs
+            u = along(fing)
+            z = np.sort(u)
+            top, tip = fing[u > z[int(len(z) * .88)]].mean(0), fing[u < z[int(len(z) * .10)]].mean(0)
             J["knuckle" + n], J["tip" + n] = V3(top), V3(tip)
             J["midfinger" + n] = J["knuckle" + n].lerp(J["tip" + n], .50)
             th = s.zone(THUMB, side)
-            z = np.sort(th[:, 2])
-            J["thumb" + n] = V3(th[th[:, 2] > z[int(len(z) * .85)]].mean(0))
-            J["thumbtip" + n] = V3(th[th[:, 2] < z[int(len(z) * .10)]].mean(0))
+            u = along(th)
+            z = np.sort(u)
+            J["thumb" + n] = V3(th[u > z[int(len(z) * .85)]].mean(0))
+            J["thumbtip" + n] = V3(th[u < z[int(len(z) * .10)]].mean(0))
             hip = s.zone({THIGH}, side)
             top = hip[hip[:, 2] > np.quantile(hip[:, 2], .85)].mean(0)
             kn = s.ring(THIGH, CALF, side)
@@ -239,21 +342,62 @@ class Body:
         for vert in me.vertices:
             d = {names[g.group]: g.weight for g in vert.groups if g.weight > .01}
             t = sum(d.values()) or 1
-            s.w.append({k: x / t for k, x in d.items()} or {"Hips": 1})
+            s.w.append(s.own_leg(vert.co, {k: x / t for k, x in d.items()}) or {"Hips": 1})
         bpy.data.objects.remove(ob)
         # A lookup for clothes: nearest point on the body, blended weights.
         s.tree = BVHTree.FromPolygons([tuple(p) for p in s.v], s.faces)
+        s.split()
+
+    def split(s):
+        """The body once more as two: a sleeve asks only the arms, however near the hip it hangs."""
+        s.only, s.parts = None, {}
+        for name, mine in (("arm", True), ("trunk", False)):
+            f = [i for i, g in enumerate(s.sets) if (int(g) in ARM) == mine]
+            s.parts[name] = (BVHTree.FromPolygons([tuple(p) for p in s.v], [s.faces[i] for i in f]), f)
+        x0 = base()["female"][:, 0]
+        for n, sd in (("_L", 1), ("_R", -1)):
+            f = [i for i, g in enumerate(s.sets) if int(g) in {THIGH, CALF, ANKLE} | FEET and x0[list(s.faces[i])].mean() * sd > 0]
+            s.parts["leg" + n] = (BVHTree.FromPolygons([tuple(p) for p in s.v], [s.faces[i] for i in f]), f)
+
+    def parts_ready(s):
+        if not hasattr(s, "parts"):
+            s.split()
+        return s.parts
 
     def weight_at(s, p):
         """Skin weights for a point near the body."""
-        hit, _, fi, _ = s.tree.find_nearest(Vector(p))
+        tree, ids = s.parts[s.only] if s.only else (s.tree, None)
+        hit, _, fi, _ = tree.find_nearest(Vector(p))
+        fi = ids[fi] if ids else fi
         out, tot = {}, 0
         for i in s.faces[fi]:
             k = 1 / ((Vector(s.v[i]) - hit).length + 1e-4)
             tot += k
             for b, x in s.w[i].items():
                 out[b] = out.get(b, 0) + x * k
-        return top4({b: x / tot for b, x in out.items()})
+        side = s.only[-1] if s.only and s.only.startswith("leg") else None
+        return top4(s.own_leg(p if not side else (1 if side == "L" else -1, 0, p[2]), {b: x / tot for b, x in out.items()}))
+
+    def weight_on(s, part, p):
+        s.only = part
+        out = s.weight_at(p)
+        s.only = None
+        return out
+
+    def own_leg(s, p, d):
+        """What hangs on the left leg goes with the left leg, however close the right one is."""
+        k = smooth(s.crotch, s.crotch - .05 * s.h, p[2])
+        if k <= 0 or abs(p[0]) < .001:
+            return d
+        wrong, right = ("_R", "_L") if p[0] > 0 else ("_L", "_R")
+        out = {}
+        for b, x in d.items():
+            if b.endswith(wrong) and b[:-2] in ("UpperLeg", "LowerLeg", "Foot", "Toes"):
+                out[b[:-2] + right] = out.get(b[:-2] + right, 0) + x * k
+                out[b] = out.get(b, 0) + x * (1 - k)
+            else:
+                out[b] = out.get(b, 0) + x
+        return out
 
     def skin(s, mb, keep, col):
         """Copy the visible skin into a builder. keep(vertex index) -> bool."""

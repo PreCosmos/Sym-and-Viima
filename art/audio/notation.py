@@ -86,15 +86,16 @@ class Song:
     # --- form -------------------------------------------------------------------------
 
     def form(s, order, chords, up=0):
-        """order: "in A A B out"; chords: what each of them stands on."""
+        """order: "in A A B out"; chords: what each of them stands on. "A^" is A, a whole step higher."""
         for name in order.split():
             s.sections.setdefault(name, []).append(s.bars)
-            for bar in chords[name].split("|"):
+            lift = 2 * name.count("^")
+            for bar in chords[name.rstrip("^")].split("|"):
                 names = bar.split()
                 size = s.beats / len(names)
                 for i, c in enumerate(names):
                     at = s.bars * s.beats + i * size
-                    s.harmony.append((at, at + size, Chord(c, up)))
+                    s.harmony.append((at, at + size, Chord(c, up + lift)))
                 s.bars += 1
         return s
 

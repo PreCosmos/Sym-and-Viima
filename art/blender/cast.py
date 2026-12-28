@@ -266,12 +266,12 @@ def wear_kass(s):
     J, w, nk = s.b.J, f.waist, f.nk
     low = J["knee_L"].z - .085
     navy, deep, goldc = "#3c4f7a", "#2b3a5e", "#d9a545"
-    f.trousers(low, "#7d6a58", "#665546", room=.012)
-    sh = f.shirt(sleeve=.30, neck=.050, tight=False, grow=.04)
+    f.trousers(low, "#7d6a58", "#665546", room=.0, grow=.02)
+    sh = f.shirt(sleeve=.05, neck=.050, tight=False, grow=.04)
     gap = lambda z: lerp(.030, .070, smooth(w + .05, nk.z - .02, z))
-    f.coat(lambda p, n: mix(navy, deep, .4 * smooth(nk.z, w, p.z)), goldc, gap, w + .004, sleeve=.98, off=.0185, band="trim_diamond", band_w=.0180, repeat=.046, wide=.004, under=sh, inner="#a8513e")
+    f.coat(lambda p, n: mix(navy, deep, .4 * smooth(nk.z, w, p.z)), goldc, gap, w + .004, sleeve=.98, off=.0230, band="trim_diamond", band_w=.0180, repeat=.046, wide=.004, under=sh, inner="#a8513e")
     sh.emit(s.body, "#f3e8d2", s.near, soft_n=2, back=False)
-    f.tails(w + .020, low + .012, 24, .272, lambda p, n: mix(navy, deep, smooth(w, .25, p.z)), goldc, band="trim_diamond", band_w=.0180, repeat=.046, folds=(9, .045), inner="#a8513e", over=(f.worn[0],), gap=.014)
+    f.tails(w + .020, low + .012, 24, .300, lambda p, n: mix(navy, deep, smooth(w, .25, p.z)), goldc, band="trim_diamond", band_w=.0180, repeat=.046, folds=(9, .045), inner="#a8513e", over=(f.worn[0],), gap=.024)
     f.belt(w + .004, "#8a5a34", high=.040, fat=.0110)
     for i, c, z in ((9, "#a8683c", 1.0), (15, "#6f8a5a", .85), (-9, "#8c3f3c", .95), (-15, "#a8683c", 1.1), (-22, "#54708a", .8)):
         f.pouch(i, c, size=z)
@@ -304,7 +304,7 @@ def wear_petra(s):
     J, w, nk = s.b.J, f.waist, f.nk
     low = J["knee_L"].z - .070
     f.trousers(low, "#5a5560", "#45404c", room=.020)
-    sh = f.shirt(sleeve=.20, neck=.036, dip=.034, loose=.0075, wide=.008, puff=.004, tight=False, grow=.02)
+    sh = f.shirt(sleeve=.20, neck=.054, dip=.040, loose=.0125, wide=.010, puff=.004, tight=False, grow=.02)
     sh.emit(s.body, lambda p, n: mix("#d8cfc0", "#bfb4a4", smooth(nk.z, w, p.z)), s.near, soft_n=2)
     f.cuffs(sh, .205, "#c2b6a4", wide=.013, fat=1.4)
     f.apron(lambda p, n: mix("#7a4a34", "#5f3828", smooth(nk.z, .5, p.z)), nk.z - .110, .44, f.wx * 1.03, bib=.082, pocket="#8a5840", edge="#3f2820")
@@ -434,6 +434,10 @@ def hair_nim(s):
         H.lock(pts, r.uniform(.013, .019), .010, n=26, root=.45, taper=2.2, twist=r.uniform(-40, 40))
 
 
+def J_(s, under):
+    return s.b.J["hips"].z - under * s.b.h
+
+
 def wear_nim(s):
     f = Fit(s)
     w = f.waist
@@ -448,7 +452,7 @@ def wear_nim(s):
     for m in (1, -1):
         c = f.axis(w) + Vector((m * .02, f.wy + .02, 0))
         strap(s.body, [c, c + Vector((m * .07, .08, -.10)), c + Vector((m * .05, .15, -.26)), c + Vector((m * .11, .22, -.44))], [.010, .018, .020, .004], .0016, "#f2cf7a", f.sw, (0, 1, .3), "cloth", 30)
-    f.hide(arms=.34, legs=False, feet=False)
+    f.hide(arms=.34, legs=J_(s, .10), feet=False)
 
 
 def hair_oru(s):
@@ -486,12 +490,12 @@ def wear_oru(s):
     J, w, nk = s.b.J, f.waist, f.nk
     low = J["knee_L"].z - .150
     dove, dusk, goldc = "#cfd8ec", "#8f9ccb", "#fdf6e4"
-    f.trousers(low, "#8a86ac", "#6f6c94", room=.014)
-    sh = f.shirt(sleeve=.30, neck=.052, tight=False, grow=.04)
+    f.trousers(low, "#8a86ac", "#6f6c94", room=.0, grow=.02)
+    sh = f.shirt(sleeve=.05, neck=.052, tight=False, grow=.04)
     gap = lambda z: lerp(.034, .060, smooth(w + .05, nk.z - .02, z))
     f.coat(DAWN(dove, dusk, nk.z, w - .05), goldc, gap, w + .004, sleeve=.98, off=.0185, band="trim_sun", band_w=.0170, repeat=.050, wide=.006, under=sh, inner="#f3dfb4")
     sh.emit(s.body, "#fbf4e6", s.near, soft_n=2, back=False)
-    f.tails(w + .020, low + .060, 20, .245, DAWN("#aab4da", "#8088c0", w, .3), goldc, band="trim_sun", band_w=.0170, repeat=.050, folds=(9, .04), inner="#f3dfb4", over=(f.worn[0],), gap=.012)
+    f.tails(w + .020, low + .060, 20, .245, DAWN("#aab4da", "#8088c0", w, .3), goldc, band="trim_sun", band_w=.0170, repeat=.050, folds=(9, .04), inner="#f3dfb4", over=(f.worn[0],), gap=.020)
     f.belt(w + .004, "#6f6aa8", high=.030, fat=.0100, buckle="#f2c14e", mat="cloth")
     f.scarf("#e8b9a6", tails=((.026, .000, -.105, .019), (-.014, -.004, -.085, .017)), fat=1.0, stripes="#fbf0dc")
     boots(s, low, "#a9a2c4", "#5d587c", "#c4bedb", straps=False)
@@ -559,7 +563,7 @@ def wear_bel(s):
     f.belt(w + .010, "#7a4f8c", high=.074, fat=.0080, buckle=None, mat="cloth")
     f.belt(w + .010, "#e6b545", high=.012, fat=.0115, buckle="#f2c14e", mat="metal")
     boots(s, .175, "#e8c9b8", "#8f6a78", "#f6dfd0", straps=False)
-    f.hide(arms=.21, legs=False)
+    f.hide(arms=.21, legs=.40)
 
 
 def hair_hask(s):
@@ -584,7 +588,7 @@ def hair_hask(s):
 def wear_hask(s):
     f = Fit(s)
     J, w, nk = s.b.J, f.waist, f.nk
-    f.trousers(.120, "#e9f0e6", "#8fc4bd", room=.020, grow=.060)
+    f.trousers(.120, "#e9f0e6", "#8fc4bd", room=.006, grow=.0)
     sh = f.shirt(sleeve=.21, neck=.040, dip=.040, tight=False, grow=.03, loose=.012, wide=.010, puff=.004)
     sh.emit(s.body, DAWN("#fbf6e8", "#c9e4dc", nk.z, w), s.near, soft_n=2)
     sk = f.skirt(w + .006, w - .330, f.wx + .135, DAWN("#d6eae0", "#6fb0ac", w - .02, w - .34), folds=(9, .05), chains=6, over=(f.worn[0],), frames=24)
@@ -604,30 +608,43 @@ def wear_hask(s):
 
 
 VILLAGERS = {
-    "maya": dict(body=dict(male=.35, leg=1.05, slim=.95), head=.930, face=dict(jaw=.98, chin=.009, wide=.95, cheeks=1.2), skin="#ecc6a5", flush="#d98a68", hair="#57525e", hair_tip="#b5afbd", brow="#5d5762",
-                 brows=dict(thick=.85, arch=.9), eye=(.0465, -.0185, .0370), rosy=.4, style=hair_maya, wear=wear_maya, stand="clasp"),
-    "father": dict(body=dict(male=1.0, height=1.045, belly=.32, slim=1.08, shoulders=1.10), head=.985, face=dict(jaw=1.10, chin=.010, wide=1.01, nose=1.35), skin="#edbf98", flush="#d9805c", hair="#6a5048", hair_tip="#a3897a",
-                   brow="#5d453e", brows=dict(thick=1.7, arch=.2), eye=(.0475, -.0180, .0340), rosy=.6, style=hair_father, wear=wear_father, stand="loose"),
-    "ilo": dict(body=dict(male=.5, height=.715, leg=.90, slim=1.02, shoulders=.95), head=.905, face=dict(jaw=1.0, chin=-.004, wide=1.03, nose=.8, cheeks=1.3), skin="#fbdac0", flush="#ee8d6d", hair="#bd8c44", hair_tip="#f2d592",
-                brow="#9a6f38", brows=dict(thick=.9, arch=.6), eye=(.0475, -.0215, .0425), rosy=1.3, freckles="#cf8a5c", style=hair_ilo, wear=wear_ilo, stand="proud"),
-    "thea": dict(body=dict(male=.1, height=.885, leg=.95, belly=.35, slim=1.05), head=.930, face=dict(jaw=1.04, chin=.002, wide=1.02, nose=1.1, cheeks=1.5), skin="#f4d2ba", flush="#e58f78", hair="#dcd6dc", hair_tip="#ffffff",
-                 brow="#bdb4bb", brows=dict(thick=.8, arch=1.0), eye=(.0465, -.0195, .0345), rosy=1.1, style=hair_thea, wear=wear_thea, stand="clasp"),
-    "doro": dict(body=dict(male=.6, height=.99, leg=.97, belly=.85, slim=1.20, shoulders=1.06), head=.985, face=dict(jaw=1.10, chin=.002, wide=1.05, nose=1.1, cheeks=1.6), skin="#b87850", flush="#a04c30", hair="#38241f", hair_tip="#80503a",
-                 brow="#33211d", brows=dict(thick=1.25, arch=1.0), eye=(.0480, -.0185, .0375), rosy=1.0, style=hair_doro, wear=wear_doro, stand="proud"),
-    "kass": dict(body=dict(male=1.0, height=1.02, leg=1.05, slim=.94, shoulders=.88), head=.955, face=dict(jaw=1.0, chin=.013, wide=.95, nose=1.4), skin="#dfae86", flush="#c97850", hair="#2f2d40", hair_tip="#5d5c88", brow="#2f2d40",
-                 brows=dict(thick=1.1, arch=1.3), eye=(.0465, -.0175, .0360), rosy=.3, style=hair_kass, wear=wear_kass, stand="behind"),
-    "petra": dict(body=dict(male=.30, height=.995, leg=1.03, slim=1.12, shoulders=1.10), head=.940, face=dict(jaw=1.02, chin=.006, wide=.97), skin="#8f5b3e", flush="#7a3426", hair="#9c3a2c", hair_tip="#e07a42", brow="#7a2f26",
-                  brows=dict(thick=1.1, arch=.8), eye=(.0465, -.0180, .0385), rosy=.6, style=hair_petra, wear=wear_petra, stand="fold"),
-    "rhea": dict(body=dict(male=.05, height=.975, leg=1.04, slim=.92), head=.922, face=dict(jaw=.96, chin=.004, wide=.98), skin="#f4ceac", flush="#e58a68", hair="#a96a36", hair_tip="#e9bb70", brow="#8d5a30",
-                 brows=dict(thick=.85, arch=1.2), eye=(.0470, -.0185, .0395), rosy=.9, style=hair_rhea, wear=wear_rhea, stand="clasp"),
-    "sava": dict(body=dict(male=.4, height=1.07, leg=1.07, slim=.92), head=.935, face=dict(jaw=.96, chin=.012, wide=.94), skin="#a9745a", flush="#8f4a38", hair="#dfe4f4", hair_tip="#ffffff", brow="#eceff8",
-                 brows=dict(thick=.95, arch=1.1), eye=(.0465, -.0180, .0370), rosy=.4, style=hair_sava, wear=wear_sava, stand="soft"),
-    "nim": dict(body=dict(male=.2, height=.90, leg=1.0, slim=.92), head=.920, face=dict(jaw=.98, chin=-.002, wide=1.0), skin="#f8dac4", flush="#ee9478", hair="#6fc4d6", hair_tip="#e2fbff", brow="#5aa8ba",
-                brows=dict(thick=.9, arch=1.2), eye=(.0470, -.0200, .0410), rosy=1.2, style=hair_nim, wear=wear_nim, stand="loose"),
-    "oru": dict(body=dict(male=.95, height=1.01, leg=1.02, slim=.92, shoulders=.95), head=.955, face=dict(jaw=1.0, chin=.009, wide=.97, nose=1.25, cheeks=1.2), skin="#dcae8a", flush="#c97a5a", hair="#e6e4ee", hair_tip="#ffffff", brow="#dcd9e4",
-                brows=dict(thick=1.35, arch=.7), eye=(.0465, -.0180, .0355), rosy=.8, style=hair_oru, wear=wear_oru, stand="behind"),
-    "bel": dict(body=dict(male=.08, height=1.03, leg=1.07, slim=.92), head=.925, face=dict(jaw=.95, chin=.006, wide=.96), skin="#c98f6a", flush="#b0583c", hair="#8d6fc0", hair_tip="#e9cdf2", brow="#74589f",
-                brows=dict(thick=.85, arch=1.3), eye=(.0470, -.0185, .0390), rosy=.7, style=hair_bel, wear=wear_bel, stand="clasp"),
-    "hask": dict(body=dict(male=.95, height=1.08, leg=.99, belly=.45, slim=1.20, shoulders=1.14), head=1.0, face=dict(jaw=1.10, chin=.006, wide=1.04, nose=1.25, cheeks=1.4), skin="#7f5038", flush="#6f2c1e", hair="#d8c8a4", hair_tip="#fff6dc", brow="#cdbb94",
-                 brows=dict(thick=1.5, arch=.8), eye=(.0480, -.0180, .0365), rosy=.8, style=hair_hask, wear=wear_hask, stand="proud"),
+    "maya": dict(body=dict(room=0.075, male=.30, height=1.035, leg=1.06, torso=1.02, slim=.88, shoulders=.95, chest=.92, waist=.90, hips=.96, neck_len=1.18, hand=1.02, fore=.95),
+        head=0.925, face=dict(jaw=.93, chin=.015, wide=.92, cheeks=1.1, bones=1.0, crown=.98), skin="#ecc6a5", flush="#d98a68", hair="#57525e", hair_tip="#b5afbd", brow="#5d5762",
+                 brows=dict(thick=.85, arch=.9), eye=(.0465, -.0185, .0350), rosy=.4, style=hair_maya, wear=wear_maya, stand="clasp"),
+    "father": dict(body=dict(male=1.0, height=1.075, leg=.95, torso=1.06, belly=.42, slim=1.10, shoulders=1.30, chest=1.18, deep=1.20, waist=1.12, hips=1.02, upper=1.22, fore=1.36, calf=1.08, hand=1.24, foot=1.16, neck=.064, traps=.7),
+        head=1.000, face=dict(jaw=1.20, chin=.012, wide=1.05, nose=1.6, square=1.0, tip=1.5, crown=.97), skin="#edbf98", flush="#d9805c", hair="#6a5048", hair_tip="#a3897a",
+                   brow="#5d453e", brows=dict(thick=1.7, arch=.2), eye=(.0475, -.0180, .0310), rosy=.6, style=hair_father, wear=wear_father, stand="loose"),
+    "ilo": dict(body=dict(male=.5, height=.700, leg=.86, torso=.98, arm=.95, slim=.86, shoulders=.84, chest=.92, waist=1.06, hips=.92, belly=.22, hand=1.12, foot=1.28, neck_len=.80, neck=.036),
+        head=0.965, face=dict(jaw=.98, chin=-.008, wide=1.08, nose=.7, cheeks=1.6, full=.9, crown=1.05, tip=1.2), skin="#fbdac0", flush="#ee8d6d", hair="#bd8c44", hair_tip="#f2d592",
+                brow="#9a6f38", brows=dict(thick=.9, arch=.6), eye=(.0475, -.0215, .0445), rosy=1.3, freckles="#cf8a5c", style=hair_ilo, wear=wear_ilo, stand="proud"),
+    "thea": dict(body=dict(room=0.1, male=.10, height=.845, leg=.84, torso=.95, arm=.98, belly=.55, slim=.98, shoulders=.90, chest=1.06, waist=1.22, hips=1.22, seat=1.15, bust=.55, neck_len=.70, hand=1.04, foot=1.02),
+        head=0.955, face=dict(jaw=1.06, chin=.000, wide=1.05, nose=1.35, cheeks=1.8, full=1.1, tip=1.5, crown=.97), skin="#f4d2ba", flush="#e58f78", hair="#dcd6dc", hair_tip="#ffffff",
+                 brow="#bdb4bb", brows=dict(thick=.8, arch=1.0), eye=(.0465, -.0195, .0325), rosy=1.1, style=hair_thea, wear=wear_thea, stand="clasp"),
+    "doro": dict(body=dict(room=0.06, male=.35, height=.965, leg=.89, torso=1.02, belly=.80, slim=1.18, shoulders=1.10, chest=1.18, deep=1.18, waist=1.34, hips=1.30, seat=1.25, bust=1.0, upper=1.26, fore=1.18, thigh=1.16, calf=1.12, hand=1.10, foot=1.06, neck_len=.80, neck=.056),
+        head=0.985, face=dict(jaw=1.12, chin=-.002, wide=1.09, nose=1.05, cheeks=2.0, full=1.4, tip=1.35, crown=.99), skin="#b87850", flush="#a04c30", hair="#38241f", hair_tip="#80503a",
+                 brow="#33211d", brows=dict(thick=1.25, arch=1.0), eye=(.0480, -.0185, .0385), rosy=1.0, style=hair_doro, wear=wear_doro, stand="proud"),
+    "kass": dict(body=dict(room=0.07, male=.95, height=1.110, leg=1.13, torso=.97, arm=1.08, slim=.78, shoulders=.84, chest=.86, deep=.86, waist=.86, hips=.86, neck_len=1.30, neck=.041, hand=1.10, foot=1.12),
+        head=0.930, face=dict(jaw=.90, chin=.022, wide=.88, nose=2.0, bones=1.1, crown=.96, tip=.95), skin="#dfae86", flush="#c97850", hair="#2f2d40", hair_tip="#5d5c88", brow="#2f2d40",
+                 brows=dict(thick=1.1, arch=1.3), eye=(.0465, -.0175, .0330), rosy=.3, style=hair_kass, wear=wear_kass, stand="behind"),
+    "petra": dict(body=dict(male=.55, height=1.010, leg=.98, torso=1.0, slim=1.12, shoulders=1.32, chest=1.14, deep=1.06, waist=.98, hips=.94, upper=1.42, fore=1.36, thigh=1.10, calf=1.08, hand=1.16, foot=1.08, bust=.35, neck=.055, traps=.45),
+        head=0.925, face=dict(jaw=1.08, chin=.006, wide=.98, square=.75, nose=1.05, bones=.5), skin="#8f5b3e", flush="#7a3426", hair="#9c3a2c", hair_tip="#e07a42", brow="#7a2f26",
+                  brows=dict(thick=1.1, arch=.8), eye=(.0465, -.0180, .0360), rosy=.6, style=hair_petra, wear=wear_petra, stand="fold"),
+    "rhea": dict(body=dict(room=0.09, male=.0, height=.935, leg=1.00, torso=.94, slim=.96, shoulders=.86, chest=.92, waist=.92, hips=1.20, seat=1.18, thigh=1.12, bust=.30, neck_len=1.04, hand=.96),
+        head=0.935, face=dict(jaw=.92, chin=-.002, wide=1.01, nose=.8, cheeks=1.5, full=.6), skin="#f4ceac", flush="#e58a68", hair="#a96a36", hair_tip="#e9bb70", brow="#8d5a30",
+                 brows=dict(thick=.85, arch=1.2), eye=(.0470, -.0185, .0410), rosy=.9, style=hair_rhea, wear=wear_rhea, stand="clasp"),
+    "sava": dict(body=dict(room=0.085, male=.35, height=1.150, leg=1.12, torso=1.04, arm=1.05, slim=.80, shoulders=.93, chest=.88, deep=.88, waist=.80, hips=.88, neck_len=1.45, neck=.040, hand=1.06),
+        head=0.920, face=dict(jaw=.88, chin=.018, wide=.90, bones=1.0, crown=1.0, tall=1.12), skin="#a9745a", flush="#8f4a38", hair="#dfe4f4", hair_tip="#ffffff", brow="#eceff8",
+                 brows=dict(thick=.95, arch=1.1), eye=(.0465, -.0180, .0350), rosy=.4, style=hair_sava, wear=wear_sava, stand="soft"),
+    "nim": dict(body=dict(male=.2, height=.790, leg=1.04, torso=.88, slim=.74, shoulders=.76, chest=.84, waist=.88, hips=.84, neck_len=1.05, neck=.033, room=.085, arm=1.04, hand=1.0, foot=1.05),
+        head=0.960, face=dict(jaw=.88, chin=.004, wide=1.04, nose=.7, crown=1.08, cheeks=1.2), skin="#f8dac4", flush="#ee9478", hair="#6fc4d6", hair_tip="#e2fbff", brow="#5aa8ba",
+                brows=dict(thick=.9, arch=1.2), eye=(.0470, -.0200, .0440), rosy=1.2, style=hair_nim, wear=wear_nim, stand="loose"),
+    "oru": dict(body=dict(room=0.07, male=1.0, height=1.000, leg=1.04, torso=.95, arm=1.06, slim=.80, shoulders=.92, chest=.90, deep=.90, waist=.98, hips=.90, belly=.18, neck_len=1.15, neck=.042, hand=1.18, foot=1.12),
+        head=0.950, face=dict(jaw=.98, chin=.012, wide=.94, nose=1.8, cheeks=.9, bones=.9, tip=1.25, crown=1.03), skin="#dcae8a", flush="#c97a5a", hair="#e6e4ee", hair_tip="#ffffff", brow="#dcd9e4",
+                brows=dict(thick=1.35, arch=.7), eye=(.0465, -.0180, .0325), rosy=.8, style=hair_oru, wear=wear_oru, stand="behind"),
+    "bel": dict(body=dict(room=0.085, male=.0, height=1.055, leg=1.10, torso=.97, slim=.96, shoulders=.98, chest=1.00, waist=.82, hips=1.18, seat=1.15, thigh=1.10, bust=.75, neck_len=1.22, hand=.96),
+        head=0.915, face=dict(jaw=.90, chin=.008, wide=.95, nose=.9, bones=.7), skin="#c98f6a", flush="#b0583c", hair="#8d6fc0", hair_tip="#e9cdf2", brow="#74589f",
+                brows=dict(thick=.85, arch=1.3), eye=(.0470, -.0185, .0395), rosy=.7, style=hair_bel, wear=wear_bel, stand="clasp"),
+    "hask": dict(body=dict(room=0.08, male=1.0, height=1.165, leg=.90, torso=1.12, arm=1.04, belly=.72, slim=1.24, shoulders=1.42, chest=1.30, deep=1.34, waist=1.26, hips=1.24, upper=1.36, fore=1.34, thigh=1.12, calf=1.14, hand=1.34, foot=1.24, neck=.074, traps=1.2),
+        head=1.010, face=dict(jaw=1.18, chin=.004, wide=1.08, nose=1.5, cheeks=1.6, square=.7, full=.6, tip=1.6, crown=.96), skin="#7f5038", flush="#6f2c1e", hair="#d8c8a4", hair_tip="#fff6dc", brow="#cdbb94",
+                 brows=dict(thick=1.5, arch=.8), eye=(.0480, -.0180, .0320), rosy=.8, style=hair_hask, wear=wear_hask, stand="proud"),
 }

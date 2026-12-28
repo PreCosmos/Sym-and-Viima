@@ -41,9 +41,11 @@ def bump(x, z, cx, cz, sx, sz_up, sz_dn=None):
 
 
 class Head:
-    def __init__(s, origin, scale=1.0, jaw=1.0, chin=0.0, cheeks=1.0, nose=1.0, wide=1.0, age=0.0):
+    def __init__(s, origin, scale=1.0, jaw=1.0, chin=0.0, cheeks=1.0, nose=1.0, wide=1.0, age=0.0, square=0.0, full=0.0, crown=1.0, bones=0.0, tip=1.0, tall=1.0):
         s.o, s.k = Vector(origin), scale
         s.jaw, s.chin, s.cheeks, s.nose, s.wide, s.age = jaw, chin, cheeks, nose, wide, age
+        # square: corners of the jaw. full: soft lower cheeks. crown: width above the eyes. bones: high cheekbones. tip: how round the nose is.
+        s.square, s.full, s.crown, s.bones, s.tip, s.tall = square, full, crown, bones, tip, tall
         s.surface = MB("surface")
         s.loft(s.surface, "#ffffff", 72, 64)
         s.tree = bvh(s.surface)
@@ -52,20 +54,23 @@ class Head:
         W, F, B, yw = spline(PROFILE, z)
         low = smooth(-.03, -.11, z)
         W *= s.wide * lerp(1.0, s.jaw, low)
+        W *= lerp(1.0, s.crown, smooth(.015, .085, z))
+        W += .016 * s.full * math.exp(-((z + .066) / .030) ** 2) + .010 * s.square * math.exp(-((z + .088) / .020) ** 2) * (1 if z > -.118 else .5)
+        W += .0055 * s.bones * math.exp(-((z + .034) / .016) ** 2) - .0060 * s.bones * math.exp(-((z + .070) / .018) ** 2)
         front = math.cos(phi) > 0
-        nf = lerp(2.0, 2.45, smooth(.09, .0, z)) - .45 * low
+        nf = lerp(2.0, 2.45, smooth(.09, .0, z)) - .45 * low * (1 - .8 * s.square)
         e = 2 / (nf if front else 2.12)
         sx, cx = math.sin(phi), math.cos(phi)
         x = math.copysign(abs(sx) ** e, sx) * W
         y = yw - (F + yw) * abs(cx) ** e if front else yw + (B - yw) * abs(cx) ** e
-        zz = z - s.chin * low
+        zz = z - s.chin * low + (s.tall - 1) * max(0, z - .05)
         if front and y < -.02:
             ax = abs(x)
-            y -= s.nose * (.0115 * bump(ax, z, 0, -.0530, .0095, .0170, .0062) + .0032 * bump(ax, z, 0, -.028, .010, .020))
+            y -= s.nose * (.0115 * bump(ax, z, 0, -.0530, .0095 * s.tip, .0170, .0062 * s.tip) + .0032 * bump(ax, z, 0, -.028, .010, .020))
             y += .0042 * bump(ax, z, EYE_X, -.016, .026, .020)                         # shallow sockets
             y -= .0026 * bump(ax, z, 0, -.0800, .021, .0085)                           # lips
             y += .0024 * bump(ax, z, 0, -.0935, .020, .0070)
-            y -= .0030 * s.cheeks * bump(ax, z, .062, -.054, .024, .020)
+            y -= .0030 * s.cheeks * bump(ax, z, .062, -.054, .024, .020) + .0050 * s.full * bump(ax, z, .058, -.066, .026, .020)
         return Vector((x, y, zz))
 
     def loft(s, mb, col, rows, segs, w=None, mat="skin"):

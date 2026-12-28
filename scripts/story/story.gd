@@ -296,6 +296,27 @@ func cave_mouth() -> void:
 
 var _next := ""                          # what the orchestra would like to play, and for how long already
 var _same := 0
+## Whoever comes near somebody's door hears who lives there. A tune is only given up a good way further off.
+const DOORS := {"bakery": "bakery", "forge": "forge", "weaver": "weaver", "wagon": "wagon", "cottage": "cottage", "home": "home"}
+const EARSHOT := 8.5
+const STILL_HEARD := 13.0
+
+
+func _tune_of_the_house() -> String:
+	var me: Vector3 = world.player.global_position
+	var best := ""
+	var least := EARSHOT
+	for id: String in DOORS:
+		if not Village.has_mark(id):
+			continue
+		var at := Village.mark(id)
+		var far := Vector2(me.x - at.x, me.z - at.z).length()
+		if DOORS[id] == Sound.song() and far < STILL_HEARD:
+			far = minf(far, EARSHOT - 0.5) - 1.5
+		if far < least:
+			least = far
+			best = DOORS[id]
+	return best
 
 
 func choose_music(clock: float, sky: String, by_water: float) -> void:
@@ -311,7 +332,9 @@ func choose_music(clock: float, sky: String, by_water: float) -> void:
 	elif sky in ["rain", "storm"] and Game.is_wet():
 		song = "rain"
 	else:
-		song = ["autumn", "winter", "spring", "summer"][Game.season()]
+		song = _tune_of_the_house()
+		if song == "":
+			song = ["autumn", "winter", "spring", "summer"][Game.season()]
 	# whoever walks along the edge of something does not want the orchestra to change its mind at every step
 	_same = _same + 1 if song == _next else 0
 	_next = song

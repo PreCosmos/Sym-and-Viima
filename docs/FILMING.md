@@ -39,6 +39,7 @@ One a line, `#` for remarks. The list is in `tests/harness.gd`, and adding one i
 | `sleep` `wake` `cave` `dance` `fox` `ending` `front` `front finished` | the night, the morning, some special moments, and both title screens |
 | `year 1 56` | the automatic player (`tests/bot.gd`) |
 | `measure square` | how long a picture takes |
+| `playing words` | prints the words and which music is playing |
 | `listen name` … `listen off` | what comes out of the loudspeakers, as a `.wav` |
 
 ## Good places for a camera

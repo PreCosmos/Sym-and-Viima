@@ -38,7 +38,22 @@ class Wardrobe:
             bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=subdiv, use_grid_fill=True, smooth=.4)
         out = Sheet.from_bm(bm)
         bm.free()
+        out.body = b
+        out.part = [s.part_of(p) for p in out.v]
         return out
+
+    def part_of(s, p):
+        """Was this cut from an arm or from the trunk? None close to the shoulder, where it is both."""
+        b = s.b
+        n = "_L" if p.x > 0 else "_R"
+        if p.z < b.crotch - .02 * b.h and b.parts_ready().get("leg" + n) and b.parts["trunk"][0].find_nearest(p)[3] <= b.parts["arm"][0].find_nearest(p)[3]:
+            return "leg" + n
+        sh = b.J["shoulder" + n]
+        if (p - sh).length < .11 * b.h or p.z > sh.z - .05 * b.h and abs(p.x) < abs(sh.x):
+            return None
+        if not hasattr(b, "parts"):
+            b.split()
+        return min(("arm", "trunk"), key=lambda k: b.parts[k][0].find_nearest(p)[3])
 
     def sheet(s, rows, segs, fn, closed=True):
         """Cloth from a formula: fn(t, a) -> point, t runs down, a runs round (or -1..1)."""
@@ -64,13 +79,13 @@ class Wardrobe:
         h.update(np.array(pins).round(4).tobytes())
         path = os.path.join(CACHE, h.hexdigest() + ".npy")
         if os.path.exists(path):
-            return Sheet([Vector(p) for p in np.load(path)], sheet.f)
+            return Sheet([Vector(p) for p in np.load(path)], sheet.f).like(sheet)
         t0 = time.time()
         out = s.simulate(sheet, pins, frames, stiff, bend, mass, grow, extra, gravity, gap, selfhit, smooth_after)
         os.makedirs(CACHE, exist_ok=True)
         np.save(path, np.array([tuple(p) for p in out.v]))
         print(f"[cloth] {len(sheet.v)} points, {frames} frames: {time.time() - t0:.1f} s")
-        return out
+        return out.like(sheet)
 
     def simulate(s, sheet, pins, frames, stiff, bend, mass, grow, extra, gravity, gap, selfhit, smooth_after):
         sc = bpy.context.scene
@@ -142,6 +157,49 @@ class Sheet:
 
     def __init__(s, v, f):
         s.v, s.f = v, [tuple(x) for x in f]
+        s.part = s.body = None
+
+    def like(s, other):
+        s.part, s.body = other.part, other.body
+        return s
+
+    def weights(s, weight):
+        if not s.part:
+            return [weight(p) for p in s.v]
+        out = []
+        for p, k in zip(s.v, s.part):
+            s.body.only = k
+            out.append(weight(p))
+        s.body.only = None
+        return s.even(out)
+
+    def even(s, w, rounds=7):
+        """Under the arm the sleeve belongs to one half of the body and the side to the other: they meet gradually there."""
+        near = [set() for _ in w]
+        for f in s.f:
+            for i, j in zip(f, f[1:] + f[:1]):
+                near[i].add(j)
+                near[j].add(i)
+        far = lambda a, b: sum(abs(a.get(k, 0) - b.get(k, 0)) for k in a.keys() | b.keys())
+        torn = {i for i in range(len(w)) if any(far(w[i], w[j]) > .45 for j in near[i])}
+        for _ in range(4):
+            torn |= {j for i in torn for j in near[i]}
+        for _ in range(rounds if torn else 0):
+            new = {}
+            for i in torn:
+                sum_ = dict((k, x * 1.0) for k, x in w[i].items())
+                for j in near[i]:
+                    for k, x in w[j].items():
+                        sum_[k] = sum_.get(k, 0) + x
+                n = 1 + len(near[i])
+                new[i] = {k: x / n for k, x in sum_.items()}
+            for i, d in new.items():
+                w[i] = d
+        for i in torn:
+            best = sorted(w[i].items(), key=lambda x: -x[1])[:4]
+            t = sum(x for _, x in best)
+            w[i] = {k: x / t for k, x in best}
+        return w
 
     @staticmethod
     def from_bm(bm):
@@ -239,7 +297,7 @@ class Sheet:
                 for i in f:
                     acc[i] += m * .5
             n = [a.normalized() for a in acc]
-        ws = weight if isinstance(weight, list) else [weight(p) for p in s.v]
+        ws = weight if isinstance(weight, list) else s.weights(weight)
 
         def lay(off, flip, shade_k):
             ids = []

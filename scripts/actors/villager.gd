@@ -30,9 +30,7 @@ static func make(who: String, w: World) -> Villager:
 func _ready() -> void:
 	actor = Actor.make(People.looks(id))
 	world.add_child(actor)
-	walker = Walker.of(actor, 1.25 if id != "thea" else 0.85)
-	if id == "ilo":
-		walker.pace = 1.6
+	walker = Walker.of(actor, maxf(actor.walk_pace, 0.7) * actor.size)
 	walker.arrived.connect(_arrived)
 	_bubble = Sprite3D.new()
 	_bubble.texture = load("res://assets/icons/ui/news.png")
@@ -161,11 +159,11 @@ func _look_about(delta: float) -> void:
 	var sym := world.player.global_position
 	var d := me.distance_to(sym)
 	if d < 4.2 and (randf() < 0.75 or actor.gaze.target != null and randf() < 0.8):
-		actor.look_at_point(sym + Vector3.UP * 1.45)
+		actor.look_at_point(world.player.actor.head() + Vector3.UP * 0.07)
 		return
 	for v: Villager in world.villagers.values():
 		if v != self and not v.inside and v.actor.global_position.distance_to(me) < 3.0 and randf() < 0.4:
-			actor.look_at_point(v.actor.global_position + Vector3.UP * 1.4 * v.actor.size)
+			actor.look_at_point(v.actor.head() + Vector3.UP * 0.07)
 			_glance = randf_range(1.5, 4.0)
 			return
 	actor.look_at_point(null)
@@ -177,7 +175,7 @@ func _tell_news(delta: float) -> void:
 	if _news_wait <= 0.0:
 		_news_wait = 1.0
 		_news = not inside and not busy and world.has_news(id)
-		_bubble.position.y = {"ilo": 1.52, "thea": 1.78, "father": 2.12}.get(id, 1.98)
+		_bubble.position.y = actor.head().y - actor.global_position.y + 0.52
 	var near := actor.global_position.distance_to(world.player.global_position) < 22.0
 	_bubble.visible = _news and near and not busy and not inside and not world.telling
 	if _bubble.visible:

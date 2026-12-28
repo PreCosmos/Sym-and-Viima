@@ -13,10 +13,15 @@ the body breathes and hands really touch what they hold:
   Step=step(...)   where the sole of a foot rests
   Grab=grab(...)   where a hand goes, and which way palm and fingers point
   Curl=0..1        how closed the hand is
+  Lift=(degrees, 0, 0)  both shoulders up, or down
+
+Whose movements these are is not decided here: see manners.py.
 
 A name without _L/_R applies to both sides, mirrored. Distances are for a grown
 person of ordinary height and are scaled to everyone else.
 """
+import json
+
 from lib import *
 
 TRUNK = ["Hips", "Spine", "Chest", "Neck", "Head"]
@@ -97,7 +102,8 @@ def frame3(a, b):
 class Figure:
     """Measurements of one skeleton, and the solver that poses it."""
 
-    def __init__(s, rig):
+    def __init__(s, rig, body=None, exact=False):
+        s.body = None
         bones = rig.data.bones
         s.rest = {b.name: b.matrix_local.to_3x3() for b in bones}
         h = s.h = {b.name: b.head_local.copy() for b in bones}
@@ -119,16 +125,42 @@ class Figure:
             t = bones["Thumb" + n].tail_local - h["Hand" + n]
             t = (t - f * t.dot(f)).normalized()
             s.hand[n] = (f, f.cross(t) * m, t)          # fingers, palm, thumb
+        s.palm = max(0.0, (bones["Tips_L"].tail_local - h["Hand_L"]).length - .165)      # how much longer than an ordinary hand
         s.tail = {b.name: b.tail_local.copy() for b in bones}
         s.skirts = {}
         for b in bones:
             if b.name.startswith("Skirt"):
                 s.skirts.setdefault(b.name.rstrip("0123456789"), []).append(b.name)
         s.fist = {n: grip_point(h["Hand" + n], h["Fingers" + n], s.hand[n][1]) for n in ("_L", "_R")}
+        s.bum, s.inward = .095 * s.arm, 90
+        if body and not exact:                      # Sym and Vima are who the poses were measured on
+            s.body, s.usual = body.girth(), usual()
+            lo, hi, g = s.body
+            hips = max(g[i][j] for i in range(5) for j in (17, 18, 19))
+            s.inward = 25 - math.degrees(math.atan2(hips + .062 * s.arm - h["UpperArm_L"].x, .40 * s.arm))
+            s.bum *= max(1, min(1.35, hips / (.175 * s.arm)))
 
     def drop(s, height):
         """loc.z that brings the hip joints to a height above the floor (metres, already scaled)."""
         return (height - s.hip) / s.k
+
+    def around(s, goal, X, D, hold):
+        """A hand that rests on somebody's trunk rests on this trunk, however round it is."""
+        b = "Chest" if (goal - X["Chest"]).dot(D["Chest"] @ Z) > -.12 * s.arm else "Hips"
+        q = s.h[b] + D[b].transposed() @ (goal - X[b])
+        lo, hi, g = s.body
+        t = (q.z - lo) / (hi - lo)
+        if t < -.40 or t > 1.12:
+            return goal
+        a, d = math.atan2(q.x, -q.y), math.hypot(q.x, q.y)
+        mine, theirs = sample2(g, t, a), sample2(s.usual[2], t, a) * s.arm
+        near = smooth(.26 * s.arm, .07 * s.arm, d - theirs)
+        far = d + (max(-.03, mine - theirs) * near if hold else 0)
+        far = max(far, mine + (.016 if hold else .056 + 1.6 * max(0, mine - theirs)) +      # a fist with a broom in it needs more room than a palm
+                  (.030 if t < .15 else 0) * near)
+        k = smooth(-.40, -.20, t) * smooth(1.12, .95, t)
+        far = lerp(d, far, k)
+        return X[b] + D[b] @ (Vector((math.sin(a) * far, -math.cos(a) * far, q.z)) - s.h[b])
 
     # ------------------------------------------------------------------ solving
     def solve(s, pose):
@@ -220,14 +252,16 @@ class Figure:
         r = {b: pose.get(b, (0, 0, 0)) for b in (up, lo, hd)}
         for b, f in (("UpperArm", s.fix["UpperArm"]), ("LowerArm", s.fix["LowerArm"])):
             a = r[b + n]
-            r[b + n] = (a[0] + f[0], a[1] + f[1] * m, a[2])
+            in_ = min(a[1] * m, s.inward) * m if b == "UpperArm" else a[1]      # arms hang beside the hips, not in them
+            r[b + n] = (a[0] + f[0], in_ + f[1] * m, a[2])
         C = D["Chest"]
         fk = [C @ rot(*r[up])]
         fk.append(fk[0] @ rot(*r[lo]))
         fk.append(fk[1] @ rot(*r[hd]))
         g, w = pose.get("Grab" + n), pose.get("w:Grab" + n, 0.0)
         f0, p0, t0 = s.hand[n]
-        clav = rot(0, 0, 0)
+        lift = pose.get("Lift", (0, 0, 0))[0]
+        clav = rot(0, -lift * m, 0)
         for turn in range(2):
             U, Lw, H = fk
             if w > 0:
@@ -243,14 +277,20 @@ class Figure:
                     if p is None:
                         p = f.cross(t) * m
                     aim = frame3(p, f) @ frame3(p0, f0).transposed()
+                if s.body and at == "Head" and aim:           # a big hand starts further back
+                    goal -= aim @ s.hand[n][0] * s.palm * .75 - aim @ s.hand[n][1] * -.10 * s.palm
+                if s.body and at != "Head":
+                    goal = s.around(goal, X, D, at != "Root")
                 if grip and aim:
                     goal -= aim @ (s.fist[n] - s.h[hd])
+                    if s.body and at == "Root":
+                        goal = s.around(goal, X, D, False)
                 P0 = X["Chest"] + C @ (s.h[cl] - s.h["Chest"] + clav @ (s.h[up] - s.h[cl]))
                 u, l = s.bend(up, lo, hd, P0, goal, B @ Vector(elbow), -1)
                 aim = aim or l @ rot(*r[hd])
                 U, Lw, H = blend(U, u, w), blend(Lw, l, w), blend(H, aim, w)
             v = C.transposed() @ U @ (s.h[lo] - s.h[up]).normalized()
-            clav = rot(0, -24 * m * max(0, min(1.25, v.z + .30)), -13 * m * max(0, -v.y - .15))
+            clav = rot(0, -lift * m - 24 * m * max(0, min(1.25, v.z + .30)), -13 * m * max(0, -v.y - .15))
         put(cl, clav)
         put(up, D[cl].transposed() @ U)
         put(lo, U.transposed() @ Lw)
@@ -262,6 +302,22 @@ class Figure:
         put("Thumb" + n, Matrix.Rotation(RAD(34 * c - 4), 3, ax))
 
 
+def usual():
+    """The trunk that the poses were drawn for."""
+    if not hasattr(usual, "it"):
+        from body import Body
+        usual.it = Body(.45).girth()
+    return usual.it
+
+
+def sample2(g, t, a):
+    i, j = (max(-.25, min(1, t)) + .25) / 1.25 * 12, (a + math.pi) / TAU * 24
+    i0, j0 = min(11, int(i)), int(j) % 24
+    u, v = i - i0, j - int(j)
+    row = lambda k: lerp(g[k][j0], g[k][(j0 + 1) % 24], v)
+    return lerp(row(i0), row(i0 + 1), u)
+
+
 def grip_point(wrist, knuckle, palm):
     return wrist.lerp(knuckle, .90) + palm * .024
 
@@ -271,43 +327,45 @@ def blend(a, b, w):
 
 
 # ==================================================================== movement
-# Everybody covers the same ground in the same time (1.45 m a second), and nobody does it the
-# same way. frames: how long two steps take. stoop: bent forward. roll: how much the shoulders
-# go along. toes: feet turned out. arms: held away from the body, bent: at the elbow.
-GAITS = {
-    "sym": dict(frames=24, swing=26, lift=.052, bob=.015, bounce=.5),
-    "vima": dict(frames=25, swing=17, lift=.040, sway=.020, bob=.010, roll=.8, width=.050, bent=-16, hand=9),
-    "ilo": dict(frames=18, swing=34, lift=.085, bob=.026, bounce=1.0, roll=1.2, stoop=-2),
-    "nim": dict(frames=19, swing=28, lift=.075, bob=.024, bounce=1.0, nod=3),
-    "thea": dict(frames=19, swing=8, lift=.022, bob=.006, sway=.024, stoop=9, roll=.6, bent=-44, toes=9, nod=2),
-    "sava": dict(frames=30, swing=8, lift=.030, bob=.006, sway=.010, stoop=-1, roll=.4, bent=-40),
-    "petra": dict(frames=26, swing=20, lift=.045, sway=.028, bob=.018, roll=1.5, width=.088, toes=8, arms=19, bent=-26),
-    "kass": dict(frames=25, swing=30, lift=.058, sway=.026, bob=.020, bounce=.7, roll=1.7, stoop=-3, toes=10, hand=12),
-    "doro": dict(frames=22, swing=22, lift=.036, sway=.030, bob=.014, roll=1.3, toes=9, arms=20, stoop=1),
-    "maya": dict(frames=25, swing=13, lift=.036, bob=.008, sway=.012, roll=.7, width=.052, bent=-28),
-    "rhea": dict(frames=23, swing=24, lift=.052, sway=.022, bob=.017, bounce=.6, roll=1.2, hand=12),
-    "father": dict(frames=27, swing=17, lift=.040, sway=.024, bob=.013, roll=1.2, stoop=3, toes=8, arms=16, width=.080),
-    "oru": dict(frames=28, swing=11, lift=.038, bob=.008, sway=.014, roll=.6, stoop=3, bent=-34),
-    "hask": dict(frames=28, swing=16, lift=.040, sway=.026, bob=.012, roll=1.2, toes=9, stoop=2),
-    "bel": dict(frames=24, swing=12, lift=.042, bob=.010, sway=.018, roll=.7, stoop=-2, width=.052),
-}
+def carried(kind, c=0.0):
+    """Hands that have something better to do than swing: the pose, and which arms are left over."""
+    from manners import HANDS, limbs
+    one = {"strap": "_L", "pocket": "_L", "one_skirt": "_L", "one_back": "_L"}
+    src = {"one_skirt": "skirt"}.get(kind, kind)
+    if kind == "swing":
+        return {}, ("_L", "_R")
+    if kind == "wings":
+        return {}, ()
+    h = limbs(HANDS[src])
+    if kind in one:
+        return {b: r for b, r in h.items() if b.endswith("_L") and b[0] in "GC"}, ("_R",)
+    return {b: r for b, r in h.items() if b[0] in "GC"}, ()
 
 
-def walk(F, frames=24, swing=24, lift=.05, sway=.016, bob=.013, bounce=0.0, stoop=0, roll=1.0, width=.066, toes=3, arms=13, bent=-22, hand=7, nod=0):
+def walk(F, frames=24, speed=1.45, swing=24, lift=.05, sway=.016, bob=.013, bounce=0.0, stoop=0, roll=1.0, width=.066, toes=3, arms=13, bent=-22, hand=7, nod=0,
+         duty=.62, heel=-21, push=50, twist=1.0, carry="swing", hop=0.0, tip=0.0, sink=0.0, limp=0.0, tiltw=0.0, post=None):
     """One foot rolls heel to toe while the other swings; matched to the ground. The weight
-    leads, the shoulders answer the hips, and forearm and hand come after the arm."""
-    duty, stride = .62, 1.45 * frames / 24
-    front = -.276 * stride
+    leads, the shoulders answer the hips, and forearm and hand come after the arm.
+
+    frames: how long two steps take. stoop: bent forward. roll: how much hips and shoulders tip, twist: how much
+    they turn against each other. toes: feet turned out. arms: held in, bent: at the elbow. heel, push: how the
+    foot lands and leaves. hop: metres off the ground in every step. tip: never puts the heels down. limp: one
+    side is slower than the other. carry: what the hands do meanwhile."""
+    stride = speed * frames / 24
+    front = -.445 * duty * stride
+    held, free = carried(carry)
+    post = post or {}
 
     def foot(p):
         p %= 1
         if p < duty:
             y = front + stride * p
-            pitch = -21 * (1 - smooth(0, .085, p)) + 50 * smooth(.34, duty + .02, p) ** 1.5
-            return y, 0, pitch
+            pitch = heel * (1 - smooth(0, .085, p)) + push * smooth(duty * .55, duty + .02, p) ** 1.5
+            return y, 0, max(tip, pitch)
         t = (p - duty) / (1 - duty)
         y = lerp(front + stride * duty, front, smooth(0, 1, t) * .72 + t * .28)
-        pitch = lerp(48, 58, smooth(0, .22, t)) if t < .22 else lerp(58, -21, smooth(.22, .92, t))
+        top = push * 1.16
+        pitch = lerp(max(tip, push * .96), top, smooth(0, .22, t)) if t < .22 else lerp(top, heel, smooth(.22, .92, t))
         return y, lift * math.sin(math.pi * t) ** 1.3 + .012 * math.sin(math.pi * t), pitch
     wave = lambda x: math.cos(TAU * x)
     keys = []
@@ -316,31 +374,40 @@ def walk(F, frames=24, swing=24, lift=.05, sway=.016, bob=.013, bounce=0.0, stoo
         c, s = wave(p), math.sin(TAU * p)
         late, later = wave(p - .035), wave(p - .06)
         up = -math.cos(2 * TAU * (p - .06)) + bounce * .45 * math.cos(4 * TAU * (p - .02))
-        k = dict(loc=(sway * math.sin(TAU * (p - .06)), -.010, -.020 + bob * up),
-                 Hips=(3 + stoop * .25 + .8 * math.cos(2 * TAU * (p - .02)), -3.2 * s * roll, -7.5 * c), Spine=(1 + stoop * .35, 2.0 * s * roll, 6 * late),
-                 Chest=(1 + stoop * .40 - .9 * math.cos(2 * TAU * (p - .10)), 1.9 * s * roll, 9.5 * later * (.7 + .3 * roll)),
-                 Neck=(-1 - stoop * .3, 0, -4 * later), Head=(-3 - stoop * .4 + (.9 + nod) * math.cos(2 * TAU * (p - .15)), -.7 * s * roll, -4.5 * later))
+        air = hop * max(0, math.cos(2 * TAU * (p - duty * .5 - .02))) ** .8 if hop else 0
+        drag = limp * math.sin(TAU * (p - .1))
+        k = dict(loc=(sway * math.sin(TAU * (p - .06)), -.010, -.020 - sink + bob * up + air - .012 * drag + (.045 if tip else 0)),
+                 Hips=(3 + stoop * .25 + .8 * math.cos(2 * TAU * (p - .02)), -3.2 * s * roll, -7.5 * c * twist), Spine=(1 + stoop * .35, 2.0 * s * roll, 6 * late * twist),
+                 Chest=(1 + stoop * .40 - .9 * math.cos(2 * TAU * (p - .10)) + 2.5 * drag, 1.9 * s * roll, 9.5 * later * (.7 + .3 * roll) * twist),
+                 Neck=(-1 - stoop * .3, 0, -4 * later * twist), Head=(-3 - stoop * .4 + (.9 + nod) * math.cos(2 * TAU * (p - .15)), (-.7 * roll + tiltw) * s, -4.5 * later * twist), **held)
+        for b, r in post.items():
+            if b in ("Neck", "Head", "Lift"):
+                k[b] = tuple(x + y * .6 for x, y in zip(k.get(b, (0, 0, 0)), r))
         for n, q, m in (("_L", p, 1), ("_R", p + .5, -1)):
             y, z, pitch = foot(q)
             a, fore, wrist = wave(q - .02), wave(q - .09), wave(q - .17)
-            k["Step" + n] = step(width, y, z, toes, pitch, (.05 + toes * .008, -1, 0))
-            k["UpperArm" + n] = (-3 - stoop * .5 + swing * a, arms * m, 0)
-            k["LowerArm" + n] = (bent - swing * .5 * (1 - fore) * .5, 0, -6 * m)
-            k["Hand" + n] = (hand * wrist, 0, 0)
-            k["Curl" + n] = .27 + .05 * fore
+            k["Step" + n] = step(width, y, z + air, toes, pitch, (.05 + toes * .008, -1, 0))
+            if n in free:
+                k["UpperArm" + n] = (-3 - stoop * .5 + swing * a, arms * m, 0)
+                k["LowerArm" + n] = (bent - swing * .5 * (1 - fore) * .5, 0, -6 * m)
+                k["Hand" + n] = (hand * wrist, 0, 0)
+                k["Curl" + n] = .27 + .05 * fore
         keys.append((i, P(**k)))
     return keys
 
 
-def run(F, frames=16, stride=2.75, duty=.30, lean=0, swing=44, high=1.0, fold=-82):
-    front = -.33
+def run(F, frames=16, stride=2.75, duty=.30, lean=0, swing=44, high=1.0, fold=-82, width=.055, spread=14, roll=1.0, carry="swing", heavy=1.0):
+    """spread: arms in towards the body, or (below 0) away from it. heavy: how far the hips fall at every step."""
+    reach = stride / 2.75
+    front = -.33 * reach ** .7
+    held, free = carried(carry)
 
     def foot(p):
         p %= 1
         if p < duty:
             return front + stride * p, 0, -9 * (1 - smooth(0, .05, p)) + 56 * smooth(.12, duty + .01, p) ** 1.3
         t = (p - duty) / (1 - duty)
-        y = sample([front + stride * duty, .62, .30, -.18, -.47, -.45, front], t)
+        y = sample([front + stride * duty, .62 * reach, .30 * reach, -.18 * reach, -.47 * reach, -.45 * reach, front], t)
         up = sample([0, .20, .31, .24, .13, .06, 0], t) * high
         return y, up, sample([56, 84, 70, 26, 0, -10, -9], t)
     wave = lambda x: math.cos(TAU * x)
@@ -348,19 +415,32 @@ def run(F, frames=16, stride=2.75, duty=.30, lean=0, swing=44, high=1.0, fold=-8
     for i in range(frames + 1):
         p = i / frames
         c, s, late = wave(p - .04), math.sin(TAU * (p - .04)), wave(p - .08)
-        k = dict(loc=(.012 * s, -.02, -.040 + .036 * math.cos(2 * TAU * (p - .41))), Hips=(9 + lean * .4 + 1.5 * math.cos(2 * TAU * (p - .1)), -2.6 * s, -10 * c),
-                 Spine=(6 + lean * .3, 1.4 * s, 9 * c), Chest=(5 + lean * .3 - 1.6 * math.cos(2 * TAU * (p - .18)), 1.4 * s, 16 * late),
-                 Neck=(-6 - lean * .4, 0, -7 * late), Head=(-10 - lean * .5 + 1.8 * math.cos(2 * TAU * (p - .24)), 0, -8.5 * late))
+        k = dict(loc=(.012 * s * roll, -.02, -.040 - .010 * (heavy - 1) + .036 * heavy * math.cos(2 * TAU * (p - .41))), Hips=(9 + lean * .4 + 1.5 * math.cos(2 * TAU * (p - .1)), -2.6 * s * roll, -10 * c),
+                 Spine=(6 + lean * .3, 1.4 * s * roll, 9 * c), Chest=(5 + lean * .3 - 1.6 * heavy * math.cos(2 * TAU * (p - .18)), 1.4 * s * roll, 16 * late),
+                 Neck=(-6 - lean * .4, 0, -7 * late), Head=(-10 - lean * .5 + 1.8 * math.cos(2 * TAU * (p - .24)), 0, -8.5 * late), **held)
         for n, q, m in (("_L", p, 1), ("_R", p + .5, -1)):
             y, z, pitch = foot(q)
             a, fore = wave(q - .04), wave(q - .11)
-            k["Step" + n] = step(.055, y, z, 0, pitch, (.03, -1, 0))
-            k["UpperArm" + n] = (4 + swing * a, 14 * m, 4 * m)
-            k["LowerArm" + n] = (fold + 16 * fore, 0, -10 * m)
-            k["Hand" + n] = (9 * wave(q - .2), 0, 0)
-            k["Curl" + n] = .62
+            k["Step" + n] = step(width, y, z, 0, pitch, (.03, -1, 0))
+            if carry == "wings":
+                k["UpperArm" + n] = (6 + 5 * a, (-66 + 9 * s * m) * m, 0)
+                k["LowerArm" + n] = (-9, 0, 0)
+                k["Hand" + n] = (-12, 0, 0)
+                k["Curl" + n] = .02
+            elif n in free:
+                k["UpperArm" + n] = (4 + swing * a, spread * m, 4 * m)
+                k["LowerArm" + n] = (fold + 16 * fore, 0, -10 * m)
+                k["Hand" + n] = (9 * wave(q - .2), 0, 0)
+                k["Curl" + n] = .62 if spread > -30 else .05
         keys.append((i, P(**k)))
     return keys
+
+
+def paces(F, m):
+    """Metres a second at which these feet do not slide, for the game."""
+    w, r = m["walk"], m["run"]
+    rf, rs = r.get("frames", 16), r.get("stride", 2.75)
+    return dict(walk=w["speed"] * F.k, run=rs * 24 / rf * F.k, sprint=rs * 1.16 * 24 / max(9, rf - 2) * F.k)
 
 
 # ==================================================================== the clips
@@ -415,9 +495,13 @@ def stance(kind):
 def clips(F, kind="loose", who=""):
     H = lambda metres: F.drop(metres * F.k)
     S = stance(kind)
-    plain = stance("loose")
+    import manners
+    m = manners.of(who)
+    exact = who in ("sym", "vima", "")
+    plain = stance("loose") if exact else manners.standing(m, "hang")
     legs = {k: v for k, v in plain.items() if k in ("loc", "Hips", "Step_L", "Step_R")}
-    up = lambda **k: P(**{**plain, **k})            # standing at ease, doing something
+    lean = lambda k: k if exact else {b: add(m["post"][b], r) if b in TRUNK and b in m["post"] else r for b, r in k.items()}
+    up = lambda **k: P(**{**plain, **lean(k)})      # standing at ease, doing something
 
     # Sitting on the ground with the knees up, arms resting across them.
     low = dict(loc=(0, .06, H(.112)), Hips=(-15, 0, 0), Spine=(15, 0, 0), Chest=(13, 0, 0), Neck=(-2, 0, 0), Head=(-9, 0, 0),
@@ -429,7 +513,7 @@ def clips(F, kind="loose", who=""):
                                      Step_L=step(.110, -.440, 0, 8, 0, (.20, -1, .4)), Step_R=ankle(.120, -.770, .085, 16, -68, (.3, -.2, 1)),
                                      Grab=grab(.250, .285, .055, "Root", (.35, .9, .2), fingers=(.55, .80, -.12), palm=(0, -.1, -1)), Curl=.04), **k})
     # On a bench or a stool, 44 cm high.
-    seat = lambda **k: P(**{**dict(loc=(0, .10, H(.535)), Hips=(-5, 0, 0), Spine=(5, 0, 0), Chest=(3, 0, 0), Head=(-1, 0, 0), Step_L=step(.105, -.330, 0, 4), Step_R=step(.110, -.300, 0, 7),
+    seat = lambda **k: P(**{**dict(loc=(0, .10, F.drop(.44 + F.bum)), Hips=(-5, 0, 0), Spine=(5, 0, 0), Chest=(3, 0, 0), Head=(-1, 0, 0), Step_L=step(.105, -.330, 0, 4), Step_R=step(.110, -.300, 0, 7),
                                    Grab=grab(.100, -.265, .608, "Root", (.8, .6, .1), fingers=(-.25, -.85, -.42), palm=(-.1, .1, -1)), Curl=.20), **k})
     # On one knee, reaching for the ground or the water.
     one_knee = dict(loc=(0, .03, F.drop(F.thigh + .052 * F.k)), Spine=(10, 0, 3), Chest=(9, 0, 2), Head=(2, 0, 0),
@@ -494,9 +578,10 @@ def clips(F, kind="loose", who=""):
                       (150, P(**nudge(S, Hips=(0, -5.6, -7), Spine=(0, 4.2, 3), Chest=(.4, 2.8, 2), Neck=(0, -.8, 0), Head=(-1, -3.0, 6), loc=(.043, .002, -.001)))),
                       (190, P(**nudge(S, Hips=(0, -5.0, -6), Spine=(0, 3.8, 2.6), Chest=(-1.2, 2.4, 1.6), Head=(1, -2.2, 0), loc=(.039, .002, .002)))),
                       (232, P(**nudge(S, Chest=(-1.4, 0, -.4), Head=(.6, .4, -1.2), loc=(.002, 0, .003)))), (264, P(**S))],
-        "walk_loop": walk(F, **GAITS.get(who, {})),
-        "run_loop": run(F),
-        "sprint_loop": run(F, 14, 3.2, .26, 9, 56, 1.12, -92),
+        "walk_loop": walk(F, **m["walk"], post=m["post"]),
+        "run_loop": run(F, **m["run"]),
+        "sprint_loop": run(F, **{**m["run"], "frames": max(9, m["run"].get("frames", 16) - 2), "stride": m["run"].get("stride", 2.75) * 1.16, "duty": .26, "lean": m["run"].get("lean", 0) + 9,
+                                 "swing": m["run"].get("swing", 44) * 1.27, "high": m["run"].get("high", 1.0) * 1.12, "fold": m["run"].get("fold", -82) - 10}),
         # Off the ground: pushed off, gathered up, and already looking for the floor again.
         "jump": [(0, P(loc=(0, -.02, .02), Hips=(7, 0, 0), Spine=(3, 0, 0), Chest=(-5, 0, 0), Head=(-9, 0, 0), UpperArm=(-46, 4, 0), LowerArm=(-46, 0, 0), Curl=.35,
                        UpperLeg_L=(-20, 2, 0), LowerLeg_L=(34, 0, 0), Foot_L=(30, 0, 0), UpperLeg_R=(17, -2, 0), LowerLeg_R=(14, 0, 0), Foot_R=(46, 0, 0))),
@@ -633,7 +718,7 @@ def clips(F, kind="loose", who=""):
         "float_loop": [(0, P(**air, Grab=grab(.225, -.120, -.170, elbow=(.7, .8, -.4), fingers=(.25, -.55, -.75), palm=(-.6, -.2, -.6)), Curl=.10, Head=(3, 0, 0), loc=(0, 0, -.018))), (50, P(**{**air, "UpperLeg_L": (-3, 2, 0), "LowerLeg_L": (28, 0, 0)}, Grab=grab(.250, -.130, -.130, elbow=(.7, .8, -.4), fingers=(.35, -.55, -.65), palm=(-.6, -.2, -.6)), Curl=.06, Chest=(-2, 0, 0), loc=(0, 0, .022))),
                        (100, P(**air, Grab=grab(.225, -.120, -.170, elbow=(.7, .8, -.4), fingers=(.25, -.55, -.75), palm=(-.6, -.2, -.6)), Curl=.10, Head=(3, 0, 0), loc=(0, 0, -.018)))],
     }
-    return out
+    return manners.personal(F, who, out)
 
 
 def add(a, b):
@@ -658,10 +743,10 @@ LATE = {"Spine": .5, "Chest": 1.1, "Neck": 1.9, "Head": 2.6}      # frames after
 MOVES = TRUNK + ["loc"]
 
 
-def lively(name, keys):
+def lively(name, keys, how=1.0):
     """Nobody just starts to move. Before a gesture the body goes a little the other way, it gets
     there with a little too much swing, and then it settles."""
-    k = GESTURES.get(name)
+    k = GESTURES.get(name, .5 if name.startswith("fid") else 0) * how
     if not k or len(keys) < 3:
         return keys
     (t0, p0), (t1, p1), (t2, _) = keys[:3]
@@ -718,7 +803,7 @@ def tween(F, keys, loop, late=0.0):
                 g = step(*[v / F.k for v in F.h["Foot_L"][:2]])
                 p["Step" + n] = g if n == "_L" else mirror(g)
     cv = {}
-    for b in TRUNK + ["loc"] + [x + n for x in LIMBS for n in ("_L", "_R")]:
+    for b in TRUNK + ["loc", "Lift"] + [x + n for x in LIMBS for n in ("_L", "_R")]:
         if any(b in p for p in ps):
             cv[b] = Curve(ts, [p.get(b, (0, 0, 0)) for p in ps], loop)
     goals = {}
@@ -766,8 +851,11 @@ def rebuild(g, v):
 COUPLE = ("waltz_loop", "follow_loop")      # made to fit one another, for Sym and Vima only
 
 
-def make_all(rig, stand="loose", only=None, couple=False, who=""):
-    F = Figure(rig)
+def make_all(rig, stand="loose", only=None, couple=False, who="", body=None):
+    F = Figure(rig, body, exact=couple)
+    import manners
+    m = manners.of(who)
+    soft = m["life"][0]
     rig.animation_data_create()
     names = [b.name for b in rig.pose.bones]
     for pb in rig.pose.bones:
@@ -777,7 +865,7 @@ def make_all(rig, stand="loose", only=None, couple=False, who=""):
             continue
         loop = name.endswith("_loop")
         rows, places = {}, []
-        for f, pose in tween(F, lively(name, keys), loop, 0.0 if name in PAIRED + BY_THE_STEP else 1.0):
+        for f, pose in tween(F, lively(name, keys, soft), loop, 0.0 if name in PAIRED + BY_THE_STEP else .6 + .6 * m["life"][1]):
             Q, loc = F.solve(pose)
             places.append((f, F.rest["Hips"].transposed() @ loc))
             for b, B in Q.items():
@@ -808,3 +896,7 @@ def make_all(rig, stand="loose", only=None, couple=False, who=""):
     if "idle_loop" in bpy.data.actions:
         rig.animation_data.action = bpy.data.actions["idle_loop"]
         rig.animation_data.action_slot = bpy.data.actions["idle_loop"].slots[0]
+    if who:                                   # what the game has to know about the way they move
+        told = dict(paces(F, m), soft=m["life"][0], slow=m["life"][1], sway=m["life"][2], tempo=m["tempo"], fidgets=[f"fid{i + 1}" for i in range(len(m["fid"]))])
+        with open(os.path.join(ROOT, "assets", "models", "people", who + ".json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump({k: round(v, 3) if isinstance(v, float) else v for k, v in told.items()}, f, indent=1)

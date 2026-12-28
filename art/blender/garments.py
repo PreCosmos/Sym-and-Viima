@@ -14,6 +14,8 @@ class Fit:
         s.y0 = (max(q[1] for q in ring) + min(q[1] for q in ring)) / 2
         s.wx, s.wy = max(q[0] for q in ring), (max(q[1] for q in ring) - min(q[1] for q in ring)) / 2
         s.sx = J["shoulder_L"].x
+        s.broad = max(.80, min(1.45, s.sx / .152))            # against somebody ordinary: for shawls
+        s.round_hips = max(q[0] for q, x in zip(b.v, b.vsets) if abs(q[2] - J["hips"].z) < .02 * b.h and not x & ARM)
         s.worn = []
 
     # ------------------------------------------------------------- measuring
@@ -31,19 +33,30 @@ class Fit:
         d = (e - a)
         return .5 * max(0, min(1, (p - a).dot(d) / d.length_squared))
 
+    def sleeved(s, p):
+        """Is this a point of an arm, and not of the trunk beside it?"""
+        if not hasattr(s, "_kd"):
+            s._kd = KDTree(len(s.b.v))
+            for i, q in enumerate(s.b.v):
+                s._kd.insert(Vector(q), i)
+            s._kd.balance()
+        x = s.b.vsets[s._kd.find(p)[1]]
+        return bool(x & ARM) and not x & {CHEST, WAIST} and s.arm(p) > .10
+
     def on_arm(s, n, u):
         a, e, w = (s.J[j + n] for j in ("shoulder", "elbow", "wrist"))
         q = a.lerp(e, u * 2) if u < .5 else e.lerp(w, u * 2 - 1)
         return q, ((a - e) if u < .5 else (e - w)).normalized()
 
-    def outer(s, skin=True):
+    def outer(s, skin=True, arms=True):
         """Everything worn so far as one surface."""
         v, f = [], []
         for g in s.worn:
-            f += [tuple(i + len(v) for i in q) for q in g.f]
+            no = set() if arms else {i for i, q in enumerate(g.v) if abs(q.x) > s.sx * .7 and s.sleeved(q)}
+            f += [tuple(i + len(v) for i in q) for q in g.f if not no.intersection(q)]
             v += [tuple(q) for q in g.v]
         if skin:
-            f += [tuple(i + len(v) for i in q) for q in s.b.faces]
+            f += [tuple(i + len(v) for i in q) for q, st in zip(s.b.faces, s.b.sets) if arms or int(st) not in ARM]
             v += [tuple(q) for q in s.b.v]
         return BVHTree.FromPolygons(v, f)
 
@@ -55,7 +68,7 @@ class Fit:
 
     def clear(s, sheet, gap=.006):
         """Move hanging cloth outside everything that is already worn."""
-        t = s.outer()
+        t = s.outer(arms=False)
         reach = max(.19 * s.k, s.wx * 1.35)         # stops short of the sleeves
         for i, p in enumerate(sheet.v):
             d = Vector((p.x, p.y - s.y0, 0))
@@ -96,7 +109,7 @@ class Fit:
             return p + n * (lerp(loose + wide * t, .0045, cuff) + pf)
 
         def keep(p):
-            if abs(p.x) > s.sx + .03:
+            if s.sleeved(p):
                 return s.arm(p) < sleeve + .02
             return waist - tuck < p.z < nk.z + neck - dip * smooth(.07, .0, abs(p.x)) * (p.y < s.y0)
         sh = s.W.cut({CHEST, WAIST, DELTOID, UPPER, FORE, NECK}, push, keep=keep, relax=3)
@@ -108,7 +121,7 @@ class Fit:
                 for e, d in ends:
                     if (p - e).length < .10:
                         k = max(k, smooth(.045, .026, (p - e).dot(d)))
-            return max(k, smooth(waist + .006, waist - .016, p.z) if abs(p.x) < s.sx + .02 else 0)
+            return max(k, smooth(waist + .006, waist - .016, p.z) if abs(p.x) < s.sx + .02 and not s.sleeved(p) else 0)
         sh = s.W.drape(sh, pin, frames=32, stiff=10, bend=.45, grow=grow, mass=.2)
         s.worn.append(sh)
         return sh
@@ -121,10 +134,18 @@ class Fit:
             wrap(s.mb, [t, s.b.tree], c + d * wide, d, [(-.002, -wide), (.0035 * fat, -wide), (.0055 * fat, -wide * .75), (.0055 * fat, wide * .7), (.0035 * fat, wide), (-.004, wide)],
                  col, {bone + n: 1}, mat, 36, miss=.03, calm=6, far=.09)
 
+    def own_side(s, p, q):
+        """The inside of one trouser leg stays on its side of the other."""
+        if abs(p.x) < .001 or p.z > s.b.crotch:
+            return q
+        sd = 1 if p.x > 0 else -1
+        q.x = sd * max(q.x * sd, .0035 * smooth(s.b.crotch, s.b.crotch - .03, p.z))
+        return q
+
     def trousers(s, low, col, col2=None, room=.016, grow=.075, soft=2):
         """Tucked in at height `low` (the top of the boots)."""
         w = s.waist
-        tr = s.W.cut({THIGH, CALF, WAIST}, lambda p, n: p + n * (.010 + room * smooth(low - .02, low + .10, p.z) * smooth(w, w - .12, p.z)), keep=lambda p: low - .05 < p.z < w + .012, relax=3)
+        tr = s.W.cut({THIGH, CALF, WAIST}, lambda p, n: s.own_side(p, p + n * (.010 + room * smooth(low - .02, low + .10, p.z) * smooth(w, w - .12, p.z))), keep=lambda p: low - .05 < p.z < w + .012, relax=3)
         tr = s.W.drape(tr, lambda p: max(smooth(w - .05, w - .01, p.z), smooth(low + .03, low, p.z)), frames=26, stiff=12, bend=.8, grow=grow)
         tr.emit(s.mb, lambda p, n: mix(col, col2 or shade(col, .82), smooth(low + .22, low, p.z)), s.near, soft_n=soft, back=False)
         s.worn.append(tr)
@@ -132,7 +153,7 @@ class Fit:
 
     def shorts(s, low, col, room=.03):
         w = s.waist
-        tr = s.W.cut({THIGH, WAIST}, lambda p, n: p + n * (.010 + room * smooth(w, low, p.z)), keep=lambda p: low - .012 < p.z < w + .012, relax=3)
+        tr = s.W.cut({THIGH, WAIST}, lambda p, n: s.own_side(p, p + n * (.010 + room * smooth(w, low, p.z))), keep=lambda p: low - .012 < p.z < w + .012, relax=3)
         tr.snap(lambda p: p.z < low + .03, lambda p: Vector((p.x, p.y, low)))
         tr = s.W.drape(tr, lambda p: smooth(w - .05, w - .01, p.z), frames=22, stiff=12, bend=1.2, grow=.03)
         tr.emit(s.mb, col, s.near, soft_n=2)
@@ -143,6 +164,9 @@ class Fit:
         """A full skirt or the lower half of a robe. hem(a) or a number; a = 0 is the front."""
         hm = hem if callable(hem) else lambda a: hem
         k, f = folds
+        wide = max(wide, s.round_hips + .055)
+        if petti:
+            petti = max(petti, s.round_hips + .020)
         if petti:
             petti = s.W.sheet(26, 72, lambda t, a: s.axis(lerp(top - .01, .05, t)) + Vector((math.sin(a), -math.cos(a), 0)) * lerp(s.wx * .9, petti, t ** .75) * (1 + .07 * math.cos(9 * a) * smooth(.1, .5, t)))
         rx, ry = s.wx + .012, s.wy + .012
@@ -181,7 +205,7 @@ class Fit:
         sets = {CHEST, WAIST, DELTOID} | ({UPPER, FORE} if sleeve else set())
 
         def keep(p):
-            if sleeve and abs(p.x) > s.sx + .02:
+            if sleeve and s.sleeved(p):
                 return s.arm(p) < sleeve + .01
             return low - .010 < p.z < nk.z + high and (sleeve > 0 or abs(p.x) < s.sx + .014) and not (p.y < y0 and abs(p.x) < gap(p.z) - .008)
         ve = s.W.cut(sets, lambda p, n: p + n * (off + (wide * smooth(s.sx, s.sx + .10, abs(p.x)) if sleeve else 0)), keep=keep, relax=4)
@@ -193,22 +217,26 @@ class Fit:
             h = t0.ray_cast(Vector((x, -1, p.z)), Y, 2)[0]
             return Vector((x, min(p.y, h.y - .006), p.z)) if h else p
         ve.snap(lambda p: p.y < y0 and abs(p.x) < gap(p.z) + .034 and p.z > low + .012, edge)
-        ve.snap(lambda p: p.z < low + .010 and abs(p.x) < s.sx, lambda p: Vector((p.x, p.y, low)))
+        ve.snap(lambda p: p.z < low + .010 and not s.sleeved(p), lambda p: Vector((p.x, p.y, low)))
         ve.relax(.4)
         ve.relax(.3)
         if under:
             cover = ve.bvh()
             under.limit(s.b.tree, lambda p: off * .56 if cover.find_nearest(p)[3] < .020 and (sleeve or abs(p.x) < s.sx) else None)
-        ve.emit(s.mb, col, s.near, soft_n=2, thick=thick, inner=inner)
+        near = s.near
+        if not sleeve:                                    # a waistcoat stays where the ribs are, whatever the arms do
+            ve.part, near = ["trunk"] * len(ve.v), lambda p: s.b.weight_on("trunk", p)
+        ve.emit(s.mb, col, near, soft_n=2, thick=thick, inner=inner)
         if band:
             for r in ve.loops():
-                trim(s.mb, ve, r, band_w, deep, s.near, band, repeat=repeat, lift=.0034, smooth_n=5)
+                trim(s.mb, ve, r, band_w, deep, near, band, repeat=repeat, lift=.0034, smooth_n=5)
         s.worn.append(ve)
         return ve
 
     def tails(s, top, hem, open_deg, wide, col, deep, band="trim_leaf", band_w=.0165, repeat=.052, folds=(9, .03), inner="#d9b98a", over=(), chains=8, r0=.012, gap=.004):
         """The lower half of a coat, open in front."""
         a0 = RAD(open_deg)
+        wide = max(wide, s.round_hips + .060)
         k, f = folds
 
         def at(t, u):
@@ -285,6 +313,8 @@ class Fit:
         """A round of wool over the shoulders. cols: a list from the neck outwards."""
         segs = 96
         nk = s.nk
+        wide *= s.broad
+        drop *= lerp(1, s.broad, .5)
 
         def at(t, a):
             r = lerp(neck, wide, t ** .8)
@@ -306,7 +336,7 @@ class Fit:
         return sh
 
     def belt(s, z, col, high=.036, fat=.0060, buckle="#e2b04a", far=.20, mat="leather"):
-        t = [s.outer()]
+        t = [s.outer(arms=False)]
         c = s.axis(z)
         R, dirs = wrap(s.mb, t, c, Z, band(high, fat), col, s.near, mat, 64, far=far * max(1, s.wx / .13))
         s.round = lambda i, off=0.0, dz=0.0: c + dirs[i % 64] * (R[i % 64] + off) + Z * dz

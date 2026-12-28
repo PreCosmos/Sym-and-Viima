@@ -217,6 +217,10 @@ class Instrument:
             x = x[d["start"]:]
             n = min(len(x), int(0.002 * rate))
             x[:n] *= smooth(n)[:, None]
+            if s.name == "kalimba":                             # the thumbnail on the tine is louder than the note: round it off
+                k = int(0.030 * rate)
+                t = np.clip((np.arange(k) / rate - 0.008) / 0.016, 0, 1).astype(np.float32)[:, None]
+                x[:k] = dull(x[: k * 2].copy(), 1100)[:k] * (1 - t) + x[:k] * t
             rise = 0.0
             if s.held:
                 e, k = envelope(x[: int(1.6 * rate)], rate, 10.0)

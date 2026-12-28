@@ -52,6 +52,12 @@ python tools/dev.py build windows         a game to give away
   7 lit, 8 blush.
 - People move in layers: the clip (`art/blender/anims.py`), then `Seat`, `Arms`, `Life` (weight, breath, mood, feet on the slope) and `Gaze`, in
   that order. A clip in which two people touch belongs in `Life.EXACT`, one without feet on the floor in `Life.NO_FEET`.
+- Everybody has a body of their own (`cast.py`, `characters.py`) and ways of their own (`manners.py`: walk, stances, talking, fidgets, and
+  which version of a gesture they use). The clips of a person are baked with these, and what the game needs to know about them (pace,
+  stances, habits) goes into `assets/models/people/<name>.json`. After changing `anims.py` or `manners.py`, build all fifteen.
+- What lies on a garment has to have the weights of that garment (`weight_on("trunk", p)` for waistcoats), or it sinks in when the arms move.
+- Music by day: `Story.choose_music` plays the tune of a house (`DOORS`) near its door, otherwise the season. A new tune belongs in
+  `score.py`, `Sound.EVERYDAY` and, if it is a house, in `DOORS`. `A^` in a form is A, a whole step higher.
 - An upper arm turns *inwards* with a positive second number. Look at every new pose from the front too.
 - `scripts/world/grade.gd` paints the finished picture: brush, shade behind outlines, rim of sunlight, paper. It needs the depth, so whatever
   is transparent (water, the Invi) has none of it.

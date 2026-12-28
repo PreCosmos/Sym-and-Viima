@@ -6,7 +6,8 @@ const HERE := "res://assets/audio/"
 const SFX := HERE + "sfx/"
 const MUSIC := HERE + "music/"
 ## Music that belongs to a place or a time. If one comes back to it soon, it goes on where it was.
-const EVERYDAY := ["autumn", "winter", "spring", "summer", "lake", "lake_grey", "night", "rain", "cave"]
+const EVERYDAY := ["autumn", "winter", "spring", "summer", "lake", "lake_grey", "night", "rain", "cave",
+	"bakery", "forge", "weaver", "wagon", "cottage", "home"]
 
 signal made(id: String, db: float)      # for the test harness, which has no ears
 

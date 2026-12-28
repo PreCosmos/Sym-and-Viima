@@ -24,7 +24,8 @@ The year begins on the first morning of autumn and ends in the last night of sum
 - **Eight villagers** with their own hours, their own troubles and their own opinions about bread.
 - **56 days**, each with its own weather. When there is no sun, she can't answer.
 - Nobody can fail, nothing dies in the garden, and nothing has to be hurried.
-- Twenty-two pieces of music that all grow out of the same four notes.
+- Fifteen people, each with a build, a way of standing, a walk and gestures of their own.
+- Twenty-eight pieces of music that all grow out of the same four notes. Whoever walks past a door hears who lives there.
 
 It is free software, made with free software: [Godot](https://godotengine.org) and [Blender](https://www.blender.org).
 
@@ -125,7 +126,7 @@ year. Linux and macOS builds come out of the same command, but nobody has tried 
 To publish a new version, raise the number in `project.godot` and `export_presets.cfg`, build, push, and then:
 
 ```powershell
-gh release create v0.2.0 "build/Sym-and-Vima-windows.zip" --title "Sym and Vima 0.2.0" --generate-notes
+gh release create v0.3.0 "build/Sym-and-Vima-windows.zip" --title "Sym and Vima 0.3.0" --generate-notes
 ```
 
 The download link at the top of this page always leads to the newest version, as long as the zip keeps its name.

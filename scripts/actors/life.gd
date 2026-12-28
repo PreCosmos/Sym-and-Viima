@@ -36,6 +36,9 @@ var mood := "calm":
 var clip := "idle"
 var talking := false
 var pace := 0.0                         ## metres a second
+var soft := 1.0                         ## how far they swing before they settle
+var slow := 1.0                         ## how long a breath takes them
+var sway := 1.0                         ## how little they can keep still
 var amount := 1.0                       ## 0 = only the clip
 var tired := 0.0                        ## 0 rested .. 1 completely out of breath
 
@@ -133,13 +136,13 @@ func _feel_the_way(sk: Skeleton3D, delta: float) -> void:
 	var push := ((_speed - before) / delta).rotated(Vector3.UP, -yaw)
 	var going := _speed.length()
 	var want := Vector2(clampf(push.z * 0.95, -11.0, 12.0), clampf(_turning * minf(going, 5.0) * 0.72 + push.x * 0.35, -12.0, 12.0))
-	_lean_speed += ((want - _lean) * 95.0 - _lean_speed * 12.5) * delta          # a little too soft on purpose: it swings past, once
+	_lean_speed += ((want * lerpf(1.0, soft, 0.6) - _lean) * 95.0 / soft - _lean_speed * 12.5 / sqrt(soft)) * delta          # a little too soft on purpose: it swings past, once
 	_lean += _lean_speed * delta
 	_drop_speed += (-_drop * 260.0 - _drop_speed * 19.0) * delta
 	_drop = clampf(_drop + _drop_speed * delta, -0.24, 0.05)
 	_lead = lerpf(_lead, clampf(_turning * 0.13, -0.55, 0.55), 1.0 - exp(-delta * 9.0))
 	tired = move_toward(tired, 1.0 if pace > 4.6 else (0.45 if pace > 2.6 else 0.0), delta * (0.10 if pace > 2.6 else 0.13))
-	_breath = fposmod(_breath + delta * TAU * lerpf(0.23, 0.62, tired), TAU)
+	_breath = fposmod(_breath + delta * TAU * lerpf(0.23, 0.62, tired) / slow, TAU)
 	_clock += delta
 	# Whoever talks nods on the words that matter.
 	_word = move_toward(_word, 1.0 if talking else 0.0, delta * 4.0)
@@ -176,7 +179,7 @@ func _lay_it_on(sk: Skeleton3D, stands: bool) -> void:
 	if mood == "laugh" or clip == "laugh":
 		laugh = absf(sin(_clock * 15.0)) * (0.5 + 0.5 * sin(_clock * 1.7)) * 1.8
 	var hang := tired * 5.0 if pace < 2.0 else 0.0                                # hands on knees, nearly
-	var drift := sin(_clock * 0.61) * 0.6 + sin(_clock * 0.97 + 1.3) * 0.4        # nobody is ever quite still
+	var drift := (sin(_clock * 0.61) * 0.6 + sin(_clock * 0.97 + 1.3) * 0.4) * sway        # nobody is ever quite still
 	var turn := rad_to_deg(_lead)
 	_tip(sk, "Hips", _lean.x * 0.30 * k, _lean.y * 0.45 * k, turn * -0.10 * k)
 	_tip(sk, "Spine", _lean.x * 0.35 * k + _bearing[0] * 0.45 + hang * 0.5, _lean.y * 0.25 * k + drift * 0.5, turn * 0.10)
@@ -185,7 +188,7 @@ func _lay_it_on(sk: Skeleton3D, stands: bool) -> void:
 	_tip(sk, "Shoulder_L", 0.0, -up)
 	_tip(sk, "Shoulder_R", 0.0, up)
 	# The head stays level while the rest of them leans, and gets there first when they turn.
-	var say := sin(_clock * 2.3) * 1.4 + sin(_clock * 3.7 + 0.8) * 0.9
+	var say := (sin(_clock * 2.3) * 1.4 + sin(_clock * 3.7 + 0.8) * 0.9) * sway
 	_tip(sk, "Neck", -_lean.x * 0.40 * k + _bearing[1] * 0.4 + air * deep * 0.5, -_lean.y * 0.35 * k + _bearing[2] * 0.4, turn * 0.25)
 	_tip(sk, "Head", -_lean.x * 0.35 * k + _bearing[1] * 0.6 + air * deep * 0.3 + _beat * _word - hang * 0.8, -_lean.y * 0.25 * k + _bearing[2] * 0.6 + drift + say * _word * 0.7, turn * 0.40 + say * _word * 1.1)
 

@@ -53,8 +53,10 @@ var run_pace := 4.1
 var sprint_pace := 5.5
 ## Clips that take steps, all of them beginning with the same foot: one can turn into another in mid-stride.
 const STRIDES := ["walk", "run", "sprint"]
-## What people do when they have been standing about for a while.
-const FIDGETS := ["glance", "rock", "scratch", "glance", "stretch"]
+## Ways of standing about: everybody has three of their own, and drifts from one to the next.
+const STANCES := ["idle", "idle2", "idle3"]
+## And three sets of hands that talk.
+const TALKS := ["talk", "talk2", "talk3"]
 var is_invi := false
 var presence := 1.0:
 	set(v):
@@ -107,6 +109,11 @@ var _head_now := Vector3.ZERO
 var _changing := 0.0                    # how long ago they started to do something else
 var _bored := randf_range(5.0, 16.0)    # until they look about, or rock on their heels
 var _fidget := ""
+var _last_fidget := ""
+var _stance := "idle"
+var _stance_wait := randf_range(6.0, 20.0)
+var manner := {}                       ## what art/blender/manners.py wrote down about them
+static var _manners := {}
 static var _heads := {}                 # who + clip -> where the head is on average
 
 
@@ -124,12 +131,10 @@ func _ready() -> void:
 	add_child(body)
 	anim = body.find_child("AnimationPlayer", true, false)
 	skeleton = body.find_child("Skeleton3D", true, false)
-	var hip := skeleton.find_bone("UpperLeg_L")
-	if hip >= 0:                       # shorter legs take shorter steps
-		var k := skeleton.get_bone_global_rest(hip).origin.y / 0.859
-		walk_pace *= k
-		run_pace *= k
-		sprint_pace *= k
+	manner = manner_of(who)
+	walk_pace = manner.get("walk", walk_pace)
+	run_pace = manner.get("run", run_pace)
+	sprint_pace = manner.get("sprint", sprint_pace)
 	for m: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
 		_meshes.append(m)
 		m.layers = Valley.LAYER_BODIES
@@ -144,6 +149,9 @@ func _ready() -> void:
 	arms = Arms.new()
 	skeleton.add_child(arms)
 	life = Life.new()
+	life.soft = manner.get("soft", 1.0)
+	life.slow = manner.get("slow", 1.0)
+	life.sway = manner.get("sway", 1.0)
 	skeleton.add_child(life)
 	gaze = Gaze.new()
 	skeleton.add_child(gaze)
@@ -159,10 +167,21 @@ func _ready() -> void:
 	feel("calm")
 
 
+## How somebody walks, breathes and passes the time: assets/models/people/<who>.json
+static func manner_of(id: String) -> Dictionary:
+	if not _manners.has(id):
+		var f := FileAccess.open("res://assets/models/people/%s.json" % id, FileAccess.READ)
+		_manners[id] = JSON.parse_string(f.get_as_text()) if f else {}
+	return _manners[id]
+
+
 # --- doing things -----------------------------------------------------------
 
 ## Plays a clip. Clips that loop (sitting, kneeling, singing) go on until stop().
 func act(clip: String, pace := 1.0, blend := 0.22) -> void:
+	if clip == "talk":                  # never twice the same way in a row
+		var ways := TALKS.filter(func(t: String) -> bool: return t != anim.current_animation and anim.has_animation(t))
+		clip = ways.pick_random() if not ways.is_empty() else clip
 	if not anim.has_animation(clip):
 		push_warning("%s cannot %s" % [who, clip])
 		return
@@ -200,7 +219,7 @@ func length_of(clip: String) -> float:
 ## Where the head is, or where it is about to be when they are just sitting down.
 func head() -> Vector3:
 	var clip := _busy if _busy != "" and not Seat.keeps(rest_clip, _busy) else rest_clip
-	var still_there := _changing > 0.4 and (anim.current_animation == clip or _busy != "" or _fidget != "" or speed > 0.15)
+	var still_there := _changing > 0.4 and (anim.current_animation == clip or clip == "idle" and anim.current_animation in STANCES or _busy != "" or _fidget != "" or speed > 0.15)
 	return skeleton.global_transform * (_head_now if still_there else _head_in(clip))
 
 
@@ -354,10 +373,10 @@ func _process(delta: float) -> void:
 	if _busy == "" and anim:
 		var clip := rest_clip
 		var pace := 1.0
-		if speed > (4.5 if anim.current_animation == "sprint" else 4.9) * size and anim.has_animation("sprint"):
+		if speed > (run_pace + sprint_pace) * (0.47 if anim.current_animation == "sprint" else 0.51) * size and anim.has_animation("sprint"):
 			clip = "sprint"
 			pace = clampf(speed / (sprint_pace * size), 0.7, 1.5)
-		elif speed > (2.3 if anim.current_animation == "run" else 2.6) and anim.has_animation("run"):
+		elif speed > maxf(run_pace * (0.55 if anim.current_animation == "run" else 0.62), walk_pace * 1.35) * size and anim.has_animation("run"):
 			clip = "run"
 			pace = clampf(speed / (run_pace * size), 0.6, 1.5)
 		elif speed > 0.15:
@@ -365,8 +384,7 @@ func _process(delta: float) -> void:
 			pace = clampf(speed / (walk_pace * size), 0.55, 1.7)
 		if clip == "idle":
 			_get_bored(delta)
-			if _fidget != "":
-				clip = _fidget
+			clip = _fidget if _fidget != "" else _stand(delta)
 		else:
 			_fidget = ""
 		if clip != _own_of and carrying == "":
@@ -376,7 +394,8 @@ func _process(delta: float) -> void:
 			var along := -1.0                   # how far through a stride they are
 			if clip in STRIDES and anim.current_animation in STRIDES:
 				along = anim.current_animation_position / anim.current_animation_length
-			anim.play(clip, 0.35 if _fidget != "" else (0.18 if along >= 0.0 else 0.25))
+			var settling: bool = clip in STANCES and anim.current_animation in STANCES
+			anim.play(clip, 0.9 if settling else 0.35 if _fidget != "" else (0.18 if along >= 0.0 else 0.25))
 			if along >= 0.0:
 				anim.seek(along * anim.current_animation_length)
 		seat.keep = _changing < 0.4 and clip == rest_clip and seat.stays(clip)       # nobody hops when their hands come to rest
@@ -413,9 +432,25 @@ func _get_bored(delta: float) -> void:
 		_bored = maxf(_bored, 4.0)
 	elif _bored < 0.0:
 		_bored = randf_range(7.0, 19.0)
-		var some: String = FIDGETS.pick_random()
-		if anim.has_animation(some) and not is_loop(some):
+		var all: Array = manner.get("fidgets", []) + ["glance"]
+		var some: String = all.pick_random()
+		if some != _last_fidget and anim.has_animation(some) and not is_loop(some):
 			_fidget = some
+			_last_fidget = some
+
+
+## Nobody stands the same way for long. Whoever holds something, or is carrying somebody, does.
+func _stand(delta: float) -> String:
+	if carrying != "" or not _held.is_empty():
+		_stance = "idle"
+		return _stance
+	_stance_wait -= delta
+	if _stance_wait <= 0.0:
+		_stance_wait = randf_range(9.0, 24.0)
+		var others := STANCES.filter(func(s: String) -> bool: return s != _stance and anim.has_animation(s))
+		if not others.is_empty():
+			_stance = others.pick_random()
+	return _stance
 
 
 func _clip_over(clip: String) -> void:

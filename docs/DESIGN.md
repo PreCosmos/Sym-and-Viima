@@ -129,7 +129,12 @@ The village lies east of the lake. The sun rises behind it and sets behind the f
 
 ## Sound
 
-Twenty-two pieces of music, played note by note on recorded instruments by the scripts in
+The four notes also exist as a riff in three uneven steps, 3 and 3 and 2: that is how the seasons begin. Six places have a tune
+of their own, heard within about nine metres of the door: the bakery (a polka with a bassoon), the forge (seven beats and an anvil),
+the weaver (nothing but plucked and struck instruments, because Rhea speaks with her hands), the wagon, the cottage (a music box
+asks and a cello answers) and home.
+
+Twenty-eight pieces of music, played note by note on recorded instruments by the scripts in
 `art/audio/`. They all grow out of four notes: a phrase that goes up and doesn't resolve
 (a question), and the same notes on their way home (the answer). And there is one bell, always the
 same A, that means *yes*. When she cannot answer, there is a gap where the bell would be.

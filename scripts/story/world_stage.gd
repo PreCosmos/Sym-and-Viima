@@ -438,7 +438,7 @@ func after_line(node: Dictionary) -> void:
 		n = world.vima
 	if n is Actor:
 		n.talking = false
-		if n._busy in ["talk", "sign"] or (n._busy == _line_clip and n.is_loop(_line_clip)):
+		if n._busy in ["talk", "talk2", "talk3", "sign"] or (n._busy == _line_clip and n.is_loop(_line_clip)):
 			n.stop()
 
 
@@ -878,6 +878,9 @@ func _walk(w: PackedStringArray) -> void:
 			n.rotation.y = at[1]
 		return
 	var pace := 3.6 if fast else (0.9 if slow else 1.55)
+	if n is Actor:
+		pace = minf(n.run_pace, 3.8) if fast else n.walk_pace * (0.65 if slow else 1.05)
+		pace = maxf(pace, 0.55) * n.size
 	if n is Critter:
 		pace = n.about.run if fast else n.about.walk
 	legs.water = n.global_position.y > Land.floor_at(n.global_position.x, n.global_position.z) + 0.04 and Land.depth(n.global_position.x, n.global_position.z) > 0.0
