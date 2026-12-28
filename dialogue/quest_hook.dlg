@@ -4,19 +4,19 @@
 === quest hook 1 ===
 when: never
 Joss (peace): Twenty years next week.
-Sym (happy): Congratulations! What is it, twenty years of?
+Sym (happy): Congratulations! Twenty years of what?
 Joss (happy): Of not catching anything.
 [wait 0.6]
 Sym (worry): *Nothing?* Not even a small one?
-Joss (calm): There was a boot, in the fourth year. But I think that it was only passing through.
+Joss (calm): There was a boot, in the fourth year. But I think it was only passing through.
 Sym (sad): Oh, Joss. And you go down there every single day.
 Joss (peace): Every single day.
 You think about it. All those mornings. All those sandwiches. You feel so sorry for him that it hurts somewhere under your ribs.
 - Perhaps it's the bait.
-    Joss (soft): Oh, I don't think that it's the bait.
+    Joss (soft): Oh, I don't think it's the bait.
 - Perhaps you're sitting in the wrong place.
     Joss (shock): I'm sitting in the *best* place!
-Sym (focus): Then it's the hook! A blunt one's no good to anybody. How old is it?
+Sym (focus): Then it's the hook! A blunt hook's no good to anybody. How old is yours?
 [wait 0.8]
 Joss looks at the sky. He looks at his boots. You've never seen him look at so many things so quickly.
 Joss (worry): The hook. Well. It's quite... I've never had any complaints about it.
@@ -31,19 +31,19 @@ when: never
 Petra (flat): A hook.
 Sym (focus): For Joss. A really good one. He's been sitting there for twenty years, and he hasn't caught anything.
 Petra (think): Does he want one?
-Sym: He said that I didn't have to.
+Sym: He said I didn't have to ask you.
 Petra (calm): Hm.
 She takes a bit of wire, and holds it in the fire. Three taps, a twist, a hiss. It's so sharp that you're frightened of the *shadow*.
 Petra (calm): He's never asked me for one. Twenty years. Everybody loses hooks. Everybody comes.
 Sym (soft): Maybe he was embarrassed.
 [wait 0.8]
 Petra looks at you for quite a long time.
-Petra (flat): He's got the calmest face in the village. I've often thought about that.
+Petra (flat): He's got the calmest face in the village. I've often wondered about that.
 - What do you mean?
-    Petra (calm): That I'm a smith. I make the hook. I don't say what goes on it.
+    Petra (calm): I mean I'm a smith. I make the hook. I don't tell people what to do with it.
 - What do I owe you?
     Petra (think): Tell me what he does with it. That'll do.
-You run down to the lake with it. Joss takes it between two fingers, like a summons. "Lovely," he says. "So *pointed*."
+You run down to the lake with the hook. Joss takes it between two fingers, like a bill he has to pay. "Lovely," he says. "So *pointed*."
 And then he puts it in his hatband, thanks you three times, and goes off for his lunch, rather early.
 [wait 0.6]
 He's left the rod lying there.
@@ -52,22 +52,23 @@ Sym (think): He didn't look pleased at all.
 
 === quest hook 3 ===
 when: never
-Joss's rod is lying on the grass, on its forked stick. The line goes out into the water. The float's nodding, as if it agreed with everything.
+Joss's rod is lying on the grass, on its forked stick. The line goes out into the water. The float nods up and down, as if it agreed with everything.
 You really shouldn't look. It's a bit like reading somebody's letters.
-- (only have a quick look)
+- (just have a quick look)
     You look round. A duck looks back. It's not going to tell anybody.
 - (ask the rod if it minds)
     Sym (soft): Excuse me. I'm only trying to help.
-    The rod doesn't say anything against it.
+    The rod doesn't say no.
 You pull the line in, hand over hand. It's clean, and it's been well looked after. There's the float. And there's the end of it.
 [wait 1.0]
 There's no hook on it.
 Sym (worry): He's *lost* it! The poor man! He's been sitting there the whole time without...
 [wait 0.8]
-Then you see the knot. It's a very small, very neat one, so that the end doesn't fray. The line's gone quite soft there. It's an old knot. It's about twenty years old.
+Then you see the knot. It's very small and very neat, and it keeps the end of the line from fraying.
+The line's gone quite soft there. It's an old knot. It's about twenty years old.
 [wait 1.2]
 Sym (soft): Oh.
-You sit down on his box. There's the lake, and there's the reeds, and the wind goes along the water as though it had all day. Nobody comes by and asks you anything.
+You sit down on his box. There's the lake, and there are the reeds, and the wind goes over the water as if it had all day. Nobody comes by and asks you anything.
 [wait 1.4]
 Then somebody does come by. It's Fenn. He's running. He sees the rod across your knees, and he puts a finger to his lips, and goes past on *tiptoe*.
 [wait 0.8]
@@ -79,26 +80,27 @@ You put the line back into the water, exactly where it was.
 when: never
 Joss (calm): You've had a look, then.
 Sym (shy): I'm sorry. I only wanted to help.
-Joss (soft): I know. That's what was so awful about it.
+Joss (soft): I know. That's what made it so awful.
 [wait 0.8]
-Joss (calm): You see, if a man sits by the water for a whole day, they get worried. They come and sit down with him. "Is it your heart, Joss? Is it money?" Garrick once brought me a *soup*.
-Joss (happy): But if he's got a rod in his hand, all they ask is, "Are they biting?" And I say, "Not today." And they say, "Never mind," and off they go. And everybody's happy.
+Joss (calm): You see, if a man just sits by the water for a whole day, people get worried. They come and sit down with him. "Is it your heart, Joss? Is it money?" Garrick once brought me a *soup*.
+Joss (happy): But if he's got a rod in his hand, all they ask is, "Are the fish biting?" I say, "Not today." They say, "Never mind," and off they go. And everybody's happy.
 Sym (soft): Especially the fish.
 Joss (peace): I've never had any quarrel with the *fish*.
 - I won't tell anybody.
-    Joss (soft): Thank you. It'd be such a disappointment for them. They're all so hopeful for me.
+    Joss (soft): Thank you. They'd be so disappointed. They're all so hopeful for me.
 - And you never wanted to catch one? Not once?
     Joss (think): I've got the sun coming up, and the sun going down, and a sandwich. What would I do with a fish? I'd have to get *up*.
 [wait 0.8]
-He gets up. That alone is remarkable. He goes into the hull, and you can hear him moving things about, and then he comes out again with a second rod.
+He gets up. You hardly ever see that. He goes into his upturned boat, and you hear him moving things about. Then he comes out again with a second rod.
 It's a bit shorter than his. It's been oiled.
-Joss (calm): I made this last winter. I thought, there's somebody who's always down at the water, on the other side. And he hasn't got *anything* in his hand. That's not going to go well for much longer.
+Joss (calm): I made this last winter. I thought, there's somebody who's always down at the water, over on the other side. And he hasn't got *anything* in his hand.
+Joss (calm): People are going to start worrying about him soon.
 [wait 1.0]
 [look joss away]
-Joss (calm): I don't want to know what it is. I've never asked, and I'm not asking now. It's only that somebody or other's going to turn up there with a soup.
+Joss (calm): I don't want to know what you do there. I've never asked, and I'm not asking now. But sooner or later, somebody's going to turn up there with a soup.
 [wait 1.0]
 You take hold of the line, and let it run through your fingers right to the end. There's a very small, very neat knot in it.
 Sym (glad_tears): There's no hook on it.
 Joss (peace): No.
 [wait 1.0]
-Joss (happy): If anybody asks: they're not biting today.
+Joss (happy): If anybody asks, the fish aren't biting today.

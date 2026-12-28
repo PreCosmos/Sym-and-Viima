@@ -20,7 +20,7 @@ Sym (think): And the twelfth?
 Fenn (shock, shiver): *Margaret.*
 [wait 0.6]
 Sym (worry): What did she do?
-Fenn (sad): She looked at my trousers. For a long time. And then she looked at *me*, as if one of us would have to go.
+Fenn (sad): She looked at my trousers. For a long time. And then she looked at *me*, as if there wasn't room for both of us.
 
 
 === The Parcel That Ticked ===
@@ -36,32 +36,32 @@ You hold the parcel to your ear. It's ticking.
     [wait 0.8]
     Fenn (peace): Oh, good. It's a bird.
 - It's late, that's all.
-    Fenn (shock): *Late?* I'll... right! Back in a minute!
+    Fenn (shock): A *late* parcel? I'll... right! Back in a minute!
     He's gone. He's back. He takes the parcel, and he's gone.
 
 
 === The Address Has Gone Swimming ===
 when: autumn, rain
-Fenn (tired, shake): Rain got in the bag. All the ink's run. Look at that. "To the." To the *what?*
+Fenn (tired, shake): Rain got in the bag. All the ink's run. Look at that. It says "To the". To the *what?*
 Sym (worry): What are you going to do?
-Fenn (happy): Oh, I know most of them by the shape. Thin and cross, that's a bill. This one's round at the corners. Somebody's *sat* on that. That's from an aunt.
+Fenn (happy): Oh, I know most of them by the shape. Thin and cross, that's a bill. This one's got round corners. Somebody's *sat* on it to get it shut. That's from an aunt.
 Sym (think): And this one?
 You both look at a small grey puddle with a stamp on it.
-Fenn (soft): That one's for Rook. He only ever gets weather.
+Fenn (soft): That one's for Rook. The only post he ever gets is weather.
 
 
 === One Lantern, Express ===
 when: day 13-14
 Fenn (tired): Lanterns. All day. "Could you just take this over to so-and-so, Fenn, it's on your way." *Everything's* on my way.
-Sym (happy): Are you bringing one yourself, to the supper?
-Fenn (think): I've been wondering who for. I haven't got anybody who's gone. I've only got people who haven't written.
+Sym (happy): Are you bringing a lantern of your own to the supper?
+Fenn (think): I've been wondering who it'd be for. I haven't got anybody who's gone. I've only got people who haven't written.
 - Then bring one for them.
-    Fenn (laugh): There'd be a queue!
+    Fenn (laugh): For all of them? There'd be a queue!
     [wait 0.6]
     Fenn (soft): A small one, though. In case they're looking for the letterbox.
 - Bring one for Margaret.
     Fenn (stern): Margaret isn't *gone*, Sym. I check every morning.
-- You could hold mine for a bit.
+- You could hold my lantern for a bit.
     Fenn (worry): Can I walk with it? It goes out if I run.
     Sym (soft): I think that's what they're for.
 
@@ -70,7 +70,7 @@ Fenn (think): I've been wondering who for. I haven't got anybody who's gone. I'v
 when: winter, snow
 Fenn (focus, point): Look at those. Footprints! Somebody's been all over the village this morning. To *every single door*.
 Sym (think): Really.
-Fenn: Big strides. In a hurry. He goes up to the door, he stops, he turns round. He didn't even *knock* at Marit's!
+Fenn: Big strides. He was in a hurry. He goes up to the door, he stops, he turns round. He didn't even *knock* at Marit's!
 Sym (sly): What sort of boots?
 Fenn (think): Well, there's a nail missing in the left heel, so...
 [wait 1.0]
@@ -81,22 +81,22 @@ Fenn (flat): I've been following him for an *hour*. I'd nearly got him.
 === A Thank-You for the Wheelbarrow ===
 when: winter
 Fenn (worry): Wim asks me every day. Every day! "Has it come?" The thank-you letter. For the wheelbarrow.
-Sym (soft): From whom?
+Sym (soft): Who from?
 Fenn (shrug): From *everybody*, he says. He's been waiting for sixty years. I can't say no to that face any more. So I wrote him one.
 Sym (happy): You didn't!
 Fenn (shy): "Dear Wim. Thank you for the wheelbarrow. We use it all the time. Yours, Everybody."
 Sym: And what did he say?
-Fenn (think): He said I should read it out to him, because his ears wanted the exercise. So I did. And then he said, "Again. But slower. They'll have been *nervous*."
+Fenn (think): He said I should read it out to him, because his ears needed the exercise. So I did. And then he said, "Again. But slower. They'll have been *nervous*."
 
 
 === The Salt Went Round Twice ===
 when: day 22-23
-Fenn (happy, stretch): My legs! Do you know how long the Long Table is? From the salt to the other end? Fifty-one steps.
+Fenn (happy, stretch): My legs! Do you know how long the Long Table is? Fifty-one steps, from the salt to the other end.
 Sym (think): You were sitting down. We were *all* sitting down.
-Fenn (calm): Somebody said, "Could you pass the salt?" So I took it. And then somebody up there wanted it. And then somebody down *there*.
+Fenn (calm): Somebody said, "Could you pass the salt?" So I took it. And then somebody up at the top wanted it. And then somebody right down at the *bottom*.
 Sym (laugh): Fenn. You're supposed to give it to the person next to you.
 [wait 1.0]
-Fenn (awe): And they'd just... *what*, hand it on?
+Fenn (awe): And they'd just... *what*, pass it along?
 [wait 0.6]
 Fenn (worry): But then how do they know it's arrived?
 
@@ -105,24 +105,24 @@ Fenn (worry): But then how do they know it's arrived?
 when: winter, from 16
 Fenn (bright): I've put the post on a sledge! I sit on the back, I push off at the mill, and I'm in the square in *eleven seconds!*
 Sym (awe): And the houses in between?
-Fenn (think): Those are... that's the bit that I'm working on.
+Fenn (think): Those are... that's the bit I'm still working on.
 - Throw the letters as you go past.
     Fenn (joy, jump): Ha! Yes! Hollis got two in the chimney! He was so pleased. He thought they'd *burn* better than usual.
 - Use the brakes.
-    Fenn (worry): You mean Corvin? I can't use him twice.
+    Fenn (worry): What brakes? You mean Corvin? I can't crash into him twice.
 - Walk up, and sledge down.
-    Fenn (awe): Then I'd do every house on the way *up*. Slowly. With the sledge.
+    Fenn (awe): Then I'd be stopping at every house on the way *up*. Slowly. Pulling the sledge.
     [wait 0.6]
     Fenn (flat): Sym, that's just *post*.
 
 
 === Seeds in the Second Post ===
 when: spring, until 38
-Fenn (happy): Forty-one packets of seeds this morning. My whole bag's rattling. I sound like somebody's *idea* of a horse.
+Fenn (happy): Forty-one packets of seeds this morning. My whole bag's rattling. I sound like somebody *pretending* to be a horse.
 Sym (bright): That's spring.
-Fenn (worry): One of them's come up.
+Fenn (worry): One of them's started growing.
 Sym (think): In the bag?
-Fenn (soft, hands): It's only small. It's in the corner, under the bills. It's for Oona, but it's just got *comfortable*. I've told Agda that I'm carrying it round by the sunny side.
+Fenn (soft, hands): It's only small. It's in the corner, under the bills. It's for Oona, but it's only just got *comfortable*. I've told Agda I'm going the sunny way round with it.
 
 
 === On Tiptoe ===
@@ -131,21 +131,21 @@ Fenn is walking. You've never seen that before. You very nearly don't recognise 
 Sym (worry): Fenn? What's happened?
 Fenn (soft): Sh. Letters for Maya. Nineteen. They all live just across the *road*, Sym. They could've knocked.
 Sym (soft): Nobody wants to wake Maya up.
-Fenn (worry): No. That's what they all say. So they've written it down, and I'm to put it through the door without the flap going clack.
+Fenn (worry): No. That's what they all say. So they've written letters instead, and I'm to put them through the door without the flap going clack.
 [wait 0.6]
-Fenn (soft): I've oiled the flap. And then I met Petra, and she'd just been to oil it. And there was a jug of oil on the step from somebody else.
+Fenn (soft): I've oiled the flap. And then I met Petra, and she'd just oiled it too. And somebody else had left a jug of oil on the step.
 [wait 0.6]
 Fenn (worry): It's the quietest flap in the country. Nobody can get hold of it. It's too *slippery*.
 
 
 === Agda's Bicycle ===
 when: spring, from 31
-There's a scratch on Fenn's nose, and another one on his other nose. No. It's one long scratch.
+There's a scratch on one side of Fenn's nose, and another on the other side. No. It's one long scratch.
 Fenn (calm): I borrowed Agda's bicycle.
 Sym (worry): And?
-Fenn (think): Did you know that they stop when you stop? They just lie *down!* A leg doesn't do that.
+Fenn (think): Did you know that when you stop, a bicycle just lies *down?* A leg doesn't do that.
 Sym (sly): Was it fast, at least?
-Fenn (cross): It was faster than me. I didn't like it. I kept thinking, if that's how it's going to be, then who's bringing the post? Me or *him*?
+Fenn (cross): It was faster than me. I didn't like it. I kept thinking, if that's how it's going to be, then who's the postman? Me or the *bicycle*?
 Sym (laugh): So you gave it back.
 Fenn (peace, nod): I ran next to it. I was home first.
 
@@ -156,20 +156,20 @@ Fenn (awe, point): They're back! Look at that! All the way from Africa, and they
 Sym (happy): Are you jealous?
 Fenn (stern): I'm *professionally interested*.
 - They've got nothing to carry.
-    Fenn (think): That's true. I'd be there in no time if I left out the post.
+    Fenn (think): That's true. I'd be there in no time without the post.
 - Perhaps they ask on the way.
     Fenn (laugh): Ask who? *Margaret?*
 - Perhaps it's always the same letter.
     [wait 0.6]
     Fenn (soft): "Still here. Are you?"
-    Fenn (happy): I'd deliver that. I'd do that one for nothing.
+    Fenn (happy): I'd deliver that letter. I'd do that one for nothing.
 
 
 === They've All Stuck Together ===
 when: summer
 Fenn (worry): It's the stamps. It's so hot that they've all stuck to each other. I've got two hundred in one *lump*.
 Sym (think): Can't you soak them off?
-Fenn: Agda says that it's a waste. She says that we should wait until somebody wants to send something really heavy.
+Fenn: Agda says that'd be a waste. We should wait until somebody wants to send something really heavy, she says.
 Sym (laugh): Like what?
 Fenn (happy): Well, Saskia's been asking what it'd cost to post a *boat*.
 
@@ -178,32 +178,32 @@ Fenn (happy): Well, Saskia's been asking what it'd cost to post a *boat*.
 when: summer, until 53
 Fenn (joy, cheer): Nessa beat me! From the pottery to the well! By *that* much!
 Sym (think): You look very pleased about it.
-Fenn (happy): Nobody's ever been *in front* before! Do you know what it looks like from behind? It's marvellous! There's somebody to run *after!*
+Fenn (happy): Nobody's ever been *in front* of me before! Do you know what it looks like from behind? It's marvellous! There's somebody to run *after!*
 - Do you want a race with me?
     Fenn (worry): With you? Oh. Yes. Of course. I'll... which leg would you like me to hop on?
 - What did she win?
-    Fenn (happy): What did she... oh no. We never said. She's going to ask, isn't she? She's going to want a *boat*.
+    Fenn (happy): What did she... oh no. We never said what the prize was. She's going to ask, isn't she? She's going to want a *boat*.
 - Did Nico run too?
     Fenn (think): He walked. He was there before us. He won't say how. There were *geese* involved.
 
 
 === Sand in the Envelope ===
 when: summer, from 44, no day 48-50
-Fenn (soft): There's one for the mill today. From the coast. I always do that one first.
+Fenn (soft): There's a letter for the mill today. From the coast. I always take that one first.
 He tips the bag, very carefully, and a little sand runs out into his hand.
 Sym (soft): From the lighthouse?
-Fenn (nod): She can't help it. It gets into everything there. Garrick says it's ruining his floor.
+Fenn (nod): She can't help it. Sand gets into everything there. Garrick says it's ruining his floor.
 [wait 0.8]
-Fenn (happy): He's got a jam jar for it on the window sill. It's more than half full. He told me that it's so he's got *evidence*.
+Fenn (happy): He keeps it in a jam jar on the window sill. It's more than half full. He told me it's *evidence*.
 
 
 === The Last Collection of Summer ===
 when: day 54-56
-Fenn (think): It's funny. At the end of the summer they all write. As if somebody had said that the paper's running out.
+Fenn (think): It's funny. At the end of the summer everybody writes. As if somebody had said the paper's running out.
 Sym (tired): What do they write?
-Fenn (shrug): I don't read them. But you can tell by how they put them in the box. In spring they push. Now they hold on to the corner for a bit.
+Fenn (shrug): I don't read them. But you can tell by how they put them in the box. In spring they push them in. Now they hold on to the corner for a bit.
 [wait 0.8]
-Fenn (soft): And then they let go, and look into the slot. I always want to call up from the inside: "Got it!"
+Fenn (soft): And then they let go, and look into the slot. I always want to shout from inside the box: "Got it!"
 Sym (soft): You should.
 Fenn (flat): I did. Once. Bram had to lie down.
 
@@ -213,7 +213,7 @@ Fenn (flat): I did. Once. Bram had to lie down.
 === What Is in the Bag When It's Empty ===
 when: hearts 1
 Sym (think): You've got no post today. What's in the bag?
-Fenn (happy): Right! String. A spare lace. A carrot, that's for the way there. Half a carrot, that's for the way back. A biscuit from Ottoline, which is a *fine*. She gave it to me to give to her.
+Fenn (happy): Right! String. A spare lace. A carrot for the way there, and half a carrot for the way back. And a biscuit. That's my library *fine*. Ottoline gave it to me, so that I can pay her.
 Sym (laugh): And that?
 Fenn (shy): That's a cushion. For the letters. If there's only one in there, it slides about, and I think...
 [wait 0.6]
@@ -224,18 +224,19 @@ Fenn (worry): Well, I wouldn't like it.
 when: hearts 2
 Fenn (sly): I can do the whole round with my eyes shut. Test me. Say a door.
 - Thea's.
-    Fenn (happy): Two steps, a rocking chair, *duck*. There's a wind chime. She calls out, "Is that good news or bad?" before I've even knocked, and then she says, "Never mind. Come in and be warm."
+    Fenn (happy): Two steps, a rocking chair, and then *duck*, because there's a wind chime.
+    Fenn (happy): She calls out, "Is that good news or bad?" before I've even knocked, and then she says, "Never mind. Come in and be warm."
 - Petra's.
-    Fenn (calm): No step. Hot handle. You say, "Post." She says, "There." You put it there. She says, "Not *there*."
-- My own.
-    Fenn (think): Garden gate, squeaks. Bench. Your father's in the shed. I call out, "Nothing today!" And he says, "Hm."
+    Fenn (calm): No step. Hot handle. You say, "Post." She says, "There." You put it down there. She says, "Not *there*."
+- My house.
+    Fenn (think): The garden gate squeaks. Then the bench. Your father's in the shed. I call out, "Nothing today!" And he says, "Hm."
     [wait 0.6]
-    Fenn (soft): It's a nice one. It's a sort of "Hm, but thank you for coming."
+    Fenn (soft): It's a nice "Hm". It means something like "Thank you for coming."
 Sym (awe): You know everybody.
 Fenn (shrug): I know everybody's *doors*. I'm never there for long enough to find out what's behind them.
 [wait 0.8]
 Sym (soft): You could ring, and stay for tea.
-Fenn (worry): And then who'd bring the next one?
+Fenn (worry): And then who'd bring the next person's post?
 
 
 === My Gran's Paper Knife ===
@@ -244,9 +245,9 @@ Fenn takes something out of his inside pocket. It's wrapped in a handkerchief. I
 Fenn (shy): My gran gave me that when I got the job. "For your own post," she said. Isn't it lovely? Look how sharp it is.
 Sym (soft): It's never been used.
 if quest geese:
-    Fenn (happy): I could've, for Berit's! I had it out and everything. And then I thought, it'll make a *cut* in it. So I did it with my thumbs. It took ages.
+    Fenn (happy): I could've, for Berit's letter! I had the knife out and everything. And then I thought, it'll make a *cut* in it. So I opened it with my thumbs. It took ages.
     [wait 0.6]
-    Fenn (soft): It's still got both its ends. It smells of potatoes.
+    Fenn (soft): The envelope's still in one piece. It smells of potatoes.
 else:
     Fenn (calm): No. Well. It's a busy job.
     [wait 0.8]
@@ -264,9 +265,9 @@ Fenn: I stood at the window every morning, and he came round the corner. And fro
 [wait 0.8]
 Fenn (soft): You can hope an awful lot in four minutes. And then he'd get there, and he'd shake his head. He was so *sorry*, every time.
 Sym (soft): Did it ever come?
-Fenn (calm): No. That's not... that was all right, in the end. It was the four minutes.
+Fenn (calm): No. That's not... I got over that, in the end. It was the four minutes that were hard.
 [wait 1.0]
-Fenn (soft): So if there's nothing for somebody, I run. I'm at the mill in one and a half.
+Fenn (soft): So if there's nothing for somebody, I run. From the corner to the mill, I only need one and a half.
 You think of all the mornings when he's come tearing down the lane at you with his hand up, shouting, "Nothing! Nothing today, Sym!"
 - Thank you, Fenn.
     Fenn (shy, scratch): What for? I never brought you anything.
@@ -282,9 +283,9 @@ You think of all the mornings when he's come tearing down the lane at you with h
 when: quest geese
 Fenn (happy): I've delivered it again!
 Sym (think): Delivered what?
-Fenn (shy): Berit's letter. The one to me. I put it back in the bag at night, and in the morning I go through the post and there it *is*. With my name on it!
+Fenn (shy): Berit's letter. The one to me. I put it back in the bag every night, and in the morning I go through the post and there it *is*. With my name on it!
 Sym (laugh): And you're surprised?
-Fenn (stern): I'm *very* surprised. I didn't get where I am today by being bored with the post.
+Fenn (stern): I'm *very* surprised. You don't get where I am today by being bored with the post.
 
 
 === Chased as Far as the Gate ===

@@ -5,15 +5,15 @@
 when: never
 Hollis (joy): Sym! You're just in time! I'm going to finish something!
 Sym (awe): *Really?*
-Hollis (focus): All of it. All eleven. Saskia fell over the ladder last night, and she said a word that I'd never heard before. And I thought, right. Now it's time.
-He leads you round the yard. There's a stool with no seat. There's a ladder with a hole in the middle. There's a coat rack that you can hang nothing on.
-Hollis (happy): A shed, a shelf, a sledge. A birdhouse, a box, Agda's drawer. The picture frame. And then the other one.
+Hollis (focus): All of it. All eleven things. Saskia fell over the ladder last night, and she said a word I'd never heard before. And I thought, right. It's time.
+He leads you round the yard. There's a stool with no seat. There's a ladder with a hole in the middle. There's a coat rack with nothing to hang a coat on.
+Hollis (happy): A shed, a shelf, a sledge. A birdhouse, a box, Agda's drawer. The picture frame. And then there's the other one.
 Sym (think): What other one?
 Hollis (shy): That's right at the end.
 - What's missing?
-    Hollis (calm): Hardly anything. Here a peg, there a nail. There's a roof missing on that one.
+    Hollis (calm): Hardly anything. A peg here, a nail there. A roof on that one.
 - How long have they been like that?
-    Hollis (think): That's from this year. That's from last year. And that one there's got a wasps' nest in it from the year before last.
+    Hollis (think): This one's from this year. That one's from last year. And that one's got a wasps' nest in it from the year before.
 - When are you going to start?
     Hollis (stern): *Now!*
     [wait 0.8]
@@ -23,8 +23,8 @@ Hollis (worry): I can't. There's no wood.
 Sym (think): There's a big pile behind the...
 Hollis (stern): That's *other* wood.
 [wait 0.6]
-Hollis (shy): Eight pieces. If I had eight pieces, there'd be nothing left to stop me.
-He says it like you'd say that there was somebody at the door.
+Hollis (shy): Eight pieces. If I had eight pieces of wood, there'd be nothing left to stop me.
+He says it the way you'd say, "There's somebody at the door."
 
 
 === quest eleven 2 ===
@@ -40,20 +40,20 @@ Hollis: Are they straight?
     Hollis (shock): Yes! Right! Of course!
 - I'll hold the other end.
     [wait 0.6]
-    Hollis (soft): Would you? It's always the other end that does it.
+    Hollis (soft): Would you? It's always the other end that's the trouble.
 Then he begins. Tock. The stool's got a seat. He looks at it as if it had spoken.
 Hollis (awe): That was only *four nails*.
 [wait 0.6]
-Tock, tock. The ladder's got its rung. The coat rack's got a peg, and then you hang your coat on it, and it *stays*.
-The sledge goes straight on. The shed's got a roof, and he goes in, and shuts the door, and comes out again, quite pale.
+Tock, tock. The ladder's got its rung. The coat rack's got a peg. You hang your coat on it, and it *stays*.
+The sledge is next. The shed's got a roof now. He goes in, shuts the door, and comes out again, quite pale.
 Hollis (joy): It's *dark* in there, Sym!
-The drawer goes in, and it goes out. A sparrow moves into the birdhouse while he's still holding the hammer.
+Agda's drawer slides in, and it slides out. A sparrow moves into the birdhouse while he's still holding the hammer.
 [wait 0.8]
 Hollis (tired): How many's that?
 Sym (joy): Nine! That's *nine!* There are only two left!
 [wait 1.4]
 Hollis (think): Two.
-He looks over to the front of the house. Something green's roaring there, at a bee, but politely. Hollis puts the hammer on its hook. He hangs it up very carefully.
+He looks over to the front of the house. Something small and green is roaring at a bee there, but politely. Hollis puts the hammer on its hook. He hangs it up very carefully.
 Hollis (soft): It's getting late.
 Sym (think): It's not that late.
 Hollis (calm): No. But it's *getting* late.
@@ -62,46 +62,46 @@ Hollis (calm): No. But it's *getting* late.
 === quest eleven 3 ===
 when: never
 Saskia (joy, hands): I've hung up my coat! On a *peg!* I've gone up a *ladder*, Sym, and I got to the *top!* What have you done to my husband?
-Sym (worry): He's stopped. There are two left, and he says that it's late.
+Sym (worry): He's stopped. There are two left, and he says it's late.
 Saskia (soft): Ah.
 She puts down the plane.
-Saskia (calm): The one's only a box. He couldn't remember what was supposed to go into it.
+Saskia (calm): One of them's only a box. He couldn't remember what was supposed to go into it.
 She takes the box off the shelf. She fishes a pencil out of her hair, and puts it in, and shuts the lid.
 Saskia (happy): There. Finished. That's ten.
 Sym (soft): And the last one? Why does he never do the last one?
 [wait 1.0]
-Saskia (think): I used to think that it was laziness. And then I thought that it was the glue. I shouted at him about it for a whole winter.
+Saskia (think): I used to think it was laziness. And then I thought it was the glue. I shouted at him about it for a whole winter.
 - And what is it?
-    Saskia (soft): You'd better look at it for yourself. I'd only start laughing, and that'd be wrong. Or the other thing.
+    Saskia (soft): You'd better go and look for yourself. If I tell you, I'll only start laughing, and that'd be wrong. Or crying.
 - What did he say, when you shouted?
-    Saskia (soft): He said, "He's lying so nicely at the moment."
+    Saskia (soft): He said, "But he's sleeping so nicely where he is."
 [wait 0.8]
-Saskia (calm): It's a bed. It's standing there in front of the house, by the big dragon. Everybody walks past it. Have a look at the sides. Have a look at the *wood*.
-Saskia (laugh): And if you hit your head on the bowsprit, that's because you've got something in your eye. That's what I always say.
+Saskia (calm): It's a bed. It's in front of the house, by the big dragon. Everybody walks past it. Have a look at the sides. Have a look at the *wood*.
+Saskia (laugh): And if your eyes are wet afterwards, say you hit your head on the bowsprit. That's what I always say.
 
 
 === quest eleven 4 ===
 when: never
 There's the little bed. You've walked past it a hundred times.
-It hasn't got a mattress in it. There's a row of pebbles, and a feather, and half a biscuit. Somebody's guarding it.
+It hasn't got a mattress in it. There's a row of pebbles, and a feather, and half a biscuit. Somebody's guarding his treasure here.
 You kneel down. The headboard is a dragon. He's curled up all the way along, with his tail over his nose, and every one of his scales has been cut by hand.
 [wait 1.0]
 *Look at the wood*, she said. You look at the sides.
-The first bit's dark. It's old, and it's as smooth as a spoon. It's only as long as your arm. That's a bed for somebody very small.
-And then there's a joint, and a lighter piece. And another joint, and another piece. You count them. He's made it longer. He's done it four times.
-Next to each of the joints there's something in pencil. You have to put your cheek on the ground to be able to read it.
+The first bit's dark. It's old, and it's as smooth as a spoon. That bit's only as long as your arm. It's a bed for somebody very small.
+And then there's a joint, and a lighter piece. And another joint, and another piece. You count them. Hollis has made the bed longer. He's done it four times.
+Next to each joint there's something written in pencil. You have to put your cheek on the ground to read it.
 "Two years old. Fits nicely." And then, "Three. Fits." And then, "Four. Has *grown*."
 [wait 1.2]
-The last bit's nearly white. It still smells of the tree. It says, "Five", and then there's nothing after it.
+The last bit's nearly white. It still smells of the tree. It says, "Five", and nothing after that.
 - (look for what's missing)
-    You feel along the frame with your fingers. Everything's tight. Everything's done, everything's been sanded and oiled.
+    You feel along the frame with your fingers. Everything's tight, and sanded, and oiled. Everything's done.
     Right at the bottom, by the left foot, there's a hole.
 - (lie down next to it)
     You lie down on the grass next to it, to see how long it is. It's a good deal longer than Pim. From down here you can see a hole, by the left foot.
-It's for a peg. The peg's there as well. It's lying on the crossbar, right beside the hole. You pick it up.
-It's quite dark, and it shines. It isn't varnish. It's from being held.
+The hole's for a peg. The peg's there as well, lying right beside it. You pick it up.
+It's quite dark, and it shines. That isn't varnish. That's from being held so often.
 [wait 1.4]
-From behind the wooden dragon you hear somebody very small, telling a beetle that it's got to go to bed at seven.
+From behind the wooden dragon you hear somebody very small, telling a beetle it's got to go to bed at seven.
 You put the peg back exactly as it was.
 
 
@@ -113,12 +113,12 @@ Sym (soft): No. I had a look at it.
 [wait 1.0]
 Hollis (shy): It's only the peg.
 Sym (soft): I know.
-Hollis (soft): He sleeps next to me, in the cradle. When I wake up, I put out my hand, and there's a foot. The bed's got to go in the other room, Sym. There isn't the space.
+Hollis (soft): He sleeps next to me, in the cradle. When I wake up, I put out my hand, and there's a foot. The bed will have to go in the other room, Sym. There isn't space for it in ours.
 [wait 0.8]
-Hollis (sad): Every time it's nearly done, I think, next week. And then I measure him, and it's too short, and I'm so *glad*.
+Hollis (sad): Every time it's nearly done, I think, next week. And then I measure him, and the bed's too short again, and I'm so *glad*.
 - He isn't going to stop growing because of a peg.
     Hollis (soft): No. I've been trying for three years.
-- It's the best bed that I've ever seen.
+- It's the best bed I've ever seen.
     Hollis (tears): It's four beds, really.
 - What does Pim say about it?
     Hollis (worry): I've never asked him.
@@ -127,13 +127,13 @@ He puts his hand in his pocket. The peg's in it. He must have fetched it just no
 Tock.
 That's all. It's quite a small sound. Hollis stays there on his knees, with the hammer in his hand.
 [wait 1.2]
-Then there's a dragon. He gets into the bed, with his boots on. He lies down. He puts out his arms, and then his legs, and he doesn't get to the end anywhere.
+Then a dragon arrives. He gets into the bed with his boots on, and lies down. He stretches out his arms, and then his legs, and he doesn't touch the end anywhere.
 "It's too big," says Pim.
 Hollis (soft): Yes. That's on purpose this time.
-"Who's all that for?" says Pim, and points at the bottom end with his foot.
+"Who's all that space for?" says Pim, and points at the bottom end with his foot.
 Hollis (soft): That's for you. Later.
 [wait 1.0]
-Pim thinks about it. He knocks on the side, and listens to whether it's any good. It's good. Then he sits up. Something important has occurred to him.
+Pim thinks about it. He knocks on the side, and listens. It's good wood. Then he sits up. Something important has occurred to him.
 "You mustn't throw the cradle away, though," he says. "In case I get small again."
 [wait 1.8]
 Hollis (glad_tears): No. No, I'll...

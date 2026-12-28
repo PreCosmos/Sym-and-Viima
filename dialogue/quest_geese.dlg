@@ -6,24 +6,24 @@ when: never
 Fenn (worry): Sym! You're brave. You're *known* for it.
 Sym (worry): Am I?
 Fenn (calm): No. But I had to start somewhere.
-He takes a letter out of his bag. It's been folded, sat on, dropped in a ditch, and carried back out of a gate at great speed.
+He takes a letter out of his bag. It's been folded, sat on, dropped in a ditch, and carried away from the farm at great speed.
 Fenn (sad): It's for Berit. I've been trying to deliver it since the third of last month. I get as far as the trough. And then they *hiss*.
 Sym (think): The geese?
 Fenn (shock, shiver): They do it in *rows*, Sym.
 - Couldn't you throw it over the fence?
     Fenn (flat): I did. They brought it *back*.
 - Couldn't you go at night?
-    Fenn (worry): I went at night. She was sitting on the gate.
+    Fenn (worry): I went at night. *She* was sitting on the gate.
     Sym: Who was?
-    Fenn (soft): She doesn't sleep. She just *stops moving*.
+    Fenn (soft): The big one. She doesn't sleep. She just *stops moving*.
 - (hold out your hand for the letter)
-    Fenn (awe): Just like that? You're not even going to write to your father first?
-Fenn (glad_tears): Berit, at the farm. South of the weaver's. If they come from the left, that's only to make you look left.
+    Fenn (awe): You'll take it? Just like that? You're not even going to write your father a goodbye letter first?
+Fenn (glad_tears): It's for Berit, at the farm. South of the weaver's. If the geese come from the left, that's only to make you look left.
 
 
 === quest geese 2 ===
 when: never
-The geese let you through. One of them walks beside you, very close, like somebody from a hotel.
+The geese let you through. One of them walks beside you, very close, like a hotel porter.
 Berit (calm): Sym. Hold the gate.
 You hold the gate.
 Sym (happy): I've got a letter for you. It's a bit late.
@@ -33,14 +33,14 @@ Berit (flat): "Dear farm. The post will be late, on account of geese. Yours sinc
 Sym (think): *That's* what he's been trying to deliver?
 Berit (think): So that's why he screams.
 Sym: You've heard him?
-Berit: Every morning, at ten. I've been getting up from the potatoes by it.
+Berit: Every morning, at ten. It tells me when to stop doing the potatoes.
 - Couldn't you shut the geese in?
     Berit (flat): I shut them in once. They looked at me. I let them out.
-- Couldn't you tell them that he's nice?
+- Couldn't you tell them he's nice?
     Berit (calm): I'm their farmer. They don't listen to me. I just work here.
 [wait 0.6]
-Berit (calm): Nico. They listen to Nico. Nobody knows why. He'll be about somewhere, not doing the hay.
-She turns the letter over. There's plenty of room on the back. She takes a stub of pencil from behind her ear, and has a look round for something to lean on.
+Berit (calm): Nico. They listen to my boy Nico. Nobody knows why. Ask him. He'll be about somewhere, not doing the hay.
+She turns the letter over. There's plenty of room on the back. She takes a stub of pencil from behind her ear, and looks round for something to write on.
 Berit (soft): On account of *geese*. Dear me.
 
 
@@ -50,19 +50,19 @@ Nico is standing in the middle of all twelve geese. He says one word, quite quie
 Sym (awe): How do you *do* that?
 Nico (soft, shrug): I don't do anything. That's how.
 [wait 0.6]
-Nico (calm): Fenn runs. Have you ever seen it from the front? There's a man with a big bag, he's bright red, and he's coming straight at you, shouting "Post!"
+Nico (calm): Fenn runs. Have you ever seen that from the front? A man with a big bag, bright red in the face, comes straight at you, shouting "Post!"
 Sym (think): They're afraid of *him*?
-Nico (sly): Eleven of them are. Margaret thinks that it's a race.
+Nico (sly): Eleven of them are. Margaret thinks it's a race.
 - Which one's Margaret?
     You don't need an answer. One of the geese has stood up again. She's the size of a small sofa.
-- And how do you win?
+- And how do you win a race against her?
     Nico (think): You don't. You *lose*. Slowly. They like that.
-Nico (calm): He's got to walk. That's all. Walk, and not look at her feet. And he should bring her an apple. She likes apples, but only from people who aren't in a hurry.
+Nico (calm): He's got to walk. That's all. He's got to walk, and not look at her feet. And he should bring her an apple. She likes apples, but only from people who aren't in a hurry.
 Sym (happy): I'll tell him.
-Nico (soft, offer): Wait. Mum says that you're to take this along, for the post.
+Nico (soft, offer): Wait. Mum says you're to take this along, for the post.
 It's an envelope. It's got a thumbprint on it in potato earth, and one word in pencil. You read it.
 [wait 0.6]
-Sym (soft): Oh, he's going to need to *sit down*.
+Sym (soft): Oh, Fenn's going to have to *sit down* for this.
 
 
 === quest geese 4 ===
@@ -71,31 +71,31 @@ Fenn (awe): You're alive! Did they come from the left?
 Sym (stern): Give me your bag. Now walk to the wall and back.
 Fenn sets off. He's at the wall. He's back.
 Sym: That was running.
-Fenn (worry): Was it? What does the other one feel like?
-You give him the apple, and stand in his way. Somebody's got to be the goose.
+Fenn (worry): Was it? What does walking feel like?
+You give him the apple, and stand in his way. Somebody's got to play the goose.
 - (hiss)
     You hiss. He throws the apple at your head, and apologises to the apple.
 - (look at his trousers, for a long time)
     Fenn (shock): That's *her!* That's exactly her! Do you *practise* that?
 - (sit down, and be a goose who's had enough)
     Fenn (think): She's never done *that*. Is she all right? Are you all right?
-It takes seven goes. The eighth time he comes towards you slowly, step by step, with the apple on his flat hand and his eyes on the horizon.
+He gets it wrong seven times. The eighth time he comes towards you slowly, step by step, with the apple on his flat hand and his eyes on the horizon.
 Fenn (awe): I can hear *birds*, Sym. Have there always been birds?
-Sym (happy): You can do it. And now there's some post.
+Sym (happy): You can do it. And now I've got some post for you to deliver.
 You give him the envelope. He's already reaching for his bag.
 Fenn (bright): Right! Who's it for?
 [wait 0.8]
 Sym (soft): Read it.
 Fenn (calm): "Fenn." That's funny, there's somebody called...
 [wait 1.4]
-He doesn't say anything for so long that you think he must have stopped breathing. He turns it over. He turns it back again. It still says so.
+He doesn't say anything for so long that you think he must have stopped breathing. He turns it over. He turns it back again. It still says "Fenn".
 Fenn (glad_tears): There's one *for* me.
 Sym (soft): Go on. Open it.
 Fenn (shock, shake): I can't just *open* it! It hasn't been *delivered!*
-He puts it in his bag. He goes round the corner. You hear steps. They're coming quite slowly. He walks up to the wall, and he knocks on it.
+He puts it in his bag. He goes round the corner. Then you hear slow steps coming back. He walks up to the wall, and knocks on it.
 Fenn (soft): Post.
 [wait 0.6]
 Fenn (awe): For me? Oh, thank you. Thank you very *much*.
 He opens it with his thumbs, very slowly, so that nothing tears. It isn't a long letter. "Dear Fenn. Gate's open. Bring it yourself. There's soup at ten. Berit."
 [wait 1.0]
-He folds it up along the folds that it's already got. Then he sets off for the farm with the apple in his hand, and he walks. He walks the whole way.
+He folds it up again exactly the way it was folded. Then he sets off for the farm with the apple in his hand, and he walks. He walks the whole way.

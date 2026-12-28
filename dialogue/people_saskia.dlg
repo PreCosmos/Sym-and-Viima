@@ -23,20 +23,20 @@ Sym (worry): What would I ask it?
 Saskia (stern): What it's doing all the way over *there!*
 - It's four days on foot.
     Saskia (calm): Exactly. And it's never once made the effort.
-- Perhaps it doesn't know that you're here.
+- Perhaps it doesn't know you're here.
     [wait 0.8]
-    Saskia (think): Then I'll have to build a bigger one. So that it can see her.
+    Saskia (think): Then I'll have to build a bigger boat. So it can see her.
 - Can't you build something smaller?
-    Saskia (laugh): I did! Pim's *in* there! He says that it's a volcano!
+    Saskia (laugh): I did! Pim's sitting *in* it! He says it's a volcano!
 
 
 === She Floated for Eleven Minutes ===
 when: day 12-13, flag ilo_saved
 Saskia (joy): She *floated!* In the storm! The whole yard was full of water, and she came up off the blocks! All by herself!
 Sym (awe): How deep was it?
-Saskia (happy, hands): That deep! A hand! She went straight across to the fence, and she stopped, and she turned her nose round. Eleven minutes!
+Saskia (happy, hands): That deep! One whole hand! She went straight across to the fence, and she stopped, and she turned her nose round. Eleven minutes!
 [wait 0.6]
-Saskia (soft): I had the big lamp up on the mast, you know. For Ilo. I thought, if there's a child out there who can see *one* thing.
+Saskia (soft): I had the big lamp up on the mast, you know. For Ilo. I thought, if there's a child lost out there, let there be *one* thing to see.
 Sym (soft): And you were on board?
 Saskia (laugh): Somebody had to be the captain! Hollis stood on the steps in his nightshirt and *waved!*
 
@@ -46,7 +46,7 @@ when: autumn, from 4
 Saskia (calm): The Captain comes by every day at noon. She walks round the boat once, with her hands behind her back. She doesn't say a word.
 Sym (worry): Is that good or bad?
 Saskia (think): On Monday she tapped on a plank. I took it out the same evening. It was rotten. You couldn't see it at *all* from outside.
-Sym (awe): And did she say anything about the new one?
+Sym (awe): And did she say anything about the new plank?
 Saskia (happy): She put her hand on it. Like that. Flat. And then she said, "Hm. Dismissed."
 [wait 0.8]
 Saskia (glad_tears): I had to go and hit something.
@@ -54,7 +54,7 @@ Saskia (glad_tears): I had to go and hit something.
 
 === Places Where I've Found the Pencil ===
 when: autumn
-Saskia (happy): In the soup. In the *other* soup. In my hair. In the cheese, he'd used it to see if it was done.
+Saskia (happy): In the soup. In the *other* soup. In my hair. In the cheese. He'd used it to see if it was done.
 Sym (laugh): In the *cheese?*
 Saskia (focus): In a loaf from Doro's, and he hadn't even been near the bakery. And once, at three in the morning, in his mouth. He was measuring in his *sleep*, Sym.
 Sym (think): What was he measuring?
@@ -85,7 +85,7 @@ Saskia (stern, stretch): *Are*. We *are* arm-wrestling. Nobody's won yet.
 Sym (worry): For how long?
 Saskia (happy): An hour and ten minutes. We got hungry. So we went on eating with our left hands. She cut up my ham for me.
 [wait 0.6]
-Saskia (laugh): And then Pim fell asleep on the elbows, and nobody dared to move. We've agreed that he won.
+Saskia (laugh): And then Pim fell asleep on our elbows, and nobody dared to move. We've agreed he won.
 
 
 === It's Not the Soup ===
@@ -95,8 +95,8 @@ Sym (worry): What does Hollis say about it?
 Saskia (think): He had two bowls.
 [wait 1.0]
 Sym (shock): Of the *tar?*
-Saskia (laugh): No! Of the soup, next to it! But since then I don't quite know which spoon's which.
-Saskia (calm): He hasn't caught the cough. I'm only saying. He's completely watertight.
+Saskia (laugh): No! Of the soup, next to it! But I'm not quite sure any more which spoon is which.
+Saskia (calm): He hasn't caught the cough, though. I'm only saying. He's completely watertight.
 
 
 === She's Made to Be Leaned On ===
@@ -130,9 +130,10 @@ Saskia (cross): I go up the ladder with my hammer, and she *hisses* at me! On my
 
 === Which Way It Runs ===
 when: spring, rain
-Saskia (happy): Look! We've emptied a bucket! And now we're following it! One has to know where one's water goes!
+Saskia (happy): Look! We've emptied a bucket, and now we're following the water! You have to know where your water goes!
 Sym (think): And where does it go?
-Saskia (focus, point): Down the yard, left at the pump, and along by the wall. Pim ran on ahead. It took the bend at the bakery, and then it picked up some more, and by the square it was a *river!*
+Saskia (focus, point): Down the yard, left at the pump, and along by the wall. Pim ran on ahead.
+Saskia (focus): It took the bend at the bakery, it picked up some more water, and by the square it was a *river!*
 Sym (happy): And then?
 [wait 0.8]
 Saskia (shy): Then it went in under Ottoline's door.
@@ -141,7 +142,7 @@ Saskia (worry): She didn't shout. She came out and *whispered*, Sym. I owe her f
 
 === A Name for the Big One ===
 when: spring, from 30
-Saskia (think): What does one call a boat like that? She's got to have a name. It's got to be something that one can shout in a storm.
+Saskia (think): What do you call a boat like that? She's got to have a name. Something you can shout in a storm.
 - "Patience".
     Saskia (laugh): I haven't *got* any! She'd be named after a complete stranger!
 - "Turnip".
@@ -167,7 +168,7 @@ Saskia (soft): He stood there, up to his knees, dripping. And he put his hand in
 when: summer
 Saskia's standing by the boat with a watering can. She's watering it, from the front to the back, very thoroughly.
 Sym (think): Does it help?
-Saskia (calm): It's the heat. The planks shrink. If I don't water her, one'll be able to look right through.
+Saskia (calm): It's the heat. The planks shrink. If I don't water her, you'll be able to see right through her.
 Saskia (laugh): Oona came past yesterday. She watched for a while. And then she asked me, quite seriously, when it was going to *flower!*
 Sym (happy): What did you say?
 Saskia (sly): In August. Now she comes every evening, with a bit of compost.
@@ -175,7 +176,7 @@ Saskia (sly): In August. Now she comes every evening, with a bit of compost.
 
 === How Did You Get Here, Then ===
 when: summer, from 44
-Saskia (happy): There was a man here, from the coast. He wanted to buy a boat, and somebody'd told him that mine were the best.
+Saskia (happy): There was a man here, from the coast. He wanted to buy a boat, and somebody'd told him mine were the best.
 Sym (joy): That's wonderful!
 Saskia (think): And he looks at her, and he looks at the hills. And he says, "And how am I supposed to get it to the *water?*"
 Saskia (calm): So I asked him, "How did you get *here?*" He said, "By the road." And I said, "Well, *there* you are."
@@ -191,7 +192,7 @@ Sym (awe): Is that the sea?
 Saskia (calm): It's your own ear. It's the blood going round. Any doctor'll tell you.
 [wait 1.0]
 She takes it back. She holds it to her own ear, and listens for a while.
-Saskia (peace): I know that. I'm only seeing if it's still in.
+Saskia (peace): I know that. I'm only checking the sea's still in.
 [wait 0.6]
 Saskia (laugh): Pim had a go. He listened, and then he knocked. And he gave it back to me and said, "Occupied."
 
@@ -200,9 +201,9 @@ Saskia (laugh): Pim had a go. He listened, and then he knocked. And he gave it b
 when: day 54-56
 Saskia (stern): Stand still. Turn round. You're listing to port.
 Sym (tired): I'm what?
-Saskia (calm): You're leaning over. To the left. That's how it is when somebody's got everything stowed on one side.
+Saskia (calm): You're leaning over. To the left. That's what happens when you pack everything on one side.
 - There's a lot of it.
-    Saskia (soft): I can see that. You don't have to throw anything overboard. You've only got to shift some.
+    Saskia (soft): I can see that. You don't have to throw anything overboard. You've only got to shift some of it.
 - I'm just tired.
     Saskia (think): Yes. That's heavy stuff. Tired wants to go right at the bottom, in the middle.
 She puts a piece of bread and cheese in your right hand. She takes a step back, and shuts one eye.
@@ -232,43 +233,44 @@ Saskia (sad): He's been with me all this time.
 when: hearts 2
 Saskia (happy): He'd come down to the coast for a *plank*. For one plank! It was going to take two days. And I had the yard with the planks.
 Sym (soft): And how long did he stay?
-Saskia (laugh): Seven weeks! He couldn't decide! He'd stand there every morning and stroke all of them, and say that he was nearly sure!
+Saskia (laugh): Seven weeks! He couldn't decide! He'd stand there every morning and stroke all the planks, and say he was nearly sure!
 Sym (think): And in the end he took one?
-Saskia (soft): In the end the money was gone, and he said goodbye. He got about half of it out, and then he stopped. You know how he does. He just stood there, in the road, with the other half of it.
+Saskia (soft): In the end his money was gone, and he came to say goodbye. He got about half of the goodbye out, and then he stopped. You know how he is.
+Saskia (soft): He just stood there in the road, with the other half.
 [wait 1.0]
-Saskia (calm): So I thought, well, I'll walk with him as far as the bend. Until he's thought of it.
+Saskia (calm): So I thought, well, I'll walk with him as far as the bend. Until he's thought of the rest.
 [wait 0.6]
-Saskia (happy): That's eleven years ago. He says that it's on the tip of his tongue.
+Saskia (happy): That was eleven years ago. He says it's on the tip of his tongue.
 
 
 === A Bucket, a Fan and Some Salt ===
 when: hearts 3
-Saskia (calm): I never say anything about it at home. That I miss it. What would be the point? It's far away, and I'm here.
+Saskia (calm): I never say it at home. That I miss the sea. What would be the point? It's far away, and I'm here.
 [wait 0.8]
-Saskia (soft): On Sunday Pim said that I'd got to sit down. On the step. With my shoes off. I was to shut my eyes, or else he'd have to bite.
-Saskia: And then there's something wet. It was the washing-up bowl, with *all* of our salt in it, and he put my feet in.
-Saskia: And Hollis was standing behind me, with a big piece of wood, and made a wind.
+Saskia (soft): On Sunday Pim told me to sit down on the step, with my shoes off. And to shut my eyes, or he'd have to bite.
+Saskia: And then I felt something wet. It was the washing-up bowl, with *all* our salt in the water, and he put my feet in.
+Saskia: And Hollis stood behind me with a big piece of wood, and made a wind with it.
 [wait 1.0]
 Sym (soft): Did they say why?
-Saskia (glad_tears): Pim said, "It couldn't come. So we're doing it."
+Saskia (glad_tears): Pim said, "The sea couldn't come. So we're doing it."
 [wait 1.2]
 Saskia (tears): And then he went "shhh", Sym. And "shhh". In and out. For half an hour. He got the rhythm exactly right, and he's never *heard* it.
 - (sit down next to her)
-    You sit there on the step. She doesn't wipe her face. She says that it's the right sort of water.
+    You sit there on the step. She doesn't wipe her face. She says it's the right sort of water.
 - And who was the seagull?
     Saskia (laugh): *Hollis!* He only knows the first half of the cry!
 
 
 === The Most Expensive Good Morning ===
 when: hearts 4
-Saskia (calm): You all think that I build them because I want to get away. No, don't look at your shoes. It's all right. Hollis thought so as well.
+Saskia (calm): You all think I build boats because I want to get away. No, don't look at your shoes. It's all right. Hollis thought so too.
 Sym (soft): And why *do* you build them?
-Saskia (think): When I came here, I was frightened. I'd only got the one pair of shoes. And I thought, if there's no way back, then I'm not staying, then I'm only *stuck*.
+Saskia (think): When I came here, I was frightened. I only had the one pair of shoes. And I thought, if there's no way back, then I'm not staying here. I'm only *stuck* here.
 [wait 0.8]
 Saskia (soft): So I built one. A good one. She could've gone anywhere. And in the morning I got up, and I looked at her, and I thought, right. I could go.
 Saskia: And then I went in, and I made him his coffee.
 [wait 1.4]
-Saskia (glad_tears): I do that every morning. With all of them. He's nine boats in, and he thinks that it's about *boats*.
+Saskia (glad_tears): I do that every morning. With all of them. We're nine boats in, and he still thinks it's about *boats*.
 - You could tell him.
     Saskia (happy): I'm going to! As soon as he's finished saying goodbye!
 - What if he guesses?
@@ -285,7 +287,7 @@ Saskia (joy): I was out on her yesterday! Right across, and back again!
 Sym (happy): How was it?
 Saskia (awe): Tiny! It took *no* time! You push off, and you're nearly there! I had to go round three times, just to have been away for a bit!
 [wait 0.6]
-Saskia (soft): And Pim stood at the front and shouted "LAND". He could see it the whole time. He shouted it at every single reed.
+Saskia (soft): And Pim stood at the front and shouted "LAND". He could see land the whole time. He shouted it at every single reed.
 - Was anybody seasick?
     Saskia (laugh): Hollis! He was standing on the *bank!*
 - And the big one?
@@ -294,13 +296,13 @@ Saskia (soft): And Pim stood at the front and shouted "LAND". He could see it th
 
 === He Knocks on the Wall ===
 when: quest eleven
-Saskia (happy): He's asleep in it! In a real bed! With his arms and legs out, like a starfish!
+Saskia (happy): Pim's asleep in it! In a real bed! With his arms and legs out, like a starfish!
 Sym (soft): And how's Hollis?
-Saskia (soft): Hollis lies there and listens. There's a wall in between now. And then there's a knock on it. *Tock.* That's Pim. That means, "Are you there?"
+Saskia (soft): Hollis lies there and listens. There's a wall between them now. And then there's a knock on it. *Tock.* That's Pim. That means, "Are you there?"
 Sym (soft): And then?
 Saskia (calm): Then Hollis knocks back. And then it's quiet for about a minute.
 [wait 0.8]
-Saskia (laugh): And then there's a *tock*, and that's Hollis! He *starts!* The two of them are at it until midnight!
+Saskia (laugh): And then there's another *tock*, and this time it's *Hollis* who started! The two of them are at it until midnight!
 
 
 # --- any day

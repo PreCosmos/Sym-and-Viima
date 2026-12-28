@@ -12,6 +12,7 @@ var amount := 1.0                        ## 0.3 .. 1, how much of everything, fo
 var wetness := 0.0
 var rain := 0.0
 var flash := 0.0
+static var calm := 1.0                  ## how bright lightning may be: Settings
 
 var _rain: GPUParticles3D
 var _snow: GPUParticles3D
@@ -229,7 +230,7 @@ func _storm(sky: String, clock: float, delta: float) -> void:
 	_bolt -= delta
 	if _bolt < 0.0:
 		_bolt = randf_range(9.0, 22.0)
-		flash = 1.0
+		flash = calm
 		thunder.emit(randf_range(0.6, 3.0))
 
 

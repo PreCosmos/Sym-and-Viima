@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/cloth.gdshader" id="1_73yu5"]
+
+[resource]
+resource_name = "brow_front"
+render_priority = 0
+shader = ExtResource("1_73yu5")
+shader_parameter/tint = null
+shader_parameter/edge_tint = null
+shader_parameter/edge_width = null
+shader_parameter/softness = null
+shader_parameter/turn = null
+shader_parameter/occlusion = 0.0
+shader_parameter/rim = 0.0
+shader_parameter/flatten_light = null
+shader_parameter/weave_scale = null
+shader_parameter/weave_amount = null
+shader_parameter/gloss = null
+shader_parameter/gloss_size = null
+shader_parameter/dissolve = null
+shader_parameter/forward = 0.075

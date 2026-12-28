@@ -19,16 +19,16 @@ Sym: Do you know it?
 Petra (calm): I made the head. I was nineteen. There's a mistake in it.
 You turn the hoe over. There's a small dent close to the edge. It looks like a thumb.
 Sym (think): I can hardly see it.
-Petra: I wanted to make her a new one. She wouldn't give it back. She said that that was the part she liked.
+Petra: I wanted to make her a new one. She wouldn't give it back. She said that was the part she liked.
 [wait 0.6]
 Petra (flat): I've made four hundred since then. No mistakes in any of them. Nobody's ever said anything.
 
 
 === It's a Light ===
 when: day 9-11
-Sym: And what do you think that it is, out on the lake?
+Sym: And what do you think it is, out on the lake?
 Petra: A light.
-Sym: Kass says that it's smugglers.
+Sym: Kass says it's smugglers.
 Petra (flat): Kass says a lot.
 [wait 0.6]
 Petra (think): It's got good rhythm.
@@ -47,7 +47,7 @@ Petra (calm): These know how it goes.
 
 === Ten Words ===
 when: autumn, from 6
-Sym (sly): Father says that you've got ten words a day, and that you save them up for Sunday.
+Sym (sly): Father says you've got ten words a day, and you save them up for Sunday.
 Petra (flat): Eleven.
 
 
@@ -63,7 +63,7 @@ Petra (flat): I said that.
 [wait 0.6]
 Petra (soft): It smells of something. The salve.
 Sym: Lavender. Is that bad?
-Petra (calm): I've had men in here buying nails that they don't need.
+Petra (calm): I get men in here now, buying nails they don't need.
 
 
 === Scrap ===
@@ -81,7 +81,7 @@ Petra hits the iron, and the sparks go right up to the roof.
 Sym (awe): They look like stars.
 Petra (flat): They're bits of iron.
 [wait 0.8]
-She hits it again. It wouldn't have needed that one.
+She hits it again. The iron didn't really need that one.
 
 
 === The Bell ===
@@ -103,7 +103,7 @@ Sym: Do you know who?
 Petra: They'd have died, otherwise.
 [wait 0.8]
 Petra (worry): Do they need... do you talk to them? Doro talks to things.
-Sym (soft): You could tell them that you're glad they came.
+Sym (soft): You could tell them you're glad they came.
 Petra (flat): I'll give them some water.
 
 
@@ -122,7 +122,7 @@ Petra (flat): If that gets about, I'll know who it was.
 when: summer
 Petra: Hot.
 Sym (worry): You're standing next to a *fire*. Why don't you stop, until it's cooler?
-Petra (calm): Then who'd say to it that it's hot?
+Petra (calm): Then who'd tell the fire that it's hot?
 
 
 === Ask Better ===
@@ -150,7 +150,7 @@ Petra (calm): You're in trouble.
 Sym (tired): Did Ilo tell you?
 Petra: You've walked past here three times. Your shoulders are up.
 [wait 0.6]
-Petra (soft): Is it something that I can hit?
+Petra (soft): Is it something I can hit?
 Sym (soft): No.
 Petra: Hm.
 [wait 0.8]
@@ -175,11 +175,11 @@ Petra (soft): So I turned round.
 Sym (soft): You carried it all the way back?
 Petra (calm): The forty steps back were easy.
 [wait 1.0]
-Petra (stern): If he finds out that it's mended, he'll go. So he won't find out. Is that clear?
+Petra (stern): If he finds out it's mended, he'll go. So he won't find out. Is that clear?
 - Quite clear.
     Petra (flat): Good.
-- Petra, I think that he might want to stay.
-    Petra (sad): He says that he's leaving. Every day.
+- Petra, I think he might want to stay.
+    Petra (sad): He says he's leaving. Every day.
     Sym (soft): Yes. *Every* day.
     [wait 0.8]
     She looks at the wheel for a long time.
@@ -194,11 +194,11 @@ Sym (think): "Weather." "Did you sleep." "Hat."
 Petra (shock): Give me that.
 Sym (soft): What is it?
 [wait 0.8]
-Petra (worry): He talks. All the time. And then he stops, and looks at me, and it's my turn. And I haven't got anything *in*.
-Petra (sad): So I write some down. In the morning. When I get there, they've all been used up. He's said them himself.
-Sym (soft): I don't think that he's waiting for you to say something clever.
+Petra (worry): He talks. All the time. And then he stops, and looks at me, and it's my turn. And I haven't got anything *in there*.
+Petra (sad): So I write some down. In the morning. When I get to him, they're all used up. He's said them himself.
+Sym (soft): I don't think he's waiting for you to say something clever.
 Petra: What's he waiting for, then?
-Sym (soft): I think that he likes it when it's quiet and you're there. He hasn't got that anywhere else.
+Sym (soft): I think he likes it when it's quiet and you're there. He hasn't got that anywhere else.
 [wait 1.0]
 Petra puts the paper into the fire. She thinks about it, and gets it out again with the tongs, and tears off the bottom part.
 Petra (flat): I'm keeping "hat".
@@ -207,7 +207,7 @@ Petra (flat): I'm keeping "hat".
 === For Your Mother ===
 when: hearts 4
 Petra (calm): Here.
-She puts something in your hand. It's a small iron stake, with a loop at the top. It's for tying something up that grows tall.
+She puts something in your hand. It's a small iron stake, with a loop at the top. It's for tying up a plant that grows tall.
 Sym (think): What's that for?
 Petra: Your mother ordered it. That last summer. For that tall thing by the wall. It was finished on the Thursday.
 [wait 1.0]
@@ -221,9 +221,9 @@ Sym (soft): I'll put it in this evening. It's going to need it.
 
 === What It's Like to Be Quiet ===
 when: hearts 5
-Petra (calm): I used to think that there was something missing. In me. Everybody else opens their mouth, and out it comes.
+Petra (calm): I used to think something was missing. In me. Everybody else opens their mouth, and out it comes.
 Sym (soft): There's nothing missing.
-Petra: No. I worked that out. It's with the bell. There's got to be a place where there's nothing, or else it won't ring.
+Petra: No. I worked that out. It's like the bell. There's got to be a place with nothing, or it won't ring.
 [wait 1.0]
 Sym (awe): Petra. That was thirty-nine words.
 Petra (flat): That's me done until March, then.
@@ -326,7 +326,7 @@ Petra (flat): Cough.
 [wait 0.6]
 Sym (think): Did you just *say* "cough"?
 Petra (worry): No.
-She's holding the hammer in her left hand. You've known her all your life, and she isn't left-handed. The other one's behind her back.
+She's holding the hammer in her left hand. You've known her all your life, and she isn't left-handed. Her right hand's behind her back.
 > What Petra needs
 
 
@@ -350,13 +350,13 @@ when: never
 - (salve, for burns)
     Sym (soft): Show me your hand.
     Petra: Which?
-    Sym (soft): The one that you're not showing me.
+    Sym (soft): The one you're not showing me.
     [wait 1.0]
-    It goes right across the palm. It must have been hurting her for days.
+    There's a burn right across the palm. It must have been hurting her for days.
     Sym (worry): Why did you *cough*?
-    Petra (sad): Thought that you'd look down my throat, and go away again.
+    Petra (sad): Thought you'd look down my throat, and go away again.
     [wait 0.6]
-    Petra (soft): I'm the smith. I'm supposed to know that it's hot.
+    Petra (soft): I'm the smith. I'm supposed to know it's hot.
     You put the salve on. She doesn't make a sound. Then she says "ow", very quietly, about a minute too late.
     [flag cured_petra]
     [hearts petra 20]
@@ -370,7 +370,7 @@ Petra (think): A wheel.
 Sym (think): A *wheel*? How far?
 Petra: Forty steps.
 [wait 1.0]
-Sym: Was it such a big one?
+Sym: Was it a very big one?
 Petra (soft): No.
 [wait 1.2]
 That's all you get. But she puts down the hammer, and she doesn't pick it up again for as long as you're there.
@@ -385,11 +385,11 @@ when: autumn, from 4
 Petra's counting nails into a paper bag. It doesn't take long.
 Petra (flat): Hollis. Eleven.
 Sym (think): Eleven *boxes?*
-Petra: Eleven nails. One each. It's the last one, for all the things that he's nearly finished.
+Petra: Eleven nails. He's got eleven things nearly finished. They all need one last nail.
 Sym (bright): Then he's going to finish them!
 Petra (calm): That's what he said last year.
 [wait 0.6]
-Sym: What's he done with last year's?
+Sym: What's he done with last year's nails?
 Petra (flat): He's making a box for them.
 [wait 0.8]
 Petra (think): It's short of a nail.
@@ -412,11 +412,11 @@ Petra (stern): Know *what?*
 
 === Hold the Hoof ===
 when: hearts 2, from 7
-Petra (calm): Did Berit's old mare. All four feet. Berit held the head.
+Petra (calm): Shod Berit's old mare. All four feet. Berit held the head.
 Sym (think): You two must have had a good chat.
 Petra (flat): No.
 [wait 0.8]
-Petra (think): She talks to the horse. She thinks that I can't hear, behind there. She says to it, "You've done enough. You're a good old girl. You can stop now."
+Petra (think): She talks to the horse. She thinks I can't hear her, back at the hooves. She says to it, "You've done enough. You're a good old girl. You can stop now."
 [wait 1.0]
 Petra (soft): So I said, "Who says that to *you?*"
 Sym (soft): What did she say?
@@ -427,24 +427,24 @@ Petra (calm): So I held the hoof. For a while. It was done already.
 
 === It's for Drainage ===
 when: quest steps
-Petra (flat): He was in here. Asked me what that is. In the floor.
+Petra (flat): Kass was in here. Asked me what that is. In the floor.
 Sym (worry): The groove? What did you say?
 Petra (calm): Drainage.
 [wait 0.6]
 Sym (laugh): And did he believe you?
-Petra: He walked round it. Twice. Said that it was a lovely bit of drainage. Then he stepped in it.
+Petra: He walked round it. Twice. Said it was a lovely bit of drainage. Then he stepped in it.
 [wait 0.8]
 Petra (soft): Left foot.
 Sym (soft): And then?
 Petra (flat): He sold me a hat.
-She's got quite red. She says that it's the fire. The fire's behind you.
+She's got quite red. She says it's the fire. The fire's behind you.
 
 
 === The Tailor Had to Sit Down ===
 when: spring, from 30
 Petra (flat): Fabian was here. Looked at my apron. Had to sit down.
 Sym (laugh): What's wrong with it?
-Petra: He says that it's an insult to cows. Wants to make me a new one. With darts.
+Petra: He says it's an insult to cows. Wants to make me a new one. With darts.
 Sym (think): What are darts?
 Petra (worry): I didn't like to ask.
 - You should let him.
@@ -454,4 +454,4 @@ Petra (worry): I didn't like to ask.
 - What did you say to him?
     Petra (calm): "No."
     [wait 0.6]
-    Petra (think): Then he looked so ill that I gave him a hinge. He says that it's got beautiful *lines*.
+    Petra (think): Then he looked so ill that I gave him a hinge. He says it's got beautiful *lines*.

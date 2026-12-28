@@ -11,19 +11,19 @@ Fabian (soft): And what did you sew it with, my dear?
 [wait 0.6]
 Sym (shy): ...String.
 [wait 0.8]
-Fabian (sad): I shan't tell Augustin. He's made of wood, but he isn't made of *stone*.
+Fabian (sad): I won't tell Augustin. He's made of wood, but he isn't made of *stone*.
 
 
 # --- autumn
 
 === Augustin Has Doubts ===
 when: autumn
-Fabian (focus): We can't agree. I say plum, Augustin says moss. You're young, you've got eyes. Which?
+Fabian (focus): We can't agree on a colour. I say plum, Augustin says moss. You're young, you've got eyes. Which?
 Augustin is a dummy. He has no head, and he's wearing half a waistcoat with great dignity.
 - Plum.
     Fabian (joy, clap): *Thank* you! Did you hear that, Augustin?
     [wait 0.6]
-    Fabian (worry): He says you've got soil on your collar, and he questions your authority.
+    Fabian (worry): He says you've got soil on your collar, and he doubts you're an expert.
 - Moss.
     Fabian (cross): You've been talking to each other.
     Sym (worry): I've only just got here!
@@ -31,7 +31,7 @@ Augustin is a dummy. He has no head, and he's wearing half a waistcoat with grea
 - What does the customer want?
     [wait 0.8]
     Fabian (awe): The *customer*?
-    He looks at Augustin. If a man without a head can raise an eyebrow, it's happening now.
+    He looks at Augustin. If a man without a head can raise an eyebrow, he's doing it now.
 
 
 === The Best-Dressed Man on Lower Green ===
@@ -49,21 +49,21 @@ Fabian (worry): The crows have started coming closer. Berit says they only want 
 when: day 13
 Fabian (tired): I went out to look for Ilo as well, you know. I fell into a ditch. Then I fell into it from the other side.
 Sym (soft): Everybody was out there.
-Fabian (soft): I was holding people up. So I went home, and I thought, what *can* you do, you ridiculous man? And I did this.
-It's a small coat. It's as brown as a detective could wish. He turns back the edge. The lining's so yellow that it makes you blink.
-Fabian (calm): If one's hiding, one buttons it up. And if one would like to be found, one just opens it.
+Fabian (soft): I was only slowing people down. So I went home, and I thought, what *can* you do, you ridiculous man? And I made this.
+It's a small coat. It's plain brown, just right for a detective. He turns back the edge. The lining's so yellow that it makes you blink.
+Fabian (calm): If you're hiding, you button it up. And if you'd like to be found, you just open it.
 [wait 0.8]
-Fabian (sly): I've been told that it's "bad for business". But it was *worn* home.
+Fabian (sly): Ilo tells me it's "bad for business". But Ilo *wore* it home.
 
 
 === A Lantern with a Hem ===
 when: day 14
 Fabian's lantern is made of silk, and it's got a hem. He's unpicking it.
 Sym (worry): But it's tonight!
-Fabian (stern): It *puckers*. I'm not hanging up something that puckers, in front of people.
+Fabian (stern): It *puckers*. I'm not hanging up a crooked seam in front of people.
 Sym (soft): Who's it for?
 [wait 0.8]
-Fabian (calm): Oh, for a fellow I was going to be. I'd planned him down to the socks.
+Fabian (calm): Oh, for the man I was going to be. I'd planned him right down to the socks.
 Fabian (sly, wave): He'd have been insufferable. But *what* a silhouette.
 
 
@@ -74,9 +74,9 @@ when: winter, snow
 Fabian's looking at the roof across the lane, with one hand on his heart.
 Fabian (awe, point): Look at that. Look how it falls. Over the gutter and down. One piece! Not a single seam!
 Sym (happy): It's snow, Fabian.
-Fabian (cross): I *know* it's snow. I've been doing this for nineteen years, and it does that overnight, for nothing, on a *shed*.
+Fabian (cross): I *know* it's snow. I've been a tailor for nineteen years, and the snow does that overnight, for nothing, on a *shed*.
 [wait 0.6]
-Fabian (soft): And on Thursday it takes it all off again, and doesn't even keep the pattern.
+Fabian (soft): And by Thursday it'll have taken it all off again. It doesn't even keep the pattern.
 
 
 === Nobody Knows Who Leaves the Scarves ===
@@ -88,7 +88,7 @@ Fabian (worry): Only very good?
 [wait 0.6]
 Sym (sly): Astonishing scarves.
 Fabian (calm): I expect it's a bird.
-You notice his own neck. There's nothing round it but a tape measure.
+You look at his own neck. There's nothing round it but a tape measure.
 Sym (soft): The bird's forgotten somebody.
 Fabian (flat): The bird was busy.
 
@@ -96,25 +96,25 @@ Fabian (flat): The bird was busy.
 === A Map of Soup ===
 when: day 21-23
 Fabian (stern): I've got the tablecloth from the Long Table here. Nobody's to *wash* it.
-It goes on for as long as the tables do. There are stains all over it, and round every stain somebody has sewn a thin line of thread, and a name, and a year.
+It's as long as all the tables together. There are stains all over it. Round every stain somebody has sewn a thin line of thread, with a name and a year.
 Sym (awe): You've embroidered the *soup*?
-Fabian (happy, point): That's Bram, he was making a speech. That's Aldo, making a point. That long one is Fenn, he saw a goose.
+Fabian (happy, point): That's Bram, when he made a speech. That's Aldo, making a point. That long one's Fenn, when he saw a goose.
 [wait 0.6]
 There's one that's very red, and shaped like a laughing mouth. It's old. The thread round it is green, and you know the name.
-Fabian (soft): Beetroot. Your father had said something. I've never found out what. She couldn't speak for ten minutes.
+Fabian (soft): Beetroot. Your father had said something. I've never found out what. She laughed so much, she couldn't speak for ten minutes.
 [wait 1.0]
-Fabian (calm): I always put that end in front of him. He's never mentioned it. But he doesn't put his bowl on it.
+Fabian (calm): I always put that end in front of your father. He's never mentioned it. But he never puts his bowl on that stain.
 
 
 === Linnea Wants Wings ===
 when: winter, from 24
-Fabian (cross, facepalm): Linnea's planning a play for the children, and she wants everybody to have *wings*. I said, trousers. We're not speaking.
+Fabian (cross, facepalm): Linnea's planning a play for the children, and she wants everybody to have *wings*. I said trousers. We're not speaking.
 Sym (think): Since when?
 Fabian: Since a quarter of an hour ago. It's been hell.
 - Wings are nicer.
-    Fabian (sad, sad): You can't *sit down* in wings. Nobody ever thinks of the second act.
+    Fabian (sad, sad): You can't *sit down* in wings. And what if they have to sit in the second act? Nobody ever thinks of the second act.
 - Trousers are more useful.
-    Fabian (joy): I'll tell her that you said so!
+    Fabian (joy): I'll tell her you said so!
     Sym (worry): Please don't.
     Fabian (calm): I've already written it down.
 - Trousers *with* wings.
@@ -140,10 +140,10 @@ Fabian (shock): Sym, it just came out of me! He hugged me. He says I'm a natural
 === Skirts for the Rain ===
 when: spring, rain
 Fabian (think): What's an umbrella? Be honest.
-Sym (think): Something to keep you dry?
-Fabian (stern): It's a skirt on a stick! And nobody's ever *hemmed* one! Four hundred years, and they've let them walk about like that!
+Sym (think): A thing that keeps you dry?
+Fabian (stern): It's a skirt on a stick! And nobody's ever *hemmed* one! Four hundred years of umbrellas, and we've let them go out like that!
 Kass's umbrella is lying on the table. It's got a scalloped edge now, and a small frill.
-Fabian (sly): He'll sell it at last. Or he'll never be able to part with it. I'm told it's a problem he has.
+Fabian (sly): He'll sell it at last. Or he'll never be able to part with it. I'm told he finds parting difficult.
 
 
 === The Strap on Maya's Bag ===
@@ -152,25 +152,25 @@ Fabian (calm): Stop. Give me the bag.
 Sym (tired): I've got four more people to see, Fabian.
 Fabian: And you'll see them with one shoulder up by your ear. That strap's cut for Maya. Stand still.
 He kneels down in the road, in his good trousers. It takes him less than a minute, and he doesn't say anything about your knee.
-Fabian (soft): There. It'll sit, now.
+Fabian (soft): There. Now it fits you.
 [wait 0.6]
-Fabian (soft): I've left the old hole in, look. I haven't touched the old hole. You're only borrowing it.
+Fabian (soft): I only made a new hole, look. The old one's still there, for Maya. You're only borrowing it.
 
 
 === Behind the Second Lamp ===
 when: day 40-42
-Fabian (joy, hands): Fourteen dresses! Nine waistcoats! Pim's tail has been *lined*! It'll be the best Blossom Night that anybody ever wore!
+Fabian (joy, hands): Fourteen dresses! Nine waistcoats! Pim's tail has been *lined*! It'll be the best-dressed Blossom Night there's ever been!
 Sym (happy): And what are you wearing?
-Fabian (calm): Me? I'll be behind the second lamp, with the pins. Somebody always bursts.
+Fabian (calm): Me? I'll be behind the second lamp, with the pins. Somebody's seam always bursts.
 - (put a flower in his buttonhole)
-    You take one off the tree. It takes you three goes to get it in straight. He holds his chin up, and he doesn't breathe.
+    You take one off the tree. It takes you three goes. He holds his chin up, and he doesn't breathe.
     Fabian (soft): It's crooked.
     Sym (worry): I can...
     Fabian (stern): Don't you dare.
-- Who sews you up, if you burst?
+- And who sews *you* up, if you burst?
     [wait 0.8]
     Fabian (flat): I don't burst. I'm professionally flat.
-    He goes away. He comes back, and asks if you were being kind. You say that you were. He says that it's very inconvenient, on a busy day.
+    He goes away. He comes back, and asks if you were being kind. You say yes. He says that's very inconvenient, on a busy day.
 - Then I'll come and stand there too.
     Fabian (worry): You'd miss the dancing.
     Sym (shy): I've got a knee that was sewn with string.
@@ -181,9 +181,9 @@ Fabian (calm): Me? I'll be behind the second lamp, with the pins. Somebody alway
 
 === Elbow Season ===
 when: summer
-Fabian (sad, sad): Summer. They take their coats off, and what's underneath? *Shirts.* One sees everything one has failed to prevent.
+Fabian (sad, sad): Summer. They take their coats off, and what's underneath? *Shirts.* You see everything you failed to prevent.
 Sym (laugh): It's hot, Fabian.
-Fabian (cross): Hollis has rolled up his sleeves. One of them twice, and the other one *three times*. I had to go and stand in the shade.
+Fabian (cross): Hollis has rolled up his sleeves. The left one twice, and the right one *three times*. I had to go and stand in the shade.
 
 
 === Augustin Takes the Air ===
@@ -191,36 +191,36 @@ when: summer, from 45
 Sym (think): Where's Augustin?
 Fabian (bright): Down at the lake. He looked pale. I sat him next to Joss.
 Sym (worry): Does Joss know?
-Fabian (happy): They got on famously. Joss says that he's never met anybody so easy to talk to. He says that he didn't feel he had to fill the silences.
+Fabian (happy): They got on famously. Joss says he's never met anybody so easy to talk to. He says he didn't feel he had to fill the silences.
 [wait 0.6]
 Fabian (think): They're going again on Friday. I haven't been asked.
 
 
 === In Case Anybody Ever Asks ===
 when: summer, evening
-Fabian (sly): Shut your eyes. No, open them, or how will you see it? But you *haven't* seen it.
+Fabian (sly): Shut your eyes. No, open them, or you won't see it. But you *haven't* seen it.
 There are two things hanging at the very back, under a sheet. One's a jacket with eleven pockets. The other's a dress with very strong shoulders, and it's fireproof up to the knee.
 Sym (awe): Are those for Kass and...
-Fabian (stern, shake): They're for *nobody*. Nobody's asked me. *She* hasn't asked, *he* hasn't asked. It's purely in case.
+Fabian (stern, shake): They're for *nobody*. Nobody's asked me. *She* hasn't asked, *he* hasn't asked. It's only in case somebody ever does.
 Sym (soft): How long have they been hanging there?
-Fabian (calm): I let his out a bit every spring. It's the buns.
+Fabian (calm): I make his a bit wider every spring. It's the buns.
 
 
 === Something in the Shoulders ===
 when: day 54-56
 Fabian (soft): You've got something on your shoulders.
 Sym (tired): Is it soil?
-Fabian: No. I've known those shoulders since they were *that* wide. It isn't soil.
-- It's something that I have to do.
-    Fabian (calm): Ah. Well, I can't let that out. It isn't in the coat.
+Fabian: No. I've known those shoulders since they were *that* wide. This isn't soil.
+- It's something I have to do.
+    Fabian (calm): Ah. Well, I can't alter that. It isn't in the coat.
     He goes round behind you, and pulls your collar straight, and lets his hands lie there a moment longer than a collar needs.
-    Fabian (soft): But you'll do it with a straight collar.
+    Fabian (soft): But whatever it is, you'll do it with a straight collar.
 - I'm all right.
-    Fabian (flat): Your left one says so. The right one's telling the truth.
+    Fabian (flat): Your left shoulder says so. The right one's telling the truth.
     [wait 0.6]
-    Fabian (soft): Come by if it rips. Whatever it is. I'm up late.
+    Fabian (soft): Come by if something rips. Whatever it is. I'm up late.
 - What would you wear for a very big day?
-    Fabian (awe): He asks me that *now*. After a lifetime.
+    Fabian (awe): He asks me that *now*. I've waited for that question all my life.
     [wait 0.8]
     He looks you up and down, and you wait for it. The knee. The string.
     Fabian (soft): That. Exactly that. They'd never know you in anything else.
@@ -230,12 +230,12 @@ Fabian: No. I've known those shoulders since they were *that* wide. It isn't soi
 
 === The Book of Everybody ===
 when: hearts 1
-Fabian (focus): Arms up. I'm not making you anything, I only want to know. It's been a year.
-He writes it down in a thick book. Everybody's in there. You find your own page. It begins at the bottom, and goes up like a plant.
-Fabian (laugh): There, you were five. You'd got a cabbage under your arm, and you wouldn't put it down. I measured you both.
+Fabian (focus): Arms up. I'm not making you anything, I just want your measurements. It's been a year.
+He writes it down in a thick book. Everybody's in there. You find your own page. It starts at the bottom, very small, and goes up like a plant.
+Fabian (laugh): There, you were five. You had a cabbage under your arm, and you wouldn't put it down. So I measured you both.
 It's true. There's a line under you. *Cabbage, 52 round the middle.*
 Sym (soft): And where's your page?
-Fabian (calm): I know what I'm like.
+Fabian (calm): Oh, I know what size I am.
 
 
 === One Shirt, Seven Repairs ===
@@ -244,20 +244,20 @@ You're only looking for the chalk. You open the wrong cupboard. There's one shir
 Sym (think): Whose is that?
 Fabian (flat): Shut the door, there's a draught.
 Sym (soft): Is that *yours*? Is that all of it?
-Fabian (stern): It's perfectly good! There's hardly any of the first shirt left in it.
+Fabian (stern): It's perfectly good! It's been mended so often, there's hardly any of the old shirt left in it.
 [wait 0.8]
-Fabian (calm): Look at Doro. She doesn't eat cake. One isn't one's own *customer*, Sym. It would be like tickling oneself.
+Fabian (calm): Look at Doro. She doesn't eat cake. You can't be your own *customer*, Sym. It'd be like tickling yourself.
 
 
 === The Fifth Hem ===
 when: hearts 3
 Fabian's got a child's coat on his knees. It's old. The sleeves have been let down so many times that they've got rings, like a tree.
-Fabian (calm): I was nine when I came to my aunt. My mother sews for a theatre, and a theatre's never at home. She put me on the coach, in this. It came down to my *shoes*.
-Fabian (soft): She'd sewn five hems into it. One under the other. "One a year," she said. Edda let them down for me, every birthday.
+Fabian (calm): I was nine when I came to live with my aunt. My mother sews for a theatre, and a theatre's always travelling. She put me on the coach, in this. It came down to my *shoes*.
+Fabian (soft): She'd sewn five hems into it. One under the other. "One a year," she said. Every birthday, Edda undid one, and the coat got longer.
 Sym (soft): Did she come to see you?
-Fabian (happy): Oh, twice a year! With *trunks!* I don't tell it to be sad. It was only that I'd counted the hems. On the coach. I was quite good at counting.
+Fabian (happy): Oh, twice a year! With *trunks!* I'm not telling you this to be sad. It's just that I'd counted the hems. On the coach. I was quite good at counting.
 [wait 1.0]
-Fabian (soft): When I was fourteen we got to the last one. And there was a bit of ribbon in it. She must have sewn it in right at the start, before I'd even got my hat on.
+Fabian (soft): When I was fourteen we undid the last one. And there was a bit of ribbon in it. She must have sewn it in right at the start, before I even left.
 He turns the cuff inside out. The letters are tiny, and very even.
 *By now you'll be doing this yourself. I expect you're better than me.*
 [wait 1.4]
@@ -271,7 +271,8 @@ He puts his jacket on the table. He puts a button next to it. He gives you a nee
 Sym (shock): *Me?* Fabian, you've seen my knee!
 Fabian (soft): I have. I think about it often.
 [wait 0.8]
-Fabian (calm): I've sewn on every button I've ever worn. Every one of them's perfect. And yesterday this came off, and I thought, I'd like to know what it's like. If it was somebody else.
+Fabian (calm): I've sewn on every button I've ever worn. Every one of them's perfect. And yesterday this one came off.
+Fabian (calm): And I thought, I'd like to know what it's like when somebody else does it for you.
 You sew. It takes you a quarter of an hour. You prick yourself twice, and once you sew it to your own sleeve.
 It's crooked. It's sitting on its little stalk like a mushroom that's heard something.
 [wait 0.8]
@@ -287,15 +288,15 @@ Fabian (glad_tears): Go home, Sym. I've got something in my *pins*.
 when: quest coat
 Fabian's wearing the coat. Augustin has been turned round to face the wall.
 Sym (think): What's he done?
-Fabian (calm): He asked for it. He wanted to be left alone. He'd been wearing it for a week, and he thought that it was going to be *serious*.
+Fabian (calm): He asked to face the wall. He wants to be left alone. He'd been wearing that coat for a week, and he thought it was getting *serious*.
 [wait 0.6]
-Fabian (soft): I've told him that I'm making him something for the spring. He said, "What sort of thing?" I said, "Something with a *head*, if you like."
+Fabian (soft): I've told him I'm making him something for the spring. He said, "What sort of thing?" I said, "Something with a *head*, if you like."
 Fabian (awe): He's thinking about it.
 
 
 === Two Compliments before Noon ===
 when: quest coat
-Fabian (worry): I've had two today, and it isn't even noon. Nobody tells you what to *do* with them.
+Fabian (worry): I've had two compliments today, and it isn't even noon. Nobody tells you what to *do* with them.
 Sym (happy): What did they say?
 Fabian: Odile said, "Well, *there* you are." And Petra looked at me, all the way down and all the way up, and she said, "Coat."
 Sym (awe): That's a speech, for Petra.
@@ -304,7 +305,7 @@ Fabian (glad_tears): I *know!*
     Fabian (facepalm): I told her what it costs by the metre.
 - You say "thank you".
     Fabian (think): Just that? And then what? Do you stand there?
-    Sym (soft): I think that you just stand there.
+    Sym (soft): I think you just stand there.
     [wait 0.8]
     He practises. He stands there. He's not at all bad at it.
 
@@ -319,14 +320,14 @@ Fabian (soft): Good morning, Sym. Good morning, knee.
 === Fabian small 2 ===
 when: always
 Fabian (focus): Mmf. Mm-hm. *Mmmf.*
-He has eleven pins in his mouth. From the tone of it, he thinks that it's going to be a nice day.
+He has eleven pins in his mouth. By the sound of it, he thinks it's going to be a nice day.
 
 
 === Fabian small 3 ===
 when: always
 Fabian (think): Turn round once for me. Slowly.
 You turn round.
-Fabian (peace): No. It's just as I remembered it. Thank you.
+Fabian (peace): No. Your trousers are just as I remembered them. Thank you.
 
 
 === Fabian small 4 ===

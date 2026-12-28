@@ -395,9 +395,12 @@ def door(m, F, w=.92, h=1.95, col="#5f8a86", frame=DARKOAK, r=random, round_=Tru
     else:
         beam(t, (-w / 2 - k, -.05, h + k / 2), (w / 2 + k, -.05, h + k / 2), k, k * 1.2, frame, r=r)
     if step:
+        g = F.translation.z                        # the sill is this high above the ground, and stones lie on the ground
         for i in range(3):
-            pebble(t, ((i - 1) * .42, -.42 - r.uniform(0, .08), .02), (.27, .24, .075), r.choice(STONE), r)
-        pebble(t, (0, -.20, .04), (.62, .20, .09), STONE[2], r)
+            top_ = min(.13, g * .5 + .04)
+            pebble(t, ((i - 1) * .42, -.52 - r.uniform(0, .06), top_ / 2 - .05 - g), (.27, .22, top_ / 2 + .05), r.choice(STONE), r)
+        up = g + .035
+        pebble(t, (0, -.20, up / 2 - .05 - g), (.64, .26, up / 2 + .05), STONE[2], r)
     m.add(t, F)
 
 

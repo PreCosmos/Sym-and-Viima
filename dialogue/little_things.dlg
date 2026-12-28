@@ -32,7 +32,7 @@ if snow:
     The next thing you know is your father's coat, with your father in it, carrying you home.
 else:
     It's midnight. You don't decide to lie down. The ground comes up and gets you.
-    Somebody carries you home. You're not asleep enough to miss it. You're old enough to be embarrassed about it, and you don't say a word.
+    Somebody carries you home. You're awake enough to notice, and old enough to be embarrassed about it, and you don't say a word.
 
 
 === your feet did ===
@@ -53,13 +53,13 @@ else:
     if sun:
         The shadow says what time it is. Under it, in very small letters, somebody has carved, "I ONLY COUNT THE BRIGHT ONES."
     else:
-        No sun, no shadow, no time. Kass says that this is why he's never late in winter.
+        No sun, no shadow, no time. Kass says this is why he's never late in winter.
 
 
 === Not That Cave ===
 when: always
 The cave breathes out. It smells of stone, and of nobody.
-You remember that there was something very important that you had to do somewhere else.
+You remember that you had something very important to do somewhere else.
 
 
 === look at elun_arch ===
@@ -67,13 +67,13 @@ when: always
 if flag everybody_sees:
     The arch at the beginning of Elun. You know how to look now.
 else:
-    There's nothing here. It's only that, just at this spot, you always feel as if you ought to wipe your feet.
+    There's nothing here. But at this spot you always feel as if you ought to wipe your feet.
 
 
 === look at elun_hall/middle ===
 when: always
 if snow:
-    Snow lies everywhere on this hill. It lies here as well. But here it's lying as if it had been told a story.
+    There's snow all over this hill. But just here it lies very still, as if somebody were telling it a story.
 else:
     It's a bit of grass between two hills. When you stand still, you could swear that somebody has just stopped talking.
 
@@ -81,9 +81,9 @@ else:
 === look at bridge ===
 when: always
 if flag has_spring_water:
-    It's forty steps from here. You've counted them more often than you needed to.
+    The spring is forty steps from here. You've counted them more often than you needed to.
 else:
-    Your father helped to build it. One plank is new. That's the one which you went through.
+    Your father helped to build it. One plank is new. That's the one you went through.
 
 
 === look at hidden_spring/cup ===
@@ -110,7 +110,7 @@ when: always
 if flag ilo_saved:
     Petra has put a grating over it, and a padlock on the grating. There's a sign, in Ilo's handwriting: "I HAVE ALREADY LOOKED."
 else:
-    It's the old well. It was boarded up before you were born. The boards don't look as if they'd noticed that it's been a while.
+    It's the old well. It was boarded up before you were born. The boards don't seem to have noticed how long ago that was.
 
 
 # --- the first words of some of the days
@@ -124,16 +124,16 @@ There's a smell of bread, all the way to your bed. Doro must have opened the win
 
 
 === waking 8 ===
-It's raining. No sun, no voice. You notice that you've started to think of the weather as good manners and bad manners.
+It's raining. No sun, no voice. You notice you've started to think of the weather as having good manners or bad manners.
 
 
 === waking 9 ===
-The whole village has heard about the light on the lake by now. Everybody has a theory, and they'd all like to be the first one to tell you.
+The whole village has heard about the light on the lake by now. Everybody has a theory, and they'd all like to be the first to tell you.
 
 
 === waking 15 ===
-It snowed in the night. Somebody has put a sheet over the valley, as people do with the furniture when they're going to be away for a while.
-There's no sun. You hadn't known that you check for it before you've even opened your eyes.
+It snowed in the night. Somebody has put a sheet over the valley, the way people cover the furniture when they're going to be away for a while.
+There's no sun. You never knew that you check for it before you've even opened your eyes.
 
 
 === waking 17 ===
@@ -169,7 +169,7 @@ The first day of summer. Somebody has left the light on.
 
 === waking 49 ===
 It's hot. It's so hot that even the frog has stopped, in the middle of a verse.
-You lie awake, and make a list of things that anybody might want most in the whole world. You get to forty. None of them sounds like her.
+You lie awake and make a list of things somebody might want most in the whole world. You get to forty. None of them sounds like her.
 
 
 === waking 50 ===
@@ -186,7 +186,7 @@ You dreamt that you had it in your hands, and that it wasn't even heavy. Then so
 
 === waking 56 ===
 It's the last day of summer.
-There's something in the air. It's very quiet, and it isn't sad. It's like the breath that somebody takes before they say your name.
+There's something in the air. It's very quiet, and it isn't sad. It's like the breath somebody takes before they say your name.
 
 
 === waking 4 ===

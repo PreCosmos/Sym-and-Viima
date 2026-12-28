@@ -94,7 +94,8 @@ func _lakeside() -> void:
 	var v := world.call_vima()
 	var home := Land.on(World.LAKE_PLACE)
 	var far := sym.global_position.distance_to(home)
-	if _is_dark() or far > 9.0:
+	# He only ever walks towards the water. If he is already closer to it than his place, there is a cut instead.
+	if _is_dark() or far > 9.0 or sym.global_position.z < home.z - 0.7:
 		if not _is_dark():
 			await world.drop_veil(0.4)
 		await st._seen("place", "sym lake", PackedStringArray(["sym", "lake"]))

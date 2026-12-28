@@ -7,23 +7,23 @@ Idris (joy, wave): Sym! Marvellous! Where am I?
 Sym (happy): On the way home, I think.
 Idris (awe): Really? Whose?
 Sym (worry): *Yours*, Idris.
-Idris (happy): I *thought* that it felt friendly.
+Idris (happy): I *thought* it felt friendly.
 [wait 0.6]
-He's got the most beautiful map of the valley that you've ever seen tucked under his arm. He's using it to keep the sun off.
+He's holding the most beautiful map of the valley you've ever seen. He's using it to keep the sun off.
 
 
 # --- autumn
 
 === Left at the Tree That Looks Sorry ===
 when: autumn
-Idris (bright, point): To the bakery? Easy. Left at the tree that looks sorry. Then straight on, until you feel that you've forgotten something. Then right.
+Idris (bright, point): To the bakery? Easy. Left at the tree that looks sorry. Then straight on, until you feel you've forgotten something. Then right.
 Sym (think): The bakery's just over there.
 - (go the way he says)
-    You go left at the tree. It does look sorry. You go straight on, and you think of the washing, which is still outside. You go right.
+    You go left at the tree. It does look sorry. You go straight on, until you remember that you've left the washing outside. You go right.
     [wait 0.6]
     Doro gives you a bun. You decide not to think about it.
 - What did the tree do?
-    Idris (soft): I've never liked to ask.
+    Idris (soft): I've never dared to ask.
 - Couldn't you just say "two hundred paces north"?
     Idris (think): I could. But then you'd get there without having noticed anything.
 
@@ -32,7 +32,7 @@ Sym (think): The bakery's just over there.
 when: autumn, from 4
 Idris (happy): I've drawn Fenn a short cut! To the farm, without the geese!
 Sym (happy): That's kind of you. Did it work?
-Idris (think): In parts. There weren't any geese.
+Idris (think): Half of it. There weren't any geese.
 Sym (worry): And the farm?
 Idris (calm): There wasn't a farm, either. He gave the letter to a cow.
 [wait 0.6]
@@ -41,23 +41,23 @@ Idris (bright): Berit got an answer on Thursday! It's all sorted itself out. I'v
 
 === What Wasn't on the Map ===
 when: day 13
-Idris isn't smiling. It's as if somebody had taken down a picture.
-Idris (sad): The old well wasn't on it, Sym.
+Idris isn't smiling. His face looks like a wall where a picture used to hang.
+Idris (sad): The old well wasn't on my map, Sym.
 Sym (soft): Nobody could have known...
-Idris: I knew. I walked past it, two years ago. I thought, that's only an old hole, that's untidy. So I left it out.
+Idris: I knew. I walked past it, two years ago. I thought, it's only an old hole, it'd look untidy. So I left it out.
 [wait 1.0]
-He's got the big map on his knees. There's a small circle on it, in red. He's gone over it so often that the paper has got thin.
+He's got the big map on his knees. There's a small red circle on it. He's drawn over it so often that the paper has worn thin.
 Idris (calm): Hollis went out this morning with some boards. He said, "It's on the map now, so there's got to be a fence."
-Idris (soft): I'm putting in all of them. The untidy ones. I found four more by lunchtime.
+Idris (soft): I'm putting in every hole there is. All the untidy ones. I found four more by lunchtime.
 
 
 === The Lakes of Upper Lane ===
 when: autumn, rain
 Idris (joy): Careful! You're standing in Lake Margaret!
 You look down. It's a puddle.
-Idris (focus): It came up at about nine. That's Little Margaret, over there, and where Col swept it's all one big delta. I'm nearly finished!
+Idris (focus): It appeared at about nine. That's Little Margaret, over there, and where Col swept there's a whole river. I've nearly mapped them all!
 Sym (worry): They'll be gone tomorrow.
-Idris (soft): I know. That's why I've got to hurry. Nobody else is going to do it.
+Idris (soft): I know. That's why I've got to hurry. Nobody else is going to map them.
 
 
 # --- winter
@@ -74,7 +74,7 @@ Idris (glad_tears): It's the best thing I've ever done.
 
 === Somebody Has Been Following Me ===
 when: winter
-Idris (worry): There's somebody out there in the snow, Sym. I've been after him for an hour. Big boots. He stops at every single tree.
+Idris (worry): There's somebody out there in the snow, Sym. I've been following his footprints for an hour. Big boots. He stops at every single tree.
 Sym (think): Which way did he go?
 Idris: Round the pond. Then back. Then twice round the pump. He's got no idea where he's going, the poor man. I wanted to help him.
 - (look at his boots)
@@ -84,27 +84,27 @@ Idris: Round the pond. Then back. Then twice round the pump. He's got no idea wh
 - What would you say to him, if you found him?
     Idris (soft): I'd say, "Come and have some soup, my friend. I'll show you the way."
     [wait 0.6]
-    You take him along to the inn. It seems like the simplest way to do it.
+    You take him along to the inn. It seems the simplest way to help them both.
 - Maybe he isn't lost. Maybe he's just looking.
-    Idris (think): He did stop for a very long time by the robin.
+    Idris (think): He did stop for a very long time where the robin was.
 
 
 === The Potato Range ===
 when: day 21-23
-Idris (happy): I mapped the Long Table. The potatoes were a mountain range. The gravy came down from the north, and by half past seven the whole of the cabbage was under water.
+Idris (happy): I mapped the Long Table. The potatoes were the mountains. The gravy came down from the north, and by half past seven all the cabbage was under water.
 Sym (laugh): Did anybody survive?
-Idris (focus): There was a border dispute here, over a dumpling. Aldo says that it was his. Garrick says that it was always going to end like this.
+Idris (focus): Two countries were fighting over a dumpling, just here. Aldo says it was his. Garrick says it was always going to end like this.
 [wait 0.6]
-Idris (soft): And this here, in the corner, that's Osk. He'd put his arm round the butter, so that the snow didn't get in. I've marked it as a harbour.
+Idris (soft): And this here, in the corner, that's Osk. He'd put his arm round the butter, so the snow didn't get in. I've marked it as a harbour.
 
 
 === The Other Way Round ===
 when: winter, from 24
 Idris (bright): Corvin's printed my map in the paper! On page one!
 Sym (happy): That's wonderful!
-Idris (calm): Back to front. He'd put the plate in the wrong way round. The lake's on the right.
+Idris (calm): Back to front. He'd printed it the wrong way round. The lake's on the right.
 Sym (shock): But everybody'll get lost!
-Idris (awe): I didn't. I went to the post office with it, Sym. I got there *straight away*. I've never been so frightened in my life.
+Idris (awe): I didn't. I used it to go to the post office, Sym. I got there *straight away*. I've never been so frightened in my life.
 
 
 # --- spring
@@ -113,7 +113,7 @@ Idris (awe): I didn't. I went to the post office with it, Sym. I got there *stra
 when: spring
 Idris (stern): It's moved.
 Sym (think): What has?
-Idris (cross, point): The brook! It was *here!* All winter! And it's melted, and gone over *there*, half a metre, without a word to anybody!
+Idris (cross, point): The brook! It was *here!* All winter! And now the ice has melted, and it's gone over *there*, half a metre, without a word to anybody!
 [wait 0.6]
 You both look at the brook. It's babbling, but it isn't explaining itself.
 Idris (sad): I'd drawn it so nicely. I'd done all the little stones.
@@ -122,23 +122,23 @@ Idris (think): It does look happier over there, though.
 
 === A Small Hill Needs a Name ===
 when: spring, from 31
-Idris (focus): There's a little hill behind the mill that hasn't got a name. You can't put nothing on a map. What do you call something that's hardly there?
+Idris (focus): There's a little hill behind the mill that hasn't got a name. I can't just write nothing on the map. What do you call something that's hardly there?
 - Garrick's Doubt.
     Idris (joy): Yes! It's just about that high!
 - Not Quite.
     Idris (awe): Mount Not Quite. People will come from *miles* away. And they'll walk straight past it.
-- Does it want one?
+- Does it want a name?
     [wait 0.8]
-    Idris (think): That's the first time that anybody's asked that. I'll go and sit on it for a while.
+    Idris (think): That's the first time anybody's asked that. I'll go and sit on it for a while.
     He sets off to ask it. He goes in the wrong direction, but very considerately.
 
 
 === The Way by Coughs ===
 when: day 37-39
-Idris (soft, offer): I've made you a map. For the rounds. So that you don't have to think about it as well.
+Idris (soft, offer): I've made you a map. For the rounds. So you don't have to think about the way as well.
 It's all there. It says, "Stairs that complain. Go on the left side, she'll be asleep." It says, "Dog. Says more than he means." It says, "Bench. Sit down here. That's not a suggestion."
 Sym (soft): When did you do all that?
-Idris (calm): I walked it last night. In your order. I got lost twice, so I put in what's there as well. You might need it.
+Idris (calm): I walked your whole round last night, house by house. I got lost twice, so I put those places in as well. You might need them.
 [wait 0.8]
 Right at the end there's a small blue cross. It's Maya's door. It says, "Here you're allowed to be tired."
 
@@ -148,29 +148,29 @@ when: day 40-42
 Sym (think): Idris, you've gone past here three times.
 Idris (bright): I'm looking for the shortest way to the square.
 Sym (happy): It's straight on.
-Idris (stern, shake): That's not the *shortest*. I've tried it. That takes ages. You're just walking. But if you go right round by the orchard, where it's all in flower...
+Idris (stern, shake): That's not the *shortest*. I've tried it. It feels like ages. All you do is walk. But if you go right round by the orchard, where it's all in flower...
 [wait 0.6]
-Idris (awe): You're there before you've even started thinking about it.
+Idris (awe): You're there before you've even noticed you were walking.
 
 
 # --- summer
 
 === The Shade at Three O'Clock ===
 when: summer
-Idris (focus): I'm mapping the shade. It's the only thing that anybody asks me for in the summer.
+Idris (focus): I'm mapping the shade. It's the only map anybody asks me for in the summer.
 Sym (happy): What a good idea!
-Idris (tired): It keeps *moving*. I'd just finished the big one by the inn, and I looked up, and it was half-way across the lane, with Wim in it.
-Sym (think): How did he get there?
-Idris (calm): He hadn't woken up. Aldo moves the chair.
+Idris (tired): It keeps *moving*. I'd just finished the big shady patch by the inn, and I looked up, and it was half-way across the lane, with Wim in it.
+Sym (think): How did Wim get there?
+Idris (calm): In his sleep. Aldo moves the chair.
 
 
 === As Far as the Sea ===
 when: summer, from 45
 Idris (calm): Nessa came to see me. She wanted to know how far it is to the sea. "In days, please, and don't be nice about it."
 Sym (worry): What did you tell her?
-Idris: Four. I drew it for her. The good barn on the second night. The dog you can trust, the bridge that you can't.
+Idris: Four. I drew it for her. The good barn on the second night. The dog you can trust, and the bridge you can't.
 [wait 0.8]
-Idris (soft): And I put in a bench, on the last hill. You can see the sea from there, and if you turn round, you can see where you've come from. You need somewhere to sit for that.
+Idris (soft): And I put in a bench, on the last hill. You can see the sea from there, and if you turn round, you can see where you've come from. You need to sit down for that.
 Sym (soft): Is there a bench there?
 Idris (happy): There is now. Hollis has been nearly finished with it since Monday.
 
@@ -181,39 +181,39 @@ Idris (happy): I had an order today! From a dragon! He wants a map of everything
 Sym (laugh): And what belongs to him?
 Idris (focus): His bed. The big puddle. Half of the dog. The moon, "but only when it's round". And Hollis.
 [wait 0.6]
-Idris (sly): I had to put his mother in twice. He said that once wasn't enough.
+Idris (sly): I had to put his mother in twice. He said once wasn't enough.
 
 
 === No Path There Yet ===
 when: day 54-56
-Idris (soft): You look like somebody who's got to go somewhere, and it isn't on the map.
+Idris (soft): You look like somebody who's got to go somewhere that isn't on the map.
 Sym (tired): Yes. That's just what it's like.
 Idris (happy): But that's *good!*
 Sym (worry): Is it?
 - I don't know the way.
     Idris (bright): No! Nobody does! That's why it's so quiet there!
 - What do you do, when you don't know which way?
-    Idris (think): I go towards whatever I'd be sad about if I went home without having seen it.
+    Idris (think): I think, what would I be sad to have missed when I got home? And I go that way.
     [wait 0.8]
-    Idris (soft): It's hardly ever wrong. It's just often a *hedge*.
+    Idris (soft): It's hardly ever the wrong way. There's just often a *hedge* in it.
 - Will you draw it for me, when I'm back?
     Idris (stern): No. You'll draw it. I'll lend you the good pencil.
-Idris (soft): You know what paths are, Sym? That's only where somebody went, and it was worth going back.
+Idris (soft): You know what paths are, Sym? A path's only a place where somebody went once, and thought it was worth going again.
 
 
 # --- friendship
 
 === Put Your Finger on It ===
 when: hearts 1
-Idris (sly): Shut your eyes, and put your finger on the map. And that's where we'll say you're from. Just for today.
+Idris (sly): Shut your eyes, and put your finger on the map. And wherever it lands, we'll say that's where you're from. Just for today.
 You shut your eyes. You put your finger down.
-- (keep them shut for a bit)
+- (keep your eyes shut for a bit)
     It's quite nice, being from anywhere. You can hear him holding his breath.
     Idris (joy): The duck pond! You're from the duck pond! That explains *everything!*
 - (peep)
     Idris (flat): You're peeping.
     Sym (shy): I wanted to be from somewhere with cake.
-    Idris (soft): Everybody peeps. Everybody ends up at the bakery. Look, there's a hole there, from all the fingers.
+    Idris (soft): Everybody peeps, and everybody picks the bakery. Look, there's a hole in the map there, from all the fingers.
 
 
 === Found While Looking for Something Else ===
@@ -226,7 +226,7 @@ Sym (laugh): "Found while looking for my hat. My other hat."
 The last one's right at the bottom, and it hasn't got a date.
 "Found while looking for the coast road. Tower, with a woman on it, waving at the sky. Asked the way. Was given breakfast. It was dark."
 Sym (soft): When was that?
-Idris (think): Six years ago. I really must get on to that coast road.
+Idris (think): Six years ago. I really must go and find that coast road.
 
 
 === The Day My Father Got Lost ===
@@ -240,22 +240,22 @@ Idris (soft): And once there was fog. I was six. He stopped, and he looked to th
 Idris (soft): I said, "That way." I'd no idea. There was a bush there that looked nice.
 Idris: It was the wrong way. It took us until midnight. He held my hand, and we ate the whole sausage, and he told me what he was afraid of. Bridges! *Him!*
 [wait 1.2]
-Idris (glad_tears): He took me over those mountains thirty times, Sym. That's the only one that I remember.
+Idris (glad_tears): He took me over those mountains thirty times, Sym. That's the only time I remember.
 
 
 === I'm Supposed to Rub Them Out ===
 when: hearts 4
 Idris (soft): I've got to show you something. I don't know if I did it wrong.
-It's the old sheet, the one that he corrects every year. You find your house. You find the wall, and the gate.
-Idris: One's got to rub out paths, when nobody walks on them any more. That's the rule. Otherwise people will rely on them.
+It's the old sheet, the one he corrects every year. You find your house. You find the wall, and the gate.
+Idris: You've got to rub out a path when nobody walks on it any more. That's the rule. Otherwise people will rely on it.
 There's a thin grey line there.
 It goes from your kitchen door to the garden gate, with a small bend in the middle, round something that isn't there any more.
 [wait 1.0]
-Sym (soft): That's where the watering can always used to stand.
-Idris (worry): It was all grown over. For seven years. I came by every spring, with the rubber in my hand. And every spring I thought... I'll do that one last.
+Sym (soft): That's where Mother's watering can always used to stand.
+Idris (worry): It was all grown over. For seven years. I came by every spring, with the rubber in my hand. And every spring I thought... I'll rub that one out last.
 [wait 1.2]
 Idris (soft): And then this year I came by, and there was a path there. Real earth. As wide as one person. It's even got the *bend* in it.
-Sym (tears): I hadn't noticed. That I walk round it.
+Sym (tears): I hadn't noticed. I still walk round it.
 [wait 1.0]
 He gives you the good pencil. He turns the map round, so that it's the right way up for you.
 You go over the line. It's only as long as your thumbnail. You take your time.
@@ -267,22 +267,22 @@ You go over the line. It's only as long as your thumbnail. You take your time.
 when: quest blank
 Idris (joy, cheer): I was home by half past six yesterday! On *foot!*
 Sym (happy): Where had you been?
-Idris (shy): On the bench in front of the door. But I'd gone *away* from it first. I went as far as the pump.
+Idris (shy): On the bench in front of the door. But I'd gone *away* from home first. I went as far as the pump.
 [wait 0.6]
-Idris (soft): You can see the lamp from there, did you know that? I'd never looked round before. It's the third thing that you see, after the pump and the cat.
+Idris (soft): You can see the lamp from there, did you know that? I'd never looked round before. It's the third thing you see, after the pump and the cat.
 
 
 === Now People Keep Coming ===
 when: quest blank
-Idris (awe): People keep *finding* us, Sym. Now that it's on the map. Aldo came by yesterday, just to see if it was true.
+Idris (awe): People keep *finding* us, Sym. Now that our house is on the map. Aldo came by yesterday, just to see if it was true.
 Sym (happy): And what did he say?
-Idris (think): He said that it was a "tower-ble" long way up. And then he stood there. For quite a while. Calla woke up from the silence.
+Idris (think): He said it was a "tower-ble" long way up. And then he stood there. For quite a while. It got so quiet that Calla woke up.
 - What did you do with him?
-    Idris (happy): I showed him the way home. He got back this morning. He says that he's never seen so much of his own farm.
+    Idris (happy): I showed him the way home. He got back this morning. He says he's never seen so much of his own farm.
 - Does it bother you? All the people?
     Idris (soft): I've bought more cups.
     [wait 0.6]
-    Idris (worry): I've *drawn* where they are. But Rook puts them away by colour.
+    Idris (worry): I've even *drawn a map* of where they are. But Rook keeps putting them away by colour.
 
 
 # --- any day
@@ -297,7 +297,7 @@ You're both standing exactly where you always stand.
 when: always
 Idris (think): Is that north?
 Sym (soft): That's Bernard.
-Idris (calm): Ah. He's *very* like it.
+Idris (calm): Ah. He looks *very* like north.
 
 
 === Idris small 3 ===

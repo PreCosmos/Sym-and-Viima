@@ -6,8 +6,8 @@
 when: until 8
 Ilo (focus): It's two hundred and twelve steps from your house to ours. Did you know that?
 Sym: I didn't.
-Ilo: But if somebody's after me, it's only a hundred and ninety.
-Sym (worry): Who's after you?
+Ilo: But if somebody's chasing me, it's only a hundred and ninety.
+Sym (worry): Who's chasing you?
 Ilo (think): That's what I'm investigating.
 
 
@@ -28,7 +28,7 @@ Ilo: I walked to the wagon, and it came too. I walked back, and it came back.
 
 === Everybody's Theory ===
 when: day 9-11
-Ilo (focus): I'm collecting theories about the light on the lake. Mum says that she sees lights all the time and she just waves.
+Ilo (focus): I'm collecting theories about the light on the lake. Mum says she sees lights all the time, and she just waves.
 Ilo: Kass says smugglers. Rhea says it's somebody *talking*. Your dad said "On". And Petra said, "It's a light."
 Sym (worry): And Thea?
 Ilo (stern): Thea laughed. For a *very long time*. I've put that down as evidence.
@@ -48,15 +48,15 @@ Ilo (stern): Or it's got something to hide.
 === A List of Holes ===
 when: autumn, flag ilo_saved
 Ilo (sad): I'm not allowed to look into holes till I'm nine.
-Sym: How long is that?
-Ilo (focus): A hundred and eleven days. I've made a list of holes. For then.
+Sym: How long is that from now?
+Ilo (focus): A hundred and eleven days. I've made a list of holes to look into when I'm nine.
 Sym (worry): Is the well on it?
-Ilo (soft): No. I've *finished* that one.
+Ilo (soft): No. I've *finished* with that one.
 
 
 === That's What He'd Say ===
 when: winter, until 24
-Ilo (focus): There's a man who goes to the lake every day. I've been following his footprints for a week.
+Ilo (focus): There's a mysterious man who goes to the lake every day. I've been following his footprints for a week.
 Sym (think): Really?
 Ilo: He's tall. He's got a hole in his left boot. And he always stops at the third tree and does his hair.
 Sym (worry): Ilo, that's me.
@@ -65,12 +65,12 @@ Ilo (sly): That's what he'd *say*.
 
 === Where the White Goes ===
 when: winter
-Ilo (think): When the snow melts. Where does the white go?
+Ilo (think): When the snow melts, where does the white go?
 - Into the birches.
     Ilo (awe): That's why there are more of them every year!
 - Into Thea's hair.
-    Ilo (focus): She said that it's from worrying about *me*.
-    Sym: That can be white as well.
+    Ilo (focus): She said her hair's white from worrying about *me*.
+    Sym: Maybe worry's white as well.
 - I don't know.
     Ilo (happy): Good! Nobody knows! That means I can be *first*.
 
@@ -78,11 +78,11 @@ Ilo (think): When the snow melts. Where does the white go?
 === Things That Are True ===
 when: winter, from 16
 Ilo (bright): I've started a list of things that are true. I've got four.
-Ilo (focus): One. It's always in the *other* pocket.
+Ilo (focus): One. Whatever you're looking for, it's always in the *other* pocket.
 Ilo: Two. If a grown-up says "we'll see", they've already seen.
 Ilo: Three. Soup is only hot when you're hungry.
 Sym: And four?
-Ilo (soft): If you talk to somebody in the dark, it isn't as dark.
+Ilo (soft): If you're in the dark and you talk to somebody, it isn't as dark.
 [wait 0.5]
 Ilo (stern): I haven't got any evidence for four. I just know it.
 
@@ -102,7 +102,7 @@ Ilo (worry): She hasn't noticed yet.
 when: spring, from 35
 Ilo (stern): Entrance is one button.
 Sym: What for?
-Ilo (bright): For the Museum of Evidence! It's got a stone that looks like Kass, and a stone that *doesn't* look like Kass, so that you can compare them.
+Ilo (bright): For the Museum of Evidence! It's got a stone that looks like Kass, and a stone that *doesn't* look like Kass, so you can compare them.
 Ilo: And it's got a feather that isn't from a bird.
 Sym (worry): What's it from, then?
 Ilo (soft): That's the best thing in the museum. Nobody knows.
@@ -116,17 +116,17 @@ Sym (soft): Who?
 Ilo (flat): *You* know who.
 [wait 0.4]
 Ilo: Ask her where my tooth is. I put it under my pillow, and in the morning there was a coin there. I want to know where the *tooth* went.
-- She says that it's in good hands.
-    Ilo (think): You haven't asked her yet.
+- She says it's in good hands.
+    Ilo (think): You haven't even asked her yet.
     Sym (worry): No.
-    Ilo (stern): You can't just make it up. That's how *legends* happen.
+    Ilo (stern): You can't just make up what she says. That's how *legends* happen.
 - I'll ask.
     Ilo (happy): Good. And ask her if she's got a tooth fairy as well. And if she's got *teeth*.
 
 
 === The Sundial Is Wrong ===
 when: summer, until 50
-Ilo (cross): The sundial says that I've shrunk.
+Ilo (cross): The sundial says I've shrunk.
 Sym: How can a sundial say that?
 Ilo: I measured my shadow in spring, and it went up to *there*. And today it only goes up to *here*.
 Sym (think): It's noon, Ilo. In summer. They're all short at noon.
@@ -139,15 +139,15 @@ Ilo (sly): So right now I'm as tall as Petra.
 when: flag tea_poured, no flag knows_wish
 Sym (think): Ilo. If somebody wished for something, and you had to guess what it was...
 Ilo (flat): A dog.
-Sym: She... they'd have said no to that already, I think.
+Sym: She... I mean, they'd already have said no to a dog, I think.
 Ilo: Did you *ask*?
-Sym (worry): Not in so many words.
+Sym (worry): Not exactly.
 Ilo (stern): Then it's a dog. It's always a dog.
 
 
 === The Second Best Acorn ===
 when: day 56, urgent
-Ilo (soft): Mum says that you've got to do something important today.
+Ilo (soft): Mum says you've got to do something important today.
 Sym (tired): Does it show?
 Ilo (focus): You've put your shirt on inside out. That's evidence.
 Ilo holds something out to you. It's an acorn. It's been polished.
@@ -156,19 +156,19 @@ Sym (soft): Thank you. What about the best one?
 Ilo (worry): I need that one *myself*. It's a really good one.
 [give acorn]
 [wait 0.5]
-Ilo (soft): If you see her... tell her that I still haven't written it down.
+Ilo (soft): If you see her... tell her I still haven't written it down.
 
 
 # --- friendship
 
 === Four Hundred and Six ===
 when: hearts 2, flag ilo_knows
-Ilo (focus): I tried it. I took a mirror, and I let the light go round on the wall. As long as I could.
+Ilo (focus): I tried it. I took a mirror, and I made the light go round and round on the wall. As long as I could.
 Sym (soft): How many times?
 Ilo: Sixty. Then my arm fell off.
 [wait 0.6]
-Ilo (awe): She did it four hundred and six times. And I'd told her that I was all right *way* before that. I lied, and she just went on.
-Sym (soft): How do you know that she knew?
+Ilo (awe): She did it four hundred and six times. And I'd told her I was all right *way* before that. I was lying, and she just went on.
+Sym (soft): How do you know she knew you were lying?
 Ilo (soft): Because she went slower.
 
 
@@ -179,18 +179,18 @@ Ilo (calm): Kass tells me about the sea. And about my dad.
 Sym (soft): Does Kass know your dad?
 Ilo: He met him once, in a harbour. He's told me about it forty times.
 [wait 0.5]
-Ilo (think): It's different every time. Sometimes it's raining, and sometimes there's a monkey. Once my dad had got a wooden leg, and the next day he hadn't.
+Ilo (think): It's different every time. Sometimes it's raining, and sometimes there's a monkey. Once my dad had a wooden leg, and the next day he didn't.
 Sym (worry): And... doesn't that bother you?
-Ilo (soft): No. If it was the same every time, that'd only mean that it was *true*.
-Sym (think): And this way?
-Ilo (soft): This way he has to think of a new one every day. Just for me.
+Ilo (soft): No. If it was the same every time, that'd only mean it was *true*.
+Sym (think): And if it's different every time?
+Ilo (soft): Then he has to think of a new one every day. Just for me.
 
 
 === When I'm Nine ===
 when: hearts 4, from 40
 Ilo (soft): When I'm nine, will it stop?
-Sym: Will what stop?
-Ilo: Thea says that children see more. And then they get bigger, and they stop looking. When does it stop? I want to be there.
+Sym: Will *what* stop?
+Ilo: Thea says that children see more. And then they get bigger, and they stop looking. When does that happen? I want to be there when it does.
 - It didn't stop for me. It just took a break.
     Ilo (think): How long?
     Sym (soft): About seven years.
@@ -212,7 +212,7 @@ Sym (think): Any clues?
 Ilo (stern): No footprints. No fingerprints. A bit of flour.
 [wait 0.6]
 Sym (soft): Flour.
-Ilo (think): So it's somebody who wants everyone to think that it was *Mum*.
+Ilo (think): So the thief wants everyone to think it was *Mum*.
 
 
 === How Do You Stop Being Eight ===
@@ -230,15 +230,15 @@ Ilo writes that down. Then Ilo looks at it, and crosses it out, and gives you ha
 when: hearts 3, from 14
 Ilo's notebook has fallen open. It's a list. It says "THINGS THAT CAME BACK".
 Sym (soft): "The heron. The sun (every time). Kass's hat. The cough. Rhea's goat (we tried)."
-Ilo (calm): It's only for things that nobody expected.
-Sym (think): You've left out the first line.
+Ilo (calm): It's only for things nobody expected to come back.
+Sym (think): You've left the first line empty.
 [wait 0.8]
-Ilo (calm): I didn't leave it out. I'm keeping it free.
+Ilo (calm): It isn't just empty. I'm keeping it free.
 [wait 1.0]
 Ilo (soft): It's just good practice. If somebody comes back and there's no room on the list, that'd be embarrassing for everyone.
 - (give Ilo your pencil, the good one)
     Ilo (awe): This one's got a *rubber* on it.
-    Sym (soft): You won't need that end.
+    Sym (soft): You won't need the rubber.
 - (sit down next to Ilo)
     You sit there and look down the road together. There's nobody on it. It's a good road, though. You can see a long way.
 [hearts ilo 10]
@@ -270,12 +270,12 @@ Ilo (joy): If you lie down in it, it writes down that you were there!
 
 === Ilo small 5 ===
 when: always, friend hurry
-Ilo (awe): I've been watching the tortoise for an hour. It *blinked*. I've got it in writing.
+Ilo (awe): I've been watching the tortoise for an hour. It *blinked*. I've written it down.
 
 
 === Ilo small 6 ===
 when: always, summer
-Ilo (bright): I'm allowed to stay up until it's dark. And it doesn't *get* dark. I've found a mistake in the rules.
+Ilo (bright): I'm allowed to stay up until it's dark. But it doesn't *get* dark. I've found a mistake in the rules.
 
 
 === Ilo small 7 ===
@@ -304,9 +304,9 @@ when: urgent, flag cough_round, no flag cured_ilo, day 20
 [sound cough]
 Ilo (stern): It's not a *cough*. It's my throat. It's cold on the inside.
 Sym (think): On the inside.
-Ilo has got a spoon in one hand. There's a hole in the snow by the wall, with very neat edges. Something's been *excavating*.
+Ilo is holding a spoon. There's a hole in the snow by the wall, with very neat edges. Somebody's been *digging*.
 Sym (worry): Ilo. Are you eating the snow?
-Ilo (focus): Only to find out where it comes from. The bottom's older.
+Ilo (focus): Only for research. The snow at the bottom's older.
 > What Ilo needs
 
 
@@ -341,12 +341,12 @@ when: urgent, flag has_questions, no flag answer_ilo, no flag bread_told
 Sym (focus): I need an expert. Why do we say good morning when it's raining?
 Ilo (stern): That's easy. You've been thinking about it wrong.
 Sym: Have I?
-Ilo (focus): You think that it's a *report*. "Good morning! I've looked, and it's good!" But it isn't.
+Ilo (focus): You think it's a *report*. "Good morning! I've looked, and it's good!" But it isn't.
 [wait 0.5]
 Ilo: It's a *request*.
 [wait 0.8]
 Sym (awe): ...
-Ilo (calm): You say it to the morning. And then you see what it does.
+Ilo (calm): You're asking the morning to be good. And then you see what it does.
 [flag answer_ilo]
 [fact Ilo: "good morning" isn't a report. It's a request.]
 
@@ -357,11 +357,11 @@ Ilo (calm): You say it to the morning. And then you see what it does.
 when: autumn, from 5
 Ilo (worry): Something terrible's going on. Tobin's been good. For *three days*.
 Sym (think): Isn't that nice?
-Ilo (stern): He carried Agda's basket. He said "please" to a *gate*. I've had to double the guard.
-Sym (sly): And who's the guard?
-Ilo (tired): Me. Twice.
+Ilo (stern): He carried Agda's basket. He said "please" to a *gate*. I've had to put two guards on him.
+Sym (sly): And who are the guards?
+Ilo (tired): Me. Both of them.
 A piece of paper falls out of Ilo's notebook. It isn't in Ilo's handwriting.
-Sym (soft): "Today I'm at the mill at four, and then at the pond. So that you needn't run so much. T."
+Sym (soft): "Today I'm at the mill at four, and then at the pond. So you don't have to run so much. T."
 [wait 0.8]
 Ilo (cross): You see? He's trying to *tire me out*.
 
@@ -372,11 +372,11 @@ Ilo (happy): I've hired Pim. The Museum of Evidence needs a guard, and he's got 
 Sym (happy): That's a good idea! Is he any good?
 Ilo (sad): He's *really* good. Nobody's got in since Monday.
 Sym (think): Nobody at all?
-Ilo (worry): He won't let me in either. He says that that's just what a thief would say.
+Ilo (worry): He won't let me in either. I said I'm the owner. He says that's just what a thief would say.
 - Bring him a knight.
-    Ilo (think): Doro makes them out of gingerbread. That'd be a *bribe*.
+    Ilo (think): Mum makes gingerbread ones. That'd be a *bribe*.
     [wait 0.6]
-    Ilo (sly): I'll need two. In case he's honest.
+    Ilo (sly): I'll need two knights. In case he's honest.
 - Have you tried asking him politely?
     Ilo (flat): I said "please", and he said "Rrraaah, thank you". He's got better manners than I have. It's *hopeless*.
 
@@ -384,14 +384,14 @@ Ilo (worry): He won't let me in either. He says that that's just what a thief wo
 === One Long, and Count to Nine ===
 when: hearts 2, from 5
 Ilo (focus): Lunet's mum has got a lighthouse. A whole one. It goes one long, and then you count to nine, and then it's one long again.
-Sym (happy): So that the ships know where they are.
-Ilo (calm): No. So that they know where *she* is. Then they can work out the rest.
+Sym (happy): So the ships know where they are.
+Ilo (calm): No. So they know where *she* is. Then they can work out the rest.
 [wait 0.6]
-Ilo (soft): Lunet's writing her a letter, and I was allowed to put something at the bottom. I said, could she please leave it on a bit longer, in the mornings.
-Sym (soft): I think that it's on all the time, Ilo. That's what it's for.
+Ilo (soft): Lunet's writing her a letter, and I was allowed to put something at the bottom. I asked if she could please leave the light on a bit longer, in the mornings.
+Sym (soft): I think it's always on when it's dark, Ilo. That's what it's for.
 Ilo: I know.
 [wait 1.0]
-Ilo (soft): But now she knows who else it's for.
+Ilo (soft): But now she knows it's for me as well.
 Ilo counts to nine, very quietly. Then Ilo asks you if you've got any string.
 
 
@@ -399,12 +399,12 @@ Ilo counts to nine, very quietly. Then Ilo asks you if you've got any string.
 when: quest case
 Ilo (cross): I snored too well.
 Sym (think): For your mum? On the step?
-Ilo: I'd *practised!* I did a long one, and then a whistle, and then a sort of a pig.
+Ilo: I'd *practised!* I did a long snore, and then a whistle, and then a sort of pig noise.
 Ilo (tired): And then she came in with a lamp, and felt my forehead, and got Maya.
 Sym (laugh): At three in the morning?
 Ilo (flat): I had to have syrup. Maya looked at me the whole time. Maya *knew*.
 [wait 0.6]
-Ilo (soft): Then Mum sat on the bed instead, till it was light. It's a much better place. You can see more.
+Ilo (soft): Then Mum didn't sit on the step. She sat on my bed, till it was light. It's a much better place. You can see more.
 Ilo (sly): I might do the pig again on Friday.
 
 

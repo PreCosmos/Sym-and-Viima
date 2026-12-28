@@ -5,20 +5,20 @@
 when: never
 Nessa (stern): Sit down. I've got to ask you something, and I'm only going to say it once.
 You sit down. She stays standing up.
-Nessa (cross): Name one thing that I've got and Nico hasn't.
+Nessa (cross): Name one thing I've got that Nico hasn't.
 - "Plaits."
     Nessa (flat): *Besides* plaits.
 - "A temper."
-    Nessa (cross): He's got one. He keeps it in the hay, for best!
+    Nessa (cross): He's got one too. He just keeps it in the hay, for special occasions!
 - "Nine minutes."
     Nessa (think): Yes. But I was very young. I can't remember what I did with them.
 [wait 0.6]
 Nessa (tired): When I get a jersey, he grows into it. When I get a cold, he gets it as well. Somebody sent us a *postcard* once, and it said "Dear Both".
-Sym (soft): I thought that you liked Nico.
+Sym (soft): I thought you liked Nico.
 Nessa (shock): Of *course* I like him! That's got nothing to do with it!
 [wait 0.8]
-She looks across the green. There's a flag flying over the upturned boat, blue and white. She looks at it the way that other people look at cake.
-Nessa (think): Just one thing. It needn't be big. Only, if you called it, *I'd* be the one who came.
+She looks across the green. There's a flag flying over the upturned boat, blue and white. She looks at it the way other people look at cake.
+Nessa (think): Just one thing. It needn't be big. But if you called it, *I'd* be the one who came. Only me.
 Sym (sly): I wonder if the captain needs a crew.
 Nessa (shy): I wasn't looking at the flag.
 Sym (soft): I'll just ask. In general.
@@ -39,18 +39,18 @@ Sunniva (think): It *is* a disgrace, that deck. There's moss on the port side. W
     Sunniva (calm): You haven't.
 - "Somebody who knows what your flag means."
     [wait 0.6]
-    Sunniva (awe): "I require a pilot." I've flown it for six years, and people have told me that it's a pretty tablecloth.
-Sunniva (calm): She sits up there at noon and thinks that I'm asleep. Her feet are quiet. That's rare at that age.
-Sunniva (stern): But I don't take anybody who can't tie a bowline. In the dark. Behind their back. With somebody shouting.
+    Sunniva (awe): "I require a pilot." I've flown it for six years, and people keep telling me it's a pretty tablecloth.
+Sunniva (calm): She sits up there at noon and thinks I'm asleep. She's got quiet feet. That's rare at that age.
+Sunniva (stern): But I don't take anybody who can't tie a proper knot. A bowline. In the dark. Behind their back. With somebody shouting.
 Sym (worry): Who'd be shouting?
 Sunniva (sly): I would.
 [wait 0.5]
-Sunniva (calm): Reeds are good for practising. They break if you're angry. Tell her that a rope only *looks* more patient.
+Sunniva (calm): Reeds are good for practising. They break if you're angry. Tell her a rope only *looks* more patient.
 
 
 === quest nine 3 ===
 when: never
-Nessa (worry): What did she say? Was she cross? Did you say that it was me?
+Nessa (worry): What did she say? Was she cross? Did you say it was me?
 Sym (happy): I said "somebody strong". She said "with plaits".
 Nessa (awe): She's *noticed* me?
 Sym (soft): You've got to be able to tie a bowline. Here. It's better with reeds, to start with. They break if you're angry.
@@ -62,7 +62,7 @@ Nessa (focus): There's a rabbit, and a hole, and a tree. It comes up out of the 
     Nessa (cross): I *know* where it goes! It's the *rabbit* who doesn't!
 - "Maybe it wants to stay out for a bit."
     [wait 0.4]
-    Nessa (soft): Yes. I think that's what's the matter with it.
+    Nessa (soft): Yes. I think that's the trouble with it.
 [wait 0.6]
 On the other side of the hay somebody very quietly says, "Under, not over."
 Nessa (cross): I'm doing this by MYSELF!
@@ -75,12 +75,12 @@ Nessa (joy): Again! I'm going to do it four hundred times! Go away, Sym! Come ba
 === quest nine 4 ===
 when: never
 Sym (happy): Captain, she's tied it four hundred times.
-Sunniva (calm): Four hundred and six. She did the last ones on my flagpole. In the dark. She thought that I was snoring.
+Sunniva (calm): Four hundred and six. She did the last ones on my flagpole. In the dark. She thought I was snoring.
 Sym (think): Weren't you?
 Sunniva (stern): I was snoring *and* watching. That's what a captain is.
 [wait 0.6]
-She reaches into her coat, and takes out a big book with a salt stain on it. You can see a lot of names. Behind every one of them there's a tick.
-Sunniva (soft): That's everybody who's ever sailed with me. And when they got home, I ticked them off. I didn't sleep until the last tick.
+She reaches into her coat, and takes out a big book with a salt stain on it. You can see a lot of names. After every one of them there's a tick.
+Sunniva (soft): That's everybody who's ever sailed with me. When somebody got home, I put a tick. I didn't sleep until the last tick.
 Sym (soft): There's nobody without one.
 Sunniva (calm): No. There isn't.
 [wait 0.8]
@@ -88,14 +88,14 @@ Sunniva (calm): No. There isn't.
     Sunniva (sly): She'll be the first on a new page. I don't like to crowd people.
 - "And if she really goes to sea one day?"
     Sunniva (soft): She will. Then she'll have learnt it from somebody who turned round and counted.
-Sunniva (focus): Take her this. It's her paper. It wants one more answer, at the bottom. She's got to fill that in herself.
+Sunniva (focus): Take her this. It's her paper. There's one more question, at the bottom. She's got to answer that herself.
 Sunniva (stern): And tell her noon *sharp*. Late hands get the port side.
 
 
 === quest nine 5 ===
 when: never
 Nessa (worry): You're walking slowly. That means it's no.
-Sym (soft): It means that I'm carrying something important.
+Sym (soft): It means I'm carrying something important.
 You give her the paper. It's thick, and there's a seal on it, and it smells of tar.
 Nessa (focus): "Ship's paper. The *Patient Anna*. Taken on as deckhand..."
 [wait 1.2]
@@ -111,7 +111,7 @@ Nessa (awe): It only says "Nessa". There isn't an "and".
 Sym (think): There's something else at the bottom. You've got to fill that in yourself.
 Nessa (focus): "If the ship goes down, tell..."
 [wait 1.0]
-She takes the pencil from behind her ear. She doesn't even think about it. It's only when she's finished writing that she sees what she's written.
+She takes the pencil from behind her ear. She doesn't even think about it. Only when she's finished does she see what she's written.
 It says "Nico".
 [wait 1.2]
 Nessa (flat): Well, he'd be *furious* if he heard it from somebody else.

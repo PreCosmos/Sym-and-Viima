@@ -167,6 +167,12 @@ func _order(what: String, rest: String) -> void:
 				"songbook": world.screens.songbook(w[1] if w.size() > 1 else "")
 				_: world.screens.call(w[0])
 		"shut": world.screens.shut()
+		"settings":                                # settings Graphics : one of its pages
+			world.screens.settings()
+			(world.screens._open.find_children("*", "SettingsPage", true, false)[0] as SettingsPage).turn_to(w[0])
+		"set":                                     # set letters 1.3 : a choice, as if somebody had made it
+			Settings.choose(w[0], str_to_var(rest.substr(rest.find(" ") + 1)))
+			Settings.apply(get_tree(), world)
 		"start":
 			world.tell(rest, w[1] if w.size() > 1 and w[0] in ["animal", "knack"] else "")
 			await get_tree().process_frame

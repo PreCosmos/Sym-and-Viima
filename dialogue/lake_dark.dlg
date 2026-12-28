@@ -2,17 +2,17 @@
 
 
 === About the hat ===
-Sym (happy): I've got the hat on today. You'll have to imagine it. It's a hat like a pudding.
+Sym (happy): I've got the hat on today. You'll have to imagine it. It looks like a pudding.
 [act vima laugh 3s]
 [wait 1.2]
-Sym (sly): I bet that you're laughing.
+Sym (sly): I bet you're laughing.
 [wait 0.6]
-Sym (soft): I'm going to say that you're laughing.
+Sym (soft): I'm going to say you're laughing.
 
 
 === About the bowl ===
 Sym (worry): I broke a bowl. It was one of the good ones. My father picked up the two halves, and he looked at them, and he said, "Hm."
-Sym (think): It was the third one. "At least now we know what's inside."
+Sym (think): It was the third kind of "Hm". It means, "At least now we know what's inside."
 [act vima nod go]
 Sym (soft): He's glued it. It's got a line down the middle now. He says he likes it better.
 
@@ -28,13 +28,13 @@ Sym (soft): I came to tell you that.
 
 === About Kass and the goat ===
 Sym (happy): Rhea's goat is blue. We're not allowed to ask. Kass asked.
-Sym (laugh): So now there's a bit of Kass that's blue as well.
+Sym (laugh): So now a bit of Kass is blue as well.
 [act vima laugh 3s]
 [wait 1.0]
 
 
 === About leeks ===
-Sym (think): I've decided to like leeks. It's a decision. You can just make it, and then you eat one, and it's over.
+Sym (think): I've decided to like leeks. You can just decide that. Then you eat one, and it's done.
 [wait 0.6]
 Sym (flat): It doesn't work with turnips. I tried.
 [act vima shake go]
@@ -43,7 +43,7 @@ Sym (flat): It doesn't work with turnips. I tried.
 === About being answered ===
 Sym (think): Do you know what's strange? When you can answer, I ask you all sorts of rubbish. And now that you can't, I keep having really *good* questions.
 [act vima cheer go]
-Sym (soft): I'll write them down. I'll have forgotten by then why they were so good.
+Sym (soft): I'll write them down. By the time you can answer, I'll have forgotten why they were so good.
 
 
 === About the dark ===
@@ -57,14 +57,14 @@ Sym (soft): I asked her who it's for. She said, "Whoever's looking."
 
 === About rain ===
 when: rain
-Sym (happy): It's good for the garden, at least. I went and told the leeks that it's nothing personal.
+Sym (happy): It's good for the garden, at least. I went and told the leeks it's nothing personal.
 Sym (soft): I told myself, too. It works better on the leeks.
 [act vima laugh 2s]
 
 
 === About his mother ===
 when: from 8
-Sym (soft): When I was little I thought that she had gone to live in the lake. Nobody had told me that. I just thought that somebody ought to be living in it.
+Sym (soft): When I was little, I thought my mother had gone to live in the lake. Nobody had told me that. I just thought somebody ought to live in it.
 [feel vima tears]
 [wait 1.0]
 Sym (soft): So I used to come here and tell it things. I'd forgotten about that. I've only just remembered.
@@ -82,7 +82,7 @@ Sym (worry): "Hello." That's as far as I've got.
 === About spring ===
 when: spring
 Sym (happy): Everything's coming up at once. It's like a room full of people who all start talking at the same moment.
-Sym (think): I expect that it's always like that for you.
+Sym (think): I expect it's always like that for you.
 [act vima nod go]
 
 
@@ -100,5 +100,5 @@ when: daily
 Sym (soft): Hello, Vima. It's a dark one again.
 [act vima mirror 2s]
 [wait 0.8]
-Sym (soft): Nothing to report. I just didn't want you to think that nobody was coming.
+Sym (soft): Nothing to report. I just didn't want you to think nobody was coming.
 [act vima nod go]

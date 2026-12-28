@@ -153,8 +153,11 @@ func ring(at: Vector3, force := 1.0) -> void:
 	_rings[oldest] = Vector4(at.x, at.z, 0.0, force)
 
 
+static var calm := 1.0                   ## how bright her light may get: Settings
+
 ## Where Vima's light lies and how strong it is, 0..1.
 func shine(at: Vector3, strength: float, radius := 4.0) -> void:
+	strength *= calm
 	if strength <= 0.0:
 		_dancing = 0.0
 	_answer = Vector4(at.x, at.z, radius, strength)
@@ -177,6 +180,7 @@ func circle(at: Vector3, k: float, radius := 2.2) -> void:
 
 ## The light goes up something: a trunk, a wall. `towards` is the way it falls on it.
 func climb(at: Vector3, height: float, towards: Vector3, strength: float, radius := 1.0) -> void:
+	strength *= calm
 	_answer = Vector4(at.x, at.z, radius, strength)
 	_broken = 0.0
 	_up = maxf(height, 0.01)

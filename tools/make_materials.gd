@@ -169,6 +169,7 @@ func _people() -> void:
 			m.next_pass = load("res://materials/%s.tres" % ("outline_hair" if id == "hair" else "outline_actor"))
 		_save(m, id)
 	_save(_shader("cloth", {"rim": 0.0, "occlusion": 0.0}), "brow")
+	_save(_shader("cloth", {"rim": 0.0, "occlusion": 0.0, "forward": 0.075}), "brow_front")      # Sym: brows show through the fringe
 	var face_line := _shader("outline_actor", {"use_normal": true, "width": 1.7})
 	_save(face_line, "outline_face")
 	for f in DirAccess.get_files_at("res://assets/textures/faces"):

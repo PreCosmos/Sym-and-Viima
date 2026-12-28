@@ -12,14 +12,15 @@ Rook (sad, sad): It's horrible. It's all so *tall* down here. Everybody's got no
 Sym (soft): What's happened?
 Rook (tired): I've lost my button. It was in my left pocket. I always touch it before I go up. And this morning I put my hand in, and there was only pocket.
 - What does it look like?
-    Rook (focus): Horn. Four holes. A bit's gone out of the edge, that was me, with my teeth. I was nervous.
+    Rook (focus): Horn. Four holes. There's a bit missing from the edge. That was me, with my teeth. I was nervous.
 - Fabian's got hundreds of buttons.
     [wait 0.6]
     Rook (soft): Yes. I know he has. They're very nice.
     He says it so politely that you wish you hadn't said anything.
-- Has it been the magpies?
+- Was it the magpies?
     Rook (stern): I've questioned the Colonel. He turned out his nest for me. It was very embarrassing for everybody.
-Rook (worry): Go up without it? I went up *two* rungs. I looked down, and I'd never seen it before. "Down." It's always been there, and nobody had ever *mentioned* it to me.
+Rook (worry): Go up without it? I went up *two* rungs. I looked, and there it was. "Down." I'd never seen it before.
+Rook (worry): It's always been there, and nobody had ever *mentioned* it to me.
 Sym (focus): When did you have your things washed?
 [wait 0.8]
 Rook (awe): On Monday. Marit. She turns out all the pockets. She found a whole *newt* in mine once.
@@ -37,7 +38,7 @@ Marit (soft): It's the horn one, isn't it? With the bite out of it?
 Sym (awe): You know it?
 Marit (calm): I've been washing round that button since he was sixteen. I take it out, I put it on the sill, I wash the trousers, and I put it back in. Left side. I've never said anything to him about it.
 - Why not?
-    Marit (soft): Well, you don't, do you. He thinks that nobody knows he's got it.
+    Marit (soft): Well, you don't, do you. He thinks nobody knows he's got it.
 - Whose was it?
     Marit (calm): That's not one of the clean parts, love. That's one of the *quiet* ones. You'd have to ask him that.
 Marit (think): But I'll tell you who did see him with it. That was Garrick, on Tuesday, on the lane between the tower and the mill, and Garrick told him that one of these days it'd *all come down*...
@@ -56,12 +57,12 @@ You find a snail, and you hold it up to the light, because it's round and brown.
 - (put the snail back where it was)
     You put it back, facing the same way. It must have been going somewhere.
 - (put the snail down a bit further on)
-    You put it down half a metre further along. That's a day's work for it. It doesn't seem to know who it ought to thank.
+    You put it down half a metre further along. That's a day's work for it. It doesn't seem to know who to thank.
 Then something's pressing into your knee. It's hard and it's small, and there's a piece missing out of the edge.
 Sym (joy): *There* you are!
 [wait 0.6]
 Horn, four holes. It must have been a beautiful button once. The pattern's been worn away on one side. There's only a hollow left there, quite smooth.
-You put your thumb in it. It doesn't fit. It's too wide for one thumb.
+You put your thumb in it. It doesn't fit. The hollow's too wide for one thumb.
 [wait 1.0]
 You turn it to the light. It isn't one hollow. There are two of them. There's a big one, and it's old. And there's a smaller one inside it.
 [wait 0.8]
@@ -78,7 +79,7 @@ Sym (soft): There are two thumbs in it.
 Rook (calm): The big one's my grandad.
 [wait 0.8]
 Rook: It was off his coat. There was that bad winter, with three storms in one week. I was eleven.
-Rook (calm): There was a roof that wouldn't have lasted the night. So he went up, and lay down flat on the ridge, and held it on.
+Rook (calm): There was a roof that wouldn't have lasted the night. So he went up, and lay down flat on the top, and held it on.
 Sym (awe): With his *hands?*
 Rook (happy): With his stomach! And I held on to him. By the coat. For three storms! In the third one there's a bang, and he slips, and I pull, and I've got the button in my hand.
 [wait 0.8]
@@ -98,9 +99,9 @@ Rook (soft): Yours.
 [wait 1.4]
 Rook (laugh): You were *this* big! You were in there, howling louder than the wind! And your dad was passing up nails, and every hour your mum put her head out of the skylight. With a bucket. On a rope!
 Sym (awe): A bucket of what?
-Rook (glad_tears): *Soup!* Turnip! It was *terrible!* Grandad said that he'd only held on so that he wouldn't have to go down and be given seconds!
+Rook (glad_tears): *Soup!* Turnip! It was *terrible!* Grandad said he'd only held on so he wouldn't have to go down and be given seconds!
 [wait 1.2]
-Sym (glad_tears): She *knew* that it was terrible. She always said so.
+Sym (glad_tears): She *knew* it was terrible. She always said so.
 Rook (soft): He scraped out the bucket, though. All three nights.
 [wait 1.0]
 He gets up. He puts the button into his left pocket, and pats it. And then he turns to where your chimney is, and he bows.

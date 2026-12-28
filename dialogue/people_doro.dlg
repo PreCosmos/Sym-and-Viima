@@ -10,7 +10,7 @@ Doro (worry): *Still?*
 [wait 0.6]
 Doro (happy): Sym! You're up! Have some bread. Not that one. That one's got a name.
 Sym (think): What's it called?
-Doro (soft): Gerald. He didn't rise. I couldn't bring myself to say anything to him.
+Doro (soft): Gerald. He didn't rise. I didn't have the heart to tell him.
 
 
 === Gerald ===
@@ -44,7 +44,7 @@ when: autumn, from 6
 Sym (think): Why did you become a baker?
 Doro (think): You put flour and water in a bowl, and you go away, and you come back, and it's *bigger*.
 [wait 0.6]
-Doro (soft): Do you know anything else that's like that? That you go away from, and it gets on with it?
+Doro (soft): Do you know anything else like that? You go away, and it just gets on with it?
 Sym (happy): Turnips.
 Doro (stern): I'm being *serious*, Sym.
 
@@ -54,7 +54,7 @@ when: winter, snow
 Doro (shock): Who's spilt the flour?
 Sym (worry): Doro. That's snow.
 Doro (think): It's all over the *street*.
-Sym (soft): Yes. It's done that itself.
+Sym (soft): Yes. It did that by itself.
 [wait 0.8]
 Doro (peace): Oh, thank heaven. I'd started to sweep it in.
 
@@ -66,7 +66,7 @@ Doro (calm): It's dark, isn't it?
 Sym (think): Who's it for?
 Doro (soft): Whoever's looking.
 [wait 0.6]
-Doro (tired): I saw one once, when I was walking home. It was snowing, and I was... it doesn't matter. It was only somebody's kitchen. They'll never know.
+Doro (tired): I saw a lamp like that once, when I was walking home. It was snowing, and I was... it doesn't matter. It was only somebody's kitchen. They'll never know.
 
 
 === Overheard ===
@@ -123,12 +123,12 @@ Doro: Sleep. Next question. *Sleep.*
 
 === Two Loaves for the Road ===
 when: day 56, urgent
-Doro (soft): Ilo says that you've got a big day.
+Doro (soft): Ilo says you've got a big day.
 Sym (tired): It looks more like a small one.
 Doro (stern): Here. That's two loaves. You can't do anything on an empty stomach. Not anything big, and not anything small, and not anything *silly*.
 [give loaf 2]
 [wait 0.5]
-Doro (soft): I don't know what it is that you do down there by the lake. I'm too tired to ask. But you whistle on the way home. So whatever it is, take it some bread.
+Doro (soft): I don't know what you do down there by the lake. I'm too tired to ask. But you whistle on the way home. So whatever it is, take it some bread.
 
 
 # --- friendship
@@ -137,8 +137,8 @@ Doro (soft): I don't know what it is that you do down there by the lake. I'm too
 when: hearts 2
 Doro (happy): Do you want to know who Gerald was named after?
 Sym: He's *named* after somebody?
-Doro (soft): My husband. The first loaf that I ever made for him, you could have built a church with it.
-Doro: He ate it. He ate the whole thing. It took him until the evening. And then he put down his knife, and he said, "Doro, that's a loaf that you can rely on."
+Doro (soft): My husband. The first loaf I ever made for him, you could have built a church with it.
+Doro: He ate it. He ate the whole thing. It took him until the evening. And then he put down his knife, and he said, "Doro, that's a loaf you can rely on."
 [wait 0.8]
 Doro (soft): The next day I got up at three. I've never really gone back to bed.
 
@@ -147,18 +147,18 @@ Doro (soft): The next day I got up at three. I've never really gone back to bed.
 when: hearts 3
 Doro (soft): Kass tells Ilo stories. About a man in a harbour.
 Sym (soft): I know. Ilo told me.
-Doro (calm): Gerald went out one morning, for herring. I was going to tell him that evening that there'd be a third one. I'd made a cake. There wasn't even any wind that day.
+Doro (calm): Gerald went out one morning, for herring. That evening I was going to tell him there'd be a third child. I'd made a cake. There wasn't even any wind that day.
 [wait 1.0]
 Doro (soft): Kass has never met him. He came by with that wagon two weeks later. He asked me once what Gerald's laugh had been like. That's all. He's never asked for anything else.
 [wait 0.6]
-Doro (glad_tears): He gets it exactly right, you know. The laugh. I stand there at the counter at noon with my hands in the dough, and I hear it from over there.
+Doro (glad_tears): He gets it exactly right, you know. The laugh. I stand there at the counter at noon with my hands in the dough, and I hear that laugh from over there.
 Sym (soft): Have you ever said anything to him?
-Doro (sly): I overcharge him for buns. He thinks that I haven't noticed. That I've noticed.
+Doro (sly): I overcharge him for buns. He hasn't noticed that I've noticed.
 
 
 === Doro Sleeps ===
 when: hearts 4, clock 17
-Doro (tired): I only want to shut my eyes for a moment. Can you just keep an eye on it? You needn't *do* anything. When it smells of bread, take it out.
+Doro (tired): I only want to shut my eyes for a moment. Can you just keep an eye on the loaves? You needn't *do* anything. When it smells of bread, take them out.
 Sym (stern): Go to bed.
 Doro (worry): But the dough's got to be talked to. Every hour. You have to tell it that it's...
 Sym (soft): A good dough. I know. Go on.
@@ -205,7 +205,7 @@ Doro (soft): I've been a baker for nineteen years, Sym. I can count to three.
 [wait 0.8]
 Sym (soft): What happens to it?
 Doro (calm): It's gone in the morning. It'll be a bird.
-Doro (soft): Kass says that gulls come this far inland sometimes. If they've got a reason to. He looked it up for me.
+Doro (soft): Kass says gulls come this far inland sometimes, if they've got a reason to. He looked it up for me.
 [wait 0.6]
 Kass doesn't own a book about birds. But you've seen him, very early, with crumbs on his collar, looking like a man who has kept an appointment.
 
@@ -216,7 +216,7 @@ Kass doesn't own a book about birds. But you've seen him, very early, with crumb
 when: always
 Doro (tired): Good evening.
 Sym: It's morning.
-Doro (calm): I say one of them, and you say the other. Between us we've got it covered.
+Doro (calm): I say one, and you say the other. Between us we've got it covered.
 
 
 === Doro small 2 ===
@@ -243,7 +243,7 @@ Doro (tired): It's so hot that the butter's gone to visit the neighbours.
 when: always, evening
 Doro (tired): I'm going to bed now.
 [wait 0.8]
-She doesn't move. You think that she may already have gone.
+She doesn't move. You think she may already have gone.
 
 
 === Doro small 7 ===
@@ -283,7 +283,7 @@ Doro (tired): Is it here already? I can't see it.
 [wait 0.4]
 Doro looks at your face. She's got three children. Two of them are grown up, and one of them's Ilo. She knows what it looks like when somebody's making something up.
 Doro (stern): ILO! THE FLOUR! And don't ask why, or we'll be here all day!
-Doro (soft): I'll bet you a bun that it stays dry.
+Doro (soft): I'll bet you a bun it stays dry.
 [sound swing]
 [flag warned_doro]
 
@@ -331,7 +331,7 @@ Doro (awe): Who wants to know that?
 Sym (worry): Somebody who's never had any.
 [wait 1.0]
 Doro (soft): No.
-Doro (soft): No. It never does. It smells of coming home, and then you bite into it, and it's bread. It's very good bread. But for one second you'd thought that it was going to be *everything*.
+Doro (soft): No. It never does. It smells of coming home, and then you bite into it, and it's bread. It's very good bread. But for one second you thought it was going to be *everything*.
 [wait 0.6]
 Doro (sly): That's how I make my living. They all come back the next day and try again.
 [flag answer_doro]
@@ -344,7 +344,7 @@ Doro (sly): That's how I make my living. They all come back the next day and try
 when: autumn, from 5
 Doro (tired): Bram was in here for his loaves. He cried on the rye.
 Sym (worry): Was something wrong with it?
-Doro (flat): He knocked on it, and he said that it sounded like his mother coming up the stairs. And then he stood over the whole tray. Eleven loaves, Sym. He *salted* them.
+Doro (flat): He knocked on it, and he said it sounded like his mother coming up the stairs. And then he stood over the whole tray. Eleven loaves, Sym. He *salted* them.
 Sym: What did you do with them?
 Doro (calm): I sold them. And today everybody wants the same again.
 [wait 0.6]
@@ -359,21 +359,21 @@ Doro (soft): Garrick brought the flour. He sat down there, and he told me about 
 Sym (worry): And that let you *sleep?*
 Doro (happy): He's got such a comfortable voice! I only heard as far as the wolves.
 [wait 0.6]
-Doro (sly): I've ordered another sack for Thursday. I don't need it. I want to know how it goes with the wolves.
+Doro (sly): I've ordered another sack for Thursday. I don't need it. I want to know what happens with the wolves.
 
 
 === Three Hours, Standing Up ===
 when: hearts 2, from 5
-Doro (soft): Osk's always so careful when he comes in. He stands there, and holds his own hands. Do you know that I gave him Ilo once?
+Doro (soft): Osk's always so careful when he comes in. He stands there, and holds his own hands. Did you know I gave him Ilo once?
 Sym (think): Gave him?
-Doro (calm): Ilo was three weeks old. I'd been by myself with it all for four nights, and the oven was calling. And there's this boy with the flour. So I said, "Hold this."
+Doro (calm): Ilo was three weeks old. I'd been alone with everything for four nights, and the oven was calling. And there was this boy with the flour. So I said, "Hold this."
 Doro (worry): And I *forgot*. I turned the loaves, and I sat down on the sack, just for a second. And when I woke up it was light.
 Sym (shock): And Osk?
 [wait 1.0]
 Doro (glad_tears): He was still standing there. In the very same spot. He was as white as the wall. He hadn't even put his *cap* straight.
 Doro (soft): And he whispered, "Nothing's broken."
 [wait 1.2]
-Doro (soft): He gets the best roll. Every day. I tell him that it's yesterday's, or he wouldn't take it.
+Doro (soft): He gets the best roll. Every day. I tell him it's yesterday's, or he wouldn't take it.
 
 
 === He Takes Me Along ===
@@ -389,13 +389,13 @@ Doro (soft): There were two plates. I had something hot, Sym. While it was *stil
 
 === Why the Geese Like Him ===
 when: spring
-Doro (think): Fenn's in and out of here in four seconds. He's paid before he's got the door open. And then he eats it running.
+Doro (think): Fenn's in and out of here in four seconds. He's paid before he's got the door open. And then he eats his roll running.
 Sym (happy): He eats everything running.
 Doro (calm): Yes. And it crumbles. All the way down the lane, right past the farm.
 [wait 0.8]
 Sym (awe): The *geese*.
-Doro (soft): He thinks that they hate him. He's the best thing that's ever happened to them.
+Doro (soft): He thinks they hate him. He's the best thing that's ever happened to them.
 - Haven't you told him?
     Doro (tired): I've tried. I got as far as "Fenn". He was at the bridge by then.
 - Don't tell him.
-    Doro (sly): I'd thought of trying it with a softer crust. But then they'd be so disappointed.
+    Doro (sly): I did think of baking him a softer crust. But then they'd be so disappointed.

@@ -44,7 +44,7 @@ Button takes the mushroom. That's the fee.
 
 === animal tax ===
 when: always
-Tax counts you. You seem to come to one. The squirrel isn't satisfied, and counts again.
+Tax counts you. The answer seems to be one. The squirrel isn't satisfied, and counts again.
 
 
 === knack tax ===
@@ -61,21 +61,21 @@ The hare's about to go. Any moment now. It just wants to see what you're going t
 === knack soon ===
 Soon sits there. Then Soon's sitting over there. There was nothing in between.
 Sym (think): How do you *do* that?
-The hare shows you. As far as you can tell, you've got to be somewhere else already, in your head, and then tell your legs about it afterwards.
+The hare shows you. As far as you can tell, you go somewhere else in your head first, and only tell your legs about it afterwards.
 
 
 === animal uncle ===
 when: always
 if rain:
-    Uncle's standing in his doorway, looking at the rain. He'd like to know who's responsible for this, and whether they've got a garden.
+    Uncle's standing in his doorway, looking at the rain. He'd like to know whose fault this is, and whether they've got a garden.
 else:
     The badger mutters something. It's about you, but it isn't *to* you.
 
 
 === knack uncle ===
-Uncle looks at the patch that you've just dug. He shuts his eyes for a moment, like somebody who's hearing his own language spoken by a tourist.
+Uncle looks at the patch you've just dug. He shuts his eyes for a moment, like somebody hearing a tourist try to speak his language.
 Then he pushes you out of the way, and digs it again. It takes him four seconds.
-You copy him: shoulders down, elbows out, and grumble. It turns out that it's the grumbling that does it.
+You copy him: shoulders down, elbows out, and grumble. It turns out the grumbling is what does it.
 
 
 === animal who ===
@@ -88,24 +88,24 @@ The owl looks at you. *Who?*
     Sym (think): That's a good question, actually.
 - You.
     [wait 0.8]
-    It's the first time that anybody's turned that round. The owl needs some time to think.
+    It's the first time anybody has asked the question back. The owl needs some time to think.
 
 
 === knack who ===
-You sit under the tree for a long time. The owl doesn't do anything. It does it so well that after a while you can hear the mice think.
-Then you notice that you can see. It's still dark. It's only that the dark's got *corners* now, and paths, and a hedgehog.
+You sit under the tree for a long time. The owl does nothing. It does nothing so well that after a while you can hear the mice think.
+Then you notice that you can see. It's still dark, but now the dark's got *corners*, and paths, and a hedgehog.
 *Who*, says the owl, very quietly. It might mean *you*.
 
 
 === animal maybe ===
 when: always
-The fox happens to be here. It isn't here because of you. It'd like to make that quite clear, and it sits down on your foot.
+The fox happens to be here. It isn't here because of you. It'd like to make that quite clear. Then it sits down on your foot.
 
 
 === knack maybe ===
 Maybe puts its nose to the ground, and then in the air, and then in your ear.
-And all at once there's so much more of everything. There's a snail behind that stone. Someone buried a coin here, a long time ago, and was sad about it. And there's bread, a kilometre away.
-It lasts for as long as a sneeze. The fox looks at you: *And you lot get by with your EYES?*
+And all at once there's so much more to smell. There's a snail behind that stone. Someone buried a coin here, a long time ago, and was sad about it. And there's bread, a kilometre away.
+It lasts as long as a sneeze. The fox looks at you: *And you lot get by with your EYES?*
 
 
 === animal rumor ===
@@ -115,9 +115,9 @@ The otter's just heard something. It tells you all about it. You nod. You didn't
 
 === knack rumor ===
 Rumor pushes a stone aside with one paw. That's all. And the water changes its mind, and goes to the left.
-The otter does it again. You do it. The water comes, and it goes along your row of beans like somebody who's saying hello to each of them.
+The otter does it again. You do it. The water comes, and it goes along your row of beans like somebody saying hello to each of them.
 Sym (joy): You only have to *ask* it?
-The otter's already sliding. It'll be all over the valley by tonight.
+The otter's already sliding. The news will be all over the valley by tonight.
 
 
 === animal admiral ===
@@ -130,7 +130,7 @@ else:
 
 === knack admiral ===
 The Admiral walks into the water, and doesn't get wet. It looks back at you, to see whether that was too fast.
-You're to hold your head up, and your tail as well, and on no account are you to *think* about the depth.
+You're to hold your head up, and your tail as well, and you must never, ever *think* about how deep it is.
 You're in it up to your belt, and you're dry, and you've never been so dignified in your life.
 
 
@@ -140,7 +140,7 @@ The frog has filled itself with air. It's looking into the distance. It'd be rud
 
 
 === knack drama ===
-It's the whole song this time, all eleven verses. In the seventh one somebody dies. You think that it was a fly.
+It's the whole song this time, all eleven verses. In the seventh one somebody dies. You think it was a fly.
 Then it's over. It's very quiet. You start to clap.
 [sound thunder]
 [wait 0.6]
@@ -151,7 +151,7 @@ The frog bows. The frog's always known.
 
 === animal committee ===
 when: always
-The motion has been put to the vote. Nobody has told you what it was. You were in favour.
+There has been a vote. Nobody has told you what it was about. You were in favour.
 
 
 === knack committee ===
@@ -170,6 +170,6 @@ else:
 
 
 === knack hurry ===
-Hurry finishes the strawberry. It takes until the shadow has got from the one stone to the other.
-You've been sitting there the whole time. You didn't want to miss the end. And now you notice that nothing hurts any more, and that you don't even know when that stopped.
+Hurry finishes the strawberry. It takes until the shadow has moved from one stone to the next.
+You've been sitting there the whole time. You didn't want to miss the end. And now you notice that nothing hurts any more, and you don't even know when it stopped.
 The tortoise looks at you, for quite some time. It's going to say something about it, one of these years.

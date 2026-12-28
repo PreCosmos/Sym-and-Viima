@@ -4,7 +4,7 @@
 === gift mirren love ===
 when: always
 Mirren (glad_tears): Oh, Sym. Wait. I've got to go and tell them *first*.
-She does. You can hear your name in it, and then a hum that goes all the way down the row.
+She does. You can hear your name, and then a hum that goes all the way down the row of hives.
 
 
 === gift mirren like ===
@@ -16,9 +16,9 @@ Mirren (happy): That's lovely. The bees will want to know who it's from. I'll sa
 when: always
 Mirren (think): How kind. I'll ask them what it is.
 [wait 0.6]
-Mirren (calm): They don't know either. They like it that you asked.
+Mirren (calm): They don't know either. But they liked being asked.
 
 
 === gift mirren turnip ===
 when: always
-Mirren (calm): Thank you. I'm not going to mention this to them.
+Mirren (calm): Thank you. I'm not going to mention this to the bees.

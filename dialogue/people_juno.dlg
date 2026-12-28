@@ -26,9 +26,9 @@ You look at the teapot. The teapot's sitting with its knees up.
     [wait 0.6]
     Juno (laugh, facepalm): Oh, *no*. I've been pouring it for guests!
 - Nothing's wrong. He looks thirsty.
-    Juno (awe): That's what it is! He's a *reverse* teapot! One pours it in, and he's glad!
+    Juno (awe): That's what it is! He's a *reverse* teapot! You pour the tea *in*, and he's glad!
     Sym (think): And how do you get it out again?
-    Juno (flat): One doesn't, Sym. It's his now.
+    Juno (flat): You don't, Sym. It's his now.
 - The lid's very small.
     Juno (stern): That's a hat.
 
@@ -59,26 +59,26 @@ Juno (awe): Not one! They'd *landed!* They were sitting all over the floor, look
 when: autumn, from 5
 Juno (think): Matthis is ill. I'm sure of it. He goes red. Right up to the ears.
 Sym: He works at a furnace.
-Juno (stern): I thought of that. He goes red at ten past eight. He lights the furnace at nine.
+Juno (stern): I thought of that. He goes red at ten past eight. He doesn't light the furnace till nine.
 Sym (think): And when do *you* get here?
 Juno (bright): Ten past eight. That's how I know!
 [wait 1.0]
 - Think about that a bit longer.
-    She thinks. You can see it coming up the road. It gets as far as the gate.
+    She thinks. You can see the thought coming up the road. It gets as far as the gate.
     Juno (awe): It's the *door!* I let the cold in!
 - Maybe it's the porridge.
-    Juno (focus): He doesn't eat porridge. He has bread, with honey, cut in triangles. He leaves one. He never says why.
-    Sym (soft): What happens to the one that he leaves?
+    Juno (focus): He doesn't eat porridge. He has bread, with honey, cut in triangles. He always leaves one piece. He never says why.
+    Sym (soft): What happens to the one he leaves?
     Juno (happy): I eat it.
 - Perhaps you could ask him.
-    Juno (happy): I did! He said that there might be fog.
+    Juno (happy): I did! He said there might be fog.
 
 
 # --- winter
 
 === One Must Not Let It Freeze ===
 when: winter
-Juno (tired, stretch): I've slept with a lump of clay. It mustn't freeze, or it cracks. So I took it into bed.
+Juno (tired, stretch): I slept with a lump of clay last night. It mustn't freeze, or it cracks. So I took it to bed with me.
 Sym (worry): The whole lump?
 Juno (calm): With a scarf round it.
 Sym (think): And it was all right in the morning?
@@ -93,9 +93,9 @@ when: winter, morning
 Juno (bright): Do you see this bucket? It's the best bucket I've ever had.
 Sym (think): It's a bucket.
 Juno (awe): I leave it out here empty in the evening, and in the morning it's *full*. And the water's *warm!*
-It snowed in the night. There's a line of footprints from the furnace to the bucket. There's another one back.
+It snowed in the night. There's a line of footprints from the furnace to the bucket, and another line back.
 - Those are Matthis's boots.
-    Juno (happy): Yes, he goes right past it! He must have noticed as well!
+    Juno (happy): Yes, he goes right past it! He must have noticed it too!
 - (say nothing)
     Your face hurts from saying nothing.
 - Have you thanked it?
@@ -106,9 +106,9 @@ It snowed in the night. There's a line of footprints from the furnace to the buc
 
 === The Tureen at the Long Table ===
 when: day 22-23
-Juno (joy): Did you see him? In the middle of the table? Between the two hams?
-Sym (happy): You could hardly not see him. He holds nine litres.
-Juno (glad_tears): Thea felt him all over with her fingers. Right round the mouth. And she said, "I know him. That's my cousin Albert."
+Juno (joy): Did you see him? My soup tureen? In the middle of the table, between the two hams?
+Sym (happy): He's hard to miss. He holds nine litres.
+Juno (glad_tears): Thea felt him all over with her fingers, right round the mouth. And she said, "I know him. That's my cousin Albert."
 Sym (worry): And was she polite to him?
 Juno (laugh): She gave him a *slice of ham!*
 
@@ -119,7 +119,7 @@ Juno (worry): Fabian ordered buttons. Six. Small, round, with two holes in them.
 Sym (soft): Two holes. Next to each other.
 Juno (sad): I *know*, Sym.
 Sym: What did he say?
-Juno (stern, hands): "Juno. This shirt has an *audience*." And then he had to lie down, and he asked Augustin what he thought.
+Juno (stern, hands): "Juno. This shirt has an *audience*." And then he had to lie down, and ask Augustin for his opinion.
 Sym (think): Augustin's a tailor's dummy.
 Juno (happy): Yes. Augustin's *wearing* it.
 
@@ -134,24 +134,24 @@ Juno (worry): He came on Monday. He sat down next to the butter dish, and he's b
 - Somebody has to tell him.
     Juno (sad): You do it. I made her. I can't.
     You clear your throat. The frog looks at you. He looks at the butter dish. He moves a little closer to her.
-    Sym (soft): I think that he knows.
+    Sym (soft): I think he knows.
 - Does she sing back?
-    Juno (think): If one lifts the lid a bit.
+    Juno (think): If you lift the lid a bit.
     [wait 0.6]
-    Juno (flat): I've got a string on it.
+    Juno (flat): I've got a string on the lid.
 - How do you feel about the competition?
-    Juno (pout): His knees are better. I'll admit it. I've been doing knees for nineteen years, and then *he* walks in.
+    Juno (pout): His knees are better than mine. I'll admit it. I've been doing knees for nineteen years, and then *he* walks in.
 
 
 === Two Left Boots ===
 when: spring
-Juno (joy): I've been digging! The good clay, under the willows! It pulled my boot off. So I put in my arm, and I got it back!
+Juno (joy): I've been digging! The good clay, under the willows! It pulled my boot off. So I stuck my arm in, and got it back!
 Sym (think): That isn't your boot. Yours are green.
 Juno (happy): No. It's Aldo's. He lost it in there three years ago.
 Sym: Was he pleased?
-Juno (flat): He put his hand on my shoulder, and he said that he'd been searching for his *sole*.
+Juno (flat): He put his hand on my shoulder, and said he'd been searching for his *sole*.
 [wait 1.0]
-Juno (tired): He's still standing there, Sym. By the fence. I went out by the back.
+Juno (tired): He's still standing there, Sym. By the fence. I went out the back way.
 
 
 === In Theory, a Plate ===
@@ -171,19 +171,19 @@ Juno (bright): A cup is a frog that's surprised! A jug is a frog with a plan! It
 
 === A Mild Night, He Said ===
 when: day 41-42, no quest glass
-Juno (happy): I'm dancing on Blossom Night! I've washed! Look, that's what colour my arms are!
+Juno (happy): I'm dancing on Blossom Night! I've washed! Look, this is the colour of my arms!
 Sym (happy): Is Matthis coming?
 Juno (think): I don't know. He came over specially, and he'd *ironed* his shirt. And he said, "It'll be a mild night."
 Sym (soft): And what did you say?
 Juno (bright): I said yes, it would! And he nodded for quite a long time. And he went home and ironed it again.
-- Juno, I think that he was asking you something.
+- Juno, I think he was asking you something.
     Juno (think): About the weather?
     Sym (worry): *With* the weather.
     She goes completely quiet. It's so unusual that a frog looks round.
     Juno (soft): But then I'd have said yes.
     Sym (soft): You did say yes.
 - It'd be a pity if nobody danced with that shirt.
-    Juno (awe): It *would!* I'll tell him! I'll say that it's for the *shirt!*
+    Juno (awe): It *would!* I'll tell him! I'll say it's for the *shirt!*
 
 
 # --- summer
@@ -192,12 +192,12 @@ Juno (bright): I said yes, it would! And he nodded for quite a long time. And he
 when: summer
 There are little pots of colour all along the wall. Each one has a label.
 Sym (think): "Wet Stone." "Wet Stone, Offended." "Kass's Teeth."
-Juno (happy): That was the week with the blue bun.
+Juno (happy): That was the week he ate the blue bun.
 Sym: "Thursday." "Berit Before Breakfast." And what's this one? This green?
 Juno (bright): "Matthis Looks Up." He doesn't do it very often. I had to mix it from memory.
 [wait 1.0]
 Sym (soft): It must have been hard to get it right.
-Juno (calm): Forty-one goes. Hand me that spoon?
+Juno (calm): It took me forty-one goes. Hand me that spoon?
 
 
 === Nobody Can Sit Up Straight in This ===
@@ -210,15 +210,15 @@ Juno (pout): They were going to be *candlesticks*.
     You lie down. She lies down. It's cooler by the floor.
     Juno (peace): Oh. They were right.
 - You could sell them like that.
-    Juno (awe): "Frogs, Resting." One coin more than frogs that are working!
+    Juno (awe): "Frogs, Resting." One coin more than the working frogs!
 
 
 === The Second Alto Is Late ===
 when: summer, evening
 From behind the pottery comes a noise like four hundred small doors.
-Juno (soft): They start at half past seven. The big one by the drain begins, and he's always too early. Then the sopranos.
+Juno (soft): The frogs start at half past seven. The big one by the drain goes first, and he's always too early. Then the sopranos.
 Sym (awe): You know them *all*?
-Juno (sly): I've got them all on the shelf. That's the drain one there, the gravy boat.
+Juno (sly): I've made every one of them. They're on the shelf. The one by the drain is that gravy boat there.
 [wait 0.8]
 Juno (worry): There's one missing. Second alto. She sits by the old washing trough, and she's... wait. Wait.
 [wait 1.2]
@@ -233,7 +233,7 @@ Juno (joy): Sym! Come in, I've got the...
 Juno (think): No. That can wait.
 She wipes her hands, properly, one finger after the other. You've never seen her do that. She takes the smallest frog off the shelf, and puts it on the window sill.
 Sym (tired): What's he for?
-Juno (calm): He's not for anything. He's looking down the road that you come home by.
+Juno (calm): He's not for anything. He's looking down the road you come home on.
 [wait 0.6]
 Juno (soft): He doesn't blink, you know. I've never managed to do lids.
 
@@ -253,15 +253,15 @@ Juno (happy): She still does. Every morning. She's fifty-eight, and the postman 
 
 === Nobody Sleeps on a Kiln Night ===
 when: hearts 2, clock 17
-Juno (worry): The kiln's lit. It'll be morning before I can open it. I never sleep. I sit there and I think of everything that's bursting.
+Juno (worry): The kiln's lit. It'll be morning before I can open it. I never sleep. I sit there and think of everything that might be bursting in there.
 Sym (worry): All night? By yourself?
 Juno (calm): No, no. Matthis can't sleep either, when I'm firing. Isn't that a funny coincidence?
 Sym (think): Every time?
 Juno (happy): For four years!
 - What do you talk about?
-    Juno (think): He says that it's a clear night. And I tell him everything that I've ever thought. And then it's light.
+    Juno (think): He says it's a clear night. Then I tell him everything I've ever thought. And then it's morning.
 - Who brings the blanket?
-    Juno (think): How do you know that there's a blanket?
+    Juno (think): How do you know there's a blanket?
     [wait 0.6]
     Juno (happy): It's always lying there. It's a very well-equipped kiln.
 
@@ -272,12 +272,12 @@ Juno (worry): I'm going to show you something. You mustn't tell anybody.
 From the very back of the lowest shelf she gets a bowl. It's round. It's thin. It's perfectly plain, and it's one of the loveliest bowls you've ever seen.
 Sym (awe): Where are its eyes?
 Juno (sad): It hasn't got any. It just happened. Two years ago. I hadn't slept, and I wasn't thinking about anything.
-Juno (flat): A man from the city saw it. He wanted a hundred. He'd have paid for the roof.
+Juno (flat): A man from the city saw it. He offered me a hundred coins. That would have paid for the roof.
 Sym (soft): And you said no.
 Juno (soft): I put it on the table. I said good morning to it for a week, Sym. There was nobody *in*.
 [wait 1.0]
 - It might be shy.
-    She turns the bowl round, slowly, right the way round. She holds it up to her ear.
+    She turns the bowl round, slowly, all the way round. She holds it up to her ear.
     Juno (soft): I never thought of that.
     [wait 0.6]
     She doesn't put it back on the lowest shelf. It goes next to the butter dish.
@@ -294,13 +294,13 @@ Juno (sly): What sort of a stone?
 Sym: A round one. Under the ivy. It's got two bumps on the top, and a sort of a... wide...
 [wait 1.4]
 Sym (awe): Juno. I've said good morning to that stone *every day*. Since I was small.
-Juno (soft): He's the first one I ever sold. I was twelve, and he was *so* ugly. He'd got one leg too many. And your mother came along and paid the full price.
+Juno (soft): He's the first one I ever sold. I was twelve, and he was *so* ugly. He had one leg too many. And your mother came along and paid the full price.
 [wait 0.8]
 Juno (soft): I told her, "You needn't, he's gone wrong." And she said, "It's for my son. He talks to things."
 [wait 1.0]
 Juno (glad_tears): "I'd like one of them to look as if it's listening."
 [wait 1.6]
-Sym (tears): I thought that it was just a very good stone.
+Sym (tears): I thought it was just a very good stone.
 Juno puts her arm round you. It's going to leave a mark on your shirt, all the way across. You aren't going to wash it for a while.
 
 
@@ -308,18 +308,18 @@ Juno puts her arm round you. It's going to leave a mark on your shirt, all the w
 
 === He Has to Be Finished First ===
 when: quest frogs
-Juno (joy): Odile says that they've started eating *faster!* They all want to see who's at the bottom!
+Juno (joy): Odile says the guests have started eating *faster!* They all want to see who's at the bottom!
 Sym (happy): And do they like it?
-Juno (bright): A tinker had four helpings! He thought that there'd be a different one each time!
+Juno (bright): A tinker had four helpings! He thought there'd be a different frog each time!
 Sym (think): And was there?
-Juno (sly): Bram swapped the bowls. He *cried*, he was so happy about it. And that's how they found out that it was too salty.
+Juno (sly): Bram kept swapping the bowls. He was so happy about it that he *cried*. And that's how they found out the soup was too salty.
 
 
 === There Was a Comma in It ===
 when: quest glass
 Juno (awe): He said a sentence yesterday, and there was a *comma* in it.
 Sym (joy): No!
-Juno (focus): "It'll be cold tonight, take my jacket." I didn't know where to look. I looked at the comma.
+Juno (focus): "It'll be cold tonight, take my jacket." I didn't know where to look, so I looked at the comma.
 [wait 0.6]
 The glass frog's standing in the window. When the sun comes in, there's a small green light on the wall. It's got knees.
 Juno (soft): It goes across the room, you know. All day long. At four o'clock it's on his side.

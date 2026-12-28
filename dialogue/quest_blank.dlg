@@ -9,7 +9,7 @@ Idris (soft): Good. I don't want anybody rash.
 He unrolls the map. It's all on there. Every tree, and every stone that anybody's ever sat on.
 In the middle, no bigger than a plum, there's nothing. The paper's just white.
 Sym (awe): What's that?
-Idris (awe): I don't *know!* I've mapped four valleys, and I've never managed it! I set out, I've got my pencil in my hand, I walk straight towards it...
+Idris (awe): I don't *know!* I've mapped four valleys, and I've never managed to get there! I set out, I've got my pencil in my hand, I walk straight towards it...
 Idris (sad, shrug): And then I'm home again. Every time! I'm sitting there with my boots off and I've got a cup in my hand, and I think, bother, I've missed it again.
 [wait 0.8]
 Sym (think): Every time?
@@ -17,18 +17,18 @@ Idris (stern): It's *uncanny*.
 - Maybe there really isn't anything there.
     Idris (shake): There's *something*. I can feel it when I get close. It gets sort of... warm. And I get hungry.
 - Shall I just go and have a look?
-    Idris (shock): By *yourself?* I couldn't answer for that. You'd end up at my place, and there's only the one good chair.
+    Idris (shock): By *yourself?* I couldn't let you do that. You'd end up at my place, and there's only the one good chair.
 - What does Rook say?
-    Idris (think): He laughed so much that he had to lie down on the ridge. And then he said that he wouldn't spoil it for anything.
+    Idris (think): He laughed so much he had to lie down on the roof. And then he said he wouldn't spoil it for anything.
 He puts two ribbons in your hand. They're red, and they've been ironed.
 Idris (focus): We'll mark the edge. One on your garden gate, that's where the unknown begins.
-Idris (focus): The other one by the square, on the lamp where the road comes in. Then at least we'll know what it's *inside* of.
+Idris (focus): The other one by the square, on the lamp where the road comes in. Then at least we'll know what's *around* it.
 Idris (soft, wave): If you hear anything in there, don't follow it. It's probably me.
 
 
 === quest blank 2 ===
 when: never
-Your garden gate. You've opened it every day of your life, and you hadn't known that the unknown begins here.
+Your garden gate. You've opened it every day of your life, and you never knew that the unknown begins here.
 Sym (think): Top bar, I suppose.
 There's a ribbon on the top bar already. It used to be red once. You try the next one down. There's a ribbon on that, too.
 [wait 0.6]
@@ -49,16 +49,16 @@ when: never
 The lamp stands where the road comes into the square. You're not surprised this time. You only count.
 Sym (happy): Nine.
 You tie the tenth one on underneath. A sparrow comes and has a look at it. It's obviously seen the others.
-Now you'll see what the white bit's inside of. In your head, you go along the edge, from ribbon to ribbon.
+Now you'll see what's around the white bit. In your head, you go along the edge, from ribbon to ribbon.
 There's one on the pump. There's one on the signpost.
 [wait 0.6]
 Sym (think): Lamp. Pump. Signpost. Gate. And then...
 You're back at the lamp.
 [wait 0.6]
-It's a circle. They go all the way round something, these ribbons, and always at the same distance, like people around a fire.
+It's a circle. The ribbons go all the way round something, always at the same distance, like people round a fire.
 There's a path along them. It's been walked by one pair of boots, for years.
 - (go round once more, to be sure)
-    You go round once more. The boots have stopped at every place where there's a nice view. At one of them there's an apple core.
+    You go round once more. The boots have stopped wherever there's a nice view. At one of those places there's an apple core.
 - (stand still, and look at the middle)
     You stand in the road, and look straight in towards the middle. There are some trees in the way. Somebody has got a fire lit in there. It smells of toast.
 Sym (worry): Something's got to be in there. But how do you find a place by going round it?
@@ -71,21 +71,21 @@ when: never
 Sunniva (stern): Report.
 Sym (focus): There's a white bit in the middle of Idris's map, Captain. He's been all round it, and he always comes home before he gets there.
 Sunniva (calm): Hm. Chart.
-You've brought a copy. She doesn't look at the white bit first. She looks at everything else, slowly, from the edge in, like somebody coming up on a coast.
+You've brought a copy. She doesn't look at the white bit first. She looks at everything else, slowly, from the edge in, like somebody sailing in towards a coast.
 Sunniva (focus): Good hand. That's a man who *looks* at things. I'd have taken him aboard. I'd have tied him to something, but I'd have taken him.
 [wait 0.6]
 Sunniva (think): I drew charts for forty years, lad. Do you want to know what's missing on all of them?
 - Monsters?
     Sunniva (flat): I left those out so as not to upset the owners.
 - The wind?
-    Sunniva (calm): The wind's in the margin. In words that you're too young for.
+    Sunniva (calm): The wind's in the margin. In words you're too young for.
 - The way home?
     [wait 0.6]
     Sunniva (soft): You're warm.
-Sunniva (calm): The ship. Every rock's on there, and every light. And nobody ever draws the ship. You look *out* from it. You'd no more think of it than of your own nose.
+Sunniva (calm): The ship. Every rock's on there, and every light. And nobody ever draws the ship. You look *out* from it. You don't think of it, any more than you think of your own nose.
 [wait 1.0]
 She puts one finger on the map. It's a crooked finger, and it covers the white bit exactly.
-Sunniva (soft): That's not a place that he can't find. That's where he was standing.
+Sunniva (soft): That's not a place he can't find. That's where he was standing.
 [wait 1.0]
 Sym (awe): Oh.
 Sunniva (sly): So. Whose toast is it?
@@ -108,17 +108,17 @@ Idris (think): But that's only our place.
     Idris (worry): At home. I told you, I always *miss* it, I'm just suddenly...
     [wait 0.8]
     Idris (awe): ...there.
-- Sunniva says that nobody ever draws the ship.
-    Idris (think): No, of course not. You only draw what you've had to look for. And that, I've never...
+- Sunniva says nobody ever draws the ship.
+    Idris (think): No, of course not. You only draw what you've had to look for. And I've never...
     [wait 0.8]
-    Idris (awe): I've never had to look for it.
-He looks at the white bit for a long time. He's walked all the way round it for six years.
+    Idris (awe): I've never had to look for home.
+He looks at the white bit for a long time. He's been walking round it for six years.
 [wait 1.0]
 He takes the good pencil. He draws a tower, no bigger than a grain of barley. He draws a dot on the top, and that's Calla. He draws a dot on the chimney, and that's Rook.
 Then he holds the pencil over the paper, and he doesn't know what to write.
-Idris (worry): What does one put? "Tower"? That's what it'd say for *other* people.
+Idris (worry): What do I put? "Tower"? That's what it'd say for *other* people.
 [wait 1.0]
-He writes something. It's small, and it's very neat. He turns it round, so that you can read it.
+He writes something. It's small, and it's very neat. He turns it round, so you can read it.
 *You can stop here.*
 [wait 1.2]
 Idris (glad_tears): I'm going straight home. I want to see it! I've never been there on *purpose!*

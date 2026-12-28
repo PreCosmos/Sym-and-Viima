@@ -19,13 +19,13 @@ Sym (worry): Anselm, she's a violin.
 Anselm (calm): The Thirty-Second is also a violin. The Thirty-Second sent me a *ham*.
 [wait 0.6]
 Sym (think): By herself?
-Anselm (sly): There was a ship's cook involved. But one knows one's children.
+Anselm (sly): A ship's cook helped a little. But a father knows his children.
 
 
 === One Knocks First ===
 when: autumn, from 4
 He's holding a board of spruce up by one corner. He knocks on it, twice, and listens.
-Anselm (soft): One always knocks. One wouldn't simply walk in with a saw.
+Anselm (soft): You always knock first. You wouldn't simply walk in with a saw.
 Sym (think): And what if nobody answers?
 Anselm (calm): Then it's a shelf.
 - (knock on the board)
@@ -41,18 +41,18 @@ Anselm (calm): Then it's a shelf.
 when: day 12-13, flag ilo_saved
 Anselm (tired): Forgive me. I've no voice left. When Ilo was missing, I went up and down the lane, and I called.
 Sym (soft): I heard you. I think.
-Anselm (shy): I'm told that I shouted, "I beg your pardon! Ilo!" Into every hedge.
+Anselm (shy): I'm told I shouted, "I beg your pardon! Ilo!" Into every hedge.
 Sym (laugh): Into *every* hedge?
-Anselm (worry): One doesn't know who's in them.
+Anselm (worry): You never know who's in them.
 [wait 0.8]
 Anselm (soft): And when I got home again, every fiddle on the wall had gone out of tune. The damp, you understand. Only the damp.
 
 
 === Mostly Crooked ===
 when: day 13-14
-There's a lantern on his bench. It's made of the thin pieces that are left over from the bellies of violins, and it leans a good deal to the left.
+There's a lantern on his bench. It's made of thin bits of wood left over from his violins, and it leans a long way to the left.
 Sym (think): It's got... character.
-Anselm (soft, nod): I can cut a scroll to the width of a hair. And every year I sit down to make my wife a lantern, and every year it comes out like *that*.
+Anselm (soft, nod): I can carve wood to the width of a hair. And every year I sit down to make my wife a lantern, and every year it comes out like *that*.
 [wait 0.6]
 Sym (soft): Would she have minded?
 Anselm (happy): She'd have said, "Anselm, it's crooked." She'd have said it to everybody. She'd have carried it right round the square to show them.
@@ -75,10 +75,10 @@ when: day 21-23
 Anselm (happy, hands): This is what I made for the Long Table. It's a ladle.
 Sym (think): It's beautiful. Does it do anything?
 He taps it against the doorpost. It rings for a long time.
-Anselm (bright): It's an A. So that the soup at least knows where to begin.
+Anselm (bright): It's an A. So the soup at least knows which note to begin on.
 [wait 0.5]
 Sym (laugh): And did it help?
-Anselm (soft): Bram filled forty bowls with it, and hit every one of them on the rim. I've been to concerts, Sym. I've been to concerts in *cloaks*. I put down my spoon and listened.
+Anselm (soft): Bram filled forty bowls with it, and tapped every one of them on the rim. I've been to concerts, Sym. I've been to concerts where people wore *cloaks*. I put down my spoon and listened.
 
 
 === Overhead, a Waltz ===
@@ -86,7 +86,7 @@ when: winter
 Something goes bump upstairs. Then something else does. The lamp swings.
 Anselm (calm): Linnea has a pupil. That's a waltz.
 [wait 0.6]
-Anselm (think): That's a waltz with somebody who's just been told that it's a waltz.
+Anselm (think): That's a waltz with somebody who's just been told it's a waltz.
 There's a crash, and then a very long silence.
 Sym (worry): And that?
 Anselm (soft): That was the hat stand. He *will* try to lead.
@@ -96,7 +96,7 @@ Anselm (soft): That was the hat stand. He *will* try to lead.
 when: winter, from 20
 Anselm (joy): She's written! The Thirty-Second! Read it to me, I've only read it six times.
 Sym (focus): "Dear sir. The fiddle's well. We had a bad night off the cape, and nobody could sleep, so I played till it got light."
-Sym (soft): "I only know the four tunes. They made me go round again. Nobody was sick. Yours, Ruben, cook."
+Sym (soft): "I only know the four tunes. They made me play them all over again. Nobody was sick. Yours, Ruben, cook."
 [wait 1.0]
 Anselm (glad_tears): Four tunes. All night.
 [wait 0.6]
@@ -107,10 +107,10 @@ Anselm (soft): And the duke has the Fourteenth in a cabinet. With a *lamp* on he
 when: spring, until 38
 There's a stool in the corner of the workshop. It's got three legs, and one of the legs has got leaves on it.
 Sym (awe): Anselm. Your stool's growing.
-Anselm (calm): It's willow. It does that every spring. Nobody's told it.
+Anselm (calm): It's willow. It does that every spring. Nobody's told it that it's a stool.
 Sym (think): Couldn't you cut it off?
 [wait 0.6]
-Anselm (soft): I went to it with the knife. And it had put out one little twig in the direction of the window.
+Anselm (soft): I went to it with the knife. And it had grown one little twig, towards the window.
 Anselm (calm, shrug): I have other stools.
 
 
@@ -126,25 +126,25 @@ Anselm (awe): Come closer. Do you hear? They've been on that same low D since Tu
     You hum along. The cello stops. Two bees come out and look at you.
     Anselm (soft): Never mind. You were a *little* sharp.
 - I think they're holding it for somebody.
-    Anselm (happy): Well, naturally. That's what one does with a low D.
+    Anselm (happy): Well, naturally. That's what a low D is for.
 
 
 === Number Twenty-Seven Wants to Come Home ===
 when: day 39-42
 Anselm (sad): Kass will be playing on Blossom Night.
-Sym (worry): I know. Rhea says that she's lucky.
-Anselm (soft): That's my Twenty-Seventh he's got there. I sold her to him nine years ago. He said that he was leaving in the morning. I thought, at least I shan't *hear* it.
+Sym (worry): I know. Rhea says she's the lucky one.
+Anselm (soft): He'll be playing my Twenty-Seventh. I sold her to him nine years ago. He said he was leaving in the morning. I thought, at least I won't have to *hear* it.
 [wait 0.6]
 Sym (think): You could buy her back.
-Anselm (calm): I tried. He asked her what she wanted. He held her up to his ear, and he listened, and he said that she was happy.
+Anselm (calm): I tried. He asked the violin what she wanted. He held her up to his ear, and listened, and said she was happy.
 [wait 0.8]
-Anselm (cross): And the dreadful thing is that she *is*.
+Anselm (cross): And the dreadful thing is, she *is*.
 
 
 === What the Gutter Plays ===
 when: spring, rain
 Anselm (bright, point): Sh! Second gutter from the left. Now the bucket. And... *there*. The loose tile.
-Sym (awe): It's three-four time.
+Sym (awe): It's a waltz.
 Anselm (happy): It took me two winters to get that bucket into the right place.
 [wait 0.6]
 Anselm (stern): Rook came and offered to mend the tile. A pleasant young man. I had to ask him to get down.
@@ -155,12 +155,12 @@ when: summer, until 50
 Anselm is sitting in his chair, very upright. He doesn't get up. It isn't like him not to get up.
 Anselm (calm): Good day, Sym. Forgive me if I don't stand.
 Sym (worry): Is it your knees?
-Anselm (soft): It's my varnish. I did the chair at ten o'clock. At a quarter past ten, I was tired.
+Anselm (soft): It's my varnish. I varnished this chair at ten o'clock. At a quarter past ten, I was tired.
 - (pull him up by both hands)
     It makes a sound like a very large kiss. The chair comes too, for a moment, and then it thinks better of it.
     Anselm (awe): That was an F!
 - (bring him a cup of tea, and sit down on the floor)
-    You stay until the evening. He tells you about all of the children up to Nineteen. The chair lets go somewhere around Eleven, and he doesn't mention it.
+    You stay until the evening. He tells you about all the children, up to the Nineteenth. The chair lets go of him somewhere around the Eleventh, and he doesn't mention it.
 - Does Linnea know?
     Anselm (worry): Linnea wants to put on some music and see what *happens*.
 
@@ -169,17 +169,17 @@ Anselm (soft): It's my varnish. I did the chair at ten o'clock. At a quarter pas
 when: summer
 Anselm (cross): There was a gentleman here from the city. He wanted a violin. He played three notes, and he asked if it went any louder.
 Sym (worry): What did you say?
-Anselm (calm): I said yes. If one stands nearer.
+Anselm (calm): I said yes. If you stand closer.
 [wait 0.6]
 Sym (laugh): Did he buy it?
-Anselm (soft, shake): She'd put her peg out. She's never done that before. I told him that she wasn't well.
+Anselm (soft, shake): She'd let one of her strings go slack. She's never done that before. I told him she wasn't well.
 
 
 === First Violins, Third Hedge ===
 when: summer, evening
 Anselm (stern): They're late tonight.
 Sym (think): Who are?
-The crickets start, all along the lane. One of them, close to the steps, is somewhere quite else.
+The crickets start, all along the lane. One of them, close to the steps, is playing something quite different.
 Anselm (tired): There he is. He's been doing that since the hay came in. I've been out to talk to him.
 Sym (laugh): What did you tell him?
 Anselm (soft): To listen to the others. And he stopped, and he listened. So politely. And then he went straight on being wrong.
@@ -191,11 +191,11 @@ Anselm (peace): I've moved my chair over to his side.
 when: day 54-56
 Anselm (think): You went by this morning, and you weren't whistling.
 Sym (tired): Do I whistle?
-Anselm (calm): All summer. The same tune, and always a third flat at the end. I've had to stop work for it. I've had to go and stand in the pantry.
+Anselm (calm): All summer. The same tune, and the last note is always a third too low. I've had to stop work for it. I've had to go and stand in the pantry.
 Sym (worry): I'm sorry.
 Anselm (soft): Don't be sorry. Today I had such a quiet morning, and I got such a lot done.
 [wait 0.8]
-Anselm (soft): I didn't care for it. So, when it's convenient.
+Anselm (soft): I didn't like it at all. So do start again, when it's convenient.
 
 
 # --- friendship
@@ -204,27 +204,27 @@ Anselm (soft): I didn't care for it. So, when it's convenient.
 when: hearts 1
 Anselm (calm): You may ask me about the Ninth. I don't tell everybody.
 Sym (soft): What happened to the Ninth?
-Anselm (sad): She was sat upon by a bishop.
+Anselm (sad): She was sat on by a bishop.
 [wait 0.8]
-You know that you mustn't. You look at the ceiling. You think about turnips.
+You know you mustn't laugh. You look at the ceiling. You think about turnips.
 Anselm (stern): A *large* bishop.
 Sym (laugh): I'm sorry! I'm so sorry!
 Anselm (sly): She made a noise, Sym. He got up and *apologised* to the choir.
 [wait 0.6]
-Anselm (soft): I put her together again. It took a year. She's got a scar down her back, and she's the only one of them who can do a really sad tune as if she'd seen the funny side.
+Anselm (soft): I put her together again. It took a year. She's got a scar down her back, and she's the only one who can play a really sad tune as if she can see the funny side.
 
 
 === A Little Deaf in the Evenings ===
 when: hearts 2
-Anselm (soft): I'm told that Linnea has a lovely voice. I couldn't say. I'm a little deaf, in the evenings.
+Anselm (soft): I'm told Linnea has a lovely voice. I couldn't say. I'm a little deaf, in the evenings.
 Sym (think): You heard my shoelace come undone. From in there.
-Anselm (calm): That was by day.
+Anselm (calm): That was in the daytime.
 [wait 0.8]
-Anselm (soft): She sings to the hat stand, very low, when she thinks that I'm asleep. And down here they all hum. All along the wall, with nobody touching them. They can't help it.
+Anselm (soft): She sings to the hat stand, very low, when she thinks I'm asleep. And down here the violins all hum. All along the wall, with nobody touching them. They can't help it.
 Sym (awe): And you've never told her?
 Anselm (worry): She'd *stop*.
 [wait 0.8]
-Anselm (soft): So I lie there and snore a little. One wants her to feel private.
+Anselm (soft): So I lie there and snore a little. She ought to have her privacy.
 
 
 === I'd Better Start Now ===
@@ -242,14 +242,14 @@ Anselm (peace): She never asked if I'd still be any good by then. She only asked
 === Somebody on the Stairs ===
 when: hearts 4
 There's a metronome on the window sill. He winds it up, and sets it going. It isn't fast, and it isn't quite even.
-Sym (think): What piece is that for?
-Anselm (soft): It isn't for a piece. Edda did it for me. I walked up and down in her shop for an hour, until she had it right.
+Sym (think): What piece of music is that for?
+Anselm (soft): It isn't for music. Edda did it for me. I walked up and down in her shop for an hour, until she had it right.
 [wait 1.0]
 Tock. Tock. Tock, tock. Tock.
-Anselm (calm): She took the fifth one and the sixth one together. She was always carrying something, and she wanted to put it down.
+Anselm (calm): She always took the fifth and the sixth together. She'd be carrying something, and she wanted to put it down.
 [wait 1.0]
 Sym (soft): It's Klara. It's Klara coming up the stairs.
-Anselm (soft): I only do it of an evening. I sharpen my chisels. It's very pleasant, you know, to sharpen one's chisels, and to hear that somebody's on her way up.
+Anselm (soft): I only do it in the evening, while I sharpen my chisels. It's very pleasant, you know, to sit there working and hear that somebody's on her way up.
 [wait 1.4]
 It runs down, slower and slower. He's got the kettle on before it stops.
 Anselm (peace): She's never in a hurry.
@@ -270,22 +270,22 @@ Anselm (happy): Not in the *least*!
 when: quest violin, from 20
 There's a new piece of wood on the bench. He hasn't touched it yet. He's sitting across from it, with his hands on his knees.
 Sym (soft): Is that the Sixty-Second?
-Anselm (calm): I'm not saying a word to it. I've learnt my lesson. I talked at the last one for three years about *tone*.
+Anselm (calm): I'm not saying a word to it. I've learnt my lesson. I lectured the last one about *tone* for three years.
 [wait 0.8]
 Sym (think): What does it want to be?
-Anselm (soft): I've an idea that it would like to be rather silly.
+Anselm (soft): I think it would like to be rather silly.
 [wait 0.6]
-Anselm (joy): Sixty-six years old, Sym, and I haven't the faintest notion how one goes about it!
+Anselm (joy): Sixty-six years old, Sym, and I haven't the faintest idea how to be silly!
 
 
 === Dust on the Middle Step ===
 when: quest stage
-Anselm (happy): Have you heard our Linnea? But of course you have. She says that it was you who began it.
+Anselm (happy): Have you heard our Linnea? But of course you have. She says you started it all.
 Sym (shy): It was Rhea, mostly. How's the singing at home?
 Anselm (soft): She does it with the door open now. On the stairs, and in the pantry. On Sunday she sang the word "marmalade" for twenty minutes.
 [wait 0.6]
 Anselm (sly): And she asked me if it kept me awake. I said, "*What* did you say, my dear?"
-Anselm (soft): One can't go getting one's ears back all at once. She'd do sums.
+Anselm (soft): I can't get my hearing back all at once. She'd work it out.
 
 
 # --- about the others
@@ -294,14 +294,14 @@ Anselm (soft): One can't go getting one's ears back all at once. She'd do sums.
 when: autumn, from 5
 Anselm (stern): I went to see Col about the school bell. I said to him, "Col, it's a B flat." And he said, "It's a bell."
 Sym (think): And what did you say?
-Anselm: I said that it had been a B when it was hung. It's been sinking ever since. And he said, "Haven't we all."
+Anselm: I said it was a B when it was first hung. It's been sinking ever since. And he said, "Haven't we all."
 [wait 0.8]
 Anselm (soft): I had a whole speech ready. I went home again.
 
 
 === Edda Says Tick ===
 when: winter, from 18
-Anselm (cross): Edda says that a clock goes "tick, tick, tick".
+Anselm (cross): Edda says a clock goes "tick, tick, tick".
 Sym (think): Doesn't it?
 Anselm (shock): It goes "tick, *tock*"! There's a question, and there's an answer! Otherwise it's only somebody tapping!
 - It does go "tick, tock".
@@ -311,7 +311,7 @@ Anselm (shock): It goes "tick, *tock*"! There's a question, and there's an answe
 - Maybe it depends on who's listening.
     [wait 0.6]
     Anselm (think): That's what *she* said. I'd hoped for better from you.
-Anselm (soft): She made me a clock, out of spite. It goes "tick". And then for a whole second one sits there and *longs*.
+Anselm (soft): She made me a clock, out of spite. It goes "tick". And then you sit there for a whole second, *longing*.
 
 
 # --- any day
@@ -323,10 +323,10 @@ Anselm (happy, bow): Good day, Sym. Wipe your feet, if you'd be so kind. Not for
 
 === Anselm small 2 ===
 when: always
-Anselm (focus): A moment. I've got to hold my breath until this is glued.
+Anselm (focus): One moment. I've got to hold my breath until this is glued.
 [wait 1.4]
-Anselm (happy): There. What was it?
-Sym: Nothing. Only good day.
+Anselm (happy): There. What did you want to say?
+Sym: Nothing. Only "good day".
 Anselm (soft): Well worth waiting for.
 
 
@@ -340,4 +340,4 @@ Anselm (peace): Thank you. That's much better.
 
 === Anselm small 4 ===
 when: always, evening
-Anselm (calm): I always say good night to all of them by number. I generally drop off at about Thirty.
+Anselm (calm): I always say good night to all of them by number. I usually fall asleep at about the Thirtieth.

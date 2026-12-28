@@ -4,7 +4,7 @@
 === quest frogs 1 ===
 when: never
 Juno (worry): Sym. You've got a kind face. Stand there, and don't look at the shelf.
-You look at the shelf. The shelf looks at you. It does it twelve times.
+You look at the shelf. The shelf looks at you. Twelve times.
 Juno (sad, facepalm): Odile's ordered twelve soup bowls. For the inn. *Plain* ones. She said it twice. She said it with her finger up.
 Sym (soft): And those are...
 Juno (worry): I started on Monday. I thought about nothing but soup. I didn't blink. And on Tuesday morning they all had *legs*.
@@ -12,13 +12,13 @@ Juno (worry): I started on Monday. I thought about nothing but soup. I didn't bl
     One of them's got its hand up, as if it wanted to ask something.
     Juno (flat): Perhaps not that one.
 - They're very good frogs.
-    Juno (glad_tears): They're the best I've ever *done!* That's what's so awful!
+    Juno (glad_tears): They're the best I've ever *made!* That's what's so awful!
 - Did you do anything differently on Tuesday?
     Juno (think): I hummed. But I always hum.
 Juno (think): There must be a *reason*. It's the wheel. Or it's the water. Or somebody's leaning on something.
-Juno (bright): Ask Matthis! He works right next to me, all day long. If there was anything to notice, he'd have noticed it.
+Juno (bright): Ask Matthis! He works next door, all day long. If there's anything to notice, he'll have noticed it.
 Next door it goes very quiet.
-Sym (happy): I think that he might have.
+Sym (happy): I think he might have.
 Juno (happy): Good! Then he'll only have to *say* it!
 
 
@@ -29,29 +29,29 @@ Matthis (shock): About *her?*
 Sym (soft): About the bowls.
 Matthis (shy): Oh.
 [wait 1.6]
-He looks at the wall. On the other side of it, the wheel's turning. Somebody's humming, and then laughs, and says, "Oh, not *again*."
+He looks at the wall. On the other side of it, the wheel's turning. Juno's humming. Then she laughs, and says, "Oh, not *again*."
 [wait 1.6]
 Matthis opens his mouth.
 [wait 1.2]
-He shuts it. A cart goes by. You hear it coming, and you hear it going away again. It must be halfway to the mill by now.
+He shuts it. A cart goes by. You hear it coming, and you hear it going away again. By now it must be halfway to the mill.
 - (wait)
     You wait. A spider lets herself down from the lamp, looks at the two of you, and climbs back up.
 - Take your time.
     Matthis (soft): Thank you.
-    That's one sentence gone. You could kick yourself.
+    That's one of his sentences used up. You could kick yourself.
 - Is it her hands?
     Matthis (shy): They're...
     [wait 1.0]
-    He turns the colour of the furnace. That wasn't a help.
+    He goes as red as the furnace. That didn't help.
 [wait 1.4]
 Matthis (worry): The clay.
 Sym (awe): The clay?
 Matthis (focus): It's... lumpy.
 [wait 0.6]
-He seems to be quite astonished at that himself. But he's said it now, so it'll have to do.
+He seems quite surprised at that himself. But he's said it now, so it'll have to do.
 Sym (happy): Then she needs a finer sieve! Stones to weigh it down, and reeds for the mesh! Matthis, that's a great help!
 Matthis (sad): Yes.
-He watches you go. His lips are still moving. There was a good deal more of it.
+He watches you go. His lips are still moving. He had a lot more to say.
 
 
 === quest frogs 3 ===
@@ -68,8 +68,8 @@ The wheel turns. You look at the ceiling. A bowl comes up between her hands, rou
 - (think of soup, to help)
     You think of leek soup. You think of it as hard as you can. Now you're hungry, and it hasn't changed anything.
 [wait 1.0]
-Juno (soft): Sym? There. That's all twelve. Can you look? I daren't.
-You look. They're bowls. They're wide and deep, and they've got a good rim, and one could eat out of every single one of them.
+Juno (soft): Sym? There. That's all twelve. Can you look at them? I don't dare.
+You look. They're bowls. They're wide and deep, and they've got a good rim, and you could eat out of every single one.
 Sym (happy): They haven't got any legs!
 Juno (joy, cheer): *They haven't got any legs!*
 Sym (soft): No.
@@ -89,38 +89,38 @@ Sym (worry): It's about the bowls. Would you like to sit down?
 Odile (stern): I sat down in March. What's wrong with my bowls?
 - They're finished!
     Odile (calm): And?
-    Sym (worry): And they're... very attentive.
+    Sym (worry): And they're... very watchful.
 - What do you think of frogs?
     Odile (flat): In what sauce?
 - (just show her one)
-    You take it out from under your shirt. You hold it so that she can only see the outside. Your arms are getting longer.
-    Odile (stern): Tip it.
+    You take a bowl out from under your shirt. You hold it as far away as you can, so that she only sees the outside.
+    Odile (stern): Tip it, so I can see inside.
 She takes the bowl out of your hands. She looks in. The bowl looks out.
 [wait 1.4]
 Odile (think): Hm. And if there's soup in it?
-Sym (shy): Then one can't see him. Not until one's nearly finished.
+Sym (shy): Then you can't see the frog. Not until you've nearly finished.
 Odile fetches the ladle. She fills the bowl, and puts it down on the table, and stands in front of it with her arms folded.
 Then she eats. You've never seen anybody eat like that. It's an inspection.
 [wait 1.0]
-At the last spoonful but two she stops.
+When there are two spoonfuls left, she stops.
 Odile (soft): There you are.
 [wait 1.0]
-Odile (calm): Do you know who comes in here, Sym? In November, at half past nine, with wet feet? People who've got nobody.
+Odile (calm): Do you know who comes in here, Sym? In November, at half past nine at night, with wet feet? People who've got nobody.
 Odile (soft): They sit down by the wall. They look into their soup, because there's nowhere else to look.
 [wait 1.0]
-Odile (stern): Tell Juno it won't do. Twelve! What does she think this house is?
+Odile (stern): Tell Juno twelve won't do. Twelve! What does she think this house is?
 Sym (worry): But she tried so hard to...
-Odile (happy): I need *thirteen*. There's always one place more. Go on, off with you, before it gets cold!
+Odile (happy): I need *thirteen*. There's always one place more than there are guests. Go on, off with you, before it gets cold!
 
 
 === quest frogs 5 ===
 when: never
-Juno's sitting behind the wheel. Actually she's sitting underneath it. There's one boot sticking out.
+Juno's sitting behind the wheel. Actually, she's hiding underneath it. One boot's sticking out.
 Juno (worry): Is she very cross? Did she put her finger up?
-Sym (soft): She said that twelve won't do.
+Sym (soft): She said twelve won't do.
 Juno (sad): I *knew* it.
 - She wants thirteen.
-    Something bangs against the wheel from below. It was her head.
+    Something bangs against the wheel from below. It's her head.
 - (let her come out first)
     You wait until she's come out. There's a cobweb on her nose, and she's holding on to the table with both hands.
     Sym (happy): She wants thirteen.
@@ -128,16 +128,17 @@ Juno (awe): *Thirteen?* With *eyes?*
 Sym (soft): She ate a whole bowl of soup, and right at the end she said, "There you are."
 [wait 1.4]
 Juno (glad_tears): She said that? To *mine?*
-Sym (soft): There are people who come in on their own. She says that they've got nowhere to look.
+Sym (soft): There are people who come in on their own. She says they've got nowhere to look.
 Juno doesn't laugh. She wipes her face with her arm, and now there's clay on that as well.
 [wait 1.0]
-Juno (think): Thirteen. Wait. I've got a thirteenth. I had it hidden. He went wrong.
-She lifts up a cloth. It's a soup bowl like the others. But there's only one eye open. The other one's shut.
+Juno (think): Thirteen. Wait. I've got a thirteenth. I hid him. He went wrong.
+She lifts up a cloth. It's a soup bowl like the others. But only one of its eyes is open. The other eye's shut.
 Sym (happy): He's *winking!*
 Juno (soft): My finger slipped.
 [wait 0.8]
 Sym (soft): That one's for the empty place.
 [wait 1.0]
-Juno (happy): Yes. So that whoever gets there last thinks that it was arranged.
-Next door somebody's been holding his breath for some time. Now he lets it out, and a very large glass ball comes into the world.
-Juno (bright): And that's for you! No, take it! It isn't mine, it's only wood, your father made it. I've been *practising* on it. Look how nicely it keeps its mouth shut!
+Juno (happy): Yes. So that whoever comes in last thinks we planned it that way.
+Next door, Matthis has been holding his breath for some time. Now he lets it out, and a very large glass ball comes into the world.
+Juno (bright): And this bowl's for you! No, take it! It isn't one of mine. It's only wood, your father made it.
+Juno (bright): I've been *practising* with it. Look how nicely it keeps its mouth shut!

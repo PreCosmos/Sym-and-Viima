@@ -9,17 +9,17 @@ Sym (think): Yes. Is that you, Nico?
 Nico (worry): I'm stuck.
 Sym (worry): In the hay?
 Nico (shake): In *this*.
-He holds up his hands. There's something red between them. It starts off as a scarf. After that it's had an accident.
+He holds up his hands. There's something red between them. It starts off as a scarf. Further down it's had an accident.
 Sym (awe): You *knit!*
 Nico (shock): Sh! Colin doesn't even know!
-- "It's beautiful. Down as far as there."
+- "It's beautiful. Down to about there."
     Nico (soft): That's where I sneezed.
 - "Is it meant to have a sleeve?"
     Nico (sad): No. It grew that by itself.
 - "How long have you been doing this?"
     Nico (shy): Since the shearing. The wool was so warm. I only wanted to see what it did if you asked it nicely.
 [wait 0.6]
-Nico (worry): I've gone wrong somewhere. I went faster so that nobody'd notice, and now I've knitted my thumb in. And it's got to be ready before... it's just got to be ready.
+Nico (worry): I've gone wrong somewhere. I went faster so nobody would notice, and now I've knitted my thumb in. And it's got to be ready before... it's just got to be ready.
 Sym (soft): I could ask Rhea.
 Nico (think): She'd see it in your face.
 Sym: She sees *everything* in my face. But she never tells anybody.
@@ -36,7 +36,7 @@ Rhea (sly, sign): He's bought red wool from me three times "for tying up beans".
 [wait 0.6]
 You show her with your fingers what it looks like. You show her the hole. You show her the sleeve. She has to turn away for a moment.
 Rhea (soft, sign): I'm not laughing at him. My first one was a sock. It had *two* ends to put your foot in.
-Sym (think): So what's he got to do?
+Sym (think): So what should he do?
 Rhea (focus, sign): Go back four rows. Undo them, slowly. It feels dreadful. It feels as though you were taking something away from it.
 [wait 0.6]
 Rhea (soft, sign): And then he's got to forgive himself. People leave that bit out, and that's why their scarves are so tight.
@@ -55,7 +55,7 @@ Nico (worry): What did she say? Was it bad?
 Sym (soft): Go back four rows. And then forgive yourself. And here's another ball of yarn.
 Nico (think): In that order?
 Sym (happy): There's a sign that goes with it.
-You show him. He puts his hand on his chest, and goes round once. He leaves out the pat.
+You show him. He puts his hand on his chest, and rubs it round once. He leaves out the pat.
 - "You've forgotten the pat."
     [wait 0.4]
     He gives himself a very small pat. He looks round to see if the geese were watching. All five of them were.
@@ -67,8 +67,8 @@ Nico (sad): That was the whole of Sunday.
 Sym (soft): Is it still a scarf?
 [wait 0.8]
 Nico (awe): It's a *better* one.
-He starts again. You hadn't known that anybody's hands could go so quickly, and make so little fuss about it.
-It gets dark. Margaret goes to sleep on the end of it. Nobody tells her that it isn't for her.
+He starts again. You didn't know anybody's hands could go so fast, with so little fuss.
+It gets dark. Margaret goes to sleep on the end of it. Nobody tells her it isn't for her.
 [fade out 0.6]
 [fade in 0.6]
 Nico (peace): It's done.
@@ -96,11 +96,11 @@ Nessa (stern): Who made this?
 Nessa (think): It's all right. It's a bit wide at the bottom. That's where he was still cross with it.
 Sym (shock): I didn't say "he"!
 She isn't listening. She's got one end of it up close to her eyes, and she's counting under her breath.
-Nessa (focus): It's just red here. By itself. Seven, eight, nine. And *then* there's the grey one, and after that they've both...
+Nessa (focus): It's only red here, all by itself. Seven rows, eight, nine. And *then* the grey starts, and after that it's both of them...
 [wait 1.4]
 Nessa (awe): Nine.
 [wait 1.0]
-Nessa (soft): He's left me my nine.
+Nessa (soft): He's left me my nine minutes.
 [wait 1.2]
 She winds it round her neck. She winds it round again. There's still enough left over for somebody else.
 Nessa (stern): Tell whoever it was that it's much too long, and it itches, and there's a mistake in the middle.
@@ -111,7 +111,7 @@ Nessa (tears): And if anybody touches it, I'll throw them in the brook.
 === quest needles 5 ===
 when: never
 Nico (worry): Well? Don't tell me. No. Tell me. Was she loud?
-Sym (soft): She says that it's much too long. And it itches.
+Sym (soft): She says it's much too long. And it itches.
 Nico (sad): Yes.
 Sym: And there's a mistake in the middle.
 Nico (nod): That's the sneeze.
@@ -120,7 +120,7 @@ Nico (nod): That's the sneeze.
     Nico (awe): In the *brook?* She only says that about the good knife.
 - "And she's got it on."
     [wait 0.8]
-    Nico (awe): *On?* Now? Out where people are?
+    Nico (awe): *On?* Now? Out where people can see?
 [wait 0.6]
 Sym (soft): Nico. She counted the rows.
 [wait 1.2]
@@ -128,7 +128,7 @@ Nico (soft): How far did she get?
 Sym (soft): Nine.
 [wait 1.4]
 He doesn't say anything. He puts his face in Margaret's back for a moment. She allows it.
-Nico (soft): I thought that she'd never notice. I'd only have known it was there.
+Nico (soft): I thought she'd never notice. I thought I'd be the only one who knew.
 [wait 0.8]
 Something red comes round the corner of the barn, very fast. It stops. It throws half a bun at Nico's head, and it runs off again.
 [wait 0.6]

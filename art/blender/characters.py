@@ -322,7 +322,7 @@ def hair_sym(s):
             a = lerp(74, 286, (i + .5 * (lay % 2)) / (n - .5))
             pts = H.flow(a, el + r.uniform(-5, 5), lift, steps=4, arc=r.uniform(-.10, .10))
             d = aim(a, 0)
-            kick = r.uniform(.010, .030)
+            kick = r.uniform(.002, .014)
             e = pts[-1]
             pts += [e + (d * kick * .5 + Vector((0, 0, -L * .55))) * k, e + (d * (kick * 1.5) + Vector((r.uniform(-.018, .018), 0, -L * r.uniform(.8, 1.15)))) * k]
             H.lock(pts, w * r.uniform(.88, 1.1), .010, n=20, root=.40, taper=2.3, twist=r.uniform(-22, 22))
@@ -335,15 +335,16 @@ def hair_sym(s):
             H.lock(pts, .019, .009, n=20, root=.4, taper=2.3, twist=m * 14)
     # fringe: thick, uneven, brushed to one side by a pillow
     st = lambda x: hd.out(aim(x * 260, 66), .010)
-    for x0, mid, low, tip, w in ((-.085, (-.104, .066), (-.112, .016), (-.106, -.040), .0195), (-.062, (-.082, .072), (-.092, .022), (-.080, -.024), .0205),
-                                 (-.040, (-.052, .078), (-.066, .030), (-.050, -.012), .0205), (-.016, (-.022, .080), (-.036, .036), (-.024, -.002), .0195),
-                                 (.008, (.006, .080), (-.004, .040), (.010, .004), .0180), (.030, (.036, .078), (.036, .034), (.024, -.008), .0190),
-                                 (.050, (.062, .074), (.070, .028), (.058, -.016), .0200), (.070, (.086, .068), (.098, .020), (.090, -.030), .0195),
-                                 (.088, (.104, .062), (.114, .012), (.110, -.046), .0180)):
+    for x0, mid, low, tip, w in ((-.085, (-.102, .066), (-.112, .010), (-.106, -.074), .0185), (-.062, (-.084, .074), (-.101, .024), (-.099, -.036), .0195),
+                                 (-.040, (-.056, .082), (-.078, .038), (-.084, -.008), .0205), (-.016, (-.026, .086), (-.051, .046), (-.064, .006), .0200),
+                                 (.004, (-.004, .088), (-.027, .050), (-.043, .010), .0190), (.016, (.014, .088), (-.003, .050), (-.020, .009), .0190),
+                                 (.026, (.030, .088), (.020, .050), (.006, .011), .0185), (.040, (.048, .085), (.048, .046), (.036, .007), .0195),
+                                 (.056, (.070, .079), (.079, .036), (.074, -.010), .0200), (.072, (.090, .072), (.102, .020), (.099, -.036), .0195),
+                                 (.088, (.103, .064), (.112, .010), (.107, -.076), .0180)):
         j = lambda q: r.uniform(-q, q)
         pts = [st(x0), hd.at(mid[0] + j(.003), mid[1], .036), hd.at(low[0] + j(.004), low[1], .033), hd.at(tip[0] + j(.005), tip[1] + j(.006), .017)]
         H.lock(pts, w, .011, n=20, root=.45, taper=2.2, twist=r.uniform(-16, 16))
-    for x0, mid, tip, w in ((-.030, (-.030, .062), (-.040, .010), .0085), (.020, (.016, .060), (.040, .006), .0085), (.060, (.076, .058), (.070, -.002), .0085)):
+    for x0, mid, tip, w in ((-.030, (-.040, .066), (-.056, .002), .0080), (.016, (.006, .066), (-.008, .006), .0075), (.060, (.076, .062), (.086, -.004), .0080)):
         H.lock([st(x0), hd.at(mid[0], mid[1], .046), hd.at(tip[0], tip[1], .026)], w, .006, n=16, taper=2.0)
     # crown tufts, and the one that never lies down
     for i in range(15):
@@ -903,8 +904,8 @@ def resample(poly, n):
 CAST = {
     "vima": dict(body=dict(male=0.0, leg=1.06, slim=.88), head=.915, face=dict(jaw=.94, chin=.006, wide=.97), skin="#fde0cd", flush="#ef8f78", hair="#463a60", hair_tip="#94719f",
                  brow="#4a3a55", brows=dict(thick=.72, arch=1.2), style=hair_vima, wear=wear_vima, stand="soft"),
-    "sym": dict(body=dict(male=.62, leg=1.045, height=.985, slim=.93), head=.945, face=dict(jaw=.98, nose=.95, chin=.004, wide=1.0, cheeks=1.4, full=.35), skin="#fad6b6", flush="#e58a63", hair="#4b3536", hair_tip="#8f604c",
-                brow="#5d4340", brows=dict(thick=.95, arch=1.5, length=.96), eye=(.0470, -.0180, .0415), mouth=(-.0805, .0250), rosy=1.35, style=hair_sym, wear=wear_sym, stand="strap"),
+    "sym": dict(body=dict(male=.62, leg=1.045, height=.985, slim=.93), head=.945, face=dict(jaw=.955, nose=.86, chin=.001, wide=.955, cheeks=1.2, full=.12, tip=1.1), skin="#fcdcc0", flush="#ec8f70", hair="#523833", hair_tip="#9c6a50",
+                brow="#5a3c36", brows=dict(thick=.92, arch=1.7, length=.92), eye=(.0465, -.0200, .0420), mouth=(-.0800, .0275), rosy=1.6, style=hair_sym, wear=wear_sym, stand="strap"),
 }
 
 

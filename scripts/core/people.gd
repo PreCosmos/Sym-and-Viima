@@ -84,7 +84,7 @@ static func by_name(words: String) -> String:
 
 ## The line of the timetable that holds at this hour.
 static func now(id: String, clock: float, wet: bool) -> Array:
-	if id == "maya" and Game.flag("maya_ill") and not Game.flag("maya_well"):
+	if in_bed(id):
 		return [0, "healer/door", "in"]
 	var table := timetable(id, wet)
 	var line: Array = table[0] if not table.is_empty() else []
@@ -92,6 +92,11 @@ static func now(id: String, clock: float, wet: bool) -> Array:
 		if l[0] <= clock:
 			line = l
 	return line
+
+
+## Too ill to see anybody.
+static func in_bed(id: String) -> bool:
+	return id == "maya" and Game.flag("maya_ill") and not Game.flag("maya_well")
 
 
 ## A person's day, dry or wet.

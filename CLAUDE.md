@@ -41,6 +41,9 @@ python tools/dev.py build windows         a game to give away
   `art/folk_looks.py` and `art/blender/folk.py`, their houses in `quarters.py`. Who they are: [docs/PEOPLE.md](docs/PEOPLE.md).
 - Side quests are data in `scripts/core/quests.gd`, with words in `dialogue/quest_<id>.dlg` and places and lasting things in
   `scripts/world/favours.gd`. The flag `q_<id>` counts the steps done, 99 is finished. In a `when:` line: `quest crow`, `no quest crow`.
+- Settings: every setting and its first value is in `scripts/ui/settings.gd`, the pages in `settings_page.gd`, keys in `scripts/core/keys.gd`,
+  brightness, colour help and the frame counter in `glass.gd`. Graphics levels are the table `QUALITY`.
+- In a scene at the lake, Sym only ever walks towards the water. If he has to leave, fade out and `[place sym …]` him elsewhere.
 - `scripts/world/world.gd` builds the valley and lets time pass. The land itself is data from `art/make_world.py`.
 - Everything in `assets/models` and `materials` is generated. Change the script in `art/` or `tools/`, never the result.
   A Blender material called `toon` becomes `res://materials/toon.tres` while a model is being imported (`tools/toon_import.gd`).

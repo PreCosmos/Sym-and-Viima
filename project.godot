@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Sym and Vima"
 config/description="A cosy, cel-shaded year in the valley of Leth."
-config/version="0.4.0"
+config/version="0.5.0"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://assets/icons/app.png"

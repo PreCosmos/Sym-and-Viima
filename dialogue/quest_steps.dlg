@@ -6,7 +6,7 @@ when: never
 Petra's hammering. You wait until she's finished. It takes you a while to notice that there's nothing on the anvil.
 Petra (flat): Question.
 Sym (bright): Yes?
-Petra: How does one dance?
+Petra: How do people dance?
 Sym (awe): *You* want to...
 Petra (stern): Not me. Somebody else.
 Sym (think): Who?
@@ -28,7 +28,7 @@ Sym (pout): Then we'll have to ask Linnea.
 Petra (worry): She'll laugh.
 Sym (soft): She won't laugh. She'll be so pleased that it's a bit frightening. But she won't laugh.
 Petra (stern): Don't say who it's for.
-Sym: I'll say that it's for Petra.
+Sym: I'll say it's for Petra.
 Petra (flat): The other one.
 
 
@@ -40,19 +40,19 @@ Linnea (awe): *Another* Petra! How many are there?
 Sym (think): ...One.
 Linnea (sly, nod): I see. I won't say a word. I'll say it with my *eyebrows*. Now, how does she stand? Show me!
 - (stand like Petra)
-    You put both feet down, and look at Linnea as if she were a horse that's thinking of something.
+    You put both feet down, and look at Linnea as if she were a horse that's up to something.
     Linnea (happy): Magnificent! You could hang a *gate* on that!
 - Like a door.
     Linnea (joy): But doors are *wonderful!* They've only got the one movement, and they never get it wrong!
-Linnea (happy): I can hear her from up here, you know. One, two, and then there's a little nothing. One, two, and a little nothing. I practise my turns to it. Don't *tell* her!
-She pulls a sheet of paper out from under the hat stand, and starts to draw. She draws the way that other people beat eggs.
+Linnea (happy): I can hear her hammer from up here, you know. One, two, and then there's a little nothing. One, two, and a little nothing. I practise my turns to it. Don't *tell* her!
+She pulls a sheet of paper out from under the hat stand, and starts to draw. She draws the way other people beat eggs.
 Linnea (focus): Left foot! Right foot! And *that* one.
 Sym (think): That one's only dots.
 Linnea (sly): That's the most important one of all.
 Sym: What do I say if she asks me about it?
-Linnea (happy): Say that you don't know. You *don't*, do you?
+Linnea (happy): Say you don't know. You *don't*, do you?
 Sym (worry): No.
-Linnea (stern): Good. And tell her that she's got to be strict. Feet are like geese. They mustn't ever notice that you're not sure.
+Linnea (stern): Good. And tell her she's got to be strict. Feet are like geese. They must never notice you're not sure.
 
 
 === quest steps 3 ===
@@ -62,8 +62,8 @@ Petra (flat): Feet.
 Sym (happy): Yes.
 Petra: Left. Right.
 [wait 0.8]
-Petra (worry): There's one missing.
-Sym (think): It's not missing. It's dotted. Linnea says that it's the most important one.
+Petra (worry): There's one foot missing.
+Sym (think): It's not missing. It's dotted. Linnea says it's the most important one.
 Petra (stern): Then why didn't she *finish* it?
 She puts the paper on the floor, and nails it down. Four corners, four nails, one blow each.
 Petra (focus): Left.
@@ -94,20 +94,20 @@ Sym: In the *floor*.
 Linnea (awe): How *deep?*
 Sym (think): You could grow beans in it.
 Linnea (laugh): No, that isn't normal! I had a pupil who wore out a *rug* once, and that was over a whole winter, and there were six of him! No, there weren't. But it *felt* like it!
-Sym (sad): She thinks that she's doing it wrong. She goes left, and right, and then she just stands there and says "Hm". Every time.
+Sym (sad): She thinks she's doing it wrong. She goes left, and right, and then she just stands there and says "Hm". Every time.
 [wait 1.0]
-Linnea stops. You've never seen that before. It all stops at the same time, even her hands.
+Linnea stops. You've never seen that before. All of her stops at once, even her hands.
 Linnea (soft): But that's it.
 Sym (think): What is?
-Linnea (soft): The *Hm*. That's what the dots are. One, two, and then you wait and see where the other one's got to. Nobody can do that! They all come *galloping* in!
+Linnea (soft): The *Hm*. That's what the dots are. One, two, and then you wait and see where the other person's got to. Nobody can do that! They all come *galloping* in!
 - Then you've got to tell her!
     Linnea (shake): She'd never believe *me*. I wave my arms about. You tell her. You've got such sensible boots.
 - So she's been doing it right?
-    Linnea (glad_tears): Since the very first *go!* Oh, I could *hug* her! Do you think that I'd survive it?
+    Linnea (glad_tears): Since the very first *go!* Oh, I could *hug* her! Do you think I'd survive it?
 Linnea (sly): How many pairs of feet are there in this groove?
 Sym (think): One.
 Linnea (happy): Well, *that's* what's wrong with it.
-Linnea (stern): So. Tell her that it's only counting to three. And that three's the quiet one.
+Linnea (stern): So. Tell her it's only counting to three. And that three's the quiet one.
 
 
 === quest steps 5 ===
@@ -116,7 +116,7 @@ The paper's still nailed to the floor. She's gone right through it. There's no l
 Petra (tired): She can't do it.
 Sym (soft): Who?
 Petra (flat): The other one.
-Sym (happy): Linnea says that it's only counting to three.
+Sym (happy): Linnea says it's only counting to three.
 Petra (cross): I *know* how to count. There's one. There's two. And then there isn't anything.
 Sym (sly): That's three.
 [wait 1.2]
@@ -139,7 +139,7 @@ Sym (sly): Whose?
 [wait 0.8]
 Petra (flat): The other Kass's.
 Somebody's coming down the lane. He's whistling, and it's got three beats in it, and one of them's wrong. Petra doesn't turn round. Her left foot does.
-Then the whistling stops. He's met somebody. He's asking after their hat.
+Then the whistling stops. He's met somebody. He's asking how their hat is.
 Petra stands there, and doesn't move, and waits.
 [wait 1.6]
 It starts again.

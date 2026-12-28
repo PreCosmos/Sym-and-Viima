@@ -15,13 +15,13 @@ Tobin (happy, bow): *Now* it wasn't me.
 
 === Three Alibis, Hardly Used ===
 when: autumn, from 3
-Tobin (sly): I've got three alibis left over. Do you want one? You look like somebody who might need one, one day.
+Tobin (sly): I've got three alibis left over. Do you want one? You look like you might need one some day.
 Sym (worry): What for?
 Tobin (calm): That's what they all say. Pick.
 - The one with the sick aunt.
     Tobin (stern): You haven't got an aunt. You'd have to get one *first*. It's always the amateurs who take the aunt.
 - The one where I was asleep.
-    Tobin (think): That's a classic. But you need crumbs on your pillow, so that it's got something wrong with it. Nobody believes a tidy one.
+    Tobin (think): That's a classic. But you need crumbs on your pillow. There has to be something wrong with it. Nobody believes a tidy alibi.
 - I'll just tell the truth.
     Tobin (awe): That's so *sneaky*. Nobody would see it coming.
 
@@ -32,7 +32,7 @@ Tobin (sad): I had a brilliant one yesterday. I swapped Doro's salt and her suga
 Sym (shock): *Tobin!*
 Tobin (cross): And then she came in, and she said good evening to the broom. And she looked so tired. So I had to swap them back.
 Sym (soft): So nothing happened.
-Tobin (stern): *Nothing* happened! I was in there for an hour! I carried two sacks up from the cellar so that she wouldn't ask what I was doing!
+Tobin (stern): *Nothing* happened! I was in there for an hour! I carried two sacks up from the cellar so she wouldn't ask what I was doing!
 [wait 0.6]
 Tobin (flat): She said I was a good boy. It was the worst prank of my life.
 
@@ -41,7 +41,7 @@ Tobin (flat): She said I was a good boy. It was the worst prank of my life.
 when: autumn, from 5
 Tobin (awe): Have you ever watched Col's crow work?
 Sym (think): *Work?*
-Tobin (focus): Yesterday it took one of his bootlaces. *One*. It waited until he'd done the bow. That's not stealing, that's *style*.
+Tobin (focus): Yesterday it took one of his bootlaces. *One*. It waited until he'd tied the bow. That's not stealing, that's *style*.
 Sym (laugh): Does it know you?
 Tobin (happy): We nod.
 
@@ -50,12 +50,12 @@ Tobin (happy): We nod.
 when: day 12-13
 Tobin (flat): I've got none left.
 Sym (think): None of what?
-Tobin (calm): Hiding places. When Ilo was gone. Petra came with the lamp and said, "Where would *you* go?" So I told her.
+Tobin (calm): Hiding places. When Ilo was lost, Petra came with the lamp and said, "Where would *you* go?" So I told her.
 Tobin (calm): All of them. The one under the mill, and the one behind the school stove, and the really good one.
 [wait 0.8]
 Tobin (soft): It took me six years to find those.
 Sym (soft): That was very decent of you, Tobin.
-Tobin (cross): I've told Ilo that it was *extremely* inconvenient. And that a real detective doesn't get lost, a real detective gets *delayed*.
+Tobin (cross): I've told Ilo that it was *extremely* inconvenient. And that real detectives don't get lost. They get *delayed*.
 [wait 0.5]
 Tobin (shy): Ilo wrote it down. So that's all right.
 
@@ -75,7 +75,7 @@ Tobin (think): Agda came out and put a scarf round it. She didn't laugh or anyth
 
 === Four Kinds of Innocent ===
 when: winter
-Tobin (focus): I'm practising faces. You have to say which one you'd let go.
+Tobin (focus): I'm practising innocent faces. You have to say which one you'd let off.
 [feel tobin awe]
 [wait 0.8]
 [feel tobin soft]
@@ -87,7 +87,7 @@ Tobin (focus): I'm practising faces. You have to say which one you'd let go.
 - The second one.
     Tobin (happy): "I was only helping." Yes! That's got me out of *school*.
 - The third one.
-    Tobin (think): That wasn't one. I'd just remembered that I'd left something on the stove.
+    Tobin (think): That wasn't a face. I'd just remembered I'd left something on the stove.
     [wait 0.6]
     Tobin (shock): I've left something on the *stove!*
 
@@ -98,7 +98,7 @@ Tobin (happy): Marit's washing froze. All the trousers. They could stand up *by 
 Sym (worry): What have you done?
 Tobin (calm): Nothing. It's just that when people went to work, there was a dance in the square. Garrick's trousers had asked Odile's nightgown.
 Sym (laugh): What did Marit say?
-Tobin (worry): She said that the back row was out of step. And then she *fixed* it.
+Tobin (worry): She said the back row was out of step. And then she *fixed* it.
 [wait 0.6]
 Tobin (cross): You can't work with these people. They've all got a sense of humour.
 
@@ -126,7 +126,7 @@ Tobin (calm): I didn't do it.
 Sym: Why not?
 [wait 0.8]
 [look tobin away]
-Tobin (calm): Can't say. Professional discretion.
+Tobin (calm): I can't say. Professional secret.
 Tobin (stern): And don't *you* go looking at his line either.
 
 
@@ -137,7 +137,7 @@ Sym (worry): Tobin.
 Tobin (calm): I've never seen that bag before in my life.
 In the next pocket there's one that says, "COLDER." In the one after that, "HAVE YOU EATED."
 Sym (soft): How many of these are there?
-Tobin (think): If somebody had done that. I should think that he'd have put in fourteen. If it's a long round.
+Tobin (think): If somebody had done that, I should think he'd have put in fourteen. Because it's a long round.
 [wait 0.8]
 Tobin (soft): The last one's just a drawing of a goose. I ran out. He ran out.
 
@@ -146,7 +146,7 @@ Tobin (soft): The last one's just a drawing of a goose. I ran out. He ran out.
 when: day 41-42
 Tobin (calm): Nothing's going to happen on Blossom Night. I just wanted to say so beforehand.
 Sym (worry): What's not going to happen?
-Tobin (focus): There won't be two chairs too few. And it won't be Kass and Petra who've got nowhere to sit. And they won't have to stand right next to the music, looking silly.
+Tobin (focus): There won't be two chairs missing. And it won't be Kass and Petra who've got nowhere to sit. And they won't have to stand right next to the music, looking silly.
 [wait 0.8]
 Sym (awe): Tobin, that's not a prank. That's *kind*.
 Tobin (shock): Say that a bit louder, why don't you! I've got a *name* in this village!
@@ -208,9 +208,9 @@ Tobin (sad): It's the best thing that's ever happened in this village, and it's 
 when: day 54-56
 Tobin (calm): I haven't done anything for two days. Have you noticed?
 Sym (tired): No. I'm sorry. Are you ill?
-Tobin (cross): *No*. It's just that you looked like you'd already got enough.
+Tobin (cross): *No*. You just looked like you had enough to deal with already.
 [wait 0.8]
-Tobin (shy): So I'm saving it up. There's one with your name on it. It's got string in it. But it needs you to come back up that path in a good mood.
+Tobin (shy): So I'm saving one up. It's got your name on it, and string in it. But it only works if you come back up that path in a good mood.
 Sym (soft): I'll do my best.
 Tobin (stern): You'd better. The jam won't *keep*.
 
@@ -247,7 +247,7 @@ Tobin shuts his eyes. He looks as if he were listening to music.
 Sym (worry): Aren't you going to run?
 Tobin (soft): In a minute.
 [wait 0.8]
-Tobin (calm): There's a voice that she does when she's all right. It goes up at the end. If I put a hat on the cheese and she does the voice, then it's a good day.
+Tobin (calm): There's a voice Mum does when she's all right. It goes up at the end. If I put a hat on the cheese and she does the voice, then it's a good day.
 Sym (soft): And if she doesn't?
 Tobin (calm): Then she says, "Oh, Tobin," quite quietly, and takes the hat off. And then I do the washing-up.
 [wait 0.8]
@@ -260,15 +260,15 @@ when: hearts 4
 Tobin (soft): Can I show you something? You're not allowed to tell. Not Mum. And not out loud when we go past the hives.
 He takes you into the shed. On the top shelf there's a tin that says "GRAN'S PEPPERMINTS. HANDS OFF."
 Tobin (calm): There's a frog in it. A cloth one, on a spring. Rhea helped me with the legs. When you open the lid it goes right up to the ceiling.
-Tobin (soft): I put it in there the winter that she was ill. On the Sunday. She had one peppermint every evening. I sat on the step and waited.
+Tobin (soft): I put it in there the winter Gran was ill. On the Sunday. She had one peppermint every evening. I sat on the step and waited.
 [wait 1.4]
-Tobin (sad): And then she didn't get up on the Monday.
+Tobin (sad): And then, on the Monday, she didn't get up.
 Sym (tears): Oh, Tobin.
 Tobin (calm): It's still set. I dust it.
 [wait 1.0]
 - Leave it where it is.
     Sym (soft): I'd leave it. It's hers.
-    Tobin (soft): That's what I think. It's a really good one. She'd have said a *word*.
+    Tobin (soft): That's what I think. It's a really good one. She'd have said a *rude word*.
     [wait 0.6]
     Tobin (happy): She got me with a kipper once. In my bed. I was *five*.
 - (hold out your hand for a peppermint)
@@ -298,12 +298,12 @@ Tobin (awe): He's good. He's really, really good.
 
 === The Hum at Half Past Six ===
 when: quest bees
-Tobin (calm): She does it in the mornings again. The humming. Half past six. When she thinks that I'm asleep.
+Tobin (calm): Mum does it in the mornings again. The humming. Half past six. When she thinks I'm asleep.
 Sym (soft): And are you?
 Tobin (flat): How am I supposed to sleep with that *noise?*
 [wait 0.8]
 [look tobin away]
-Tobin (soft): I've been getting up at six. So that I don't miss the beginning.
+Tobin (soft): I've been getting up at six. So I don't miss the beginning.
 
 
 # --- any day
@@ -331,6 +331,6 @@ Sym: Which blue door?
 === Tobin small 4 ===
 when: always
 Sym (stern): Tobin.
-Tobin (worry): Which one?
+Tobin (worry): Which one did you find?
 Sym: I was only saying hello.
 Tobin (stern): You can't do that to people, Sym.

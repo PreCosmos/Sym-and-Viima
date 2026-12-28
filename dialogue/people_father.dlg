@@ -37,19 +37,19 @@ Sym: I could oil it.
 [wait 0.8]
 Father (soft): Leave it.
 [wait 0.6]
-Father (calm): I like to know that somebody's gone in.
+Father (calm): I like to hear when somebody goes in.
 
 
 === What a Bowl Costs ===
 when: autumn, hearts 1
 Sym: Kass wants to know what he owes you for the bowls.
 Father: Nothing.
-Sym: He says that you say that every time.
+Sym: He says you say that every time.
 Father (calm): He puts the money in the wood basket. Thinks I don't know.
 Sym (laugh): How long's he been doing that?
 Father: Nine years.
 Sym: And what do you do with it?
-Father: Buy things off him that I don't need.
+Father: Buy things off him. Things I don't need.
 You look round the workshop. That explains the telescope.
 
 
@@ -57,7 +57,7 @@ You look round the workshop. That explains the telescope.
 when: day 9-13
 Sym (worry): Everyone's got a theory about the light on the lake. What do you think it is?
 Father (think): Hm.
-The sixth. *This'll take a minute. Don't fill it.*
+The sixth. *I need a minute. Don't say anything.*
 [wait 2.0]
 Father: On.
 Sym: What do you mean, on?
@@ -69,7 +69,7 @@ when: winter, snow
 He's cleared the snow from the door to the gate. It's a very straight path. A second one branches off from it, and goes over to the lake road.
 Sym (soft): You've cleared two.
 Father: Had the shovel in my hand.
-Sym: It's three hundred metres long.
+Sym: The second one's three hundred metres long.
 Father (flat): It's a good shovel.
 
 
@@ -87,9 +87,9 @@ Father (soft): Somebody'll need it. Some day. I'd not want it to creak.
 === She Hated Winter ===
 when: winter, hearts 2
 Father (soft): She couldn't stand the winter.
-Sym (soft): I thought that she liked it.
+Sym (soft): I thought she liked it.
 Father: She told you that. You were four. You'd been crying, because the flowers had gone.
-Father (calm): So she went out into the snow, and showed you all the things that she liked about it. Took her all morning. She was making it up as she went.
+Father (calm): So she went out into the snow, and showed you all the things she liked about it. Took her all morning. She was making it up as she went.
 [wait 0.6]
 Father (soft): In the end she did like it.
 
@@ -100,9 +100,9 @@ Sym (soft): There was a turnip on my table this morning. With a candle in it.
 Father: Hm.
 Sym: Thank you.
 Father (calm): Here. This one's yours as well.
-It's a bowl. You get one on every birthday. The first was so small that it would just about hold an egg. They've been growing along with you ever since.
+It's a bowl. You get one on every birthday. The first one was only big enough for an egg. The bowls have been growing along with you ever since.
 Sym (happy): It's bigger than last year's.
-Father: You eat more than last year.
+Father: You eat more than you did last year.
 [wait 0.5]
 Father (soft): Didn't, for a while.
 [give bowl]
@@ -112,24 +112,24 @@ Father (soft): Didn't, for a while.
 when: spring
 Father (think): Heard the cuckoo.
 Sym: Already?
-Father: You're supposed to have money in your pocket when you hear it. Then you'll have some all year.
+Father: If you've got money in your pocket when you hear it, you'll have money all year.
 Sym: And did you?
 Father (flat): I had a turnip.
 
 
 === The Broom Knows It Too ===
 when: day 40-42
-The floor of the workshop is covered in sawdust, and there are footprints in it. They go round and round. There's only one pair of feet, and the broom's leaning against the wall, looking warm.
+The floor of the workshop is covered in sawdust, and there are footprints in it. They go round and round. Only one pair of feet made them. The broom's leaning against the wall, still warm.
 Sym (sly): Have you been *dancing*?
 Father (flat): Sweeping.
 Sym (laugh): In a circle?
 [wait 0.8]
-Father (calm): It's one, two, and then you wait. Everybody forgets that you have to wait.
+Father (calm): It's one, two, and then you wait. Everybody forgets the wait.
 [act father dance 4s]
-Father (soft): She always said that I'd got it wrong. I never waited. I was afraid that somebody'd take her off me.
+Father (soft): She always said I got it wrong. I never waited. I was afraid somebody'd take her off me.
 - Show me.
     [act sym dance 4s]
-    One, two, and wait. One, two, and wait. You step on his foot. He says "Hm", and that one isn't in your collection.
+    One, two, and wait. One, two, and wait. You step on his foot. He says "Hm". It's a kind you've never heard before.
 - You could come up to the square on Blossom Night.
     Father (calm): Could do. Somebody's got to look after the buns.
 
@@ -139,7 +139,7 @@ when: summer
 Your father's cutting up an apple. It's the size of a walnut, and bright green.
 Sym: They're not ready yet.
 Father: No.
-He eats a piece of it. His face doesn't move, but it costs him something.
+He eats a piece of it. It's terribly sour. His face doesn't move, but you can see it's hard work.
 Sym (worry): Then why are you eating it?
 Father (calm): I like to know how they're getting on.
 
@@ -173,24 +173,24 @@ Father: The day.
 
 === The Third Step ===
 when: hearts 2
-Sym (think): The third step creaks. I nearly broke my neck last night. You mend everything in this village. Why don't you mend that?
+Sym (think): The third step creaks. I nearly broke my neck last night. You mend everything in this village. Can't you mend that?
 Father: No.
 Sym: It'd take you five minutes.
 Father (calm): Two.
 [wait 0.8]
-Father (soft): She used to go out at night and look at the garden. I'd be asleep. And then the step would go, and I'd know that she'd come in again. I'd turn over.
+Father (soft): She used to go out at night and look at the garden. I'd be asleep. And then the step would creak, and I'd know she was back in. I'd turn over.
 [wait 0.8]
 Father (calm): Now it's you. Same step. I turn over.
 
 
 === The Eleventh ===
 when: hearts 3
-You've never told him that you count them. There are eleven, and you know what nine of them mean. You've always been a bit ashamed about the other two.
-Sym (soft): There's one that you do in the evening. It's quiet, and it goes down at the end. I've never worked out what it's for.
+You've never told him that you count his "Hm"s. There are eleven kinds, and you know what nine of them mean. You've always been a bit ashamed about the other two.
+Sym (soft): There's one "Hm" you only do in the evening. It's quiet, and it goes down at the end. I've never worked out what it's for.
 Father (think): Is there?
-Sym: Nobody's said anything, and nothing's happened, and then you do it. I used to think that it was the chair.
+Sym: Nobody's said anything, and nothing's happened, and then you do it. I used to think it was the chair creaking.
 [wait 1.2]
-Father (soft): I've read something out to her. Or I've seen a good bit of wood. And I look up.
+Father (soft): I've read something out to her. Or I've seen a good bit of wood, and I want to tell her. And I look up.
 [wait 1.0]
 Father: Hm.
 Sym (soft): Yes. That's the one.
@@ -199,8 +199,8 @@ You put another log on the fire. It didn't need one.
 
 === A Drawer Full of Labels ===
 when: hearts 4
-Your father pulls out the bottom drawer of the workbench. It's stuck. It's always been stuck, for everybody but him.
-Father (calm): I took them off when I needed the jars. Couldn't throw them out.
+Your father pulls out the bottom drawer of the workbench. It sticks. It's always stuck, for everybody but him.
+Father (calm): I took them off when I needed her jars. Couldn't throw them out.
 It's full of small pieces of paper. All of them are in her handwriting.
 Sym (awe): "Nails, straight." "Nails, tired." "Buttons that nobody's asked for."
 Sym (laugh): "NOT sugar. You know who you are."
@@ -230,9 +230,9 @@ Father: You can see the lake from up on the roof.
 [wait 0.6]
 Sym (shock): You've been *watching* me?
 Father (flat): No. Looked once. In autumn. You'd gone out without your scarf.
-Father (soft): You were standing there, talking, and there was nobody there. And the light was going up and down. And you were laughing.
+Father (soft): You were standing there, talking, and there was nobody there. And the light on the water was going up and down. And you were laughing.
 [wait 1.0]
-Father (soft): Seven years I'd not seen that. I put the thing away again.
+Father (soft): Hadn't seen you laugh in seven years. I put the thing away again.
 Sym (soft): Why did you put it away?
 Father (calm): Didn't need it any more.
 
@@ -245,7 +245,7 @@ Father (calm): Holds me.
 Sym: That's what they're for.
 Father (think): No.
 [wait 0.8]
-Father (calm): Anybody can make one that you can sit down in. It's got to let you get up again.
+Father (calm): Anybody can make a chair you can sit down in. A good one lets you get up again.
 
 
 === It's Not on the List ===
@@ -257,7 +257,7 @@ Father (shock): *HM!*
 Sym (awe): That's a new one.
 Father is standing on one leg, and looking at the ceiling with a great deal of interest.
 [wait 0.6]
-There are eleven on your list, and that wasn't any of them. You decide not to write it down. There are children in this village.
+There are eleven kinds on your list, and that wasn't one of them. You decide not to write it down. There are children in this village.
 
 
 === Something Missing ===
@@ -268,7 +268,7 @@ You taste it.
 Sym (think): Salt?
 Father: No.
 Sym: Sage?
-Father: No. Tried that. Tried it with sage in the third year.
+Father: No. Tried that. Tried sage in the third year.
 [wait 1.0]
 Father (soft): She used to come in and taste it, and say, "There's something missing."
 [wait 1.2]
@@ -295,7 +295,7 @@ Sym: Yes.
 Father: What?
 Sym (worry): ...A thing.
 Father: Hm.
-The tenth. *I heard that, and I've decided that I didn't.*
+The tenth. *I heard that, and I've decided I didn't.*
 
 
 === Father small 3 ===
@@ -354,16 +354,16 @@ Father: Didn't come up.
 when: urgent, flag has_questions, no flag answer_father, no flag bread_told
 Sym (worry): Can I ask you something odd?
 Father: Hm.
-The sixth. *This'll take a minute.* But he can't know that. You haven't asked it yet.
+The sixth. *I need a minute.* But how can he know that? You haven't asked him yet.
 Sym (soft): Can a hand remember another hand? After letting go?
 [wait 2.0]
 He puts down the chisel. He wipes his left hand on his apron, very thoroughly, and holds it out to you.
-There's a place on the inside of the ring finger. It's not even a mark. It's just a bit smoother.
+There's a place on the inside of his ring finger. It's hardly a mark. The skin's just a bit smoother there.
 [wait 1.0]
-Father (soft): Hers was always cold. The ring. First thing in the morning, there.
+Father (soft): Her ring was always cold. First thing in the morning, when she took my hand. Just there.
 [wait 1.4]
 Father (soft): Still is.
-You don't say anything. He picks up the chisel again. He looks at it for some time, as if he'd forgotten what end it was that did the cutting.
+You don't say anything. He picks up the chisel again. He looks at it for some time, as if he'd forgotten which end does the cutting.
 [flag answer_father]
 [fact Father didn't say anything. He showed me the place where her ring used to be cold.]
 
@@ -374,17 +374,17 @@ You don't say anything. He picks up the chisel again. He looks at it for some ti
 when: winter, from 16
 Father (think): Aldo told me a joke. Monday.
 Sym (bright): Tell me!
-Father (calm): What do you call it, when you're making a bowl and the bottom falls out?
+Father (calm): You're turning a bowl on the lathe, and the bottom falls out. What do you call that?
 Sym: I don't know.
 Father (flat): A turn for the worse.
 [wait 0.8]
 Sym (laugh): Oh, *no*. Did you laugh?
 Father (worry): Didn't get it. Said "Hm". He stood there. He's got a very hopeful face.
-Father: Thursday I'm at the lathe. The bottom falls out.
+Father: Then on Thursday I'm at the lathe. And the bottom falls out.
 [wait 1.0]
 Father (happy): Turn. For the *worse*.
 Sym (soft): You went over there, didn't you?
-Father (calm): Two fields. In the snow. Told him that I'd got it now.
+Father (calm): Two fields. In the snow. Told him I'd got it now.
 [wait 0.6]
 Father (soft): Had to sit down on a bucket, he was so pleased.
 
@@ -394,13 +394,13 @@ when: summer
 Your father's holding a bowl by the rim, and tilting it. He's put a marble in it.
 Father: That's for the captain. Sunniva. Wants one that won't slide off the table.
 Sym (think): Why would it slide off the table?
-Father: Asked her that.
+Father: I asked her that.
 Sym: And?
 Father (calm): "That's what they all say. On the first day."
 [wait 0.6]
 He's made it wide at the bottom, and heavy, with a ridge to put your thumb against. He sets it down, and gives the workbench a good hard kick. The bowl doesn't move.
 Father (happy): Hm.
-Sym (soft): You know that she lives in a *field*, Dad.
+Sym (soft): You do know her boat's in a *field*, Dad.
 Father (calm): She'll sleep better.
 
 
@@ -408,13 +408,13 @@ Father (calm): She'll sleep better.
 when: hearts 2, from 6
 Father (calm): Made Osk a bowl.
 Sym (happy): Does he like it?
-Father: Wouldn't take it. Put his hands behind his back. Somebody told him once that he breaks things. When he was small.
+Father: Wouldn't take it. Put his hands behind his back. When he was small, somebody told him he breaks things.
 Sym (sad): He never breaks anything. He carries it all as if it were asleep.
 Father: So I dropped it.
 Sym (shock): The *bowl?*
 Father (calm): Off the bench. Then off the roof. Then I gave it to him.
 [wait 1.0]
-Father (soft): He carried it home in both hands. All the way up the lane, about this fast. I thought, well. That's that.
+Father (soft): He carried it home in both hands. All the way up the lane, slow as anything. I thought, well. That's that.
 Father (soft): And this morning I hear something go *tock*, up by the mill. And then again. *Tock*.
 [wait 0.8]
 Father (happy): And somebody laughing.
@@ -434,12 +434,12 @@ Father (flat): He'd only have gone home.
 
 === Somebody Had To ===
 when: from 4
-Father (calm): Wim came by. Had a look at the lathe. Says that he invented it.
+Father (calm): Wim came by. Had a look at the lathe. Says he invented it.
 Sym (laugh): He says that about spoons as well. What did you say?
 Father: Said thank you.
 [wait 1.0]
-- You know that he didn't invent it.
-    Father (calm): Somebody did. Nobody'll have thanked him, either.
+- You know he didn't invent it.
+    Father (calm): Somebody did. I bet nobody ever thanked him, either.
 - And what did he say?
     Father (soft): Nothing. First time ever. Shook my hand. Then he went home and forgot his stick.
     The stick's leaning by the door. There's a new rubber foot on it already.

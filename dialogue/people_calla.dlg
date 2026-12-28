@@ -18,21 +18,21 @@ Calla (soft): I've heard about that one. It's a hundred and fifty million kilome
 
 === How Far It Is to the Soup ===
 when: autumn
-Calla (focus): From here to the inn, three hundred and ten paces. To the moon, five hundred million. If you've got my legs.
+Calla (focus): It's three hundred and ten paces from here to the inn. To the moon, it's five hundred million. With my legs.
 Sym (think): And which one are you going to?
 Calla (worry): That depends on the soup.
 - It's leek.
     Calla (bright): Three hundred and ten.
 - It's turnip.
     [wait 0.6]
-    Calla (calm): I'll get my hat. It's a long way, but one's got to start *somewhere*.
+    Calla (calm): I'll get my hat. The moon's a long way off, but you've got to start *somewhere*.
 - I don't know what it is.
     Calla (awe): *Unknown* soup? At only three hundred and ten paces? And you're standing here talking to me about the moon?
 
 
 === Who Owns the Sky ===
 when: autumn, from 4
-Calla (cross): Rook says that the sky's his, because he's up there the whole day. And I say that it's mine, because I'm up there the whole night.
+Calla (cross): Rook says the sky's his, because he's up there the whole day. And I say it's mine, because I'm up there the whole night.
 Sym (think): Can't you share it?
 Calla (stern): We *have* shared it. There's a line. In chalk. On the chimney. Below the chimney pots it's his. Above them it's mine.
 Sym (happy): That sounds fair.
@@ -42,7 +42,7 @@ Calla (cross, point): And whose are the *birds?* They go up and down! Three year
 === What One Does with a Lid On ===
 when: autumn, rain
 Sym (soft): What do you do on nights like these? When you can't see anything?
-Calla (calm): I go through them. In my head. From left to right. To see if they're all there.
+Calla (calm): I go through the stars in my head. From left to right. To see if they're all there.
 Sym (happy): And are they?
 [wait 0.6]
 Calla (worry): I had one too many last night. I had to start again from the beginning.
@@ -54,9 +54,9 @@ Calla (tired): I was up here the whole night, when Ilo was gone. I'd got the tel
 Sym (soft): Could you see anything?
 Calla (sad): It isn't made for that. I can see mountains on the moon. I can count them. But everything that's nearer than the forest is just a grey smudge.
 [wait 0.8]
-Calla: It was four hundred paces. I've worked it out. I've never in my life been so close to anything that I was looking for.
+Calla: Ilo was four hundred paces away. I've worked it out. I've never in my life been so close to something I was looking for.
 [wait 1.0]
-Calla (soft): I've asked Matthis if he can grind me a lens for things that are near.
+Calla (soft): I've asked Matthis if he can grind me a lens for things that are close.
 
 
 # --- winter
@@ -69,7 +69,7 @@ Calla (focus): That one always flickers, that's Doro's. Those two there are very
 [wait 0.6]
 Calla (awe, point): But that one there's *new*. Down on the left. I looked through seven years of charts. It's quite dim, and very warm. A bit like pear wood.
 Sym (glad_tears): That's my father's.
-Calla (soft): One mustn't call it "new", strictly. It was always there. It's only that the light's just got here.
+Calla (soft): Strictly, you can't call it "new". It was always there. Its light has only just got here.
 
 
 === Two Hundred and Twelve Buttons ===
@@ -96,7 +96,7 @@ Sym (soft): There'll be more. The whole sky's full.
 Calla (soft): I know. But this one's landed on *me*.
 [wait 1.2]
 It melts. She looks at the place where it was for a moment, very politely.
-Calla (think): Distance, nought. I've never written that down before.
+Calla (think): Distance: zero. I've never written that down before.
 
 
 === Idris Has Gone to Fetch the Milk ===
@@ -116,16 +116,16 @@ Calla (soft): I put a lamp in the window at nine. He always sees it. He comes in
 when: spring
 Calla (sad): You didn't come to breakfast.
 Sym (shock): I *did!* I knocked! At seven! For a quarter of an hour!
-Calla (think): At seven? In the *morning?* But that's the middle of the night. I heard something. I thought that it was Rook, falling off something.
+Calla (think): At seven? In the *morning?* But that's the middle of the night. I heard something. I thought it was Rook, falling off something.
 Sym (tired): When's breakfast, then?
-Calla (happy): At four. After the sun's got over the worst.
+Calla (happy): At four. When the worst of the sun's over.
 
 
 === The One at a Hundred and Forty ===
 when: spring, evening
-Calla (cross): *Frogs*. I'm trying to count, and they're counting as well. Out loud.
+Calla (cross): *Frogs*. I'm trying to count stars, and they're counting as well. Out loud.
 Sym (happy): I think it's nice.
-Calla (focus): I've made a chart of them. The one at a hundred and forty paces is in love. The one at ninety isn't. The one at two hundred and five thinks that it's about *him*.
+Calla (focus): I've made a chart of them. The one at a hundred and forty paces is in love. The one at ninety isn't. The one at two hundred and five thinks it's about *him*.
 [wait 0.8]
 Calla (sly): Last night the one at a hundred and forty was at ninety. I had to put down the telescope.
 
@@ -136,14 +136,14 @@ Calla (soft): You got home at ten past two last night.
 Sym (tired): Did you see me?
 Calla (calm): I saw the lamp. You went to Maya, and to Thea, and then to Maya again, and then to the mill. You stood still on the lane for a bit. That was at one.
 - I was only tired.
-    Calla (soft): Yes. That's what it looked like. It's got a very particular way of not moving.
+    Calla (soft): Yes. That's what it looked like. A tired lamp has a very particular way of not moving.
 - I was looking up.
     Calla (awe): Really? At one? What did you see?
-    Sym (soft): That they were all still there.
+    Sym (soft): That the stars were all still there.
     Calla (glad_tears): *Aren't* they?
-- I didn't know that anybody was watching.
-    Calla (think): One never does. It's four hundred and sixty paces. I waved.
-Calla (soft): Your lamp burned until half past. I didn't do any stars until it was out. They can wait. They're quite used to it.
+- I didn't know anybody was watching.
+    Calla (think): People never do. It's four hundred and sixty paces. I waved.
+Calla (soft): Your lamp burned until half past. I didn't look at any stars until it was out. They can wait. They're quite used to it.
 
 
 === A Nebula, Briefly ===
@@ -155,16 +155,16 @@ Calla (flat): It was a cherry petal. It was on the lens.
 Sym (soft): How long did it take you to notice?
 Calla (worry): I'd already named it after my mother.
 [wait 0.6]
-Calla (sly): Linnea says I ought to come down and dance, if I'm going to be that way inclined. At eight. Straight after breakfast. Can one do that?
+Calla (sly): Linnea says I ought to come down and dance, if I'm in that sort of mood. At eight. Straight after breakfast. Can people do that?
 
 
 # --- summer
 
 === Too Little Night ===
 when: summer
-Calla (cross): I'd like to make a complaint. There's too little night. It's hardly got dark, and I've only just got my eyes in, and somebody comes and turns the *birds* on.
+Calla (cross): I'd like to make a complaint. There's too little night. It's hardly got dark, and my eyes have only just got used to it, and somebody comes and turns the *birds* on.
 Sym (happy): Other people like the long days.
-Calla (stern): Other people can have them *back*. In December. I've been keeping count, I want every minute.
+Calla (stern): Other people can have them *back*. In December. I've been keeping count. I want every minute.
 
 
 === Falling Stars, a List ===
@@ -175,7 +175,7 @@ Calla (think): It's dust, Sym. It's about as big as a lentil, and it burns up a 
 [wait 0.6]
 Calla (shy): ...Twenty-nine times.
 - What did you wish for?
-    Calla (calm): That the next one would be brighter. It worked every time but four.
+    Calla (calm): That the next one would be brighter. It worked every time except four.
 - What about the other two?
     Calla (sly): I sneezed.
 - Can I have one of yours?
@@ -184,12 +184,12 @@ Calla (shy): ...Twenty-nine times.
 
 === Where the Thunder Lives ===
 when: day 50-51
-Calla (happy): Two thousand three hundred paces! And then eighteen hundred! And then *nine* hundred! One counts, you know, from the flash to the bang.
+Calla (happy): Two thousand three hundred paces! And then eighteen hundred! And then *nine* hundred! You work it out, you know, by counting from the flash to the bang.
 Sym (worry): And Rook?
 Calla (calm): Rook stood on the doorstep and told it to clear off out of his half.
 Sym (laugh): And did it?
 [wait 0.6]
-Calla (think): It stopped at four hundred, exactly over the pond. I'd told him that that's where the line is. I'll have to put that in the file.
+Calla (think): It stopped at four hundred, exactly over the pond. I'd told Rook that's where the line is. I'll have to put that in the file.
 
 
 === How Far Off Tomorrow Is ===
@@ -214,16 +214,16 @@ Calla (calm): Yes.
 Sym (awe): There are *shadows* on it. It's morning there!
 [wait 1.0]
 She doesn't say anything. When you look up, she isn't looking at the moon at all. She's looking at you, and she's got her hand over her mouth.
-Calla (glad_tears): Sorry. I can't ever have the first time again. So I collect other people's.
+Calla (glad_tears): Sorry. I can never see it for the first time again. So I collect other people's first times.
 
 
 === Three Hooks by the Door ===
 when: hearts 2
 Calla (calm): There are three of us in the tower, and we never see each other. One of them's up all day, one of them's lost, and I'm asleep.
 Sym (soft): Isn't that lonely?
-Calla (think): No. There are three hooks for lanterns, down by the door. When I go up, I look. If there are two on it, they're both in.
+Calla (think): No. There are three hooks for lanterns, down by the door. When I go up, I look. If there are two lanterns there, they're both home.
 [wait 0.6]
-Calla (soft): In the mornings there's bread by my bed. From Rook. And from Idris there's usually a map of how to get to it.
+Calla (soft): In the mornings there's bread by my bed. From Rook. And from Idris there's usually a map of how to get to the bread.
 Sym (laugh): And what do *you* do?
 Calla (sly): I oil the third step. They think it stopped creaking by itself.
 
@@ -237,7 +237,7 @@ Calla (soft): I used to wave until it was a dot. I got very good at dots.
 Sym (soft): And then?
 Calla (think): And then one night I lay down flat, because I didn't want to look any more. The cart was going quite fast. I could hear the wheels.
 [wait 1.0]
-Calla (awe): And they were coming *with* us. All of them. Not one of them was getting any smaller.
+Calla (awe): And the stars were coming *with* us. All of them. Not one of them was getting any smaller.
 [wait 1.2]
 Calla (sly): I sat up again and told my father to go faster. I wanted to see if they could keep up.
 
@@ -249,7 +249,7 @@ Sym (shock): On *purpose?*
 Calla (awe): I wanted to see what you all look like with the light on. I've lived here for six years, and I know Thea's garden by the *smell*. Sym, it's *red!* Why did nobody say?
 Calla: And Osk has got freckles. And Doro waved at me, with both arms, she thought I was a dream. And they all said, "Good morning, Calla." At noon. So that it'd be right for *me*.
 [wait 0.8]
-Sym (soft): How far away was it all?
+Sym (soft): How far away was everything?
 She opens her mouth. She always knows. She looks at her hands.
 [wait 1.2]
 Calla (glad_tears): I forgot to measure.
@@ -265,7 +265,7 @@ Calla (happy): Pim's been here. At a quarter to seven. He'd come to look at his 
 Sym (worry): But at a quarter to seven it isn't even dark yet.
 Calla (calm): I told him that. He said, "Then it's *hiding*. That's good. That's what I'd do." He stood there for ten minutes, and nodded at the sky.
 [wait 0.6]
-Calla (soft): He left it a pine cone. In case it got hungry. I've put it on the wall, on the side that it comes up on.
+Calla (soft): He left it a pine cone. In case it got hungry. I've put it on the wall, on the side where the star comes up.
 
 
 === Entry, Ten to Three ===

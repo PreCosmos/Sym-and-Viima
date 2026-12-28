@@ -20,7 +20,7 @@ Sym (sly): And who's at the top?
 Ilo (flat): Tobin.
 Sym: Why Tobin?
 Ilo: The first suspect's *always* Tobin. It saves time.
-Ilo (worry): But you've got to do the questions. He knows my face. As soon as he sees me, he starts whistling.
+Ilo (worry): But you've got to ask the questions. He knows my face. As soon as he sees me, he starts whistling.
 Ilo (focus): And look at him very hard. If he looks guilty, it wasn't him. If he looks *innocent*, call me.
 
 
@@ -31,20 +31,20 @@ Sym (think): I haven't said anything yet.
 Tobin (calm, shrug): I like to get it out of the way.
 Sym (focus): Somebody's taking a biscuit from the bakery. One, every night.
 Tobin (shock): *One?*
-Tobin (cross): Who does Ilo think I *am*? If that was me, there'd be twelve gone, and a thirteenth there that nobody had baked. With a face on it.
+Tobin (cross): Who does Ilo think I *am*? If it was me, all twelve would be gone, and there'd be a thirteenth that nobody had baked. With a face on it.
 Sym (stern): So where were you last night?
 Tobin looks left. He looks right. He comes a bit closer.
-Tobin (shy): Asleep. You can't tell anybody. I've got a name to lose.
+Tobin (shy): Asleep. You can't tell anybody. I've got a reputation to lose.
 - Can somebody prove that?
     Tobin (flat): Mum can. She even told the bees. "He's gone off at last." Out loud. In front of *everybody*.
 - You look very innocent.
-    Tobin (worry): Do I? I've been working on the other one.
+    Tobin (worry): Do I? I've been working on my *guilty* face.
 Tobin (cross): *One biscuit.* I'm so insulted that I'm going to help you.
 Tobin (sly, point): There were crumbs this morning, on the lane, going down to Lower Green. And they hadn't bounced.
 Sym (think): What do you mean, they hadn't bounced?
 Tobin (calm): They hadn't fallen very far. So it's somebody *small*. Somebody very, very small, down by the joiner's.
 Sym (awe): Tobin, that's really clever.
-Tobin (worry): Don't tell Ilo I helped. Say that I was *evasive*.
+Tobin (worry): Don't tell Ilo I helped. Say I was *evasive*.
 
 
 === quest case 3 ===
@@ -60,7 +60,7 @@ Pim: Yes. Knights.
 Sym (focus): No. I mean, *when* do you eat?
 Pim (cross): When there's a *knight!*
 [wait 0.8]
-- What do they taste of?
+- What do knights taste of?
     Pim (think): Tins.
 - Have you eaten many?
     Pim (shy): One. He was made of gingerbread. He was very brave about it.
@@ -78,19 +78,19 @@ The oven's still warm. You go down on your hands and knees, and hope that nobody
 You find a button, and a very old raisin. You find a chalk line on the floor. It says, "THE MOUSE MAY NOT CROSS THIS."
 Sym (focus): And there. Crumbs.
 They start on the warm side, just as the dragon said. But they don't stay there. They don't go to the door, either.
-They go past the flour sacks to the back stairs. There's one on the first step. There's one on the third.
+They go past the flour sacks to the back stairs. There's a crumb on the first step. There's one on the third.
 - (follow them up, very quietly)
     You go up on the outside edge, where it doesn't creak. Somebody's worn the edge quite smooth, doing that.
 - (stay down here, and think)
     You think. It doesn't help. You go up on your toes.
-On the top step there's a whole small heap. There's flour as well, in the shape of somebody who's been sitting there.
+On the top step there's a whole little heap of crumbs. There's flour as well, in the shape of somebody who's been sitting there.
 Sym (think): That's a silly place to eat a biscuit. It's dark, and it's cold, and there's a draught.
-There's a door next to it, open by about a hand. It's got a sign on it. "ILO. INVESTIGATIONS. KNOCK FIRST."
+There's a door next to it, open about as wide as your hand. It's got a sign on it. "ILO. INVESTIGATIONS. KNOCK FIRST."
 You sit down in the flour, exactly where the shape is. You can't see the oven from here. You can't see the street.
 You can see the end of a small bed.
 [wait 1.6]
 Sym (soft): Oh.
-It isn't a long time. It's about as long as a biscuit takes.
+You wouldn't sit here for long. Only about as long as it takes to eat a biscuit.
 You sweep up the crumbs with your hand. Then you think again, and put them all back. It's evidence.
 
 
@@ -99,7 +99,7 @@ when: never
 Ilo (focus): Report.
 Sym (stern): Tobin was evasive. And Pim only eats knights.
 Ilo writes it down.
-Ilo (think): That's why we haven't got any. And what about the crumbs?
+Ilo (think): That's why we haven't got any knights. And what about the crumbs?
 - It was your mum.
     Ilo (shock): *Mum?* But they're her own biscuits! She can't *steal* them!
 - Who's always up at three in the morning?
@@ -114,8 +114,8 @@ Ilo (think): And I'm not even *doing* anything. I'm asleep.
 [wait 1.4]
 Ilo (soft): Every night?
 Sym (soft): Every night.
-Ilo looks at the notebook for quite a while. Then Ilo licks the pencil, and writes something, and turns it round so that you can read it.
+Ilo looks at the notebook for quite a while. Then Ilo licks the pencil, and writes something, and turns it round so you can read it.
 Sym (soft): "Case forty-four. Closed. Nobody did anything."
-Ilo (stern): You mustn't tell her that we know. She'd be embarrassed, and then she'd stop.
+Ilo (stern): You mustn't tell her we know. She'd be embarrassed, and then she'd stop.
 That evening there's a cushion on the top step. There's a plate on the cushion, and a note on the plate. "FOR THE THIEF. YOU CAN HAVE TWO."
-Ilo (sly): And I'm going to snore a bit. So that she gets something for it.
+Ilo (sly): And I'm going to snore a bit. So she gets something out of it.

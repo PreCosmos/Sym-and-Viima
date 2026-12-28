@@ -6,7 +6,7 @@ when: until 12
 Berit (flat): You're here. Good. Hold this.
 It's a rope. There's a cow on the end of it.
 Sym (worry): I only came to say good morning.
-Berit (calm, nod): Say it to her. She's had a bad one.
+Berit (calm, nod): Say it to her. She's had a bad morning.
 Sym (soft): Good morning, Prudence.
 [wait 0.6]
 The cow puts her whole head on your shoulder. It weighs about as much as Ilo.
@@ -38,9 +38,9 @@ Berit (focus): Prudence. Hilda. Thursday. Theodora. Five geese. Nessa. Nico. Dad
 Sym (soft): You count the family in with the animals?
 Berit (flat): Where else would I count them?
 [wait 0.6]
-Berit (think): There's one over.
+Berit (think): There's one too many.
 Sym: That's me.
-Berit (calm, nod): Right. Mind the step, then. I'm shutting up.
+Berit (calm, nod): Right. Mind the step, then. I'm locking up.
 
 
 === Places I Had Missed ===
@@ -61,7 +61,7 @@ Berit (flat): It's for Hob. If you were going to ask.
 Sym (think): Who was Hob?
 Berit (calm): Ox. Pulled everything on this farm for sixteen years. Never once pulled *against*.
 Sym (soft): That's worth a lantern.
-Berit (think): Aldo's written him a poem. It's got "plough" in it, and "enough". He says it rhymes if you only look at it.
+Berit (think): Aldo's written him a poem. It's got "plough" in it, and "enough". He says it rhymes, as long as you only look at it.
 [wait 0.8]
 Berit (soft): I've only looked at it.
 
@@ -73,7 +73,7 @@ Berit (calm): Yes.
 Sym (worry): What's Aldo wearing?
 Berit (flat, point): Aldo's got a house.
 [wait 0.6]
-On the other side of the yard a man goes by, very fast, in a blanket. He waves. He's obviously thinking of something with "cow" and "coat" in it.
+On the other side of the yard a man goes by, very fast, in a blanket. He waves. You can tell he's working on a joke with "cow" and "coat" in it.
 Berit (stern): Don't encourage him.
 
 
@@ -84,7 +84,7 @@ You open the third drawer. There's a hen in it. She looks at you as if you'd wal
 - "I'm so sorry."
     Sym (shy): I'm so sorry. I'll come back.
     You shut the drawer very gently. Something in it says "thank you", or "buk".
-    Berit (calm): She likes you. She bit the tinker.
+    Berit (calm): She likes you. She bit the man who mends the pans.
 - "Berit, there's a hen in the drawer."
     Berit (flat): She had a cold. It's only until she's better.
     Sym (think): When was that?
@@ -112,7 +112,7 @@ when: day 19-23
 Berit (stern): You're a healer. Hilda's coughing.
 Hilda doesn't look ill. She looks like a sofa that's been told a secret.
 - (listen to her chest)
-    It's like putting your ear to a house in which everybody's happy.
+    It's like putting your ear to a house where everybody's happy.
     Sym (peace): She's perfectly well.
 - "Say 'ah', Hilda."
     Hilda says it. She says it for so long that a window opens at the weaver's.
@@ -131,9 +131,9 @@ Berit (soft): Hm. She'll grumble.
 when: spring, until 40
 Berit (soft): Sh. Come here. Slowly.
 There's a calf in the straw. It has been in the world since four o'clock, and it's just finding out how many legs it's got.
-Berit (calm): She needs a name. I've done everybody else.
+Berit (calm): She needs a name. I've named everybody else.
 - "Sunday."
-    Berit (think): Thursday's girl, Sunday. That's three days early.
+    Berit (think): Thursday's girl, called Sunday. That's three days early.
     [wait 0.4]
     Berit (soft, nod): So was she.
 - "Biscuit."
@@ -181,19 +181,19 @@ Berit: I say I'll see.
 [wait 0.6]
 Sym (think): And then?
 Berit (soft): Then I go.
-She's kept one of the petals. It's behind her ear. You don't think that she knows.
+She's kept one of the petals. It's behind her ear. You don't think she knows.
 
 
 === The Fence Is Two Fenns Long ===
 when: spring, no quest geese
 Sym (think): Why's the postman sitting on your gate?
 Berit (calm): Margaret's under it.
-You look. The biggest goose of the five is lying in the grass, like somebody who has bought a ticket.
+You look. The biggest goose of the five is lying in the grass, like somebody with a ticket for the show.
 Sym (worry): How long has he been up there?
 Berit (flat): Since ten. I gave him the peas to shell. I gave him the harness to grease.
 [wait 0.6]
 - "Shall I get him down?"
-    Berit (stern): There's still the beans.
+    Berit (stern): He hasn't done the beans yet.
 - (wave to him)
     You wave. Fenn waves back, with a pea pod. He looks like a man on a very small island.
 [wait 0.4]
@@ -202,7 +202,7 @@ Berit (think): Best help I've had all year. I'm not in any hurry with that goose
 
 === The Order of the Buckets ===
 when: summer, day
-Berit (tired): Water. The cows first. Then Theodora, she burns. Then the geese. Then the beans, Dad, the twins, Aldo.
+Berit (tired): Water. The cows first. Then Theodora, she gets sunburnt. Then the geese. Then the beans, Dad, the twins, Aldo.
 Sym (think): And you?
 Berit (flat): What about me?
 - (hold out your own cup)
@@ -213,7 +213,7 @@ Berit (flat): What about me?
     Berit (flat): You're in my light.
     [wait 0.8]
     Berit (soft): Stay there.
-- "Theodora says that she can wait."
+- "Theodora says she can wait."
     Theodora lies down in the mud and shuts her eyes. She's never been a better liar.
     Berit (calm, eat): One cup. Then you're carrying the other eleven.
 
@@ -225,7 +225,7 @@ Sym (think): What's that for?
 Berit (flat): Dropped it.
 Sym (soft): You dropped it very gently.
 [wait 0.6]
-Berit (stern): There's a fox. He takes one a night. If it's by the gap he doesn't come in and upset the hens.
+Berit (stern): There's a fox. He takes one a night. If there's an egg by the gap, he doesn't come in and upset the hens.
 Sym (happy): So you're feeding him.
 Berit (stern): I'm *not*. He's a thief. He's a dreadful thief.
 [wait 0.6]
@@ -235,8 +235,8 @@ Berit (soft): He's only got three good legs. He thinks he's stealing it. Let him
 === The Only Forecast I Trust ===
 when: summer
 Berit (calm): Hay's coming in today.
-Sym (think): But there isn't a cloud. How do you know that it's going to rain?
-Berit (flat, point): Garrick says that it'll pour until we all drown. Aldo says that it'll be lovely until Christmas. Every day.
+Sym (think): But there isn't a cloud. How do you know it's going to rain?
+Berit (flat, point): Garrick says it'll pour until we all drown. Aldo says it'll be lovely until Christmas. Every day.
 Sym: So which of them do you believe?
 Berit (calm): Neither. But this morning they both looked up, and they both said "hm".
 [wait 0.5]
@@ -245,16 +245,16 @@ Berit (focus): So. Hay.
 
 === It Goes into Hilda ===
 when: day 54-56
-Berit (calm): You've got a face like a wet week.
+Berit (calm): You look like a week of rain.
 Sym (tired): It's a big day. Or it's going to be.
 She takes you by the sleeve, and walks you across the yard, and leans you against a cow.
 Berit (flat): Stay there.
 Sym (worry): What am I supposed to do?
-Berit: Nothing. It goes into Hilda.
+Berit: Nothing. It all goes into Hilda.
 [wait 1.2]
 You stand there. She's very warm, and very wide, and she breathes about six times a minute. After a while, so do you.
 Sym (soft): Doesn't it get too heavy for her?
-Berit (soft, shake): She's had fourteen years of mine.
+Berit (soft, shake): She's been taking mine for fourteen years.
 
 
 # --- friendship
@@ -271,7 +271,7 @@ Berit (calm): Nothing. She kicks when she's got something to say.
 
 === A Tuesday ===
 when: hearts 2
-Sym (think): Is it true that you haven't sat down since a Tuesday?
+Sym (think): Is it true you haven't sat down since one Tuesday?
 Berit (calm): Fourteen years ago. I was tired. I sat down for five minutes.
 Sym: And what happened?
 Berit (flat): Nessa.
@@ -297,16 +297,16 @@ There's a chair by the barn door that nobody ever uses. You've wondered about it
 === Milk on the Step ===
 when: hearts 4
 Berit (calm): Take that can to your father. Mind the lid, it sticks.
-Sym (soft): I know that it sticks.
+Sym (soft): I know it sticks.
 [wait 0.8]
 You know the dent in the side as well. You know it from the winter when you were fifteen, and there was milk on the step every morning, and you never saw who brought it.
-Sym (soft): I thought that it was Thea.
+Sym (soft): I thought it was Thea.
 Berit (flat): Prudence was giving too much. It had to go somewhere.
-Sym (think): Prudence is six. She wasn't even born.
+Sym (think): Prudence is six. She wasn't even born then.
 [wait 1.0]
 Berit (flat): Another cow, then.
 Sym (glad_tears): That's right across the valley, Berit. In the snow. Every *day*.
-Berit (stern): I was up.
+Berit (stern): I was up anyway.
 [wait 1.0]
 Berit (soft): I didn't know what to say to you. I'm no good at that. So I thought, well. He'll need milk.
 
@@ -318,8 +318,8 @@ when: quest laugh
 Berit (stern): You told him.
 Sym (worry): Are you very cross?
 Berit (flat): There's a bench there now. Behind the barn. With a *cushion* on it. I came round the corner and I nearly sat down.
-Sym (soft): Does he still tell you them?
-Berit (calm): Every morning. I say "no". I go round the back. He waits a minute, and then he says it again, louder, in case I missed the end.
+Sym (soft): Does he still tell you his jokes?
+Berit (calm): Every morning. I say "no". I go round the back. He waits a minute, and then he tells it again, louder, in case I missed the end.
 [wait 0.8]
 Berit (soft): I've never missed the end.
 
@@ -330,8 +330,8 @@ Sym (think): Why did you never laugh where he could see it?
 Berit (calm): I did. Nineteen years ago. I had four dozen eggs in my arms.
 [wait 0.6]
 Sym (worry): Oh, no.
-Berit (flat): It was a bad year. We ate off that floor for two days. So I told him that it wasn't funny.
-Berit (soft): The next morning he'd got a better one. He'd been up all night. He had a pencil mark on his nose.
+Berit (flat): It was a bad year. We ate off that floor for two days. So I told him it wasn't funny.
+Berit (soft): The next morning he'd got a better joke. He'd been up all night. He had a pencil mark on his nose.
 [wait 0.8]
 Berit (soft): Well. You don't want somebody like that to think he's *finished*.
 
@@ -342,7 +342,7 @@ Berit (calm): I did it again. On my own.
 Sym (happy): You sat down?
 Berit (nod): Four minutes.
 Sym (soft): How was it?
-Berit (think): The first one's the worst. After that it goes by itself, like a cart.
+Berit (think): The first minute's the worst. After that it goes by itself, like a cart.
 [wait 0.6]
 Berit (flat): Prudence came to see if I was dead.
 
@@ -354,8 +354,8 @@ Sym (soft): She only wanted something of her own.
 Berit (flat): She had something. She had nine minutes.
 [wait 0.6]
 Sym (think): What did she do with them?
-Berit (soft): Screamed. The whole house shook. Dad said that he'd invented it.
-Berit (soft): And then there was the other one, and they put him down next to her. And she stopped, and had a look at him.
+Berit (soft): Screamed. The whole house shook. Dad said he'd invented it.
+Berit (soft): And then her brother came, and they put him down next to her. And she stopped, and had a look at him.
 [wait 0.8]
 Berit (stern): You needn't tell her that. She's got a bucket now.
 
@@ -380,7 +380,7 @@ Berit (stern): I was talking to the plough.
 when: always
 Berit (calm): Are you busy?
 Sym (think): No?
-Berit (flat): That can be mended.
+Berit (flat): That can be fixed.
 
 
 === Berit small 4 ===

@@ -20,8 +20,8 @@ Sym: You did. Last week.
 Wim (soft): Did I? And what was I like?
 - "Very convincing."
     Wim (peace): Yes. I've still got it.
-- "You said that it had two wheels at first."
-    Wim (calm): It did. But then it was a *cart*, and somebody'd got there before me. I was sick about it.
+- "You said it had two wheels at first."
+    Wim (calm): It did. But then it was a *cart*, and somebody'd already invented that. I was sick about it.
 - "Modest."
     [wait 0.4]
     Wim (laugh): Now you're making it up, boy.
@@ -30,9 +30,9 @@ Wim (soft): Did I? And what was I like?
 === My Other Glasses ===
 when: autumn, from 4, no quest hooks
 There's a notice on the barn. Wim's standing in front of it with his hands behind his back, nodding slowly.
-Wim (calm): Very good. Very well put. What do you say to it?
-Sym (think): It says that the pump's broken.
-Wim (stern): It *says* that, yes. But how does it say it? Read it out, boy. I want to hear if you give it the right weight.
+Wim (calm): Very good. Very well put. What do you make of it?
+Sym (think): It says the pump's broken.
+Wim (stern): It *says* that, yes. But how does it say it? Read it out, boy. I want to hear if you put the right feeling into it.
 You read it out. He listens with his eyes shut. It isn't until you're home that you wonder why he was carrying a bucket.
 
 
@@ -47,17 +47,17 @@ Wim (stern): I left the plans lying about. Somebody's made it *bigger*.
 
 === It Leaks Light ===
 when: day 13-14
-Wim (happy): I invented the lantern, you know. The first one was no good. It was a box. It was perfectly dark in there.
+Wim (happy): I invented the lantern, you know. The first one was no good. It was a box with no holes in it. Perfectly dark.
 Sym (laugh): What did you change?
 Wim (calm): I dropped it. It got a crack in it.
 [wait 0.8]
-He turns his own round, so that you can see. There's a crack in it, all down one side. He's never had it mended.
+He turns his own round, so you can see. There's a crack in it, all down one side. He's never had it mended.
 Wim (soft): This one's for Griet. She'll say it smokes.
 
 
 === Demonstration of the Yawn ===
 when: winter
-Wim (sly): It's my best one. It's the only thing in the world that you can give to a whole room, and still have it yourself.
+Wim (sly): It's my best invention. It's the only thing in the world you can give to a whole room and still keep.
 Sym (think): What is?
 [act wim stretch]
 Wim (sleep): Aaaaaah... *hah*.
@@ -71,19 +71,19 @@ Wim (peace): Still works.
 when: winter, from 17
 Wim (cross): That woman cheats! We're playing draughts, I turn my head for *one* moment, and she's got a king on the board!
 Sym (worry): Edda? Are you sure?
-Wim (stern): Certain! I'd taken it off her myself. I'd got it here in my sleeve!
+Wim (stern): Certain! I'd taken that king off her myself. I had it here in my sleeve!
 [wait 0.8]
 Sym (soft): Wim.
 Wim (calm): That's something quite different. That's *safekeeping*.
 - "What did she say, when you caught her?"
-    Wim (awe): She said that the clock had stopped, and it didn't count. She'd stopped it *herself!* With her *foot!*
+    Wim (awe): She said the clock had stopped, so it didn't count. She'd stopped it *herself!* With her *foot!*
 - "Why do you go on playing with her?"
-    Wim (shock): With somebody *honest?* Boy, I'd win. I'd be home by eight.
+    Wim (shock): Play with somebody *honest?* Boy, I'd win. I'd be home by eight.
 
 
 === It Was Meant to Be Warm ===
 when: winter, snow
-Wim (tired): I'd got it nearly right. White, soft, falls down by itself, makes everything quiet. And you know what I forgot?
+Wim (tired): I nearly got it right. White, soft, falls down by itself, makes everything quiet. And you know what I forgot?
 Sym (soft): What?
 Wim (sad, shiver): To warm it up.
 [wait 0.6]
@@ -94,7 +94,7 @@ Wim (sly): I could still change it. But the children have got used to it.
 when: day 21-23
 Wim (happy): Did you like the Long Table?
 Sym (sly): Was that you?
-Wim (calm): Not the table. Tables, that's Hollis's crowd. I did the *long*.
+Wim (calm): Not the table. Tables are for people like Hollis. I did the *long*.
 Sym (laugh): The *long?*
 Wim (stern, point): Before that there were just a lot of short ones, boy. And everybody sat at their own, and looked at the wall.
 
@@ -106,7 +106,7 @@ Wim (calm): That's March. I invented that. There was a gap there. You went to be
 Sym (think): What did you make it out of?
 Wim (sly): Leftovers. There's a bit of everything in it. You can tell.
 - "I'd like a bit less hail in it."
-    Wim (calm): Everybody says that. And then who'd come in and have a cup of tea with you?
+    Wim (calm): Everybody says that. But then who'd come in and have a cup of tea with you?
 - "Did anybody say thank you?"
     Wim (soft): There was a blackbird. He sang the whole of the first evening. I thought that was very decent.
 
@@ -129,13 +129,13 @@ Wim (calm): That's for looking out of.
 
 === A Bell for Maya ===
 when: day 36-39
-Wim (focus): Maya's in bed, and there's nobody to ring for. That's not right. A healer hasn't got a healer. So I built this.
+Wim (focus): Maya's in bed, and there's nobody to call. That's not right. The healer hasn't got a healer. So I built this.
 It's a stick with a pan on the end, and another stick.
 Sym (soft): Maya has got me, Wim.
 [wait 0.6]
 Wim (think): And if you're asleep?
 Sym (think): Then... a pan would be good.
-Wim (happy): Give it a good loud *bong*. Then the whole village comes. That's how it's meant.
+Wim (happy): Give it a good loud *bong*. Then the whole village comes. That's the idea.
 
 
 === I Fell Down the Stairs in Three-Four Time ===
@@ -155,7 +155,7 @@ Sym (think): The bench hasn't moved, Wim.
 Wim (stern): The *shade* has. I've been after it since breakfast. I invented it, and it won't even wait for me.
 [wait 0.5]
 Sym (happy): Shall I give you a hand?
-You carry the bench, and he carries his hat. You catch it up by the pear tree.
+You carry the bench, and he carries his hat. You catch up with the shade by the pear tree.
 
 
 === I Sold Him a Hole ===
@@ -170,14 +170,14 @@ Wim (cross): He asked if it was *second-hand*. He's good, that man.
 
 === The Knot in the Handkerchief ===
 when: summer, from 45
-There are five knots in Wim's handkerchief. He's looking at them as if they were guests, and he'd forgotten who'd asked them.
+There are five knots in Wim's handkerchief. He's looking at them as if they were guests, and he'd forgotten who invited them.
 Wim (worry): That one's "shut the hens in". That one's "Berit's birthday". That one's my nose.
 Sym (soft): And the other two?
 [wait 0.6]
-Wim (think): That one's to remind me that I've invented the knot in the handkerchief.
+Wim (think): That one's to remind me that I invented the knot in the handkerchief.
 Sym: And the last one?
 Wim (peace): I haven't used that one yet. That's for something *nice*.
-- "You could take today."
+- "You could use it for today."
     Wim looks round. There's the pear tree, and a wasp, and you.
     Wim (soft, nod): Yes. That'll do very well.
 - "I'll come and tell you when there's something."
@@ -186,20 +186,20 @@ Wim (peace): I haven't used that one yet. That's for something *nice*.
 
 === What Berit Built ===
 when: summer, evening
-Wim (calm): Look at her. Fifty years old, and she still shuts a gate as if she'd got a grudge against it.
+Wim (calm): Look at her. Fifty years old, and she still shuts a gate as if she had a grudge against it.
 Sym (soft): Did you teach her how to do all that?
 Wim (stern): I taught her how to whistle. She did the farm *herself*. I was in the shed.
 [wait 0.8]
-Wim (soft): I tell everybody that I invented her. She lets me.
+Wim (soft): I tell everybody I invented her. She lets me.
 
 
 === The Day before a Thing ===
 when: day 54-56
 Wim (sly): You've got something on, boy. I know that face. That's the day before a thing.
 Sym (tired): What if it doesn't work?
-Wim (calm): Then you say that it was supposed to do that. I've got a shed full of things that were supposed to do that.
+Wim (calm): Then you say it was supposed to do that. I've got a shed full of things that were supposed to do that.
 [wait 0.8]
-Wim (soft): And if it *does* work, you've got to be there. That's all the advice I've got. I was looking for a screw once, and I missed one.
+Wim (soft): And if it *does* work, you've got to be there to see it. That's all the advice I've got. I missed one once. I was looking for a screw.
 
 
 # --- friendship
@@ -225,11 +225,11 @@ Wim (calm): No. It's only that I'm expecting a letter. About the spoons.
 
 === The Only Thing That Wasn't Me ===
 when: hearts 2
-Sym (sly): Is there anything that you *didn't* invent?
+Sym (sly): Is there anything you *didn't* invent?
 Wim thinks about it. It takes him so long that a hen walks right across the yard.
 Wim (soft): Bread.
 Sym (soft): Not bread?
-Wim (shake): I had a go. I could've had it, too. But then I went into the kitchen, and Griet had it on the table, and it was still warm. She'd got flour up to here.
+Wim (shake): I had a go. I could've done it, too. But then I went into the kitchen, and Griet had it on the table, and it was still warm. She'd got flour up to here.
 [wait 0.8]
 Wim (peace): I thought, no. You leave that one to her.
 
@@ -255,7 +255,7 @@ Wim (think): So I wanted to say thank you. And I went round the whole village, a
 [wait 1.0]
 Wim (soft): I didn't like that. All that thank-you, and nowhere to put it. So I thought, well. I'll stand there.
 Sym (glad_tears): Wim...
-Wim (sly): If he turns up, I'll give it all back to him. I've kept it very tidy.
+Wim (sly): If he ever turns up, I'll give him all his thank-yous. I've kept them very tidy.
 
 
 # --- afterwards
@@ -289,7 +289,7 @@ Wim puts down his hammer in the middle of a blow, and starts walking.
 Sym (happy): Is it dinner already?
 Wim (calm): No idea. It rang.
 [wait 0.6]
-Wim (soft): It was only the geese going past, I dare say. They've found out how it works. I've been in for dinner eight times since Monday.
+Wim (soft): It was only the geese going past, I dare say. They've found out how the bell works. I've been in for dinner eight times since Monday.
 Sym (laugh): And what does Berit do?
 Wim (peace): Puts a plate down.
 
@@ -319,4 +319,4 @@ Wim (peace): Ah. That's where I'd put them, too.
 when: always
 Wim (think): Don't tell me. I know who you are. You're the one with the vegetables.
 Sym (happy): That's me.
-Wim (soft): You're very polite to them. That gets about.
+Wim (soft): You're very polite to them. Word gets round.

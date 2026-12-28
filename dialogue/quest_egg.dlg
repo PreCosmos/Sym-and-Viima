@@ -14,18 +14,18 @@ It's a stone.
 - It's magnificent.
     Pim (happy): Yes. I found it all by myself. It was lying there and nobody was sitting on it.
 - What sort of an egg is it?
-    Pim (stern): *Dragon*. You can see that. A hen would never manage it.
-- Are you sure that it isn't a st...
-    Pim looks up at you. He's holding it with both arms, and he's been doing it for hours. His chin's trembling with the weight.
+    Pim (stern): *Dragon*. You can see that. A hen could never lay that.
+- Are you sure it isn't a st...
+    Pim looks up at you. He's been holding it with both arms for hours. It's so heavy that his chin's trembling.
     Sym (soft): ...a strong one? It looks like a very strong one.
     Pim (happy): Yes!
-Pim (worry): But it's *cold*, Sym. It mustn't be cold. I took it into bed, and I put it under me. But I'm not big enough yet. There was egg left over.
-Sym (think): It'd have to be somewhere warm. All day, and at night as well.
-Pim (focus): Where's the most warm?
+Pim (worry): But it's *cold*, Sym. It mustn't be cold. I took it into bed, and I put it under me. But I'm not big enough yet. Some of the egg stuck out.
+Sym (think): It has to be somewhere warm. All day, and all night as well.
+Pim (focus): Where's the most warm place?
 [wait 0.8]
 Sym (worry): At Petra's. At the forge.
 Pim (awe): She's got *fire*. She's nearly one of us!
-Pim (stern): You've got to ask her. But properly. You mustn't laugh, or it'll think that it's a joke, and not come out.
+Pim (stern): You've got to ask her if it can stay there. But properly. You mustn't laugh, or the dragon will think it's a joke, and not come out.
 
 
 === quest egg 2 ===
@@ -43,12 +43,12 @@ Petra (flat): It's granite.
 - Yes. It's a granite egg.
     Petra (calm): Those are the hard ones.
 Petra (calm): Who sat on it until now?
-Sym (soft): Pim. All night. He says there was egg left over.
+Sym (soft): Pim. All night. He says some of the egg stuck out.
 [wait 1.2]
 She picks it up. She doesn't weigh it in her hand, like she does with iron. She puts the other hand underneath.
 Petra (stern): I'm a smith. I've got sixteen horseshoes to do by noon. I haven't got time for this.
 Sym (sad): No. Of course. I'm sorry, I only thought...
-Petra (flat): Not *there*. There's a draught there.
+Petra (flat): Don't leave it *there*. There's a draught.
 [wait 0.8]
 She moves the good tongs out of the way. She lays the egg next to the fire, and turns it a bit, and steps back. Then she goes to it and turns it a bit more.
 Petra (think): Which way's up?
@@ -62,11 +62,11 @@ Petra isn't there. She's gone to fetch some water. It smells of iron, and it's a
 And there, next to the fire, is the egg.
 [wait 0.8]
 It isn't lying on the bare stone any more. It's lying on Petra's leather apron. She's folded it four times.
-All round it there's a horseshoe, so that it can't roll off, and the open end's towards the fire.
+There's a horseshoe round it, so that it can't roll off. The open end faces the fire.
 Sym (soft): Good afternoon.
 You lay your hand on it. It's warm all the way round.
 On the wall above it there's some writing, in chalk. The letters look as if they'd been hit into shape.
-"8. TURNED. 9. TURNED. 10. MOVED?" That's been crossed out. Next to it, it says, "NO. CART WENT BY."
+"8. TURNED. 9. TURNED. 10. MOVED?" The last word's crossed out. Next to it, it says, "NO. CART WENT BY."
 - (read on)
     "11. TURNED. TOLD IT ABOUT THE GREY HORSE."
     "12. HAMMERED QUIETLY."
@@ -78,7 +78,7 @@ Right at the bottom there's one more line. She's written that one quite small.
 "DON'T KNOW WHAT THEY EAT. ASK PIM."
 [wait 1.2]
 There's a saucer by the horseshoe. There are three nails in it, and a raisin.
-Footsteps are coming across the yard, with a bucket. You go out by the other side. Some things one hasn't seen, and one's going to have to give a full report on them.
+Footsteps are coming across the yard, with a bucket. You go out by the other side. You haven't seen anything. And you're going to give a full report on it.
 
 
 === quest egg 4 ===
@@ -86,13 +86,13 @@ when: never
 Pim (stern): Report!
 Sym (stern): The egg's lying next to the fire. It's lying on leather, folded four times. It's warm on every side. It's been turned at eight, at nine and at eleven.
 Pim (worry): And at ten?
-Sym (soft): At ten Petra thought that it had moved. But it was only a cart.
+Sym (soft): At ten Petra thought it had moved. But it was only a cart going by.
 Pim (awe): She was *looking*.
 [wait 0.8]
 Pim (soft): Did it come out?
 - Not yet.
-    Pim (calm): No. It takes a hundred years. Mum looked it up.
-- How long does it take, with dragons?
+    Pim (calm): No. It takes a hundred years to hatch. Mum looked it up.
+- How long do dragons take to hatch?
     Pim (calm): A hundred years.
 Sym (think): That's rather a long time.
 Pim (focus): I'm five. I've worked it out with Father. Then I'll be a hundred and five.
@@ -100,17 +100,17 @@ Pim (focus): I'm five. I've worked it out with Father. Then I'll be a hundred an
 Pim (think): Will you still be there?
 - I don't think so.
     Pim (calm): No. You're quite old already.
-- I'd be a hundred and very, very much.
+- I'd be more than a hundred, and very, very old.
     Pim (soft): You'd be all wrinkly. You could come and sit down.
 - I'll do my best.
     Pim (stern): You've got to eat your vegetables, then.
 [wait 0.8]
-Pim (focus): I've made a list. First it's Petra. And when Petra can't any more, then it's me. And when I'm old, I'll ask somebody small. And they've got to swear.
+Pim (focus): I've made a list. First Petra keeps it warm. And when Petra can't any more, then it's me. And when I'm old, I'll ask somebody small. And they've got to swear.
 Sym (soft): On their turnips.
-Pim (calm): Then there'll always be somebody there. And when it comes out, it won't know that it took so long. It'll only be *warm*.
+Pim (calm): Then there'll always be somebody there. And when it comes out, it won't know it took so long. It'll only be *warm*.
 [wait 1.8]
 Sym (glad_tears): That's a very good list, Pim.
-Pim (soft): You've got something in your eye. Here. I've got one for you, too.
+Pim (soft): You've got something in your eye. Here. I've got something for you, too.
 He puts something into your hand. It's grey, and round, and it's quite cold.
 Sym (awe): Is that an egg as well?
 [wait 0.6]

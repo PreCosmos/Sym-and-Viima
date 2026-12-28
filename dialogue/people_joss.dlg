@@ -7,7 +7,7 @@ Joss (happy, wave): Morning, Sym.
 Sym: Good morning, Joss. Have you caught anything?
 Joss (peace): Nothing.
 Sym (soft): Oh. I'm sorry.
-Joss (calm): Why? It's going very well. Yesterday I caught nothing until four. Today I'd got that done by *nine*.
+Joss (calm): Why? It's going very well. Yesterday I caught nothing until four. Today I'd already finished by *nine*.
 
 
 # --- autumn
@@ -16,29 +16,29 @@ Joss (calm): Why? It's going very well. Yesterday I caught nothing until four. T
 when: autumn, from 3
 Joss (soft): See him? Over there in the reeds. That's my colleague.
 Sym (awe): The heron?
-Joss (calm): Caught six since breakfast. Look at him. All tense.
+Joss (calm): He's caught six fish since breakfast. Look at him. All tense.
 [wait 0.6]
-Joss (soft): I worry about him. He's got nobody to talk to about it, and now they *expect* it of him.
+Joss (soft): I worry about him. He's got nobody to talk to about it. And now everybody *expects* him to catch something.
 
 
 === For Beginners ===
 when: autumn
 Sym (think): Is it difficult? Fishing?
 Joss (think): There are three parts to it. You throw it in. You don't pull it out. And the third one's the sandwich.
-- When does one eat the sandwich?
+- When do you eat the sandwich?
     Joss (awe): Now that's a question from somebody with *talent*. When you've stopped looking at it.
 - And where do the fish come in?
     Joss (calm): They don't. That's what's so restful.
     [wait 0.6]
-    Joss (soft): I expect that they say the same about me.
+    Joss (soft): I expect they say the same about me.
 
 
 === Wet from Both Sides ===
 when: autumn, rain
 Joss (happy): Lovely day.
 Sym (worry): It's *pouring*, Joss.
-Joss (calm): Think of the fish. All day long they've got it over their heads, and nobody tells them it's raining. They have to work it out from my face.
-He looks down into the puddle by the door, kindly, for the sake of anybody who might be in there.
+Joss (calm): Think of the fish. They've got water over their heads all day long, and nobody tells them when it's raining. They have to work it out from my face.
+He looks down into the puddle by the door, with a kind face, in case anybody's in there.
 
 
 === Good at Waiting ===
@@ -46,9 +46,9 @@ when: day 12-13
 Joss's eyes are red. His lantern has burnt right down.
 Joss (tired): Everybody was running. The whole night. Petra with the chain, and Col, and your father. I'm no good at running.
 Sym (soft): What did you do?
-Joss (calm): Sat by the water, with the lamp up. I thought, if Ilo comes this way, then there ought to be somebody who's *there*.
+Joss (calm): I sat by the water and held my lantern up. I thought, if Ilo comes this way, somebody ought to be *there*.
 [wait 0.8]
-Joss (soft): Ilo didn't come this way. Three moths did, and Garrick. Garrick stayed until five.
+Joss (soft): Ilo didn't come. Three moths did, and Garrick. Garrick stayed until five.
 
 
 # --- winter
@@ -59,30 +59,30 @@ Joss is sitting on a box in the snow by the hull, holding his rod. In front of h
 Sym (think): There's no hole in the ice.
 Joss (calm): No.
 Sym: Don't you need one?
-Joss (worry): It's *January*, Sym. They'll be asleep. How would you like it, if somebody sawed a hole in your ceiling to ask how you were getting on?
+Joss (worry): It's *January*, Sym. The fish will be asleep. How would you like it if somebody sawed a hole in your ceiling to ask how you were getting on?
 
 
 === What I'd Call Them ===
 when: winter
-Joss (think): If I ever did catch one, I'd have to call it something. I've been thinking about that since November.
+Joss (think): If I ever did catch a fish, I'd have to give it a name. I've been thinking about that since November.
 - Bartholomew.
-    Joss (soft): Bartholomew. That's a big fish. That's a fish with a *watch chain*. No, I couldn't look him in the eye.
+    Joss (soft): Bartholomew. That's a big fish. That's a fish with a *watch chain*. No, I'd be too shy to look him in the eye.
 - Fish.
-    Joss (awe): "Fish." Straight out with it. That's honest. Marit would never get over it.
+    Joss (awe): "Fish." Just like that. That's honest. Marit would never get over it.
 - You wouldn't really catch it, would you?
     [wait 0.6]
-    Joss (worry): It might catch *me*, Sym. By mistake. One has to be prepared.
+    Joss (worry): It might catch *me*, Sym. By mistake. You have to be prepared.
 
 
 === The Fish Course ===
 when: day 22-23
 Joss (happy): How did you like the fish course? At the Long Table?
 Sym (think): The big dish with the parsley? There wasn't anything on it.
-Joss (peace): Twentieth year. I bring it every time.
+Joss (peace): I've brought that dish for twenty years. Always empty.
 [wait 0.6]
-Joss (happy): First year, they laughed. Second year, they were polite. This year Odile asked me for the *recipe*, and Aldo had two helpings.
+Joss (happy): The first year, they laughed. The second year, they were polite. This year Odile asked me for the *recipe*, and Aldo had two helpings.
 Sym (laugh): What did you tell Odile?
-Joss (calm): Don't overdo it.
+Joss (calm): I said, "The secret is not to overdo it."
 
 
 === Bait ===
@@ -91,7 +91,7 @@ Joss is doing something very delicate with a pair of tweezers. In front of him t
 Sym (worry): What's in there? Worms?
 Joss (calm): Biscuits.
 Sym (think): Do fish like biscuits?
-Joss (soft): I don't know about fish. But I put that tin down next to me, and it's never five minutes before there's somebody sitting there.
+Joss (soft): I don't know about fish. But when I put that tin down next to me, it's never five minutes before somebody's sitting there.
 [wait 0.5]
 You notice that you've sat down.
 Joss (happy): Ginger, or plain?
@@ -105,7 +105,7 @@ Joss (joy): It's open! The ice went, and there it was. All of it. Just as I'd le
 Sym (happy): Did you miss it very much?
 Joss (soft): I went down and said good morning, and it went *plip*.
 [wait 0.6]
-Joss (think): I've been thinking about that "plip" all day. I don't think that I've ever been so well understood.
+Joss (think): I've been thinking about that "plip" all day. I don't think anybody's ever understood me so well.
 
 
 === I Had a Bite ===
@@ -113,19 +113,19 @@ when: spring, from 31
 Joss is as white as a sheet. He's holding on to the side of the boat.
 Joss (shock): I had a bite.
 Sym (joy): *Joss!* After twenty years! What was it?
-Joss (worry): I don't know! It *pulled!* I didn't know what to do! I said, "Good morning!" I said, "I'm so sorry, I think that there's been some *mistake!*"
+Joss (worry): I don't know! It *pulled!* I didn't know what to do! I said, "Good morning!" I said, "I'm so sorry, I think there's been some *mistake!*"
 Sym (worry): And then?
 [wait 0.8]
 Joss (tired): It was a branch.
 [wait 0.6]
-Joss (peace): Oh, Sym. I was so *relieved*. I put it back.
+Joss (peace): Oh, Sym. I was so *relieved*. I put it back in the water.
 
 
 === Bigger Every Year ===
 when: spring
 Joss (calm): Kass wants to sell me a net.
 Sym (laugh): What did you say?
-Joss (think): I said, what do I want with something that's got even *more* holes in it?
+Joss (think): I said, what do I want with a net? It's got even *more* holes in it.
 [wait 0.6]
 Joss (happy): He thought about that for quite a while. Then he sat down. He's really very nice, once he's forgotten what he came for.
 
@@ -133,8 +133,8 @@ Joss (happy): He thought about that for quite a while. Then he sat down. He's re
 === A Healer on Dry Land ===
 when: day 37-39
 Joss (calm): You're on your rounds. Who's next?
-Sym (tired): I think that it's you. It says here, "Joss, back."
-Joss (soft): Then this'll take a quarter of an hour. I'm a difficult case. You'll have to sit down for it.
+Sym (tired): I think it's you. It says here, "Joss, back."
+Joss (soft): Then you'll need a quarter of an hour. I'm a difficult case. You'll have to sit down for it.
 You sit down. He doesn't say anything. The wind goes round the hull. After a while your shoulders come down by themselves.
 [wait 1.6]
 Joss (calm): There. That's much better.
@@ -147,7 +147,7 @@ Joss (happy): What back?
 === Both Feet In ===
 when: summer
 Joss has got a bucket of lake water in front of him, and both of his feet in it.
-Joss (peace): I bring some of it home with me. When it's as hot as this.
+Joss (peace): I bring some of the lake home with me. When it's as hot as this.
 Sym (laugh): Aren't you going to fish in it?
 Joss (stern): *Sym*. I've got my feet in there.
 [wait 0.6]
@@ -158,7 +158,7 @@ Joss (think): You've got to keep work and home apart.
 when: summer, until 52
 Joss (calm): Corvin's had me in the paper. "LOCAL MAN CATCHES NOTHING." On the front.
 Sym (happy): That's a whole page!
-Joss (worry): There was a correction, though. The week after. "In our last number we wrote that Joss catches nothing. He wishes it to be known that he doesn't *catch* it. It's there already."
+Joss (worry): There was a correction, though. The week after. "Last week we wrote that Joss catches nothing. Joss wants you to know that he doesn't *catch* the nothing. It's there already."
 Sym (think): Did you say that?
 Joss (soft): I only said, "Mind the rod." It's a very deep newspaper.
 
@@ -171,17 +171,17 @@ Sym (soft): Yes.
 Joss (calm): "Yes," he says. Most people say, "And then what?"
 You both look over at the lake. Nothing at all happens. It takes a good long time.
 [wait 1.4]
-Joss (peace): Beautiful. Can't beat that.
+Joss (peace): Beautiful. You can't beat that.
 
 
 === Nothing for the Road ===
 when: day 54-56
-Joss (calm): You look as if you're going to have to do something.
+Joss (calm): You look like a man who's got to *do* something.
 Sym (tired): Does it show that much?
-Joss (soft): I'm not used to it. It stands out.
+Joss (soft): I'm not used to seeing that. It stands out.
 [wait 0.6]
 He goes into the hull and comes out again with a sandwich in brown paper.
-Joss (calm): I don't know anything about *doing* things. But it's got cheese in it. And if it all goes wrong, or if it all goes right, then I'm sitting where I always sit.
+Joss (calm): I don't know anything about *doing* things. But it's got cheese in it. And if it all goes wrong, or if it all goes right, I'll be sitting where I always sit.
 
 
 # --- friendship
@@ -192,7 +192,7 @@ There's a second box next to Joss's box. It's got a cushion on it.
 Sym (think): Is somebody coming?
 Joss (calm): No, no. That's just a box.
 [wait 0.6]
-Joss (happy): It's *about* as high as you are, when you're sitting down. That's a coincidence. I had to saw a bit off.
+Joss (happy): It happens to be *just* the right height for you. That's a coincidence. I had to saw a bit off.
 
 
 === The Ledger of Noughts ===
@@ -204,37 +204,37 @@ Sym (awe): "0. Best day so far."
 Joss (soft): That one was a Wednesday.
 Sym (soft): What happened?
 [wait 1.0]
-Joss (think): Nothing. But *so well*.
+Joss (think): Nothing. But it was such a *good* nothing.
 
 
 === The Man Who Shouted Hurry ===
 when: hearts 3
-Joss (calm): I wasn't always like this. I had a post. In the rope works, down the valley. Six years.
+Joss (calm): I wasn't always like this. I had a job. In the rope works, down the valley. For six years.
 Sym (think): What did you do there?
 Joss (flat): I was the man who shouts "Hurry up".
 [wait 0.8]
 Sym (shock): *You?*
-Joss (calm): I was very good at it. They gave me a whistle. I shouted it at supper. I shouted it at a *sunset* once, Marit was there.
-Joss (soft): And one lunch break I went and sat down by some water. And a leaf came along. It took a quarter of an hour to go past. And I hadn't said anything to it.
+Joss (calm): I was very good at it. They gave me a whistle. I shouted it at supper. I once shouted it at a *sunset*. Ask Marit, she was there.
+Joss (soft): And one lunch break I sat down by the river. A leaf came floating along. It took a quarter of an hour to go past. And I didn't shout at it once.
 [wait 1.0]
-Joss (peace): I thought, I'll just wait for the next one.
+Joss (peace): So I thought, I'll just wait for the next leaf.
 Sym (soft): And the whistle?
 Joss (happy): There's a wren living in it.
 
 
 === Marit Didn't Say a Word ===
 when: hearts 4, quest hook
-Joss (soft): You're not the only one who knows, by the way. About the hook.
+Joss (soft): You're not the only one who knows, by the way. About there being no hook.
 Sym (worry): I haven't told anybody!
-Joss (calm): Not you. Marit. Years ago, now. She'd had a letter from somebody, and he wasn't coming after all. And she came down to the shore, and she sat down next to me.
+Joss (calm): Not you. Marit. Years ago, now. She'd had a letter from a man, and he wasn't coming after all. And she came down to the shore, and she sat down next to me.
 Joss (worry): And she didn't say *anything*, Sym. Marit! For four hours. I've never been so frightened in my life. I gave her the rod to hold. I didn't know what else to do.
 [wait 1.0]
-Joss (soft): And when it got dark, she wound the line in. All of it, right to the end. And she looked at it.
+Joss (soft): And when it got dark, she wound the line in. All of it, right to the end. And she saw there was no hook on it.
 [wait 1.0]
 Sym (soft): What did she say?
 Joss (glad_tears): She said, "They're biting well today." And she threw it out again.
 [wait 1.2]
-Joss (calm): She tells *everybody everything*. She told the whole valley about my long johns. But that, she's never told anybody.
+Joss (calm): She tells *everybody everything*. She told the whole valley about my long johns. But she's never told anybody about that.
 
 
 # --- afterwards
@@ -242,20 +242,20 @@ Joss (calm): She tells *everybody everything*. She told the whole valley about m
 === What the Good Hook Is For ===
 when: quest hook
 Petra's hook is in the wall of the hull, right next to the door. There's a hat on it.
-Joss (happy): Best hook that I've ever had. It's caught the hat every single evening.
+Joss (happy): Best hook I've ever had. It's caught the hat every single evening.
 Sym (laugh): Does Petra know?
 Joss (calm): She came by and looked at it. For quite some time. And then she said, "It's straight," and gave me another one, for the coat.
 
 
 === They've Started Asking You ===
 when: quest hook, from 8
-Joss (sly): Garrick was asking after you. He says you're down at the water such a lot, and is anything the matter.
+Joss (sly): Garrick was asking after you. He says you're down at the water such a lot. He wanted to know if anything's the matter.
 Sym (worry): What did you say to him?
 Joss (calm): I said, "He's fishing."
 [wait 0.6]
 Joss (happy): "Oh," he said. "Are they biting?" And off he went. Quite satisfied.
 [wait 0.6]
-Joss (soft): It's a very good word. You can keep nearly anything in it.
+Joss (soft): It's a very good word. You can hide nearly anything in it.
 
 
 # --- any day

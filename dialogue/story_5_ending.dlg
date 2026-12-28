@@ -11,13 +11,13 @@
 [camera at 57.2,2.5,14.6 50.0,1.0,23.4 44]
 [fade in 1.6]
 [walk sym 50.4,22.8 slowly go]
-It's the last night of summer, and it's very quiet. You had expected it to say something.
+It's the last night of summer, and it's very quiet. You'd expected it to say something.
 You've been through the village twice. You've looked at every lamp. You've looked into the oven and into the forge, and you even looked down the old well.
 You're going to go down to her with nothing. You'll tell her that you tried, and then you'll stay beside her. That's what a healer does.
 [wait 0.3]
 [camera behind sym 46.5,25.5]
 [feel sym shock]
-That's when you see that there's somebody standing in the garden.
+That's when you see somebody standing in the garden.
 [wait 1.4]
 [music sunflower]
 It isn't somebody.
@@ -31,7 +31,7 @@ It's as tall as you are. It has opened since this morning, all by itself, in the
 Sym (awe): *Oh.* It's you.
 [wait 0.8]
 Sym (glad_tears): "Peas, the good ones." "Peas, the other ones."
-She didn't forget the label. It's only that it never crossed her mind that anybody could look at one of these and not know what it was.
+She didn't forget the label. It just never crossed her mind that anybody could look at one of these and not know what it was.
 [wait 1.0]
 Sym (think): What are you looking at?
 [place sym 47.15,26.4,90]
@@ -74,7 +74,7 @@ Your father has come out with his boots on the wrong feet, to see who's laughing
 [wait 1.8]
 Father (awe): That's it. That's the thing by the wall.
 [camera at 49.4,1.6,24.3 47.15,1.45,26.4 32]
-Sym (soft): You said that you never saw it at its best.
+Sym (soft): You said you never saw it at its best.
 [camera at 46.9,1.6,24.0 48.6,1.5,24.3 32]
 [camera at 47.2,1.6,24.05 48.6,1.55,24.3 28 7s]
 Father (glad_tears): No.
@@ -89,7 +89,7 @@ He looks at you. He looks at the flower. He looks down the road, to where the la
 [wait 0.6]
 [camera at 46.9,1.6,24.0 48.6,1.5,24.3 32]
 Father (soft): Hm.
-That was the first one. You'd forgotten about it. He used to say it when you were very small, and holding on to his finger, and wanted to let go. It means *go on*.
+That was the first "Hm", the one you'd forgotten. He used to say it when you were very small, and holding on to his finger, and wanted to let go. It means *go on*.
 [wait 0.8]
 [place sym 47.75,25.95,-72]
 [look sym 46.5,25.5]
@@ -136,7 +136,7 @@ It was still dark when I saw him.
 [wait 1.6]
 He was coming down the road with his arms full.
 [wait 1.6]
-He put his feet down very carefully. He carried it the way that you carry a child who has finally fallen asleep.
+He put his feet down very carefully. He carried it the way you carry a child who has finally fallen asleep.
 [wait 1.2]
 Sym (soft): Vima? Are you there?
 It was a long way to the sunrise. I had the mirror in both hands, and there was nothing to put into it.
@@ -154,7 +154,7 @@ Sym (soft): Not the one in the sky. It belongs to everyone, and perhaps to no on
 [camera at -11.9,1.35,3.9 -13.42,1.32,5.6 34]
 [pose vima idle]
 [feel vima tears]
-I was going to tell him that it didn't matter. I was going to say it over and over until I had no voice left, the way I always did.
+I was going to tell him it didn't matter. I was going to say it over and over until I had no voice left, the way I always did.
 [camera at -10.75,1.38,4.0 -11.93,1.30,6.1 32]
 [camera at -10.85,1.36,4.30 -11.93,1.28,6.1 29 7s]
 Sym (soft): But I brought you a sun that can go anywhere.
@@ -183,7 +183,7 @@ Sym (soft): My mother planted it. I mean, I did. She did the waiting.
 [wait 2.2]
 [hour 7.4 9s]
 [wait 4.0]
-And then the sun came up. It came over the hill, and it went straight past the mountains and the trees and me. The first thing that it touched in the whole valley was that flower.
+And then the sun came up. It came over the hill, and it went straight past the mountains and the trees and me. The first thing it touched in the whole valley was that flower.
 [wait 1.6]
 [place vima -13.6,5.5,118]
 [look vima -12.12,4.22]
@@ -196,7 +196,7 @@ I put up the mirror. My hands did it. There was more light in it than I had ever
 [camera at -12.75,0.75,3.1 -12.05,0.98,4.9 34]
 Sym (glad_tears): I love you.
 [wait 1.8]
-He didn't ask it. He didn't look to see if the lake would say something. He only said it, because it was true and it was morning.
+He didn't ask it. He didn't look to see if the lake would answer. He just said it, because it was true and it was morning.
 [place vima -14.6,6.9,105]
 [ray off]
 [camera at -14.50,0.58,5.23 -10.78,0.68,3.62 56]
@@ -221,7 +221,8 @@ Somewhere, something very large was holding its breath.
 But I didn't notice, because I was busy. I was trying to make the light say it back.
 [camera at -12.3,1.35,3.2 -13.42,1.18,5.55 36]
 [feel vima focus]
-It can't, you know. I'd never tried. There's *yes* and *no* and *again*, and there's laughing. I tilted it this way, and then I tilted it that way, and it went all over me in little pieces.
+Light can't do that, you know. I'd never tried. There's *yes* and *no* and *again*, and there's laughing.
+I tilted the mirror this way, and then I tilted it that way, and the light went all over me in little pieces.
 [camera at -12.62,1.42,3.95 -13.44,1.36,5.58 32 8s]
 [comes true vima 7s]
 [wait 1.0]
@@ -270,7 +271,7 @@ Sym (glad_tears): I know.
 Vima (shock): Your hand is *warm*!
 Vima (glad_tears): Is that what warm is? But it's *enormous*! Why didn't you ever say?
 Sym (laugh): I did say! I told you about the bread!
-Vima (laugh): You said that it was *nearly*!
+Vima (laugh): You said it was *nearly* warm!
 [act vima laugh 4s]
 [wait 1.4]
 [camera close sym]
@@ -291,12 +292,12 @@ Sym (shy): Nothing. It's a good one. I always said so.
 [camera at -15.69,0.53,6.99 -12.9,1.30,5.9 40]
 [camera drift 0.02,0.01,0.03]
 [wait 2.6]
-And then we did that thing that they do at weddings.
+And then we did that thing they do at weddings.
 [wait 0.8]
 [melt glass]
-I'd let go of the mirror. It didn't fall. It stayed where it was for a moment, the way you do when you can't think why you came into the room, and then it went off to be sunlight.
+I'd let go of the mirror. It didn't fall. It stayed where it was for a moment, the way you do when you can't think why you came into the room. Then it went off to be sunlight.
 [wait 1.6]
-I don't think that it had ever been anything else.
+I don't think it had ever been anything else.
 [place sym -12.825,6.096,201]
 [place vima -12.975,5.704,21,+0.0]
 [pose sym embrace]
@@ -327,7 +328,7 @@ That's where I stop telling this by myself.
 [wait 1.6]
 It was morning, and all the stars were out.
 We were standing on the lake. It held us. It had simply decided to.
-There was no shore any more. There was the sky, and under our feet there was the same one again.
+There was no shore any more. There was the sky, and under our feet there was the same sky again.
 [music universe]
 [turn sym 180]
 [turn vima 180]
@@ -339,16 +340,16 @@ There was no shore any more. There was the sky, and under our feet there was the
 [wait 4.6]
 And then it opened. There was a good deal of machinery behind it. All of it was turning, and none of it squeaked.
 A voice without sound: Excuse me for the silence. I was holding my breath.
-It wasn't a voice. There was no sound in it at all. You feel it at the back, where your teeth are.
+It wasn't a voice. There was no sound in it at all. You feel it at the back of your teeth.
 [camera at -15.05,1.42,-8.9 -15.0,1.40,-6.0 36]
 [feel vima awe]
 Sym (worry): Who's that?
 Vima (awe): I think that's... all of it.
 [camera at -15.0,1.3,0.6 -15.0,2.15,-6.0 50]
-A voice without sound: Long ago I made two peoples, and hid each of them from the other. They asked me why. I told them that it was a secret.
+A voice without sound: Long ago I made two peoples, and hid each of them from the other. They asked me why. I told them it was a secret.
 A voice without sound: The truth is that I wanted to see if anybody would knock.
 [wait 0.6]
-A voice without sound: Someone knocked, and someone said come in. So now I have something for you. It is rather big. I don't know how one wraps these things.
+A voice without sound: Someone knocked, and someone said come in. So now I have something for you. It is rather big. I don't know how you wrap these things.
 A voice without sound: Choose what you will become.
 [wait 0.5]
 [vision thrones 4s]
@@ -362,12 +363,12 @@ A voice without sound: You could sit above everything.
 - They're very far apart, those two chairs.
     [camera at -15.05,1.42,-8.9 -15.0,1.40,-6.0 36]
     [look vima sym]
-    Vima (sly): I know somebody who sat across from the right chair for forty-one years. It was *this* close.
+    Vima (sly): I know somebody who sat across from the right chair for forty-one years. And that one was *this* close.
 - (look at each other)
     [camera at -15.05,1.42,-8.9 -15.0,1.40,-6.0 36]
     [look vima sym]
     [look sym vima]
-    We looked at each other. It's a thing that we can do now. We can't recommend it enough.
+    We looked at each other. It's a thing we can do now. We can't recommend it enough.
 [camera at -15.0,1.3,0.6 -15.0,2.15,-6.0 50]
 [look vima sky]
 [look sym sky]
@@ -393,11 +394,11 @@ And we saw the hills, and they were full of people, right up to the edge of the 
 A voice without sound: Then you could rule.
 [vision handles 4s]
 [wait 3.6]
-The last one was very quiet. It was the worst one, because it was so nearly right. It was every heart in the world, and each of them had a little handle on it.
+The last one was very quiet. It was the worst one, because it was almost right. It was every heart in the world, and each of them had a little handle on it.
 A voice without sound: Nobody would ever have to ask again. You turn it, and the answer is yes.
 [wait 1.2]
 [camera at -14.75,1.52,-7.75 -14.52,1.50,-6.0 34]
-Sym thought about a lake in winter. It was grey, and it had gone on being dark, and he'd had to decide.
+Sym thought about the lake in winter. It was grey, and it had stayed dark, and he'd had to decide.
 - Take the handles off.
     Sym (stern): Take the handles off. All of them, please.
 - It has to be able to say no.
@@ -410,13 +411,13 @@ Vima (soft): If it can't stay dark, then the light doesn't mean anything.
 [vision none]
 [wait 2.6]
 A voice without sound: Oh.
-Everything had stopped turning. It said nothing for quite some time. We think that it was writing that down.
+Everything had stopped turning. It said nothing for quite some time. We think it was writing that down.
 [wait 0.8]
 [music universe]
 [vision wheels 6s]
 [wait 1.8]
 A voice without sound: Then what do you *want*?
-It really didn't know. We don't think that anybody had ever let it guess.
+It really didn't know. We don't think anybody had ever let it guess.
 [camera at -15.25,1.46,-7.75 -15.48,1.42,-6.0 32]
 Vima (soft): I do not want the Sun. I wanted the world to answer me.
 [camera at -14.75,1.52,-7.75 -14.52,1.50,-6.0 32]
@@ -429,7 +430,7 @@ Sym (soft): Then let us answer it.
 [skylight 2.6s]
 [wait 0.6]
 The sky lit up once, from one end to the other.
-One flash. We both knew what that means.
+One flash. We both knew what that meant.
 [wait 1.0]
 [turn sym -70]
 [turn vima 70]
@@ -474,7 +475,7 @@ They stopped at the edge of the water. Nobody said anything. We were standing on
 Kass (awe): They're standing on it.
 Petra (flat): I can see that.
 [camera at -8.6,1.6,3.9 -10.7,1.1,9.2 46]
-And the Invi were there as well, of course. They stood right in between, where they've always stood.
+And the Invi were there as well, of course. They stood right in among the people, where they've always stood.
 [camera at -15.9,1.35,6.9 -12.4,1.08,3.1 44]
 [look sym vima]
 [look vima sym]
@@ -504,7 +505,7 @@ Maya had come right to the front, and was looking at us. Sava was looking at May
 [look vima nobody]
 [pose vima raise]
 [wait 1.0]
-Vima stepped in between, and she put up her hands. There was no mirror in them. It turned out that it had never been the mirror.
+Vima stepped in between, and she put up her hands. There was no mirror in them. It turned out it had never been the mirror that did it.
 [quiet 0.6]
 [look maya sava]
 [music seen]
@@ -521,7 +522,7 @@ Maya (awe): I do. I've worked for them.
 Sava (laugh): ...
 [wait 1.2]
 [camera at -10.85,1.52,6.75 -8.9,1.45,7.9 34]
-Maya (awe): So that's what that was. I've been hearing it for years. I thought it was the brook.
+Maya (awe): So that's what that sound was. I've been hearing it for years. I thought it was the brook.
 [bridge 1]
 [camera at -10.1,1.5,4.2 -10.1,1.24,7.9 42]
 [wait 0.8]
@@ -545,7 +546,7 @@ Maya (soft): ...Good morning, then.
 [place doro -10.0,10.1,75]
 [hide maya 0]
 [camera at -9.6,1.7,6.9 -7.0,1.1,10.6 42]
-And then it went along the shore, from one to the next, like lamps.
+And then it went along the shore, from one to the next, like lamps being lit.
 [reveal hask]
 [walk doro -7.65,10.72]
 Doro (calm): Excuse me, dear.
@@ -570,7 +571,7 @@ Ilo (joy): Why HAVEN'T you?
 [walk ilo -19.6,17.0 run go]
 [wait 0.35]
 [walk nim -18.3,17.6 run go]
-That was that. Nobody has seen either of them without the other one since.
+That was that. Since then, nobody has seen one of them without the other.
 [wait 0.6]
 [hide kass 0]
 [hide petra 0]
@@ -636,9 +637,9 @@ Vima (shock): It *does* crack!
 [look vima sym]
 [camera at -11.2,1.5,7.3 -13.32,1.27,6.32 36]
 if told apple 1:
-    Vima (glad_tears): And it's so *loud*! It's red all the way through! You said so! I thought that you were being poetic!
+    Vima (glad_tears): And it's so *loud*! It's red all the way through! You said so! I thought you were being poetic!
 if told apple 2:
-    Vima (glad_tears): And it leans! It leans on your hand, just like you said! I thought that you were being poetic!
+    Vima (glad_tears): And it leans! It leans on your hand, just like you said! I thought you were being poetic!
 if told apple 3:
     Vima (glad_tears): And it was the best one. It was the one from the top. Wasn't it?
     [place father -12.3,7.4,202]
@@ -647,14 +648,14 @@ if told apple 3:
     Father: Hm.
     [place father -7.9,8.7,-80]
 if not told apple:
-    Vima (glad_tears): You said that it cracks! I thought that you were being poetic!
+    Vima (glad_tears): You said it cracks! I thought you were being poetic!
 [hold vima nothing]
 [place sym -14.1,6.4,95]
 [place vima -12.9,6.2,-85]
 [look sym vima]
 [look vima sym]
 [camera at -13.05,1.5,3.7 -13.5,1.22,6.3 34]
-Vima (sly): And now I'd like to have my fox, please.
+Vima (sly): And now I'd like my fox, please.
 [hold vima carved_fox]
 [act vima offer 3s]
 [wait 1.5]
@@ -662,7 +663,7 @@ Vima (soft): One of its ears is bigger.
 Sym (soft): That's character.
 [camera on rhea]
 [turn rhea sym]
-Rhea (joy, sign): You said that you didn't *know* if she was pretty!
+Rhea (joy, sign): You said you didn't *know* if she was pretty!
 [camera close sym]
 Sym (happy): I didn't.
 Sym (soft): I *decided*.
@@ -674,7 +675,7 @@ Sym (soft): I *decided*.
 if hearts kass 3:
     [turn kass petra]
     [turn petra kass]
-    Kass (worry): Well! I suppose that I'll be off tomorrow.
+    Kass (worry): Well! I suppose I'll be off tomorrow.
     Petra (flat): No you won't.
     Kass (glad_tears): No. I won't.
     Petra (soft): Your wheel's been fine for eight years, you idiot.
@@ -687,7 +688,7 @@ if friend pear:
     [camera on pear]
     And there was a deer, naturally. It had come to ask if anybody was going to finish that apple.
 if friends 6:
-    You could hear them all the way up the hill: the badger complaining, and the frog in full voice, and something with a flag on its house that wanted to know who had given permission for any of this.
+    You could hear them all the way up the hill: the badger complaining, the frog in full voice, and something with a flag on its house, asking who had given permission for any of this.
 if life 14:
     The whole valley was so loud that morning that you could hardly hear yourself be happy.
 [fade out 0.7]

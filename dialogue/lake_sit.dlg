@@ -11,13 +11,13 @@ Sym (soft): Now it looks like Petra, but in a good mood.
 
 === sit heron ===
 There's a heron on the other side, on one leg.
-Sym (soft): He's been standing there since I was a boy. I think that he's waiting for the other leg to come back.
+Sym (soft): He's been standing there since I was a boy. I think he's waiting for the other leg to come back.
 [light laugh]
 [wait 1.0]
 
 
 === sit song ===
-You're humming something. You don't notice it until the light on the water starts to do it as well, up and down, about half a beat late.
+You're humming something. You only notice when the light on the water joins in, up and down, about half a beat late.
 Sym (shock): Were you...
 [light no]
 Sym (sly): You *were*.
@@ -25,21 +25,21 @@ Sym (sly): You *were*.
 
 === sit breathing ===
 [wait 1.2]
-Your breathing slows down. After a while you see that the light has got slower as well. It comes and goes, comes and goes.
-You don't say anything about it. You breathe a little deeper, to see. So does the lake.
+Your breathing slows down. After a while you see that the light has slowed down too. It comes and goes, comes and goes.
+You don't say anything about it. You breathe a little deeper, to see what happens. So does the lake.
 [wait 1.0]
 
 
 === sit thea's story ===
-Sym (soft): Thea says that there was once a man who was so quiet that people hung their coats on him.
+Sym (soft): Thea says there was once a man so quiet that people hung their coats on him.
 [wait 0.8]
-Sym (soft): I don't think that it's a sad story. She says that he always knew where everybody's coat was.
+Sym (soft): I don't think it's a sad story. She says he always knew where everybody's coat was.
 [light yes]
 
 
 === sit mother ===
 when: from 5
-Sym (soft): We used to sit here, my mother and me. She'd say, "Let's go and do nothing by the lake." And if anybody asked, she'd tell them that we were busy.
+Sym (soft): We used to sit here, my mother and me. She'd say, "Let's go and do nothing by the lake." And if anybody asked, she'd tell them we were busy.
 [wait 1.0]
 [light steady]
 Sym (soft): I'm busy.
@@ -55,7 +55,7 @@ Sym (soft): That's what my father does with sentences.
 [wait 2.0]
 It's quiet.
 [wait 2.0]
-Sym (soft): This is the nicest conversation that I've had all week.
+Sym (soft): This is the nicest conversation I've had all week.
 [light yes]
 
 
@@ -63,13 +63,13 @@ Sym (soft): This is the nicest conversation that I've had all week.
 when: evening
 The shadows of the willows reach over the water until they're touching the other bank. For a moment you could walk across.
 [wait 1.0]
-Sym (soft): I never want to be the first one to say that it's getting late.
+Sym (soft): I never want to be the first to say it's getting late.
 [light no]
 
 
 === sit snow ===
 when: winter
-It has started to snow, very lightly, out of a sky with the sun in it. You put out your tongue. You look at the light, and you put it back.
+It has started to snow, very lightly, though the sun is out. You put out your tongue. Then you look at the light, and you pull your tongue back in.
 Sym (worry): You didn't see that.
 [light yes]
 
@@ -83,7 +83,7 @@ Sym (soft): I know exactly how he feels.
 
 === sit questions ===
 when: from 20
-Sym (think): Before I met you, I thought that a conversation was mostly talking.
+Sym (think): Before I met you, I thought a conversation was mostly talking.
 [wait 1.0]
 [light yes]
 [wait 1.0]
@@ -91,7 +91,7 @@ Sym (soft): Yes. Like that.
 
 
 === sit stones ===
-You throw a stone. It jumps four times. On the place where it would have jumped for the fifth time, there's a small flash.
+You throw a stone. It jumps four times. Where it would have jumped a fifth time, there's a small flash.
 Sym (happy): That *counts*.
 [light yes]
 [ring -11,-4]
@@ -100,7 +100,8 @@ Sym (happy): That *counts*.
 === sit sleep ===
 when: from 10
 You only wanted to close your eyes for a moment.
-When you open them again, the sun has moved, but it isn't in your face. There's a patch of shade exactly where your head was. Everything around it is bright, and she's holding it very, very still.
+When you open them again, the sun has moved, but it isn't in your face. There's a patch of shade exactly where your head is.
+Everything around it is bright, and she's holding it very, very still.
 [wait 0.8]
 Sym (soft): How long have you been doing that?
 [light confused]
@@ -109,7 +110,7 @@ Sym (soft): Your *arm*, Vima.
 
 === sit last ===
 when: from 50
-Sym (soft): If I don't guess it. In the end.
+Sym (soft): If I never guess your wish. In the end.
 [wait 0.8]
 Sym (soft): Can I still come here?
 [light yes]
@@ -118,7 +119,7 @@ It's the fastest one she's ever given you.
 
 === sit again ===
 when: daily
-You sit there, side by side. An hour goes past, and it nods to you both.
+You sit there, side by side. An hour walks past, and nods to you both.
 [wait 1.4]
 
 
@@ -167,7 +168,7 @@ Next time you'll bring twelve buns.
 
 === sit names for it ===
 when: from 24
-Sym (think): There's a word for when it's raining and the sun shines. There's a word for the skin on the milk.
+Sym (think): There's a word for when it rains while the sun is shining. There's a word for the skin on the milk.
 [wait 1.0]
 Sym (soft): There isn't one for this.
 [light steady]

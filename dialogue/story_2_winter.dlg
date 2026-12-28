@@ -39,9 +39,9 @@ Sym (soft): ...Good.
     Sym (joy): This is a *terrific* system.
 The snow doesn't make a sound. Nor does anything else.
 [wait 0.8]
-Sym (sad): The trouble is that it's exactly what a lake would say. If there was nobody there.
+Sym (sad): The trouble is, that's exactly what a lake would say if there was nobody there.
 [feel vima sad]
-Sym (sad): I do know that. I've gone round and round it. There isn't one question I could ask you that an empty lake wouldn't answer in the same way.
+Sym (sad): I do know that. I've thought about it over and over. Whatever I ask you, an empty lake would give me the same answer.
 [act vima reach 5s]
 [wait 1.4]
 Sym (soft): So I've decided. That's all. It isn't proof. It's just what I've decided.
@@ -54,7 +54,7 @@ Sym (soft): You're here.
 [wait 2.0]
 [camera two vima sym]
 Sym (bright): Doro's making soup tonight. It's going to be a big one. I'll come down tomorrow and tell you how it was.
-[walk sym -10.8,13.0 go]
+[walk sym -11.7,5.2 slowly go]
 [wait 1.8]
 [flag soup_promised]
 [fact If you can't get a yes, ask the question the other way round.]
@@ -63,8 +63,8 @@ Sym (bright): Doro's making soup tonight. It's going to be a big one. I'll come 
 === Forwarded by the Moon ===
 [play lakeside]
 [music lake_grey]
-The clouds have opened like a hand, and there's a moon in it.
-Sym (soft): I know it's the middle of the night. I know you can't. I only saw that it had cleared up, and I thought...
+The clouds have opened like a hand, and the moon is lying in it.
+Sym (soft): I know it's the middle of the night. I know you can't answer. I just saw that the sky was clear, and I thought...
 [wait 0.6]
 [light yes]
 [wait 0.6]
@@ -74,9 +74,9 @@ Sym (shock): Vima?
 Sym (joy): But it's *night*! There isn't any sun! How are you...
 He looks up.
 Sym (awe): Oh. So *that's* where it goes.
-Sym (awe): That's sunlight. Isn't it? It's only gone round by the moon. It's been... *forwarded*.
+Sym (awe): That's sunlight, isn't it? It's just come by way of the moon. It's been... *forwarded*.
 [light laugh]
-Sym (happy): I've got a list. Five days, I've been writing down things to ask you. I've got it right here.
+Sym (happy): I've got a list. For five days I've been writing down things to ask you. I've got it right here.
 You turn it over. You turn it back.
 Sym (glad_tears): I can't read a word of it. Are you all right?
 [light yes]
@@ -84,10 +84,11 @@ Sym (soft): Were you here? When it was dark?
 [light yes]
 Sym (soft): The whole time?
 [light yes]
-Sym (shy): I'd decided that you were. I didn't *know*. I just thought that somebody had to...
+Sym (shy): I'd decided you were. I didn't *know*. I just thought somebody had to...
 [light again]
 [look sym -12.9,6.5]
-The light slides off the water and up the beach. It wants its letters. You go down on your knees and scratch them into the snow so fast that the G comes out twice.
+The light slides off the water and up the beach. It wants its letters.
+You go down on your knees and scratch them into the snow, so fast that you write the G twice.
 [play letters HOW WAS THE SOUP]
 [camera auto vima sym]
 Sym (focus): How... was... the...
@@ -109,13 +110,13 @@ You're laughing, and your face is wet, and it's so cold that the tears make a sm
 === A Cough Goes Round ===
 [play meet maya healer/table]
 Maya (calm): Listen.
-You listen. Down the street, somebody coughs. Then somebody else does. Then a third one, very quickly, as if hoping that nobody would count.
+You listen. Down the street, somebody coughs. Then somebody else does. Then a third person coughs, very quickly, hoping that nobody will count it.
 Sym: Three people.
 Maya: Four. One of them is holding it in.
 Maya puts a wooden case in front of you. There are four bottles in it.
 Maya: Tea, for those who can't rest. Tonic, for a real fever. Syrup, for a throat. Salve, for burns.
 Sym (think): Salve? For a cough?
-Maya (calm): I said that there were four coughs. I didn't say that there were four colds.
+Maya (calm): I said there were four coughs. I didn't say there were four colds.
 Maya: What is a wound?
 Sym: A question.
 Maya: And a cure?
@@ -134,23 +135,23 @@ You put the empty case back on the table. Maya looks at it, and then at you.
 Maya: Well?
 Sym: Doro doesn't have a cough. She has flour, and she hasn't slept since the harvest.
 Maya: Mm.
-Sym: Petra had burnt her hand. She was coughing so that nobody would look at it.
+Sym: Petra had burnt her hand. She only coughed so nobody would look at it.
 Maya (calm): And Ilo?
 Sym (laugh): Ilo's been eating snow, to find out where it comes from.
 Maya: And Kass?
 Sym (worry): Kass was really ill.
 Maya (think): Kass is always ill. I've had him in here dying of a splinter. How did you know?
-Sym: He told me that it was nothing.
+Sym: He told me it was nothing.
 [wait 0.5]
 [feel maya happy]
-Maya smiles. It comes round about twice a year, like a comet, and people tell each other where they were.
+Maya smiles. That happens about twice a year. It's like a comet: people tell each other where they were when they saw it.
 Maya (happy): You'll do.
 [wait 0.5]
-Maya (calm): And the fifth one?
+Maya (calm): And the fifth patient?
 Sym (think): There were four.
 Maya (soft): There's a young man who goes and stands by a frozen lake every day, without a hat. Sometimes he comes back happy, and sometimes he doesn't. What does he need?
 - A hat?
-    Maya (sly): That was my own diagnosis. I'm glad that you agree.
+    Maya (sly): That was my own diagnosis. I'm glad you agree.
 - The sun.
     Maya (soft): That one I can't put in a bottle.
 - I don't know.
@@ -158,7 +159,7 @@ Maya (soft): There's a young man who goes and stands by a frozen lake every day,
 Maya reaches under the table, and brings out something red and very long.
 [give scarf]
 [sound gift]
-Maya: It's from all of us. None of them will admit to it. Rhea wove it, and Doro is the reason why it smells of buns.
+Maya: It's from all of us. None of them will admit to it. Rhea wove it, and Doro is the reason it smells of buns.
 Sym (glad_tears): ...
 Maya (soft): Put it on. You're letting the heat out.
 [coins 120]
@@ -219,14 +220,14 @@ Sym (think): That's not even bad.
 The whole table cheers. Somebody bangs a spoon. You've set bones and you've brought down fevers, and you've never had applause like it.
 [camera at 77.0,1.9,11.0 81.4,0.9,13.4 42]
 [camera drift 0.04,0,-0.02]
-There's a rule. Everybody says one thing that they're glad about. It has to be short, and it has to be true.
+There's a rule. Everybody says one thing they're glad about. It has to be short, and it has to be true.
 [camera close petra]
 Petra (flat): The stove.
 [camera close kass]
 Kass (happy): The road! Which I'll be taking tomorrow.
 Everybody groans. It's a tradition.
 [camera close rhea]
-Rhea (sly, sign): I'm glad that none of you know how loudly I chew.
+Rhea (sly, sign): I'm glad none of you know how loudly I chew.
 Ilo (joy): *We* know!
 [camera close maya]
 Maya (soft): Three coughs that stopped. And one that didn't get any worse.
@@ -235,14 +236,14 @@ Doro (tired): Everyone's here. Everyone's sitting down. *I'm* sitting down.
 [camera close father]
 Father (calm): Soup's good.
 [camera close thea]
-Thea (happy): It's the shortest day. From tomorrow on, there's more of it. I can't see it, but I can hear all of you cheering up.
+Thea (happy): It's the shortest day. From tomorrow on, there's more light. I can't see it, but I can hear all of you cheering up.
 [camera close sym]
 Now they're all looking at you again.
 - I'm glad about the soup.
     Father: Hm.
 - I'm glad I got stuck with a garden.
     [act father nod go]
-    Your father studies his spoon. He does it for rather a long time.
+    Your father studies his spoon for rather a long time.
 - There's somebody I'm glad about.
     [camera close rhea]
     Rhea (joy, sign): Is she pretty?
@@ -257,7 +258,7 @@ Sym (soft): Could we... would it be all right if we laid another one?
 Nobody asks who for.
 [camera at 80.62,1.52,14.2 80.68,0.98,12.5 46]
 [act father offer 2s]
-Your father has brought a bowl with him. He puts it down at the empty place, and turns it a little, so that the good side is facing the bench.
+Your father has brought a bowl with him. He puts it down at the empty place, and turns it a little, so the good side faces the bench.
 [hold father nothing]
 [put bowl 81.0,12.86,20,+0.76 b2]
 [sound place]
@@ -285,18 +286,18 @@ And then everybody talks at once, and it goes on snowing into the soup.
 Maya needs lamp moss. It grows in one single place in the valley, and this is the place.
 The cave breathes out. It smells of stone, and of nobody.
 [camera auto vima sym]
-Sym (worry): So. Here's something that you don't know about me.
+Sym (worry): So. Here's something you don't know about me.
 Sym: I'm a healer's apprentice. I've set bones. I once took a fish hook out of Kass, and he *sang* the whole time.
 Sym (worry): I can't go into caves.
 [light confused]
 Sym: It isn't the dark. It's the *middle* of the dark. When you can't see the way in any more, and you can't see the way out yet.
 [wait 0.5]
 Sym (sad): When my mother was ill, Maya sent me up here for the moss. I was fifteen. I got as far as that stone there.
-Sym (sad): I went home and told everybody that I couldn't find any.
+Sym (sad): I went home and told everybody I couldn't find any.
 [feel vima sad]
 [act vima reach 4s]
 [wait 1.0]
-Sym (soft): It wouldn't have changed anything. Maya told me so. Maya's told me so three times.
+Sym (soft): It wouldn't have changed anything. Maya's told me that. Three times.
 Sym (sad): So I know *exactly* how much it wouldn't have changed.
 [light steady]
 [camera at 43.0,1.7,-51.0 40.0,0.9,-56.6 44]
@@ -308,9 +309,9 @@ The light has been resting on your boots. Now it goes past you, over the stone, 
 [light at 40.8,-55.0]
 Sym (think): You can go in there?
 [light yes]
-Sym: But you'd need the sun for it. You'd have to stay out here and throw it in.
+Sym: But you'd need the sun for it. You'd have to stay out here and throw the light in.
 [light yes]
-Sym (soft): So *you* can't come with me. But it can.
+Sym (soft): So *you* can't come with me. But your light can.
 [light yes]
 [wait 0.8]
 Sym (focus): All right.
@@ -321,18 +322,20 @@ Sym (worry): Don't sneeze or anything.
 [place sym 4.7,2.4,52,-120]
 [camera at 2.0,-118.35,1.3 6.0,-119.25,3.7 46]
 [camera drift 0.03,0,0.02]
-The light has gone from stone to stone, all the way around and into the last corner. And the last corner is green. The moss has been growing there quite peacefully, the whole time.
+The light has gone from stone to stone, all the way around and into the last corner. And the last corner is green.
+The moss has been growing there the whole time, quite peacefully.
 [camera close sym]
 Sym (awe): Lamp moss.
 [wait 0.5]
 [snapshot cave]
 [camera at -5.6,-116.4,-3.4 2.2,-119.2,2.4 58]
-You're standing in the exact middle of the dark. You can see the way in. You can see the way out. They're the same way, and there's somebody at the other end of it.
+You're standing in the exact middle of the dark. You can see the way in. You can see the way out. It's the same way, and there's somebody at the other end of it.
 [place sym 6.4,-0.95,72,-120]
 [camera at 4.5,-118.65,-0.5 9.5,-118.2,1.0 46]
 Then you see the wall.
 [camera at 7.2,-118.2,0.75 9.8,-118.38,0.85 56 3s]
-There are letters scratched into it. A whole alphabet, in rows, in very old handwriting. Under it there are lines and lines of words that somebody has rubbed out again. You can only read the last one.
+There are letters scratched into it. A whole alphabet, in rows, in very old handwriting.
+Under it there are lines and lines of words that somebody has rubbed out again. You can only read the last one.
 [camera close sym]
 Sym (awe): "YES. ASK ME AGAIN TOMORROW."
 [wait 1.0]
@@ -360,8 +363,8 @@ Nim (think): I'm not catching it.
 Sava was sitting on the edge of the hall, all alone, next to the empty hook. Elder Sava never sits.
 Vima: You've come for the mirror.
 Sava (calm): No.
-Vima: You're going to tell me that it'll be my ruin. Again.
-Sava (soft): No. I'm going to tell you a story. I said that it was long. It isn't. It only takes me a long time.
+Vima: You're going to tell me it'll be my ruin. Again.
+Sava (soft): No. I'm going to tell you a story. I said it was a long one. It isn't. It only takes me a long time to tell.
 [wait 0.6]
 [camera at -89.6,0.95,-16.3 -91.3,0.86,-16.6 38]
 [camera drift 0.02,0,0.03]
@@ -370,24 +373,24 @@ Vima: An Aena?
 Sava: Four hundred winters ago. I took the mirror down. I was younger than you are. I was... *louder*.
 Vima: You STOLE it?
 Sava (flat): I borrowed it with conviction.
-Sava (soft): He scratched letters for me. In the mud at first, like yours does. But the rain took them every time. So he went where there isn't any rain.
+Sava (soft): He scratched letters for me. In the mud at first, the way yours does for you. But the rain took them every time. So he went where there isn't any rain.
 Vima: The deep cave.
 Sava: You've seen it.
 Vima: "Yes. Ask me again tomorrow."
 Sava (tears): I asked him the same thing every evening. *Are you happy?* And one evening he wrote that. He thought it was very funny.
 Sava (soft): It was.
 Vima: What happened to him?
-Sava (sad): Nothing. That's what I'm telling you, Vima. Nothing happened to him. He was happy, and then he was old. And then one evening I asked, and the wall stayed as it was.
+Sava (sad): Nothing. That's what I'm telling you, Vima. Nothing happened to him. He was happy, and then he was old. And then one evening I asked, and nothing new was written on the wall.
 [wait 1.0]
 [camera at -90.2,0.9,-15.6 -91.35,0.88,-16.55 34]
-Sava (sad): They stop. Nobody had told me. I'd watched them stop all my life, and I'd always thought of it as something that happens to *them*.
-- Are you sorry that you did it?
+Sava (sad): They stop. Nobody had told me. I'd watched them stop all my life. I'd always thought it was something that only happens to *them*.
+- Are you sorry you did it?
     Sava (think): I was. For about two hundred years.
-    Sava (soft): Then I noticed that I still went up to the cave every winter. One doesn't visit a mistake for two hundred winters.
+    Sava (soft): Then I noticed that I still went up to the cave every winter. Nobody visits a mistake for two hundred winters.
 - Why didn't you ever tell me?
-    Sava (soft): Because you would have looked at me the way that you're looking at me now.
+    Sava (soft): Because you would have looked at me the way you're looking at me now.
 - (sit down next to Sava)
-    I sat down. We don't touch, among the Invi. There's nothing to do it with. But you can sit down very exactly next to somebody.
+    I sat down. We Invi don't touch. We've got nothing to do it with. But you can sit down very exactly next to somebody.
     [wait 1.2]
 [leave nim]
 [hour 6.9 24s]
@@ -396,14 +399,14 @@ Sava (sad): They stop. Nobody had told me. I'd watched them stop all my life, an
 Vima: Did he ever ask you what you wanted?
 Sava (sad): Every summer.
 Vima: And what did you say?
-Sava (tears): I said, "Nothing." I said that I had everything. I thought that was the kind thing to say.
+Sava (tears): I said, "Nothing." I said I had everything. I thought that was the kind thing to say.
 [wait 1.4]
 Neither of us said anything for quite a while. For us that can be most of a day.
 [pose sava idle]
 [camera eyes -90.0,-15.4,228]
 Vima: So you want it back. The mirror.
 [wait 0.8]
-Sava (calm): The backing lifts in the damp. Carry it under your arm, not in front of you.
+Sava (calm): The back comes loose when the air is damp. Carry it under your arm, not in front of you.
 Sava (stern): And turn it from the wrist. You've been using your whole shoulder. It's painful to watch.
 Vima: You've been *watching*?
 Sava (sly): I'm old. I have to look somewhere.
@@ -425,11 +428,11 @@ Father (calm): Who's it for?
 Sym (worry): Somebody who can't hold it.
 Father (think): Hm.
 [wait 0.6]
-Father (soft): Then it'll want to be light.
+Father (soft): Then it'd better be light.
 You've loved him all your life. Now and then it still steps out from behind a door and startles you.
 Father: What's it to be?
 - A fox.
-    Father: Good. Foxes can sit. Legs are what gets you.
+    Father: Good. Foxes can sit. It's legs that are hard.
 - A deer.
     [sound chop]
     Sym (worry): It's got three legs now.
@@ -468,11 +471,11 @@ Sym (laugh): Of course you are.
 Sym (shy): It's a fox. That's the tail, there. And that's... that's also the tail. One ear's bigger. That's character.
 [light steady]
 [wait 0.4]
-Sym (soft): I know that you can't hold it. I've thought about that. I thought about it the whole time I was making it, so it's sort of *in* there.
-Sym (soft): So this is what I came up with. It's yours. It only lives in my pocket.
+Sym (soft): I know you can't hold it. I thought about that the whole time I was making it, so it's sort of *in* there.
+Sym (soft): So this is what I came up with. It's yours. It just lives in my pocket.
 [feel vima glad_tears]
 [wait 1.0]
-[walk sym -12.7,7.2 slowly]
+[place sym -12.7,7.2,304]
 [pose sym kneel]
 [camera at -10.9,1.5,10.2 -13.4,0.2,7.4 40]
 [hold sym nothing]
@@ -489,7 +492,8 @@ Sym (awe): Vima.
 Sym (awe): That's you. You're *doing* that. You're moving something!
 [light laugh]
 [camera auto vima sym]
-A bit of pear wood with one ear too big. And it ran all the way along the shore and over your boots, and jumped a stone that it could have gone round.
+A bit of pear wood with one ear too big. And it ran all the way along the shore and over your boots.
+It even jumped over a stone that it could have gone round.
 Sym (glad_tears): Again. Do it again.
 [light again]
 [play shadow]
@@ -506,7 +510,7 @@ Sym (glad_tears): Again. Do it again.
 [play lakeside]
 [sound ice]
 The ice is making noises, like somebody moving a wardrobe in the next room.
-Sym (happy): It's leaving! Doro says that when the ice goes, it's spring. Petra says it's spring when she says so.
+Sym (happy): It's leaving! Doro says when the ice goes, it's spring. Petra says it's spring when she says so.
 [light danger]
 Sym (happy): What? It's fine. I'm only going to have a look.
 [light danger]
@@ -516,7 +520,7 @@ Sym (sly): Vima. It's *this* thick. I've been standing on it since the soup.
 [wait 0.4]
 [sound crystal]
 [camera wide sym 180]
-There's a noise. And then there's a second noise, and that one is you.
+There's a noise. Then there's a second noise, and that one is you.
 [splash -12.2,3.8]
 [put ice_hole -12.2,3.8,0,0.055 hole]
 [place sym -12.2,3.8,190,-0.86]
@@ -538,8 +542,9 @@ Sym (cross): And now you're *laughing*!
 Sym (cross): It isn't funny!
 [light laugh]
 [camera behind sym light 2s]
-It goes right across the lake and up the other bank. It goes up through the trees and along the mountain, and then it comes all the way back. You've never seen one that long.
-You're standing in a hole in a lake, up to your belt. And then you start as well, and after that neither of you can stop. One of you doesn't make a sound.
+The light goes right across the lake and up the other bank, through the trees, along the mountain, and all the way back.
+You've never seen a laugh that long.
+You're standing in a hole in a lake, up to your belt. And then you start laughing as well, and neither of you can stop. One of you doesn't make a sound.
 [camera at -10.4,1.0,1.6 -12.15,0.40,3.75 40 2s]
 [act sym laugh 4s]
 [wait 3.0]

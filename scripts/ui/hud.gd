@@ -104,6 +104,8 @@ func _make_corner() -> void:
 	_goal = Look.bright("", 25, "hand")
 	_goal.position = Vector2(34, 136)
 	_goal.visible = false
+	_goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_goal.custom_minimum_size.x = 560
 	_root.add_child(_goal)
 
 
@@ -259,7 +261,11 @@ static func cap(action: String, words: String, size := 25) -> Control:
 	return row
 
 
+var wants_hints := true
+
 func hint(text: String) -> void:
+	if not wants_hints:
+		text = ""
 	if _hint.text != text:
 		_hint.text = text
 

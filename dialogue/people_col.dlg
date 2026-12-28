@@ -33,18 +33,18 @@ Col (think): It left the crusts. Laid out side by side. *Parallel*.
 - Perhaps it doesn't like crusts.
     Col (think): Hm. Neither do I.
     [wait 0.8]
-    Col (worry): Don't tell anybody that we've got something in common.
+    Col (worry): Don't tell anybody we've got something in common.
 
 
 === Rung with a Spanner ===
 when: day 13-15
-Col (calm): The morning when Ilo was missing. 0740, received the news. 0741, went to the bell.
+Col (calm): The morning Ilo was missing. 0740, received the news. 0741, went to the bell.
 Sym (soft): I heard it. Right down at the... I heard it a long way off.
 Col: Thought, if a child's lost, it can walk towards a noise. Rang it till I couldn't lift my arm. Then I hit it with a spanner. Then with the other arm.
 [wait 0.6]
 Col (flat): The crow sat on the ridge the whole time. Didn't say a word. Every time I stopped, it shouted.
 [wait 0.6]
-Col (think): Haven't put that in the report. Don't know which column.
+Col (think): Haven't put that in the report. Don't know which column it goes in.
 
 
 === Lantern, One ===
@@ -75,9 +75,9 @@ Col (focus): Come here. Look at that. Don't tread on it.
 There are tracks in the snow. Three toes, three toes, three toes, in a dead straight line. They come over the yard, right up to the caretaker's door. Then they go back again.
 Col: It can *fly*, lad. It hasn't got to walk anywhere.
 Sym (think): So why did it?
-Col (calm): So that I'd know that it'd been.
+Col (calm): So I'd know it had been here.
 [wait 0.8]
-Col (flat): Hope it wasn't cold.
+Col (flat): Hope its feet weren't cold.
 
 
 === Bacon Rind, by Accident ===
@@ -101,9 +101,9 @@ Col (flat): They made me say something. At the Long Table. What I'm glad about.
 Sym (happy): What did you say?
 Col: "Pass."
 [wait 0.6]
-Col (think): And then Agda said hers. She's glad about the bell. She says that she sets her tea by it.
+Col (think): And then Agda said hers. She's glad about the bell. She says that's how she knows it's time for tea.
 [wait 0.8]
-Col (calm): 1600. I've checked. I've been ringing the four o'clock for thirty years. It's not on the timetable. School finishes at noon.
+Col (calm): 1600. I've checked. I've been ringing that bell at four o'clock for thirty years. It's not on the timetable. School finishes at noon.
 
 
 === Enemy Reinforcements ===
@@ -111,8 +111,8 @@ when: spring, from 30
 Col (stern): Bad news from the front. There's a *nest*.
 Sym (joy): It's got babies?
 Col: Three. They all look at me now. At the same time. I took my hat off, and one of them opened its beak, and it stayed open.
-Sym (laugh): They think that you're going to feed them.
-Col (worry): How does one *stop* that?
+Sym (laugh): They think you're going to feed them.
+Col (worry): How do you *stop* that?
 
 
 === The Third Hinge ===
@@ -120,7 +120,7 @@ when: spring, morning
 Col (calm): Listen.
 He opens a door. It says, "Eeeh." He shuts it. It says, "Oh."
 Sym (think): It needs oil.
-Col (stern): It does *not* need oil. The little one from the mill's scared of a quiet room. She told Miss Wren. She doesn't like it when a door just happens.
+Col (stern): It does *not* need oil. Lunet from the mill is scared of a quiet room. She told Miss Wren. She doesn't like it when a door just happens.
 [wait 0.5]
 Col (flat): I've oiled the first two. This one's on duty.
 
@@ -190,8 +190,8 @@ Col (stern): Five. Under the roof of the wood shed. Somebody had left the door o
 === Eyes Front ===
 when: day 54-56
 Col (think): You've been walking past here with your shoulders up.
-Sym (tired): There's something that I've got to do. I'm not sure that I can.
-Col (stern): Then I'll tell you something about that. I once didn't do a thing because I wasn't sure. I've been not sure ever since. I'm *very* good at it now.
+Sym (tired): There's something I've got to do. I'm not sure I can.
+Col (stern): Then I'll tell you something about that. There was something I once didn't do, because I wasn't sure. I've been unsure ever since. I'm *very* good at it now.
 [wait 0.8]
 Col (calm): That's all. Dismissed.
 
@@ -209,18 +209,18 @@ Col (flat): I'm walking past *slowly*.
 
 === What Miss Wren Doesn't Know ===
 when: autumn, from 7
-Col (calm): She polishes those hooks every day. All twenty of them. She thinks that I don't see.
+Col (calm): She polishes those hooks every day. All twenty of them. She thinks I don't see.
 Sym (soft): She'd be embarrassed.
 Col: Number eleven came loose in the spring. I put it back at night. Didn't mention it.
 [wait 0.6]
-Col (flat): She'd have thought that it was a *sign*.
+Col (flat): She'd have thought it was a *sign*.
 
 
 === A Difference of Opinion with Tobin ===
 when: winter, from 24
 Col (stern): Somebody's put a hat on the pump, and a scarf, and a pipe. Then he wrote "COL" on it.
 Sym (worry): Are you angry?
-Col (think): It's a poor likeness. I've never stood like that. I stand like *this*.
+Col (think): It's not a good likeness. I've never stood like that. I stand like *this*.
 He stands like the pump.
 [wait 0.8]
 Col (flat): Left it up. It scares off the inspectors.
@@ -247,7 +247,7 @@ Col: 0815. There it was, over by the lamp. It had found half a pie. It had just 
 [wait 0.8]
 Col (stern): I gave it a piece of my mind.
 Sym (soft): You were worried.
-Col (flat): I'd swept the same metre for an hour. There's a dip in it.
+Col (flat): I'd swept the same metre for an hour. There's a dip in it now.
 
 
 === Handwriting ===
@@ -268,12 +268,12 @@ when: hearts 4, no quest letter 3
 Col (calm): I'm going to make a report. You're not to say anything until it's finished.
 Sym (soft): All right.
 Col: I was sixteen. There was a girl who could tell you what was in a parcel by holding it. I wrote her a letter. It took me nine days.
-Col (calm): I wrote where I'd be, and when. And that if she'd rather not, she needn't say anything, and I'd never mention it.
+Col (calm): I wrote where I'd be, and when. And if she didn't want to come, she needn't say anything, and I'd never mention it.
 [wait 0.8]
 Col (calm): There was a flood. I got there two hours late. Nobody. Well. Why should there be?
-Col: She never said anything. So I never mentioned it. One keeps one's word.
+Col: She never said anything. So I never mentioned it. A man keeps his word.
 [wait 1.0]
-Col (soft): I handed it in at four. So I go past at four. I've got it down to where it looks like an accident.
+Col (soft): I handed it in at four. So I go past at four. I've practised it until it looks like an accident.
 [wait 1.0]
 Sym (soft): May I say something now?
 Col (stern): No. End of report.
@@ -287,9 +287,9 @@ Col (calm): Forty-seven years. I've worked it out. If you say one thing a day, t
 Sym (happy): What do you talk about?
 Col: Yesterday it was the price of string.
 [wait 0.8]
-Col (soft): It was very interesting. I hadn't known that she had views.
+Col (soft): It was very interesting. I never knew she had opinions about string.
 [wait 0.6]
-Col (soft): She read me the letter. Took her two evenings and a magnifying glass. There's one word that she can't make out. She keeps asking, and I keep saying that I can't read it either.
+Col (soft): She read me the letter. Took her two evenings and a magnifying glass. There's one word she can't make out. She keeps asking, and I keep saying I can't read it either.
 Sym (soft): And can you?
 Col (glad_tears): Course I can. I *wrote* it. I'm saving it up.
 

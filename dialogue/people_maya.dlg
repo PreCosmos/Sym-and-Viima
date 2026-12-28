@@ -7,7 +7,7 @@ Maya (calm): Good morning, Sym. What's in this jar?
 Sym (think): Comfrey.
 Maya: And in this one?
 Sym: Comfrey.
-Maya: One of the two is four years old, and doesn't do anything any more. Which?
+Maya: One of them is four years old, and doesn't work any more. Which one?
 - (look at them)
     Sym (worry): They look the same.
     Maya: They do. That's the trouble with looking.
@@ -19,7 +19,7 @@ Maya: One of the two is four years old, and doesn't do anything any more. Which?
     Maya (sly): And?
     Sym (think): This one would like to retire.
     Maya (happy): Good. We'll let it.
-Maya (calm): Come by whenever you like. You're in the garden this year. That doesn't mean that you're let off.
+Maya (calm): Come by whenever you like. You're in the garden this year. That doesn't mean you're let off.
 
 
 === It Always Starts on a Thursday ===
@@ -50,15 +50,15 @@ Sym: Rain.
 Maya: And?
 Sym (think): The kettle. You. You're waiting for me to say something clever.
 Maya (happy): And?
-Sym (focus): There's somebody outside. They want to knock, and they haven't yet.
+Sym (focus): There's somebody outside. They want to knock, but they haven't yet.
 Maya: Good. What's wrong with them?
 Sym (worry): I can't tell *that* from in here.
-Maya (sly): Neither can I. But I do know that it's got four legs, and that Ilo's holding it.
+Maya (sly): Neither can I. But I do know it's got four legs, and Ilo's holding it.
 
 
 === Who's Been Sleeping Better ===
 when: day 9-13
-Maya (calm): I hear that everyone's got a theory about the light on the lake.
+Maya (calm): I hear everyone's got a theory about the light on the lake.
 Sym (worry): Have you got one?
 Maya: No. I've only got a question.
 Maya (calm): Since when have you been eating breakfast again?
@@ -70,7 +70,7 @@ Maya: As I said. I haven't got a theory.
 
 === The Bottom of Things ===
 when: winter, until 24
-Maya (calm): That's how I know that it's winter. I can see the bottom of all the jars.
+Maya (calm): That's how I know it's winter. I can see the bottom of all the jars.
 Sym (worry): Is it enough?
 Maya: It never is. And then it is.
 Sym (think): That isn't an answer.
@@ -82,7 +82,7 @@ when: winter
 Sym (think): How did you start? With all of this?
 Maya: I fainted.
 Sym (laugh): You?
-Maya (calm): It was a cut thumb. It wasn't even a big one. When I came round, the man with the thumb was holding my head, and fanning me with his hat.
+Maya (calm): Somebody had cut his thumb. It wasn't even a big cut. When I came round, the man with the thumb was holding my head, and fanning me with his hat.
 [wait 0.5]
 Maya (soft): I thought, that's it. That's what I want to be able to do. Not the thumb. What *he* did.
 
@@ -93,7 +93,7 @@ Maya (think): Do you ever hear somebody laugh, up behind the house? When it's ve
 Sym (worry): No?
 Maya (calm): I do, now and then. I've heard it for years. It's never unfriendly.
 Sym: What is it?
-Maya: I've decided that it's the brook.
+Maya: I've decided it's the brook.
 [wait 0.4]
 Sym (think): The brook's frozen.
 Maya (soft): Yes. I've noticed that as well.
@@ -123,7 +123,7 @@ Maya (calm): I've learnt a great deal from lying down.
 Sym: What?
 Maya: That ceiling's in a dreadful state. And that everybody in this village makes soup, and only two of them can.
 Sym (worry): Did you *tell* them?
-Maya (soft): I ate all of it. There are things that you don't swallow because you're hungry.
+Maya (soft): I ate all of it. Some things you don't eat because you're hungry.
 
 
 === The Key ===
@@ -134,7 +134,7 @@ Sym: It's on my string. I kept forgetting to...
 Maya (calm): I've got one.
 [wait 0.5]
 Sym (think): Then whose is this?
-Maya (soft): I should think that it belongs to whoever opens the door.
+Maya (soft): I'd say it belongs to whoever opens the door.
 
 
 === Shade ===
@@ -150,7 +150,7 @@ Maya (soft): I know which side the lake's on, Sym.
 
 === What Would Anybody Want ===
 when: flag tea_poured, no flag knows_wish
-Sym (worry): If you could have anything. The thing that you wanted most in the whole world. What would it be?
+Sym (worry): If you could have anything. The thing you want most in the whole world. What would it be?
 Maya (think): Is this for a patient?
 Sym: Sort of.
 Maya (calm): To be asked that. And then to be left in peace while I think about it.
@@ -164,7 +164,7 @@ when: summer
 Sym (think): Have you ever had a holiday?
 Maya: I tried it, once. I sat down by the brook with a book.
 Sym: And?
-Maya (flat): There was a trout, and it had something the matter with its fin.
+Maya (flat): There was a trout, and there was something wrong with its fin.
 
 
 === The Day After ===
@@ -177,21 +177,21 @@ Maya (soft): There is. It's the day after.
 [wait 0.6]
 Maya (calm): Take that hat off, and let me look at you. Yes. That's what I thought.
 Sym (worry): What is it?
-Maya (soft): Nothing. You've grown. It isn't in your legs.
+Maya (soft): Nothing. You've grown. I don't mean your legs.
 
 
 # --- friendship
 
 === The Book of Mistakes ===
 when: hearts 2, from 6
-There's a thin grey book on the shelf, behind the dangerous things. You've always thought that it was dangerous as well.
+There's a thin grey book on the shelf, behind the dangerous things. You've always thought it was dangerous as well.
 Maya (calm): You can have a look. You're old enough.
 It's Maya's handwriting. Every page has got a date, a name, and a line or two.
 Sym (think): "Told him it was only his back." "Didn't ask about the baby." "Was right, and said so."
 Sym (soft): What is this?
 Maya: Those are my mistakes. They're in order.
 Sym (worry): Why would you write them *down*?
-Maya (calm): So that I needn't carry them about. I know where they are. I can come and see them.
+Maya (calm): So I don't have to carry them about. I know where they are. I can come and see them.
 [wait 0.6]
 Sym (sad): Is there... is my mother in it?
 Maya (soft): Page sixty-one.
@@ -204,23 +204,23 @@ Maya (soft): Page sixty-one.
 - (don't)
     [wait 0.8]
     Sym (soft): Not today.
-    Maya (soft): It isn't about you, Sym. I'd like you to know that. It's about me, and about whom I sent.
+    Maya (soft): It isn't about you, Sym. I'd like you to know that. It's about me, and about who I sent.
 [wait 0.8]
-Maya (calm): There are ninety-four pages. The book's got two hundred. I bought it when I was twenty. I thought that I was being gloomy.
+Maya (calm): There are ninety-four pages. The book's got two hundred. I bought it when I was twenty. I thought I was being gloomy, buying such a thick one.
 
 
 === The Hook by the Door ===
 when: hearts 4, from 10
 There's a new hook by Maya's door. It's lower than Maya's own. And next to it there's a very old one, and that's lower still.
 Sym (think): What's the little one for?
-Maya: That was yours. When you were eleven you used to throw your coat on the floor, and say that you weren't staying.
-Sym (worry): I don't remember that there was a hook.
+Maya: That was yours. When you were eleven you used to throw your coat on the floor, and say you weren't staying.
+Sym (worry): I don't remember a hook.
 Maya (calm): You never saw it. You'd have had to look up.
 [wait 0.6]
 Sym (soft): And the new one?
-Maya: Your father put that in. I told him, a bit higher. He'd measured you already. I didn't ask him with what.
+Maya: Your father put that in. I told him it should go a bit higher. He'd already measured you. I didn't ask him what with.
 You hang up your coat. It fits.
-Maya (soft): Good. Now you can say that you're not staying.
+Maya (soft): Good. Now you can say you're not staying.
 
 
 === Who Do You Talk To ===
@@ -242,18 +242,18 @@ Maya (calm): That one's for your father.
 Sym: "Lie down. No, properly." That's Doro. And this one? "One true sentence, before meals."
 Maya (sly): Kass.
 Sym (laugh): And does he take it?
-Maya (calm): On Tuesday he told me that he doesn't like travelling. He had to sit down afterwards. We're starting him on half a sentence.
+Maya (calm): On Tuesday he told me he doesn't like travelling. He had to sit down afterwards. We're starting him on half a sentence.
 
 
 === Cold Hands ===
 when: hearts 3
 It's a very small thing, and you've seen it a thousand times. Before Maya touches anybody, Maya holds both hands over the lamp.
 Sym (think): Why do you always do that? Even for the goat?
-Maya (calm): It's the first thing that one learns, and nobody ever thanks you for it. They only notice when you forget.
+Maya (calm): It's the first thing you learn, and nobody ever thanks you for it. They only notice when you forget.
 [wait 0.8]
 Maya (soft): One person noticed. Once.
 [wait 0.8]
-Maya (soft): There wasn't anything left that I could do for her. I'd known that since the morning. I took her hand, and she said, "Oh, you've warmed them up."
+Maya (soft): There was nothing left I could do for her. I'd known that since the morning. I took her hand, and she said, "Oh, you've warmed them up."
 [wait 1.2]
 Maya (calm): I've never been thanked like that for anything that worked.
 [wait 0.8]
@@ -276,7 +276,7 @@ Maya (calm): Drink something.
 
 === Maya small 3 ===
 when: always, rain
-Maya: Nobody's ill when it rains. They all wait for good weather, so that they can enjoy it.
+Maya: Nobody's ill when it rains. They all wait for good weather, so they can enjoy it.
 
 
 === Maya small 4 ===
@@ -311,7 +311,7 @@ Maya (happy): No. It's just very quiet in here when you do that.
 
 === Maya small 9 ===
 when: always, evening
-Maya (tired): Eleven people today, and all of them had "nothing". It's going round.
+Maya (tired): Eleven people today, and every one of them told me it was "nothing". There's a lot of it going round.
 
 
 # --- about the neighbours
@@ -324,7 +324,7 @@ Maya: Nothing. He's as sound as a millstone.
 Sym (happy): Did you tell him?
 Maya (think): He asked how long he'd have it.
 [wait 0.6]
-Maya (sly): I said forty years, if he looks after it. He nodded. He said that he'd feared as much. And then he whistled, the whole way down the path.
+Maya (sly): I said forty years, if he looks after it. He nodded. He said he'd feared as much. And then he whistled, all the way down the path.
 
 
 === A Case of Fire ===
@@ -333,7 +333,7 @@ Maya (think): I had a dragon in here this morning. With a sore throat.
 Sym (happy): Pim? What did he say?
 Maya (calm): That it was on fire in there.
 Sym: And what did *you* say?
-Maya: I had a look. I said, "Yes. That's fire." He was very relieved. Everybody else had told him that it was a cold.
+Maya: I had a look. I said, "Yes. That's fire." He was very relieved. Everybody else had told him it was a cold.
 [wait 0.6]
 Maya (soft): Then he asked me if the syrup would put it out. For good.
 Sym (soft): Oh.
@@ -346,12 +346,12 @@ Maya (calm): Berit came. It's about a cow.
 Sym (focus): What's wrong with it?
 Maya: Her back hurts. She gets up at five, and she doesn't sleep. And when somebody speaks kindly to her, she goes and mends a fence.
 Sym (think): That's... a very unusual cow.
-Maya: I said that this cow ought to sit down for an afternoon. Berit said that the cow hasn't got the time.
+Maya: I said this cow should sit down for an afternoon. Berit said the cow hasn't got the time.
 [wait 0.8]
 Maya (soft): So I asked her what the cow's called.
 [wait 0.8]
 Sym (soft): Berit names all of them. She names the *hens*.
-Maya (soft): Yes. She couldn't think of one. I gave her a jar of salve, and I told her to rub it on the cow. Between the shoulders, where one can't reach by oneself.
+Maya (soft): Yes. She couldn't think of a name. I gave her a jar of salve, and told her to rub it on the cow. Between the shoulders, where you can't reach by yourself.
 Maya (calm): Aldo's been to fetch the second jar.
 
 
@@ -359,9 +359,9 @@ Maya (calm): Aldo's been to fetch the second jar.
 when: quest jar
 Maya (flat): Bram has been to see me. He'd like the recipe.
 Sym (shock): For *what?* For *that?*
-Maya: I told him that it needs an apprentice of eleven who isn't staying.
+Maya: I told him it needs an eleven-year-old apprentice who isn't staying.
 Sym (shy): And what did he say?
-Maya (calm): He cried. Then he wrote it down. Then he asked me if one could get them by the dozen.
+Maya (calm): He cried. Then he wrote it down. Then he asked me if you can get those by the dozen.
 
 
 === The Man Who Wanted a Library ===
@@ -370,8 +370,8 @@ Maya (think): I had Idris here for half an hour. I looked at his throat, I liste
 Sym: What was the matter with him?
 Maya (calm): He was looking for the library.
 Sym (laugh): Why didn't he *say* so?
-Maya: He did. When he was doing up his shirt. He said that he'd thought it was a very thorough library.
+Maya: He did. When he was buttoning up his shirt again. He said he'd thought it was a very thorough library.
 - Did you tell him the way?
-    Maya (sly): I did. "Up the lane, and left at the house that looks as if it knows better." He was there in five minutes. He says that I've got a gift.
+    Maya (sly): I did. "Up the lane, and left at the house that looks as if it knows better." He was there in five minutes. He says I've got a gift.
 - And how is he?
     Maya (happy): He's the healthiest man in the valley. He never takes the short way anywhere.

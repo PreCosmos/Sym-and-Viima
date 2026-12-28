@@ -21,7 +21,7 @@ Osk (think): No.
 Sym: Couldn't you take two, and go twice?
 Osk (soft): Then the others have to wait.
 [wait 0.6]
-He looks at the sacks. He shifts one of them a little, so that it's got more room.
+He looks at the sacks. He shifts one of them a little, so it's got more room.
 
 
 === The Bolt ===
@@ -45,7 +45,7 @@ Osk (nod): She said it was looking sad there.
 Sym (sly): And the day before?
 Osk (shy): She thinks of something every day.
 [wait 0.8]
-Osk (soft): I hope that she doesn't run out of windows.
+Osk (soft): I hope she doesn't run out of windows.
 
 
 === He Lives There ===
@@ -80,7 +80,7 @@ when: day 21-23
 Sym (think): You were standing up at the Long Table. The whole evening.
 Osk (calm): I like standing.
 Sym (soft): Osk. There was a chair.
-Osk (worry): It was one of Hollis's thin ones.
+Osk (worry): It was one of Hollis's thin chairs.
 [wait 0.8]
 Osk (soft): He'd finished it, Sym. He *finished* it. I couldn't sit on that.
 - You could've had mine.
@@ -95,7 +95,7 @@ Osk is coming towards you, very slowly. He's holding both hands in front of him,
 Sym (soft): What have you got there?
 Osk (focus): Egg.
 Sym (think): Just the one?
-Osk (worry): Berit gave me a basket for twelve. I've been eleven times. This one's the last.
+Osk (worry): Berit gave me a basket for twelve. I've been eleven times already. This is the last egg.
 [wait 0.6]
 At that speed it's an hour there and back. You count on your fingers. You need the other hand as well.
 Sym (awe): Osk. You've been walking since this *morning*.
@@ -111,7 +111,7 @@ Sym (stern): You ought to put lavender in with it!
 Osk (worry): They don't like that.
 Sym (think): That's the *point*, Osk.
 [wait 0.8]
-Osk (soft): It's cold out, for a moth. I told them that they could have the left one. They've kept to it.
+Osk (soft): It's cold out, for a moth. I told them they could have the left sleeve. They've never touched the right one.
 
 
 === Right of Way ===
@@ -167,7 +167,7 @@ Osk (shy): It's one, two, three. I've listened, from outside. The three's the li
 when: spring, from 34
 Osk (worry): I sneezed. In the mill.
 Sym (think): And?
-Osk (sad): Two sacks. There was flour as far as the tower. Calla came down and asked if it was morning.
+Osk (sad): Two sacks went up. There was flour as far as the tower. Calla came down and asked if it was morning.
 Sym (laugh): What did Garrick say?
 Osk (calm): He said, "I've been waiting for that since you *started* here." He was very happy. He made me a sandwich.
 
@@ -189,7 +189,7 @@ when: summer, until 53
 Osk is standing in the brook, up to his knees. He's holding his hands under the water.
 Osk (peace): They get so warm. In the summer.
 Sym (soft): Does it hurt?
-Osk (calm): No. But if you pick up butter, it's gone.
+Osk (calm): No. But if I pick up butter, it's gone.
 [wait 0.6]
 Osk (happy): There's a fish. It's come and had a look at my thumb. It's just *staying* there. In the shade.
 
@@ -198,13 +198,13 @@ Osk (happy): There's a fish. It's come and had a look at my thumb. It's just *st
 when: summer, evening
 Osk (worry): They fly into the lamp. The moths. They want to go to it, and it hurts them.
 Sym (soft): So you're sitting in the dark?
-Osk (nod): If it isn't on, they go home.
+Osk (nod): If the lamp isn't on, they go home.
 [wait 0.8]
 Sym (think): But then you can't see anything.
 Osk (calm): You can, after a bit. There's quite a lot there.
 - (sit down with him)
     You sit down. First there's nothing. Then there's the mill, and then the grass, and then a moth, going about its business.
-    Osk (soft): That's Tuesday's one.
+    Osk (soft): That's the one from Tuesday.
 - You could put a glass over the lamp.
     [wait 1.0]
     Osk (awe): So that they can *see* it, and nothing happens to them?
@@ -216,7 +216,7 @@ Osk (calm): You can, after a bit. There's quite a lot there.
 when: day 54-56
 Osk (calm): It's the end of the summer. I'm putting the shovels away.
 He hangs them up on their nails, one after the other. He does it without any sound at all.
-Sym (tired): Do you ever wish that something would just *stay*?
+Sym (tired): Do you ever wish something would just *stay*?
 Osk (think): The nail stays.
 [wait 0.8]
 Osk (soft): You look heavy today, Sym. Have you got far to go with it?
@@ -237,7 +237,7 @@ Osk (calm): It gets longer every day.
     Osk (worry): You're standing quite near.
     [wait 0.6]
     He gets out the pencil. He writes "Sym (so far)".
-- What about the things that you *did* break?
+- What about the things you *did* break?
     Osk (think): There's a list for that, too.
     He turns the paper over. It says "Jug".
     [wait 0.8]
@@ -252,7 +252,7 @@ Osk (calm): There are only four. They've got blue on them. Garrick's wife painte
 Sym (soft): And if you ate off the wooden board?
 Osk (worry): That's a good board.
 [wait 0.8]
-You break your own bread in two, and put one half down on the other half. There's a plate, and there's lunch.
+You break your own bread in two, and put one half on top of the other. The bottom half's the plate. The top half's lunch.
 [wait 0.6]
 Osk (awe): And then you *eat the plate*?
 Sym (happy): Then nobody can break it.
@@ -264,10 +264,10 @@ when: hearts 3
 Sym (soft): There's only one thing on the back of your list.
 Osk (nod): I was six. It was my aunt's. It had a bird on it.
 [wait 0.8]
-Osk (calm): I wanted to look at the bird. I was big already. I held it like you hold something when you really like it.
+Osk (calm): I wanted to look at the bird. I was big already. I held it the way you hold something you really like.
 [wait 1.0]
 Osk (soft): She said, "You break things."
-Sym (worry): She said you'd broken *it*.
+Sym (worry): She meant you'd broken *it*.
 Osk (think): No.
 [wait 1.2]
 Osk (calm): I've been careful since then.
@@ -283,11 +283,11 @@ Osk (shy): Can I ask you something?
 Sym (soft): Of course.
 Osk (worry): How do you shake hands?
 [wait 0.8]
-Osk: People put theirs out. Then I bow. They think that I'm being polite.
+Osk: People hold out their hand. Then I bow. They think I'm being polite.
 You hold out your hand. He looks at it as if it had a bird on it.
 [wait 1.0]
 - Just like this.
-    You take his. It's like putting your hand into a warm coat. He isn't holding on. He isn't holding on so hard that he's shaking.
+    You take his. It's like putting your hand into a warm coat. He isn't holding on. He's trying so hard not to hold on that he's shaking.
     Sym (soft): You can close it.
 - How do you hold a loaf, when it's just come out?
     Osk (think): Like it's asleep.
@@ -299,7 +299,7 @@ Sym (happy): Bit more.
 Osk (worry): *Now?*
 Sym (soft): That's it. That's a handshake.
 [wait 1.0]
-Neither of you is quite sure how one stops. So you stand there for a while.
+Neither of you is quite sure how to stop. So you stand there for a while.
 Osk (glad_tears): You're still *whole*.
 Your hand stays warm nearly all the way home. There's flour on it, in the shape of his. You don't wash it off until supper.
 
@@ -310,9 +310,9 @@ Your hand stays warm nearly all the way home. There's flour on it, in the shape 
 when: quest wren
 Osk is standing in the wind without a coat. He's got goose pimples as big as peas.
 Sym (worry): Where's your coat?
-Osk (soft): On the nail. They're still in the pocket.
+Osk (soft): On the nail. The little wrens are still in the pocket.
 Sym (laugh): How many are there now?
-Osk (awe): Five. They've all got their mouths open. I go past, and they think that I'm *lunch*.
+Osk (awe): Five. They've all got their mouths open. I go past, and they think I'm *lunch*.
 [wait 0.6]
 Osk (peace): I've never had a coat with anybody in it.
 

@@ -24,7 +24,7 @@ const MOODS := {
 ## Who feels like this goes red.
 const BLUSHES := {"shy": 1.0, "pout": 0.45}
 ## How far each person's brows relax from the way they were drawn.
-const BROW_REST := {"vima": 0.95, "sym": 0.55}
+const BROW_REST := {"vima": 0.95, "sym": 0.85}
 const TALK := [9, 10, 9, 11, 9, 8, 10, 9]
 
 var who := "sym"
@@ -141,6 +141,8 @@ func _ready() -> void:
 		m.layers = Valley.LAYER_BODIES
 		if m.name == &"Face":
 			_face = m
+		elif m.name == &"Brows" and who == "sym":
+			m.material_override = load("res://materials/brow_front.tres")
 	for side: String in ["L", "R"]:
 		var b := skeleton.find_bone("Brow_" + side)
 		if b >= 0:

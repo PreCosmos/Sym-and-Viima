@@ -15,7 +15,7 @@ Sym (happy): You know about pears. You've seen me give away about four hundred o
     Sym (think): Sand. But nice.
 - (tell her what it reminds you of)
     [shown pear 3]
-    Sym (soft): It's what I had with me on the morning when you were first there.
+    Sym (soft): I had one with me on the first morning you were there.
     [light steady]
 
 
@@ -31,7 +31,7 @@ Sym (happy): Bread. It's from this morning. It's still a bit warm in the middle.
     [light steady]
 - (tell her what it reminds you of)
     [shown loaf 3]
-    Sym (soft): It smells of every morning that I ever got up late.
+    Sym (soft): It smells of every morning I ever got up late.
     [light laugh]
 
 
@@ -39,7 +39,7 @@ Sym (happy): Bread. It's from this morning. It's still a bit warm in the middle.
 Sym (bright): This is a bell. Petra made it. Can you hear it?
 [sound bell]
 [light yes]
-Sym (joy): Of course you can hear it! It's only us that can't hear *you*. I keep getting that the wrong way round.
+Sym (joy): Of course you can hear it! It's *you* we can't hear. I keep getting that the wrong way round.
 - (tell her how it looks)
     [shown bell 1]
     Sym (think): It's the colour of the sky about ten minutes before you have to go in.
@@ -47,7 +47,7 @@ Sym (joy): Of course you can hear it! It's only us that can't hear *you*. I keep
 - (tell her how it feels)
     [shown bell 2]
     Sym (focus): It's cold when you pick it up.
-    Sym (focus): And then it takes your warmth, and after a while it's *you* that's cold.
+    Sym (focus): And then it takes your warmth, and after a while *you're* the cold one.
     [light confused]
     Sym (happy): No, it's all right. You get it back when you put it down.
 - (tell her what it reminds you of)
@@ -62,23 +62,23 @@ Sym (happy): Wool. It's Rhea's. It's as long as my father, if you lay him down.
 - (tell her how it looks)
     [shown scarf 1]
     Sym (think): It's red here, and it's red here as well, but it isn't the same red.
-    Sym (think): She says that the sheep changed his mind.
+    Sym (think): She says the sheep changed his mind.
     [light laugh]
 - (tell her how it feels)
     [shown scarf 2]
-    Sym (focus): It scratches. Round the neck, there. And you complain about it, and you never take it off.
+    Sym (focus): It scratches. Here, round the neck. You complain about it, and you never take it off.
     [light again]
-    Sym (think): It scratches, but on your side.
+    Sym (think): It scratches, but it's on your side.
 - (tell her what it reminds you of)
     [shown scarf 3]
-    Sym (soft): It's as if somebody's got an arm around you, but they've had to go home already.
+    Sym (soft): It's like still having somebody's arm around you after they've had to go home.
     [light steady]
 
 
 === show carved_fox ===
 Sym (soft): You know this one. It's yours.
 [light yes]
-Sym (happy): I only wanted you to see that it's all right. It's been sleeping in my pocket. There was some string in there that it didn't like.
+Sym (happy): I only wanted you to see it's all right. It's been sleeping in my pocket. There was some string in there it didn't like.
 - (tell her how it looks)
     [shown carved_fox 1]
     Sym (think): One of its ears has got a bit darker. From my thumb.
@@ -95,14 +95,14 @@ Sym (happy): I only wanted you to see that it's all right. It's been sleeping in
 
 
 === show book_blue ===
-Sym (think): This is a book. Kass says that it's a novel. I'm on page ninety, and the tide's just gone out again.
+Sym (think): This is a book. Kass says it's a novel. I'm on page ninety, and the tide's just gone out again.
 - (tell her how it looks)
     [shown book_blue 1]
-    Sym (think): It's blue on the outside, and all the way through the inside it's grey, like looking at rain from indoors.
+    Sym (think): It's blue on the outside. Inside it's grey, all the way through, like looking at rain from indoors.
     [light steady]
 - (tell her how it feels)
     [shown book_blue 2]
-    Sym (focus): Every page weighs nothing. All of them together make your arms ache.
+    Sym (focus): One page weighs nothing. All of them together make your arms ache.
     [light confused]
 - (tell her what it reminds you of)
     [shown book_blue 3]
@@ -128,7 +128,7 @@ Sym (happy): That's yarn. It's what scarves are before they've made up their min
 
 
 === show bowl ===
-Sym (soft): My father sent this. For you. He says that everybody eats.
+Sym (soft): My father sent this. For you. He says everybody eats.
 [wait 0.6]
 [light confused]
 Sym (soft): I know. I told him.
@@ -138,7 +138,7 @@ Sym (soft): I know. I told him.
     [light steady]
 - (tell her how it feels)
     [shown bowl 2]
-    Sym (focus): It's so smooth that your thumb goes round it by itself. You can't stop it.
+    Sym (focus): It's so smooth, your thumb goes round it by itself. You can't stop it.
     [light again]
 - (tell her what it reminds you of)
     [shown bowl 3]
@@ -149,7 +149,7 @@ Sym (happy): I'll keep it for you. It's got nothing in it, and that's exactly wh
 
 
 === show cup ===
-Sym (happy): It's a cup. There are always two of them. Nobody's ever been able to buy one.
+Sym (happy): It's a cup. They always come in twos. Nobody's ever been able to buy just one.
 - (tell her how it looks)
     [shown cup 1]
     Sym (think): It's got a chip here. It only shows when you're holding it wrong.
@@ -161,7 +161,7 @@ Sym (happy): It's a cup. There are always two of them. Nobody's ever been able t
     Sym (soft): With both hands. Like this.
 - (tell her what it reminds you of)
     [shown cup 3]
-    Sym (soft): Everybody in the village has got one with a crack that they don't want to throw away.
+    Sym (soft): Everybody in the village has got a cracked one they don't want to throw away.
     [light steady]
 
 
@@ -170,18 +170,18 @@ Sym (happy): It's a feather. I found it. I don't know who's missing it.
 - (tell her how it looks)
     [shown feather 1]
     Sym (think): It's grey, and when you turn it, it's blue.
-    Sym (think): It's as if it didn't want you to think that it was showing off.
+    Sym (think): As if it didn't want you to think it was showing off.
     [light steady]
 - (tell her how it feels)
     [shown feather 2]
-    Sym (focus): You hardly notice that you're holding it.
-    Sym (focus): If you shut your eyes, you have to *think* that it's there.
+    Sym (focus): You hardly notice you're holding it.
+    Sym (focus): If you shut your eyes, you have to *think* it's there.
     [wait 0.6]
     [light yes]
     Sym (soft): Yes. I was thinking that as well.
 - (tell her what it reminds you of)
     [shown feather 3]
-    Sym (soft): I had a pillow once with one that came out every night, and tickled me. I gave it a name.
+    Sym (soft): I had a pillow once with a feather that came out every night and tickled me. I gave it a name.
     [light laugh]
 
 
@@ -192,7 +192,7 @@ Sym (bright): That's from the cave. Look what it does.
 Sym (awe): It keeps it! Just for a moment, after you've stopped. Did you see that?
 - (tell her how it looks)
     [shown crystal 1]
-    Sym (think): It's clear, but it isn't empty. You can see that there's something going on in there.
+    Sym (think): It's clear, but it isn't empty. You can see there's something going on in there.
     [light steady]
 - (tell her how it feels)
     [shown crystal 2]
@@ -206,10 +206,10 @@ Sym (awe): It keeps it! Just for a moment, after you've stopped. Did you see tha
 
 
 === show honey ===
-Sym (happy): It's honey. The Committee's sent it. There's a whole summer in there, and it took them forever to agree on it.
+Sym (happy): It's honey. The Committee sent it. There's a whole summer in there, and it took them forever to agree on it.
 - (tell her how it looks)
     [shown honey 1]
-    Sym (think): If you hold it up to the sun... there. You'd think that somebody had bottled *you*.
+    Sym (think): If you hold it up to the sun... there. You'd think somebody had bottled *you*.
     [light laugh]
 - (tell her how it feels)
     [shown honey 2]
@@ -232,7 +232,7 @@ Sym (stern): I haven't said anything yet.
     [light laugh]
 - (tell her how it feels)
     [shown turnip 2]
-    Sym (focus): It tastes the way that a cellar feels.
+    Sym (focus): It tastes the way a cellar feels.
     [light confused]
     Sym: Exactly.
 - (tell her what it reminds you of)
@@ -268,11 +268,11 @@ Sym (happy): Quick, before Ilo finds out.
     [light steady]
 - (tell her how it feels)
     [shown strawberry 2]
-    Sym (focus): It's warm from the sun. You put it in your mouth, and it's as if the afternoon had come in.
+    Sym (focus): It's warm from the sun. You put it in your mouth, and the whole afternoon comes in with it.
     [light again]
 - (tell her what it reminds you of)
     [shown strawberry 3]
-    Sym (soft): Every year there's one that you find under a leaf, when you thought they were all gone.
+    Sym (soft): Every year you find one under a leaf, when you thought they were all gone.
     Sym (soft): That one tastes different.
     [light steady]
 
@@ -281,16 +281,16 @@ Sym (happy): Quick, before Ilo finds out.
 Sym (happy): That's lavender. I've got it up my nose, down my neck and in both boots.
 - (tell her how it looks)
     [shown lavender 1]
-    Sym (think): It's not really purple. It's grey that's in a good mood.
+    Sym (think): It's not really purple. It's grey in a good mood.
     [light laugh]
 - (tell her how it feels)
     [shown lavender 2]
-    Sym (focus): You rub it, like this, and then your hands smell of it all day, and people come up to you and tell you things.
+    Sym (focus): You rub it, like this, and your hands smell of it all day. And people come up to you and tell you things.
     [light yes]
 - (tell her what it reminds you of)
     [shown lavender 3]
     Sym (soft): Thea has it in her pillow.
-    Sym (soft): She says that it doesn't help her to sleep, but she lies awake in a better class of dream.
+    Sym (soft): She says it doesn't help her sleep, but she lies awake in a better class of dream.
     [light laugh]
 
 
@@ -299,7 +299,7 @@ Sym (worry): Those are flowers. I didn't... it isn't... they were just there.
 [light laugh]
 - (tell her how it looks)
     [shown posy 1]
-    Sym (think): There's a blue one, two white ones, and one that I've never seen before in my life.
+    Sym (think): There's a blue one, two white ones, and one I've never seen before in my life.
     [light steady]
 - (tell her how it feels)
     [shown posy 2]
@@ -307,7 +307,7 @@ Sym (worry): Those are flowers. I didn't... it isn't... they were just there.
     [light steady]
 - (tell her what it reminds you of)
     [shown posy 3]
-    Sym (soft): They're for you. That's what they're like. They're like that.
+    Sym (soft): They're for you. That's what they're like. They're like something that's for you.
     [wait 0.8]
     [light steady]
 
@@ -326,7 +326,7 @@ Sym (happy): That's an oak tree. It's just very early.
 - (tell her what it reminds you of)
     [shown acorn 3]
     Sym (soft): I used to bury them everywhere when I was small.
-    Sym (soft): I think that some of those trees over there might be me.
+    Sym (soft): I think some of those trees over there might be me.
     [light steady]
 
 
@@ -334,12 +334,12 @@ Sym (happy): That's an oak tree. It's just very early.
 Sym (happy): It's a stone. I wasn't going to bring you one, but it looked at me.
 - (tell her how it looks)
     [shown stone 1]
-    Sym (think): It's grey, with a white line all the way around. As if somebody had wanted to post it.
+    Sym (think): It's grey, with a white line all the way around. As if somebody had tied it up to post it.
     [light laugh]
 - (tell her how it feels)
     [shown stone 2]
     Sym (focus): It's been lying in the sun.
-    Sym (focus): It's still warm on that side, and on this side it's already thinking about the night.
+    Sym (focus): That side's still warm, and this side's already thinking about the night.
     [light again]
 - (tell her what it reminds you of)
     [shown stone 3]
@@ -351,7 +351,7 @@ Sym (happy): It's a stone. I wasn't going to bring you one, but it looked at me.
 Sym (bright): It grows in the *snow*. I had to dig it out with a spoon.
 - (tell her how it looks)
     [shown wintermint 1]
-    Sym (think): It's so green that everything else looks as if it was only pretending.
+    Sym (think): It's so green that everything else looks as if it's only pretending to be green.
     [light yes]
 - (tell her how it feels)
     [shown wintermint 2]
@@ -361,7 +361,7 @@ Sym (bright): It grows in the *snow*. I had to dig it out with a spoon.
 - (tell her what it reminds you of)
     [shown wintermint 3]
     Sym (soft): It's what Maya's hands smell of, in winter.
-    Sym (soft): When you're ill, that's how you know that it's going to be all right.
+    Sym (soft): When you're ill, that's how you know it's going to be all right.
     [light steady]
 
 
@@ -371,7 +371,7 @@ You throw them up into the air. They come down again, on you, mostly.
 [light laugh]
 - (tell her how it looks)
     [shown leaves 1]
-    Sym (think): Every one of them's a different colour, and none of them has ever been told.
+    Sym (think): Every one of them's a different colour, and nobody's ever told them.
     [light steady]
 - (tell her how it feels)
     [shown leaves 2]
@@ -380,7 +380,7 @@ You throw them up into the air. They come down again, on you, mostly.
 - (tell her what it reminds you of)
     [shown leaves 3]
     Sym (soft): You're supposed to jump into them. You're never too old for it.
-    Sym (soft): My father does it when he thinks that he's alone.
+    Sym (soft): My father does it when he thinks he's alone.
     [light laugh]
 
 
@@ -389,7 +389,7 @@ Sym (happy): You knock on it. Like this. And then you listen.
 [sound step_wood]
 - (tell her how it looks)
     [shown melon 1]
-    Sym (think): It's green on the outside. And you'd never guess it, but inside there's a *sunset*.
+    Sym (think): It's green on the outside. You'd never guess, but inside there's a *sunset*.
     [light steady]
 - (tell her how it feels)
     [shown melon 2]
@@ -398,7 +398,7 @@ Sym (happy): You knock on it. Like this. And then you listen.
 - (tell her what it reminds you of)
     [shown melon 3]
     Sym (soft): We once dropped one off the bridge, my father and I. To cool it down.
-    Sym (soft): We were looking for it until it was dark.
+    Sym (soft): We looked for it until it was dark.
     [light laugh]
 
 
@@ -426,7 +426,7 @@ Sym (worry): It's nicer than it sounds.
 Sym (soft): It's chamomile. It's for people who lie awake.
 - (tell her how it looks)
     [shown tea 1]
-    Sym (think): It's yellow. It's the colour that you get when you leave the sun in a cup overnight.
+    Sym (think): It's yellow. It's the colour you get when you leave the sun in a cup overnight.
     [light steady]
 - (tell her how it feels)
     [shown tea 2]
@@ -434,7 +434,7 @@ Sym (soft): It's chamomile. It's for people who lie awake.
     [light again]
 - (tell her what it reminds you of)
     [shown tea 3]
-    Sym (soft): I made it for myself, to be honest. I've been counting the beams.
+    Sym (soft): I made it for myself, to be honest. I've been lying there counting the beams in the ceiling.
     [wait 0.6]
     [light steady]
 
@@ -461,7 +461,7 @@ Sym (think): You already knew that.
 Sym (joy): Look at this! I put one in, and there were *nine*!
 - (tell her how it looks)
     [shown potato 1]
-    Sym (think): It's got eyes, but it doesn't make anything of it.
+    Sym (think): It's got eyes, but it doesn't make a fuss about it.
     [light laugh]
 - (tell her how it feels)
     [shown potato 2]
@@ -469,12 +469,12 @@ Sym (joy): Look at this! I put one in, and there were *nine*!
     [light yes]
 - (tell her what it reminds you of)
     [shown potato 3]
-    Sym (soft): When you dig them up, it's like finding presents that you'd hidden from yourself.
+    Sym (soft): When you dig them up, it's like finding presents you'd hidden from yourself.
     [light steady]
 
 
 === show chamomile ===
-Sym (soft): I thought that you'd like these. They turn round to face the light. A bit, anyway.
+Sym (soft): I thought you'd like these. They turn round to face the light. A bit, anyway.
 - (tell her how it looks)
     [shown chamomile 1]
     Sym (think): They look like small suns on thin necks.
@@ -486,25 +486,25 @@ Sym (soft): I thought that you'd like these. They turn round to face the light. 
     Sym (soft): Like somebody's eyelid. When they're asleep.
 - (tell her what it reminds you of)
     [shown chamomile 3]
-    Sym (soft): Maya says that they're for people who can't lie down. I bring them to Doro.
+    Sym (soft): Maya says they're for people who can't lie down. I bring them to Doro.
     Sym (soft): She puts them in a vase, and goes on kneading.
     [light laugh]
 
 
 === show copper ===
-Sym (think): It's a rock. Petra says that it's only pretending.
+Sym (think): It's a rock. Petra says it's only pretending to be one.
 - (tell her how it looks)
     [shown copper 1]
-    Sym (think): It's green where the rain's been at it, and underneath that it's got a colour like a fox.
+    Sym (think): It's green where the rain's been at it, and underneath it's the colour of a fox.
     [light yes]
 - (tell her how it feels)
     [shown copper 2]
-    Sym (focus): It smells of blood, a bit. Or blood smells of this. I've never known which of them was first.
+    Sym (focus): It smells of blood, a bit. Or blood smells of this. I've never known which of them came first.
     [light confused]
 - (tell her what it reminds you of)
     [shown copper 3]
-    Sym (soft): Petra can hear what's going to become of it. She holds it up to her ear.
-    Sym (soft): I thought that she was joking.
+    Sym (soft): Petra can hear what it's going to be one day. She holds it up to her ear.
+    Sym (soft): I thought she was joking.
     [light no]
     Sym (happy): No. She doesn't joke.
 
@@ -516,7 +516,7 @@ Sym (joy): Did you *hear* that?
 [light yes]
 - (tell her how it looks)
     [shown peas 1]
-    Sym (think): They're sitting in there in a row, like children on a bench who haven't done anything.
+    Sym (think): They're sitting in there in a row, like children on a bench who *definitely* haven't done anything.
     [light laugh]
 - (tell her how it feels)
     [shown peas 2]
@@ -524,8 +524,8 @@ Sym (joy): Did you *hear* that?
     [light yes]
 - (tell her what it reminds you of)
     [shown peas 3]
-    Sym (soft): I used to get a penny for every bowl that I shelled.
-    Sym (soft): I never got the penny. There was never any bowl.
+    Sym (soft): I was supposed to get a penny for every bowl I shelled.
+    Sym (soft): I never got a penny. The peas never got as far as the bowl.
     [light laugh]
 
 
@@ -545,7 +545,7 @@ Sym (soft): I suppose that's... you know all about that.
     [light laugh]
 - (tell her what it reminds you of)
     [shown mushrooms 3]
-    Sym (soft): Ilo thinks that somebody lives in there. Ilo's knocked.
+    Sym (soft): Ilo thinks somebody lives in there. Ilo's knocked.
     [light yes]
     Sym (worry): What do you mean, *yes*?
 

@@ -20,9 +20,8 @@ signal heart_gained(who: String, level: int)
 signal flag_changed(id: String)
 signal notice(text: String, picture: Texture2D)
 
-const SECONDS_PER_HOUR := 42.0
 const POCKETS := 40
-const FULL := 100.0
+const FULL := 200.0
 const CAN_HOLDS := 20
 var save_path := "user://sym_and_vima.save"
 const SAVE_VERSION := 3
@@ -31,6 +30,7 @@ const GARDEN := Rect2i(45, 16, 14, 19)
 ## Where the seed without a label sleeps.
 const SEED_TILE := Vector2i(46, 25)
 
+var seconds_per_hour := 84.0            ## how long an hour takes: Settings
 var day := 1
 var clock := 6.0
 var running := false                    ## does time pass?
@@ -169,7 +169,7 @@ func tick(delta: float) -> void:
 	if not running:
 		return
 	var before := int(clock)
-	clock += delta / SECONDS_PER_HOUR
+	clock += delta / seconds_per_hour
 	if int(clock) != before:
 		hour_struck.emit(int(clock))
 	if clock >= Calendar.MIDNIGHT:

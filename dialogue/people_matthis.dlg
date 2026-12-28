@@ -36,7 +36,7 @@ Matthis (think): Sand.
 [wait 1.0]
 Matthis (focus): That got very upset.
 [wait 1.2]
-You wait. With Matthis one has to wait, it's like with herons.
+You wait. With Matthis you have to wait, like with herons.
 Matthis (soft): And somebody stayed with it.
 
 
@@ -82,7 +82,7 @@ Matthis (awe): Look. Quick.
 You look. It's got six arms, and there's a smaller star on the end of every one of them. Then it's a drop of water.
 Matthis (calm): I tried to make one. It took me three days.
 Sym (soft): Did it work?
-Matthis (think): It was very good. But it wouldn't *go*.
+Matthis (think): It was very good. But it wouldn't *melt*.
 
 
 === What the Vase Was Told ===
@@ -107,10 +107,10 @@ Matthis (happy): Yes. "Could you pass the salt?"
 Sym (happy): That's wonderful! And then?
 Matthis (think): She passed it. It went well. So I said it again.
 [wait 0.8]
-Sym (worry): How often?
+Sym (worry): How many times?
 Matthis (worry): There were nine salt cellars on that table. In the end they were all standing in front of me.
 [wait 0.6]
-Matthis (peace): She said that I must be a very salty man.
+Matthis (peace): She said I must be a very salty man.
 
 
 === The Shortest Directions in the World ===
@@ -160,7 +160,7 @@ Matthis (shy): It needed new putty.
 Sym (awe): You did that? *When?* I was sitting right next to it!
 Matthis (calm): At about three.
 [wait 0.6]
-Matthis (soft): You'd got your head on the table. I put your blanket back.
+Matthis (soft): You were asleep, with your head on the table. I put your blanket back.
 
 
 === Letter to a Potter, Nineteenth Draft ===
@@ -187,7 +187,7 @@ Matthis (shy): It isn't finished.
 when: spring, from 34, until 42
 Matthis (tired): Linnea's teaching me to dance.
 Sym (joy): How's it going?
-Matthis (think): She shouted at my left foot. She said that it was a coward. The right one got a biscuit.
+Matthis (think): She shouted at my left foot. She said it was a coward. The right one got a biscuit.
 Sym (laugh): *You* got a biscuit.
 Matthis (stern): No. She was very clear about it.
 He shows you. He takes one step to the side, and one step back. His lips are moving. On three he shuts his eyes and opens his arms, very carefully, as if something might fall out of them.
@@ -202,7 +202,7 @@ It's so hot that the birds are walking. Matthis is standing in front of the furn
 Sym (worry): Are you all right?
 Matthis (calm): Yes. I mustn't turn my head.
 Sym (think): Have you hurt your neck?
-There's a wet cloth on it. It's been folded twice. There are muddy fingerprints on it, five of them, very neat.
+There's a wet cloth on the back of it, folded twice. There are muddy fingerprints on it, five of them, very neat.
 Matthis (peace): She said, "You'll melt, you silly man." And she put it there. That was at nine o'clock.
 [wait 0.6]
 Sym (soft): It's four.
@@ -212,7 +212,7 @@ Matthis (soft): It's still a bit cool on the left.
 === Everybody's Windows ===
 when: day 51-53
 Matthis (happy): Twenty-three panes! The storm broke twenty-three, and I've been in *every* house!
-Sym (happy): You sound as if it'd been your birthday.
+Sym (happy): You sound as if it was your birthday.
 Matthis (worry): It's terrible. It's really very terrible.
 [wait 0.6]
 Matthis (soft): I know what everybody sees now, when they're washing up. Agda's got the bridge. Garrick's got a hill, and he stands so that he can't see the nice half.
@@ -222,14 +222,14 @@ Matthis (calm): The road. And whoever's coming home on it.
 
 === One Works in Time to It ===
 when: summer, evening
-Somebody's humming, on the other side of the wall. It's a tune that you know, but it's lost its way, and it's asking strangers.
-Matthis turns the pipe. He turns it exactly as fast as the tune's going.
+Somebody's humming, on the other side of the wall. It's a tune you know, but it's got lost, and it's asking strangers the way.
+Matthis turns the pipe. He turns it exactly as fast as the tune goes.
 Sym (soft): She's nowhere near the right note.
 Matthis (soft): No.
 [wait 0.8]
 The humming stops. The glass on the end of the pipe sags to the left.
 Matthis (worry): She does that when she's thinking.
-You both hold your breath, and so does the vase. Then it starts again, in a different key.
+You both hold your breath, and so does the vase. Then the humming starts again, in a different key.
 Matthis (peace): There.
 
 
@@ -238,9 +238,9 @@ when: summer, from 44
 Matthis (worry): I'm in the paper.
 Sym (awe): Corvin interviewed you?
 Matthis (tired): For three hours.
-He hands you the *Leth Observer*. "LOCAL MAN: WARM", it says. Below that there's a very large drawing, so that the page is full.
+He hands you the *Leth Observer*. "LOCAL MAN: WARM", it says. Below that there's a very large drawing, to fill the page.
 Sym (think): "Asked for his views on art, love and the future, the glassblower replied that it was close."
-Matthis (stern): I didn't mean the *weather*. I meant that he was *standing* very close.
+Matthis (stern): I didn't mean the *weather*. I meant he was *standing* very close.
 - You could ask for a correction.
     Matthis (think): I did. It's on the back.
     Sym (laugh): "The glassblower would like it known that he isn't."
@@ -267,12 +267,12 @@ There's a curtain at the back of the workshop. Behind it there's a shelf, and it
 Sym (awe): What are all these?
 Matthis (shy): They're for people.
 Sym (think): But they're still *here*.
-Matthis (worry): One would have to say something. When one gave it to them.
+Matthis (worry): I'd have to say something. When I gave it to them.
 He takes down a tall glass tube with lines on it. Next to the lines it says "Damp", "Wet", and right at the top, "Not As Bad As You Thought".
 Matthis (soft): A rain gauge. For Garrick.
 - I could give it to him, and you could stand behind me.
     Matthis (think): How *far* behind?
-    You do it that evening. He stands behind a tree. Garrick says that it'll only get broken, and then he polishes it with his sleeve for an hour.
+    You do it that evening. He stands behind a tree. Garrick says it'll only get broken, and then he polishes it with his sleeve for an hour.
 - You could leave it on the step and run.
     Matthis (awe): Is that *allowed*?
     Next morning there's a small glass thing on eleven doorsteps. The *Leth Observer* suspects burglars, going backwards.
@@ -281,13 +281,13 @@ Matthis (soft): A rain gauge. For Garrick.
 === Whatever You Say Goes into the Glass ===
 when: hearts 3
 Sym (soft): Have you always been so quiet?
-He turns the pipe for a while. You think that this was the answer.
+He turns the pipe for a while. You think that was the answer.
 Matthis (calm): My father blew glass. I sat under his bench, and I asked questions. All day long. I was *dreadful*.
 Matthis (soft): He never told me to be quiet. He said, "Careful, Mattie. Whatever you say goes into the glass, and it's in there for good."
 [wait 0.8]
-Matthis (worry): He meant it nicely. He put a joke in every bottle. But I thought, then it had better be something *good*.
+Matthis (worry): He meant it nicely. He put a joke in every bottle. But I thought, then I'd better say something *good*.
 [wait 1.0]
-Matthis (sad): And then I couldn't think of anything that was good enough. For twenty years.
+Matthis (sad): And then I couldn't think of anything good enough. For twenty years.
 Sym (soft): What did you use to ask him?
 [wait 1.0]
 Matthis (think): Whether fish get thirsty.
@@ -301,16 +301,16 @@ Matthis (worry): I've got something for you. It's a sentence.
 He puts down the pipe. He puts down the tongs. He wipes his hands on his trousers, and stands up straight.
 Matthis (soft): I'm sorry about your mother.
 [wait 1.6]
-Matthis (sad): I had it ready. On the day. I walked behind you, all the way up. I said it over to myself the whole time, so that it'd come out right. And then you'd gone inside.
-Matthis: And the next day I thought, tomorrow. And then it was a month. And then it was too late, and I'd still got it.
+Matthis (sad): I had it ready. On the day. I walked behind you, all the way up. I said it to myself the whole time, so it'd come out right. And then you'd gone inside.
+Matthis: And the next day I thought, tomorrow. And then it was a month. And then it was too late, and I still had it.
 [wait 1.0]
-Matthis (tears): I've said that it's cloudy to you for seven years, Sym. That's what I meant.
+Matthis (tears): For seven years I've been telling you it's cloudy, Sym. That's what I meant.
 [wait 1.6]
 - It's still good.
     Matthis (worry): It hasn't gone off?
     Sym (glad_tears): No. You looked after it.
-- I always thought that you were very interested in clouds.
-    He laughs. You didn't know that he could. It's a short laugh, and rather high, and it surprises him more than you.
+- I always thought you were very interested in clouds.
+    He laughs. You didn't know he could. It's a short laugh, and rather high, and it surprises him more than you.
     Matthis (glad_tears): I can't *stand* clouds.
 [wait 0.8]
 Then you sort some glass. The blue bits go with the blue bits. It's cloudy, and neither of you mentions it.
@@ -325,7 +325,7 @@ Sym (happy): You said, "The clay".
 Matthis (sad): Yes. That was the end of the sentence.
 Sym (think): What was the beginning?
 [wait 1.4]
-Matthis (soft): "She laughs, every time, just before the eyes come. So I don't think that it's..."
+Matthis (soft): "She laughs, every time, just before the eyes come. So I don't think it's..."
 Sym (soft): "...the clay."
 [wait 0.8]
 Matthis (worry): She's built a *sieve*, Sym. It's enormous.
@@ -333,12 +333,12 @@ Matthis (worry): She's built a *sieve*, Sym. It's enormous.
 
 === Quite a Long One, for a Tuesday ===
 when: quest glass
-Matthis (happy): Yesterday we walked to the brook, and it rained, and she'd forgotten her shoes, so I carried them, and then we noticed that she'd had them *on*, and I was carrying somebody else's.
+Matthis (happy): Yesterday we walked to the brook, and it rained, and she'd forgotten her shoes, so I carried them, and then we noticed she had them *on*, and I was carrying somebody else's.
 [wait 1.0]
 He listens to what he's just said. He counts it on his fingers. He runs out of fingers.
 Matthis (awe): Was that *me*?
 - Whose shoes were they?
-    Matthis (think): We don't know. We've put them on the wall. Juno's made them a frog, so that they're not alone.
+    Matthis (think): We don't know. We've put them on the wall. Juno's made them a frog, so they're not alone.
 - It was the longest sentence I've ever heard from you.
     Matthis (shy): I had some left over.
 - How was the weather?

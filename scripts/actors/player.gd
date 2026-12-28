@@ -22,6 +22,8 @@ var _in_air := false
 var _falling := 0.0                      # how fast he comes down
 var _step := 0.0
 var _splash := 0.0
+static var running := "hold"             ## the key: hold it, press it once, or always (then it is for walking)
+var _runs := false
 
 
 func _ready() -> void:
@@ -67,7 +69,11 @@ func _physics_process(delta: float) -> void:
 		var b := Basis(Vector3.UP, cam.yaw)
 		want = (b * Vector3(push.x, 0, push.y)).normalized()
 	var top := JOG
-	if Input.is_action_pressed("sprint"):
+	if want == Vector3.ZERO:
+		_runs = false
+	elif running == "press" and Input.is_action_just_pressed("sprint"):
+		_runs = not _runs
+	if _runs if running == "press" else Input.is_action_pressed("sprint") != (running == "always"):
 		top = SPRINT
 	elif Input.is_action_pressed("stroll") or push.length() < 0.6:
 		top = STROLL
@@ -89,6 +95,8 @@ func _physics_process(delta: float) -> void:
 		if _in_air:
 			_in_air = false
 			var hard := clampf(-_falling, 0.0, 9.0)
+			if hard > 4.0:
+				Keys.rumble(0.25, 0.0, 0.08)
 			actor.life.jolt(hard * 0.17, 14.0 if _speed > 1.0 else 5.0)
 			stepped.emit(surface(), 1.4)
 			actor.stop()

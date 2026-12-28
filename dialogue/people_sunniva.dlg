@@ -5,7 +5,7 @@
 when: until 12
 Sunniva (stern): Halt. Who goes there?
 Sym (worry): Sym. You've known me for years, Captain.
-Sunniva (calm): I know that. *She* doesn't. You've got to say it to the ship.
+Sunniva (calm): I know that. The *ship* doesn't. You've got to say it to her.
 Sym (shy): Permission to come aboard?
 The *Patient Anna* is lying in the meadow with her keel in the air. A hen walks out from under the bow.
 Sunniva (think): She says to wipe your feet.
@@ -39,16 +39,16 @@ Sunniva (calm): Slight.
 when: day 12-13
 Sunniva (happy): Did you see her? In that storm? She lay there like a church! Never dragged an *inch!*
 Sym (think): She's a house, Captain. She hasn't got any water under her.
-Sunniva (stern): Nineteen storms, lad, and not once has she lost her position. Name me *one* ship in the northern fleet of which one can say that.
+Sunniva (stern): Nineteen storms, lad, and not once has she lost her position. Name me *one* ship in the northern fleet that can say the same.
 [wait 0.8]
-Sunniva (soft): I kept the lamp in the bow all night. For Ilo. One does that. It doesn't matter how far off the water is.
+Sunniva (soft): I kept the lamp in the bow all night. For Ilo. That's what you do. It doesn't matter how far off the water is.
 
 
 === Man the Pumps ===
 when: autumn, rain
 It's dripping in. There are seven saucepans on the floor, and every one of them has got a different note.
 Sunniva (stern): We're taking on water! Bail, lad!
-Sym (worry): Couldn't one just mend the roof?
+Sym (worry): Couldn't you just mend the roof?
 Sunniva (shock): That's no *roof*. That's the *bottom*. In forty years at sea I've never once had water come in through the bottom from *above*.
 [wait 0.6]
 Sunniva (peace): I'm not having that mended. It's the only bit of sea I've got.
@@ -58,7 +58,7 @@ Sunniva (peace): I'm not having that mended. It's the only bit of sea I've got.
 when: autumn, from 5
 Sunniva (sly): That farm girl's been up on my deck again. The older one. By nine minutes.
 Sym: Nessa? What does she do up there?
-Sunniva (calm): Stands. Looks south. Says that she's only counting sheep.
+Sunniva (calm): Stands. Looks south. Says she's only counting sheep.
 [wait 0.6]
 Sunniva (soft): There aren't any sheep in the south. I know that look. I had it when I was fourteen, and I drove my father's cart into a pond with it.
 
@@ -88,7 +88,7 @@ Sunniva (awe): Sym, I was forty years at sea. I've been in *Portogrande*. I had 
 when: day 22-23
 Sunniva (calm): A good table, that. The Long Table. A captain knows. You look down it and count heads, and if the number's right, you can start on the soup.
 Sym (soft): And was it right?
-Sunniva (soft): Every plate. I counted twice, and the innkeeper counted, too. I saw her lips move. We nodded at each other.
+Sunniva (soft): To the last plate. I counted twice, and the innkeeper counted, too. I saw her lips move. We nodded at each other.
 [wait 0.8]
 Sunniva (flat): And your turnip went down with all hands.
 
@@ -97,7 +97,7 @@ Sunniva (flat): And your turnip went down with all hands.
 when: winter, from 17
 Sunniva (stern): I've caught a stowaway! In the locker, behind the flour! White from head to foot!
 Sym (think): Was it Tobin?
-Sunniva: He says he'd come aboard to put a crab in my boot. I said, "Where's the crab?" He said that he'd got to know it on the way.
+Sunniva: He says he'd come aboard to put a crab in my boot. I said, "Where's the crab?" He said he'd got to know it on the way.
 - What did you do with him?
     Sunniva (calm): What the law of the sea demands. Cocoa, and then home by the shortest route.
 - And the crab?
@@ -121,7 +121,7 @@ Sunniva (shock): Those are *passengers!*
 when: spring, from 30
 Sunniva (stern): Stop! Do you know what you've just walked over?
 You look. It's grass.
-Sunniva: The equator. I've had it moved. It goes from the pump to the third daisy. Whoever crosses it for the first time has to be baptised.
+Sunniva: The equator. I've had it moved. It runs from the pump to the third daisy. Anybody who crosses it for the first time has to be baptised.
 - With *what?*
     Sunniva (calm): It's supposed to be a bucket. But you've got a cough every spring, so I'll be merciful.
     She dips one finger into the pump and puts a drop on your nose.
@@ -136,16 +136,16 @@ Sunniva (cross): That Idris was here. He'd lost his way between the pottery and 
 Sym (laugh): Did you help him?
 Sunniva (stern): I gave him a bearing. North-north-east, eighty paces. And he said, "Is that where it smells of glue?"
 [wait 0.6]
-Sunniva (flat): He got there before me. I walked eighty paces north-north-east. I was standing in Berit's *beans*.
+Sunniva (flat): He got there before me. I'd walked my own eighty paces north-north-east, and I was standing in Berit's *beans*.
 
 
 === Snow in the Rigging ===
 when: day 41-42
-Sunniva (calm): Blossom, force four, from the east. I've never seen that at sea. There, if it's white and it comes at you sideways, you'd better hold on to something.
+Sunniva (calm): Blossom, force four, from the east. I've never seen that at sea. Out there, if it's white and it comes at you sideways, you'd better hold on to something.
 Sym (soft): And here?
 Sunniva (sly): Here, too. That's why they've all got hold of each other.
 [wait 0.6]
-Sunniva (stern): On Blossom Night you're dancing. That's an order. I don't care with whom, and I'm not asking why you've gone red.
+Sunniva (stern): On Blossom Night you're dancing. That's an order. I don't care who with, and I'm not asking why you've gone red.
 
 
 # --- summer
@@ -160,7 +160,7 @@ Sunniva (sad): That's how long it's been.
     You whistle. Nothing. Then one single leaf turns over on the other side of the green.
     Sunniva (awe): Belay that! Do you want to put us on the *rocks?*
 - Shall I bring you some water?
-    Sunniva (soft): One's surrounded by it for forty years, and nobody ever offers one a glass. Yes, please, lad.
+    Sunniva (soft): Forty years with water all round me, and nobody ever offered me a glass. Yes, please, lad.
 
 
 === Treaty with a Dragon ===
@@ -170,12 +170,12 @@ Sym (laugh): Pim.
 Sunniva (stern): We've signed a treaty. He doesn't burn the ship, and I don't sail over his cave. He may come aboard on Thursdays, and eat what's in the tin.
 Sym (think): And what do you get?
 [wait 0.6]
-Sunniva (soft): Nobody's going to sink us from below. You've no idea how well one sleeps.
+Sunniva (soft): Nobody's going to sink us from below. You've no idea how well I sleep.
 
 
 === The Evening Bell ===
 when: summer, evening
-Sunniva (calm): Eight bells. End of the watch. Do you want to?
+Sunniva (calm): Eight bells. End of the watch. Do you want to ring it?
 She holds out the rope to you.
 - (ring it properly)
     [sound bell]
@@ -183,17 +183,17 @@ She holds out the rope to you.
 - (ring it very gently)
     You ring it so quietly that only the hen looks up.
     [wait 0.6]
-    Sunniva (soft): For a sleeping crew. Yes. That's how one does it.
-Sunniva (peace): At sea it means that you can go below. That somebody else is awake now.
+    Sunniva (soft): For a sleeping crew. Yes. That's how it's done.
+Sunniva (peace): At sea, that bell means you can go below. Somebody else is awake now.
 
 
 === Sailing Orders ===
 when: day 54-56
-Sunniva (calm): You're putting out. Don't tell me where. I know what somebody looks like the night before.
+Sunniva (calm): You're setting sail. Don't tell me where. I know what people look like the night before.
 Sym (worry): What did you do, on nights like that?
 Sunniva (think): Checked the knots. Wrote a letter, tore it up. Checked the knots.
 [wait 0.8]
-Sunniva (soft): And then I always went and stood in the galley for a bit. Because it was warm there, and somebody was making bread, and it was all the same to *him* what day it was.
+Sunniva (soft): And then I always went and stood in the galley for a bit. Because it was warm there, and somebody was making bread, and *he* didn't mind what day it was.
 Sunniva (stern): Orders. Go carefully. Come back. Everything else is up to the weather.
 
 
@@ -209,42 +209,42 @@ Sunniva (calm): Cargo.
 === What the Oar Was For ===
 when: hearts 2
 Over the door hangs an oar. It's quite black where the hands go.
-Sunniva (calm): I put that over my shoulder, and I walked. Inland. I said to myself, I'll go on until somebody looks at that thing and asks me what it is.
+Sunniva (calm): I put that oar over my shoulder, and I walked. Inland. I said to myself, I'll go on until somebody looks at it and asks me what it is.
 Sym (soft): How long did it take?
-Sunniva: Nine days. On the first one they all said, "Lost your boat, Captain?" On the sixth they said, "That's a long spoon."
+Sunniva: Nine days. On the first day they all said, "Lost your boat, Captain?" On the sixth they said, "That's a long spoon."
 [wait 0.6]
-Sunniva (happy): And then there was a man here, on this green, sitting in front of an upside-down boat with a fishing rod. And he looked at it for a good long time, and he said...
+Sunniva (happy): And then there was a man here, on this green, sitting in front of an upside-down boat with a fishing rod. And he looked at the oar for a good long time, and he said...
 Sym (soft): "What's that?"
 Sunniva (soft): "Would you like to put that down?"
 [wait 0.8]
-Sunniva (flat): He hadn't asked what it was. I've never told him that it doesn't count.
+Sunniva (flat): He hadn't asked what it was. I've never told him it doesn't count.
 
 
 === One Potato at a Time ===
 when: hearts 3
-Sunniva (calm): I had a boy on board once. Lasse. Sixteen, and seasick since the harbour wall. His mother had stood on the quay. She didn't cry. She said, "You bring me that one back."
-Sunniva: And I said, "Aye." One says that. It's only a word.
+Sunniva (calm): I had a boy on board once. Lasse. Sixteen, and seasick since the harbour wall. His mother stood on the quay. She didn't cry. She said, "You bring that boy back to me."
+Sunniva: And I said, "Aye." You just say that. It's only a word.
 [wait 0.8]
-Sunniva (soft): Then came the storm. Nineteen days. He was so frightened that he couldn't let go of the mast.
+Sunniva (soft): Then came the storm. Nineteen days. He was so frightened he couldn't let go of the mast.
 Sunniva (soft): So I sat down next to him with a sack, and I said, "Lad. We're not going to get through nineteen days. We're going to peel *that* potato."
 Sym (soft): And then?
 Sunniva (calm): The next one. Four sacks. We had nothing to boil them with, the fire was out. We threw them in the sea, beautifully peeled.
 [wait 1.0]
-Sunniva (soft): I took him up her garden path by the collar, and rang the bell. And then I went back on board, and couldn't let go of the mast.
-Sunniva (flat): Somebody had to go ashore with me, too, you see. There was only the oar.
+Sunniva (soft): I took him up her garden path by the collar, and rang the bell. And then I went back on board, and now *I* couldn't let go of the mast.
+Sunniva (flat): I needed somebody to take me ashore, too, you see. There was only the oar.
 
 
 === All Aboard ===
 when: hearts 4
 Sunniva (soft): I'm going to show you something. You keep your mouth shut about it.
 It's the ship's log. On every page there's the date, and the wind, and under that a list of names. It isn't three names long. It's the whole village.
-Sunniva (calm): I can't sleep until they're all aboard. Forty years, one doesn't get rid of that.
-Sunniva (calm): So I sit up on the keel in the evenings, and count the windows. Doro, lit, that doesn't count. Garrick. The school. The farm.
+Sunniva (calm): I can't sleep until they're all aboard. After forty years, you don't get rid of that.
+Sunniva (calm): So I sit up on the keel in the evenings, and count the windows. Doro's is always lit, that doesn't count. Garrick. The school. The farm.
 Sym (awe): Every *night?*
 Sunniva (soft): It doesn't take long. They're reliable. There's only one who's always late.
 [wait 1.0]
 You find your name. It's right at the bottom, on every single page. The ink's a bit darker, as if somebody had waited with the pen in their hand.
-Sym (worry): I'm sorry. I didn't know that anybody was...
+Sym (worry): I'm sorry. I didn't know anybody was...
 Sunniva (stern): Where you've been is your own business. A captain doesn't ask. A captain *counts*.
 [wait 0.8]
 Sunniva (soft): Your gate squeaks. You can hear that right across the green, when the wind's in the north. And then I write you in, and put the lamp out.
@@ -257,7 +257,7 @@ Sunniva (flat): So don't you ever dare to oil it.
 === Nothing Sighted by Noon ===
 when: quest log
 Sunniva (stern): "Log. Morning. No answer. Forenoon. No answer. Noon. A postman sighted. He was carrying a cabbage."
-Sym (soft): It's a long way there, Captain. And then it's just as long again.
+Sym (soft): It's a long way there, Captain. And then it's just as long back.
 Sunniva (cross): I'm aware of how *distance* works.
 [wait 0.8]
 Sunniva (worry): Perhaps I shouldn't have put "report at once".

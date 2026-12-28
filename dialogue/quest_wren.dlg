@@ -11,7 +11,7 @@ Sym (think): She's over at the school. I've just seen her.
 Osk (calm): The other kind.
 You look into the cup. There's a bird in it. It's about as big as your thumb. It's quite white, except for its eyes.
 Sym (soft): Oh, *hello*. Where did you come from?
-Osk: The window. It hit the glass. Then it was in the flour. It isn't broken. I don't *think* that it's broken. I haven't touched it.
+Osk: The window. It hit the glass. Then it was in the flour. It isn't broken. I don't *think* it's broken. I haven't touched it.
 Sym (think): How long have you been sitting there?
 Osk (worry): Since yesterday.
 - Why didn't you pick it up?
@@ -23,7 +23,7 @@ Osk (worry): Since yesterday.
 - What did Garrick say?
     Osk (calm): "It won't last the night." Then he brought it his scarf. He's been in seven times.
 [wait 0.6]
-The bird shakes itself. A very small cloud rises from the cup. Osk holds his breath, so that it doesn't get in the way.
+The bird shakes itself. A very small cloud rises from the cup. Osk holds his breath, so it doesn't get in the way.
 Osk (worry): I don't know what it needs, Sym. Would you ask Maya? I'll stay here. I'll stay over *here*.
 
 
@@ -35,21 +35,21 @@ Sym: Sitting.
 Maya: Are its eyes open?
 Sym (think): Yes. It looks offended.
 Maya (happy): Then it'll do. It's had a fright. Warmth, quiet, and somebody to hold it.
-Sym (worry): Osk won't touch it. He's sitting against the wall. He thinks that he'll break it.
+Sym (worry): Osk won't touch it. He's sitting against the wall. He thinks he'll break it.
 [wait 0.8]
 Maya (think): What does he do all day?
 - He carries sacks.
     Maya (calm): And has he ever dropped one?
     Sym (think): No. Never.
-- He goes round ants.
+- He walks round ants.
     Maya (soft): Mm. I've seen his footprints. I've never seen any so careful.
-Maya (calm): I've got small hands. I'm forever having to warm them. A bird like that sits on them as if it were on a plate.
+Maya (calm): I've got small hands. I'm forever having to warm them. For a bird like that, it's like sitting on a cold plate.
 [wait 0.6]
-Maya (soft): His are always warm. I noticed that when he brought in Lunet with the ear. I thought, now that's a stove that can walk.
+Maya (soft): His are always warm. I noticed that when he brought Lunet in with her bad ear. I thought, now that's a stove that can walk.
 Sym (happy): So he's got the right hands.
 Maya: I didn't say that. I asked you some questions.
 [wait 0.6]
-Maya (calm): Hay, to line them. Two armfuls, he's got a lot of hand. And two feathers, so that it's got something to complain to. And Sym? Don't show him how. Just give it to him.
+Maya (calm): Hay, to line his hands. Two armfuls, he's got a lot of hand. And two feathers, so the bird's got something to complain to. And Sym? Don't show him how. Just give it to him.
 
 
 === quest wren 3 ===
@@ -58,7 +58,7 @@ Osk (worry): What did Maya say?
 Sym (soft): Warmth, and quiet, and to be held. I've brought you some hay. And two feathers.
 Osk (nod): That's good. You hold it.
 Sym: I've got cold hands.
-You hold them out to him. He touches one of them with one finger. They really are cold. It's one of the few things that you're reliably good at.
+You hold them out to him. He touches one of them with one finger. They really are cold. Cold hands are one of the few things you're reliably good at.
 Osk (worry): Garrick, then.
 Sym (soft): Garrick's been telling it about the owl.
 [wait 1.0]
@@ -83,7 +83,8 @@ Sym (soft): Until it wants to go. I'll come back tomorrow.
 
 === quest wren 4 ===
 when: never
-Osk is sitting exactly where you left him. Somebody's put a blanket round his shoulders. Somebody's stood a lamp there, and half a sandwich, with a bite out of it at the right height.
+Osk is sitting exactly where you left him. Somebody's put a blanket round his shoulders.
+Somebody's put a lamp there, and half a sandwich, just high enough for him to bite. He's had one bite.
 Sym (soft): Have you been sitting here all *night?*
 Osk (peace): Lunet fed me. She said, "Open. Wind's coming in."
 Sym (worry): Aren't your arms tired?
@@ -99,7 +100,7 @@ Osk (glad_tears): They were *open*. And it just went on sitting there.
 Sym (soft): And then?
 Osk (calm): Then it went.
 - Are you sad?
-    Osk (think): No. It's my hands. They keep on thinking that they've got something.
+    Osk (think): No. It's my hands. They keep on thinking they're holding something.
 - You didn't break it.
     Osk (soft): No.
     [wait 0.8]
@@ -113,6 +114,6 @@ Sym (laugh): I think it's moving *in*.
 Osk (shock): Into my *coat?* But then I can't wear it. Not until the end of the summer.
 [wait 0.6]
 Osk (joy): I can't wear my *coat!*
-He gets up. He's quite stiff. He goes over to the shelf, where the four plates with the blue on them are, and the good cup. It's the thin one, with a handle.
+He gets up. He's quite stiff. He goes over to the shelf, where the four blue plates are, and the good cup. It's the thin one, with a handle.
 He takes it down. He doesn't seem to notice that he's doing it. He pours you some tea, and hands it to you.
 Osk (happy): Honey?

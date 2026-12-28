@@ -3,24 +3,24 @@
 
 === quest day_off 1 ===
 when: never
-Berit's leaning on a rake. Or the rake's leaning on Berit. One of them's holding the other one up.
+Berit's leaning on a rake. Or the rake's leaning on Berit. It's hard to say who's holding up whom.
 Sym (worry): Berit? When did you last have a day off?
 Berit (flat): A what?
 Sym: A day with nothing in it.
-Berit (think): We had one of those in the calendar once. I put the pigs in it.
+Berit (think): There was an empty day in the calendar once. I put the pigs in it.
 Sym (soft): You look tired.
 Berit (stern): I don't get tired. I've never been tired. I've got the milking, and the fence, and the geese, and after that I've got the...
 [wait 1.2]
 Sym (think): The what?
 Berit (sleep): ...
 [wait 0.8]
-Her eyes are shut. She's still standing up. Hilda has come over, and put her big wide side where Berit would land.
+Her eyes are shut. She's still standing up. Hilda the cow has come over, and put her big wide side where Berit would fall.
 - (catch the rake)
-    You catch the rake. She goes on holding the place where it was.
+    You catch the rake. Berit goes on holding the air where it was.
 - "Berit?"
     Berit (sleep): Mind the step, Hilda.
 - (put your scarf round her)
-    She frowns in her sleep, as if it were going to have to be fed.
+    She frowns in her sleep, as if the scarf were one more thing to feed.
 [wait 0.6]
 Sym (soft): Stay there, Hilda. I'm going to get Aldo.
 
@@ -30,43 +30,43 @@ when: never
 Sym (worry): Aldo. Berit fell asleep. In the middle of a word.
 Aldo (shock): Which word?
 Sym: "The".
-Aldo (sad): Oh, that's a bad one. At harvest she usually gets as far as the noun.
+Aldo (sad): Oh, that's a bad one. At harvest she usually gets as far as the next word.
 [wait 0.6]
-Sym (think): I want her to have a day with nothing in it. But she says that there's the milking, and the fence, and the geese.
-Aldo (soft): She's never asked me to do the milking. In twenty years. She says that I talk to them too much, and it makes the butter silly.
+Sym (think): I want her to have a day with nothing in it. But she says there's the milking, and the fence, and the geese.
+Aldo (soft): She's never asked me to do the milking. In twenty years. She says I talk to the cows too much, and it makes the butter silly.
 - "Could you do it without any jokes?"
-    Aldo (shock): In front of an audience like *that?* Eight ears, and nowhere to go?
+    Aldo (shock): In front of an audience like *that?* Eight ears, and they can't walk out?
     [wait 0.5]
-    Aldo (soft): For Berit, I could. I'd hum.
+    Aldo (soft): For Berit, I could. I'd just hum.
 - "Then tell them your best ones."
     Aldo (joy): I've got a whole *evening's* worth! I could start with the one about the milk! It goes *off* at the end!
 Aldo (calm): I'll do it. All of it. I'll get up before her.
 Sym (worry): She gets up at five.
 Aldo (stern, nod): Then I won't go to bed. That's how you do it.
 [wait 0.6]
-Aldo (think): Nessa could do the fence. But *you* ask her. If I ask her, there's a pun in it, and then she's gone.
+Aldo (think): Nessa could mend the fence. But *you* ask her. If I ask her, I'll make a pun, and then she's gone.
 
 
 === quest day_off 3 ===
 when: never
 Sym (happy): Nessa, could you mend the fence tomorrow?
 Nessa (cross): What have I *done?*
-Sym: Nothing! It's so that your mum can have a day off.
+Sym: Nothing! It's to give your mum a day off.
 [wait 0.8]
-Nessa (think): Mum hasn't got days off. She's got days, and she's got nights, and she does the hens in between.
+Nessa (think): Mum doesn't have days off. She has days, and she has nights, and she does the hens in between.
 Sym (soft): That's why.
-Nessa looks over at the field. You can see her counting the posts. You can see her counting how many of them she's never noticed.
+Nessa looks over at the field. You can see her counting the posts. She'd never noticed how many there are.
 Nessa (worry): She does all of that by *herself?*
 - "Two hundred and twelve posts."
     Nessa (focus): What's her record?
-    Sym (think): I don't think that she's ever timed it.
-    Nessa (awe): Then it's *mine*.
+    Sym (think): I don't think she's ever timed it.
+    Nessa (awe): Then the record's *mine*.
 - "You could leave a bit for the day after."
-    Nessa (stern): If I leave a bit, she'll find it. She'll find it in her *slippers*.
+    Nessa (stern): If I leave a bit, she'll find it. She'll be out there mending it in her *slippers*.
 [wait 0.5]
-Nessa (stern): I'm doing it on my own, though. Don't you dare say that the twins did it.
+Nessa (stern): I'm doing it on my own, though. Don't you dare say "the twins" did it.
 Sym (soft): Nessa did the fence.
-Nessa (calm, nod): Nico can do the geese. They only bite *me*. Go and ask him. He's lying down somewhere, looking busy.
+Nessa (calm, nod): Nico can do the geese. They only bite *me*. Go and ask Nico. He's lying down somewhere, looking busy.
 
 
 === quest day_off 4 ===
@@ -74,50 +74,50 @@ when: never
 Sym (soft): Nico, tomorrow your mum's going to have nothing to do. Dad's doing the milking, and Nessa's doing the fence.
 Nico (think): Does Mum know?
 Sym (worry): Not yet.
-Nico (calm): She'll hear them. The geese. If anything's wrong with the geese, she's through the door before she's got her eyes open.
+Nico (calm): She'll hear the geese. If anything's wrong with them, she's out of the door before her eyes are open.
 [wait 0.6]
 Sym (sad): Then it won't work.
-Nico doesn't say anything. He makes a noise in his nose. Five heads come up out of the grass.
+Nico doesn't say anything. He makes a small noise through his nose. Five geese lift their heads out of the grass.
 Nico (soft): Tomorrow you're going to be quiet. It's for Mum.
 [wait 0.8]
-Margaret opens her beak. She looks at Nico. She shuts it again. It's like watching a church door close.
+Margaret opens her beak. She looks at Nico. She shuts it again. It's as solemn as a church door closing.
 Sym (awe): How long can she keep that up?
 Nico (think): I don't know. She's never tried it before.
 - "Thank you, Margaret."
     Margaret looks straight through you. She's *working*.
 - "What if she bursts?"
-    Nico (calm): Then we'll say it was the pump.
+    Nico (calm): Then we'll say the bang was the pump.
 [wait 0.5]
 Nico (soft): Bring her something to drink. Tea, the quiet kind. If Mum's got a cup in her hand, she can't pick anything up. I've thought about it a lot.
 
 
 === quest day_off 5 ===
 when: never
-Berit's standing in the middle of the yard with her arms hanging down. You've never seen that before. They look as if they'd been delivered to the wrong house.
+Berit's standing in the middle of the yard with her arms hanging down. You've never seen that before. Her arms look as if they'd been delivered to the wrong house.
 Berit (worry): The milking's done. The fence is done. The geese are... Sym, what's wrong with the *geese?*
-Sym (soft): Nothing. It's all been seen to. Here's a cup of tea. And there's a chair by the barn door.
-Berit (stern): I know that there's a chair there. I dust it.
+Sym (soft): Nothing. It's all been done for you. Here's a cup of tea. And there's a chair by the barn door.
+Berit (stern): I know there's a chair there. I dust it.
 Sym (soft): Sit down, Berit.
 [wait 1.0]
-She walks round it once. She does it the way you'd walk round a horse. Then, very slowly, holding the cup out in front of her, she sits.
+She walks round the chair once, the way you'd walk round a strange horse. Then, very slowly, holding the cup out in front of her, she sits.
 [wait 1.2]
 Berit (worry): What do I do now?
 Sym (peace): Nothing.
 Berit (think): How long does that take?
 - "Until the cup's empty."
-    She takes the smallest sip that anybody's ever taken.
-- "I don't know. I've never seen anybody finish."
+    She takes the smallest sip anybody has ever taken.
+- "I don't know. I've never seen anybody finish doing nothing."
     Berit (calm): Hm. Then there's no sense in hurrying.
 - (sit down on the ground next to her)
-    You sit down. Hilda lies down. It seems to be catching.
+    You sit down. Hilda lies down, too. It seems to be catching.
 [wait 1.2]
-Nobody says anything. There's the fence, all the way down to the brook, with one plait of hay on every post. There's somebody humming in the barn. There are five geese, bursting.
+Nobody says anything. There's the fence, mended all the way down to the brook, with a plait of hay on every post. Somebody's humming in the barn. Five geese are nearly bursting.
 Berit (soft): So that's what it looks like.
 Sym (soft): What does?
-Berit (soft): The farm. I've only ever seen the bit that needed doing.
+Berit (soft): The farm. I've only ever seen the bits that needed doing.
 [wait 1.2]
 Aldo comes by with two pails, on tiptoe. He opens his mouth. He sees her in the chair. He shuts it again, and carries on, with his whole face shining.
-Berit (flat): He had one ready.
+Berit (flat): He had a joke ready.
 Sym (happy): I saw.
 [wait 0.8]
-Berit (soft): Go and tell him that he can say it. I'm sitting down. I can't get away.
+Berit (soft): Go and tell him he can say it. I'm sitting down. I can't get away.

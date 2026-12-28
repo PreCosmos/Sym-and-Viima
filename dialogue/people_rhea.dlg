@@ -16,7 +16,7 @@ Rhea (happy, sign): Motion denied.
 when: day 9-11
 Rhea (think, sign): Everybody's talking about that light. And nobody's looked at it properly.
 Sym (worry): What do you mean?
-Rhea (sign): Kass thinks that it's a signal. It isn't a signal. A signal doesn't *hesitate*.
+Rhea (sign): Kass thinks it's a signal. It isn't a signal. A signal doesn't *hesitate*.
 [wait 0.6]
 Rhea (soft, sign): It starts something, and then it thinks, and then it says it. It's got pauses in it. Sym, that's not a light. That's somebody *signing*.
 You don't know where to look.
@@ -31,21 +31,21 @@ Rhea (stern, sign): No.
 Sym (worry): I only wanted to ask if...
 Rhea (sign): We don't discuss the goat.
 [wait 0.6]
-Rhea (sly, sign): It's a *fast* colour, though. Eleven washes.
+Rhea (sly, sign): The colour *lasts*, though. Eleven washes.
 
 
 === Across the Square ===
 when: autumn
 Rhea (happy, sign): Sh. I'm reading.
 She's looking across the square, to where Kass and Petra are standing. They're much too far away for you to hear a word.
-Rhea (focus, sign): He says that the evenings are getting shorter. She says, "Yes." He says that there's something about the light at this time of the year. She says that it's Thursday.
+Rhea (focus, sign): He says the evenings are getting shorter. She says, "Yes." He says there's something about the light at this time of year. She says it's Thursday.
 Sym (laugh): That's private!
 Rhea (sign): That isn't private, that's *literature*. I've been following it for nine years.
 
 
 === What Rain Looks Like ===
 when: autumn, rain
-Rhea (happy, sign): I like rain. Everybody turns their faces up and screws up their eyes and shouts. It's the only time that you all talk as clearly as I do.
+Rhea (happy, sign): I like rain. Everybody turns their faces up and screws up their eyes and shouts. It's the only time you all talk as clearly as I do.
 
 
 === The Shadow on the Loom ===
@@ -68,7 +68,7 @@ when: winter, snow
 Sym (think): How many signs have you got for snow?
 Rhea (focus, sign): One. But I can do it like *this*, when it's just starting. Or like *this*, when nobody's walked on it yet.
 [wait 0.4]
-Rhea (sly, sign): And this one's the one that Kass falls over in.
+Rhea (sly, sign): And like *this*, when it's the kind Kass falls over in.
 
 
 === I Can Feel It in the Floor ===
@@ -77,7 +77,7 @@ Rhea (bright, sign): Are you going to dance on Blossom Night?
 Sym (worry): I don't know. Are you?
 Rhea (happy, sign): I'm always the best one. You all dance to the music. I dance to the *floor*. It's got a much better sense of rhythm than the fiddle.
 Sym (laugh): Who plays the fiddle?
-Rhea (flat, sign): Kass, until somebody takes it away from him. I've been told that I'm lucky.
+Rhea (flat, sign): Kass, until somebody takes it away from him. I've been told I'm lucky.
 
 
 === Spring Is Loud ===
@@ -93,12 +93,12 @@ Rhea (awe, sign): I had one of your bees on my hand this morning. I could feel i
 Sym: What did it say?
 Rhea (think, sign): "Mmmmmmmm."
 [wait 0.5]
-Rhea (happy, sign): It's the first time that I've ever got a joke straight away.
+Rhea (happy, sign): It's the first time I've ever got a joke straight away.
 
 
 === When Colours Dry ===
 when: summer, until 52
-Rhea (sign): Colours lie when they're wet. This one here says that it's going to be blue. You just wait.
+Rhea (sign): Colours lie when they're wet. This one here says it's going to be blue. You just wait.
 Sym: What's it going to be?
 Rhea (sly, sign): Sorry.
 
@@ -113,7 +113,7 @@ Rhea (focus, sign): Like somebody who's looking for his keys, and finding them, 
 === A Letter ===
 when: flag tea_poured, no flag knows_wish
 Sym (think): What do you think people want most?
-Rhea (sign): That somebody looks at them until they've *finished*.
+Rhea (sign): Somebody who keeps looking at them until they've *finished* talking.
 [wait 0.8]
 Rhea (sly, sign): And a proper scandal. But you'd have to leave the valley for that.
 
@@ -134,7 +134,7 @@ Rhea (happy, sign): Tomorrow, I think.
 
 === The Winter You Didn't Talk ===
 when: hearts 2
-Rhea (soft, sign): Do you still remember the winter when you didn't talk?
+Rhea (soft, sign): Do you remember the winter you didn't talk?
 Sym (soft): Not very well.
 Rhea (sign): You were fifteen. You didn't say one word from the first snow until the birches came out. Your father was worried sick. Maya looked down your throat.
 [wait 0.6]
@@ -145,7 +145,7 @@ Rhea (sly, sign): They never asked. They only said, "That poor boy, he doesn't t
 
 === A Word We Haven't Got ===
 when: hearts 3, flag knows_name
-Sym (think): Is there a sign for somebody who's there, and you can't see them?
+Sym (think): Is there a sign for somebody who's there, but you can't see them?
 Rhea (sign): "Behind." "Hidden." "In the next room."
 Sym: No. They aren't hidden. They're right in front of you.
 [wait 0.6]
@@ -156,7 +156,7 @@ She holds up a hand, quite flat. She turns it, slowly, until the light falls on 
 Rhea (soft, sign): Like that?
 Sym (awe): Yes. *Exactly* like that.
 Rhea (soft, sign): It's a good word. It's got a name in it, hasn't it?
-You don't say anything. But you've got it in your hands now, and they do it all by themselves, the whole way home.
+You don't say anything. But your hands know the word now, and they make it all by themselves, the whole way home.
 [flag rhea_word]
 
 
@@ -164,20 +164,20 @@ You don't say anything. But you've got it in your hands now, and they do it all 
 when: hearts 4, from 20
 Rhea (sign): Come here. I want to show you something. Nobody's seen it yet.
 It's on the big loom. It's a long, narrow piece of cloth, and it's all stripes.
-Rhea (calm, sign): One row a day. I look out of the window, and then I choose the colour. That's the rain. That's the day of the storm, I broke two threads. That there is Ilo in the well.
+Rhea (calm, sign): One row a day. I look out of the window, and then I choose the colour. That's the rain. That's the day of the storm, I broke two threads. And that's Ilo in the well.
 Sym (soft): It's black.
 Rhea (sign): Until noon.
 [wait 0.6]
-Sym (think): And what's the yellow one? It's in there again and again.
+Sym (think): And what's the yellow? It keeps coming back.
 [wait 0.6]
-Rhea (soft, sign): You walk past my window, when you come back from the lake.
+Rhea (soft, sign): That's you, walking past my window, when you come back from the lake.
 [wait 1.0]
 Rhea (happy, sign): I hardly ever needed yellow before. I've had to order more of it *twice*.
 
 
 === What I Can't Hear ===
 when: hearts 5
-Sym (soft): Do you ever mind it? That you can't hear?
+Sym (soft): Do you ever mind that you can't hear?
 Rhea (think, sign): I'd like to know what my name sounds like. Not all the time. Just once.
 You think about it for a long time. Then you take her hand, and lay it flat against your throat.
 Sym (soft): Rhea.
@@ -244,12 +244,12 @@ Rhea (sly, sign): Say something. Anything. I'm short of comedy today.
 
 === Rhea small 3 ===
 when: always, rain
-Rhea (sign): Nobody buys cloth in the rain. They all come and *dry* themselves on it.
+Rhea (sign): Nobody buys cloth in the rain. They only come in to *dry* themselves on it.
 
 
 === Rhea small 4 ===
 when: always, snow
-Rhea (happy, sign): White! At last. I can never get it that good.
+Rhea (happy, sign): White! At last. I can never get my cloth that white.
 
 
 === Rhea small 5 ===
@@ -259,7 +259,7 @@ Rhea (tired, sign): It's too hot to talk. My arms are tired.
 
 === Rhea small 6 ===
 when: always, evening
-Rhea (sly, sign): Stay a minute. It's just getting good. He's taken his hat off.
+Rhea (sly, sign): Stay a minute. It's just getting good. Kass has taken his hat off.
 
 
 === Rhea small 7 ===
@@ -277,7 +277,7 @@ Rhea (sly, sign): "Help."
 
 === Rhea small 9 ===
 when: always
-Rhea (happy, sign): Kass has been telling me a story for an hour. He's forgotten that he's got his back to me.
+Rhea (happy, sign): Kass has been telling me a story for an hour. He's forgotten he's got his back to me.
 [wait 0.5]
 Rhea (soft, sign): Don't say anything. It's a very happy back.
 
@@ -311,8 +311,9 @@ Sym (focus): Rhea. What's it like when it's quiet?
 Rhea (sly, sign): You tell me. I've never had anything else.
 Sym (worry): Sorry. That was a...
 Rhea (think, sign): No, wait. It's a good one. Let me look for it.
-She looks for it. Her hands start twice, and let it go again.
-Rhea (soft, sign): You all think that it's empty. That there's something missing. It's more like snow. It's all still *there*. It's only been covered up. Very carefully, by somebody who had a lot of time.
+She looks for it. Twice her hands start to say something, and stop again.
+Rhea (soft, sign): You all think quiet's empty. That there's something missing. It's more like snow.
+Rhea (soft, sign): Everything's still *there*. It's only been covered up. Very carefully, by somebody who had a lot of time.
 [wait 0.6]
 Rhea (sly, sign): Who wants to know?
 Sym (worry): A... friend.
@@ -327,7 +328,7 @@ Rhea (happy, sign): *There* he goes. Hands in the pockets.
 when: autumn, from 4
 Rhea (happy, sign): I like Ottoline. Everybody complains that she whispers. She doesn't whisper with her *mouth*. I can read her from the other side of the square.
 Sym (happy): What do you two talk about?
-Rhea (sly, sign): You. All of you. She stands at her window, and I stand at my loom, and you walk up and down in between, and think that it's quiet.
+Rhea (sly, sign): You. All of you. She stands at her window, and I stand at my loom, and you walk up and down in between, and think it's quiet.
 Sym (worry): What did she say about *me?*
 Rhea (happy, sign): I can't tell you. I laughed so much that she fined me two biscuits.
 
@@ -336,7 +337,7 @@ Rhea (happy, sign): I can't tell you. I laughed so much that she fined me two bi
 when: summer, from 44
 Rhea (happy, sign): Tamsin was here. She wanted to know if signs can rhyme.
 Sym (think): *Can* they?
-Rhea (sly, sign): Of course. If two words have got the same hands, they rhyme. "Bread" rhymes with "moon". "Goat" rhymes with "regret".
+Rhea (sly, sign): Of course. If your hands do the same thing for two words, they rhyme. "Bread" rhymes with "moon". "Goat" rhymes with "regret".
 Sym (laugh): She'll have asked you about "tablecloth".
 Rhea lays both hands flat in the air, and strokes them outwards, as if she were smoothing something down.
 Rhea (calm, sign): "Tablecloth."
@@ -350,8 +351,8 @@ Rhea (happy, sign): She kissed me on both cheeks, and ran out, and left her shoe
 when: hearts 2, from 8
 Rhea (sly, sign): Matthis talks to me, you know. Whole sentences.
 Sym (awe): *Matthis?*
-Rhea (sign): He's always looking at the floor. So I told him, look at your hands instead, they're nearer. He's got lovely hands. He's learnt "blue", and "careful", and "frog".
-Rhea (soft, sign): Yesterday he said a long one. It took him three goes. It was beautiful, Sym. And then I looked past him, and Juno was standing in the door.
+Rhea (sign): He's always looking at the floor. So I told him, look at your hands instead. They're nearer. He's got lovely hands. He's learnt "blue", and "careful", and "frog".
+Rhea (soft, sign): Yesterday he signed a whole long sentence. It took him three goes. It was beautiful, Sym. And then I looked past him, and Juno was standing in the door.
 Sym (shock): Did she see it?
 Rhea (sign): She'd seen *all* of it. And she clapped, and asked him what it meant.
 Sym (worry): And what did he say?
@@ -363,9 +364,9 @@ Rhea (soft, sign): "Weather."
 when: quest signs
 Rhea (happy, sign): They all do it now. The whole inn. "Good potato." There was a tinker in on Friday, and he *learnt* it.
 Sym (worry): Shouldn't we tell somebody?
-Rhea (sly, sign): In fifty years nobody'll know that it was ever wrong. There'll be a *book*.
+Rhea (sly, sign): In fifty years nobody'll know it was ever wrong. There'll be a *book*.
 [wait 0.6]
-Rhea (happy, sign): Bram told me the soup. All of it, from the onions on. It took a quarter of an hour, and I got a leek in the eye.
+Rhea (happy, sign): Bram told me how he makes the soup, in signs. All of it, from the onions on. It took a quarter of an hour, and I got a leek in the eye.
 Rhea (soft, sign): I didn't have to ask *once*.
 
 
@@ -375,8 +376,8 @@ Rhea (calm, sign): In the mornings I go and lean against the wall of the school.
 Sym (happy): Does Col know?
 Rhea (sign): He asked me what I was doing to his wall. I put his hand on it. He stood there until the wall had stopped.
 [wait 0.8]
-Rhea (soft, sign): Now there's one more. When he's done, and everybody's gone in. It's only a little one. You'll never have noticed it.
-- I always thought that he'd miscounted.
+Rhea (soft, sign): Now there's one more ring. When he's done, and everybody's gone in. It's only a little one. You won't have noticed it.
+- I always thought he'd miscounted.
     Rhea (sly, sign): That's what he tells people.
 - What does it feel like?
-    She thinks. Then she knocks on your shoulder, with one knuckle, the way you'd knock if you knew that somebody was in.
+    She thinks. Then she knocks on your shoulder, with one knuckle, the way you'd knock if you knew somebody was in.

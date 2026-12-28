@@ -12,6 +12,7 @@ uniform float weave_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float gloss : hint_range(0.0, 1.0) = 0.0;
 uniform float gloss_size : hint_range(0.5, 0.999) = 0.93;
 uniform float dissolve : hint_range(0.0, 1.0) = 0.0;
+uniform float forward = 0.0;             // metres: seen from the front it shows through whatever is that close before it
 
 varying vec3 rest;
 varying float ao;
@@ -19,6 +20,16 @@ varying float ao;
 void vertex() {
 	rest = vec3(UV, UV2.x);
 	ao = COLOR.a;
+	if (forward > 0.0) {
+		vec3 at = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		float front = smoothstep(0.25, 0.6, dot(normalize(MODELVIEW_NORMAL_MATRIX * NORMAL), -normalize(at)));
+		vec4 here = PROJECTION_MATRIX * vec4(at, 1.0);
+		vec4 near = PROJECTION_MATRIX * vec4(at * max(0.1, 1.0 - forward * front / length(at)), 1.0);
+		here.z = near.z / near.w * here.w;
+		POSITION = here;
+	} else {
+		POSITION = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
+	}
 }
 
 void fragment() {

@@ -5,21 +5,21 @@
 when: never
 Agda (calm): Shut the door, Sym. There's a draught, and this one's old.
 She opens the drawer that sticks. She takes out a letter, and puts it on the counter on a clean cloth.
-Agda (soft): Forty-seven years. It was already lying here when I took over the office. It's the only one that I've never got anywhere with.
+Agda (soft): Forty-seven years. It was already here when I took over the office. It's the only letter I've never got anywhere with.
 Sym (think): What does it say on it?
 Agda (focus): It *said* something. Then it was rained on. You can make out "To", and "by the bridge". In between, there's a lake.
 - What does it weigh?
-    Agda (calm): Six grams. That's one sheet, written on one side. Somebody who's said everything, and then got a fright.
+    Agda (calm): Six grams. That's one sheet, written on one side. That's somebody who said everything, and then got a fright.
 - What does it smell of?
-    Agda (think): Of paper. It did smell of something else, at the beginning. I've had it out too often.
+    Agda (think): Of paper. It used to smell of something else. I've taken it out of the drawer too often.
 - You could open it.
     Agda (stern): I could also go through your pockets.
 [wait 0.8]
-Agda (soft): I'm sixty-four, Sym. I shouldn't like to hand it on to Fenn. He'd run in *circles* with it.
+Agda (soft): I'm sixty-four, Sym. I don't want to leave this one to Fenn. He'd run in *circles* with it.
 Sym (soft): You want me to find out who it's for.
-Agda (nod): Somebody once waited for this. I happen to think that one ought to be told.
+Agda (nod): Somebody once waited for this. I happen to think they ought to be told.
 [wait 0.6]
-Agda (calm): Start with Marit. She knows everybody's business. But don't tell her that it's a secret, or she'll have to sit down.
+Agda (calm): Start with Marit. She knows everybody's business. But don't tell her it's a secret, or she'll have to sit down.
 
 
 === quest letter 2 ===
@@ -28,7 +28,7 @@ Sym (think): Marit, do you know who used to meet by the old bridge? A long time 
 Marit (joy, clap): By the *bridge!* Oh, who didn't, my mother did, and her sister, not on the same evening, well, once, and that's why we've got no cousins in Hallow, why d'you ask?
 Sym (worry): There's a letter. It's forty-seven years old.
 [wait 1.0]
-She's stopped. You've never heard Marit stop before. It's like when the brook freezes.
+She's stopped talking. You've never heard Marit stop before. It's like when the brook freezes.
 Marit (soft): And nobody ever got it?
 Sym (soft): No.
 Marit (glad_tears): Oh, that poor *lamb*. Whichever of them it was. Both of them. Hold this sheet.
@@ -36,9 +36,10 @@ You hold the sheet. She folds it towards you, and away from you, and towards you
 - Do you know something?
     Marit (sly): I know eleven things about that bridge, and I can tell you two, and one of them's about a goat.
 - (fold the sheet, and say nothing)
-    It works. It always works, with Marit. She can't leave a silence lying about like that.
-Marit (calm): They all used to scratch something in the railing. Letters, hearts, one of them did a whole fish. You go and have a look, it's north of the lake, on the side where the sun gets to it.
-Marit (stern): And when you know, you're not to tell *me*. It isn't washed yet.
+    It works. It always works, with Marit. She can't leave a silence just lying about.
+Marit (calm): They all used to scratch something into the railing. Letters, hearts, one of them did a whole fish.
+Marit (calm): You go and have a look, the old bridge, north of the lake, on the side where the sun gets to it.
+Marit (stern): And when you know, you're not to tell *me*. I only pass on the clean ones, and that one isn't washed yet.
 [wait 0.6]
 Marit (worry): You can tell me if it ends well.
 
@@ -75,20 +76,20 @@ The broom goes faster. He's sweeping the same stone. It's a very clean stone by 
 Col (flat): Could be anybody. Common letters. There are twenty-four others.
 [wait 1.2]
 He stops. He leans the broom against the wall, and it falls down, and he doesn't pick it up.
-Col (soft): Report. One letter, one page. Handed in at 1600. It was raining. I'd been standing in front of the letterbox since three.
+Col (soft): Report. One letter, one page. Posted at 1600. It was raining. I'd been standing in front of the letterbox since three.
 Sym (soft): That's why nobody could read the address.
 Col (flat): That, and my handwriting.
 [wait 0.8]
 Col (awe): Nobody could...
 Sym: She never got it, Col. It's been lying in a drawer.
 [wait 1.4]
-Col (worry): I put, "Thursday, at six, by the bridge. If you'd rather not, then say nothing, and I'll never mention it."
+Col (worry): I wrote, "Thursday, at six, by the bridge. If you'd rather not, say nothing, and I'll never mention it."
 [wait 1.0]
 Col (sad): She said nothing. So I never mentioned it.
 - And on the Thursday?
-    Col (calm): There'd been a flood upstream. I got there two hours late. Nobody. Only a cheese roll, on the railing. I thought that somebody'd forgotten it.
+    Col (calm): There'd been a flood upstream. I got there two hours late. Nobody there. Only a cheese roll, on the railing. I thought somebody had forgotten it.
 - Why do you walk past there every day?
-    Col (soft): At four. That's when I handed it in. In case there's an answer.
+    Col (soft): At four. That's when I posted it. In case there's an answer.
     Sym (glad_tears): For forty-seven years?
     Col (calm): It's on my way.
     It isn't on his way to anywhere.
@@ -100,20 +101,21 @@ Col (soft): You tell her, Sym. Or tell her to look at the envelope. She was alwa
 
 === quest letter 5 ===
 when: never
-Agda (calm): You've found something. You're walking as if you'd got a full cup in your hand.
+Agda (calm): You've found something. You're walking as if you had a full cup in your hand.
 - It was Col.
     [wait 1.0]
     Agda (soft): Col.
-    Sym (soft): He'd been standing in the rain with it for an hour. In front of the box.
+    Sym (soft): He'd been standing in the rain with it for an hour. In front of the letterbox.
 - Look at the envelope again.
     Agda (think): I've looked at it for forty-seven years.
     Sym (soft): Look at it as if it were for *you*.
 [wait 1.0]
-She puts on her other glasses. She holds the letter up to the window. *To*. And then the lake. And right on the shore of it, if you know what you're looking for, there's the foot of an *A*.
-Agda (awe): It's a very long time since I've been so *stupid*.
+She puts on her other glasses. She holds the letter up to the window.
+*To*. Then the lake of smudged ink. And right on its shore, if you know what you're looking for, there's the foot of an *A*.
+Agda (awe): I haven't been this *stupid* for a very long time.
 [wait 0.8]
 She puts it on the scales. Six grams. She waits until the needle's quite still.
-Agda (worry): I've never opened one, Sym. I don't know how one *does* it.
+Agda (worry): I've never opened one, Sym. I don't know how you *do* it.
 You hold down the corner for her. It takes a while. It's one sheet, on one side.
 [wait 1.6]
 She reads it. It's four lines, and it takes her a very long time. The handwriting looks like a fight between two hens.
@@ -121,13 +123,13 @@ Agda (soft): Thursday.
 [wait 0.8]
 Agda (tears): I went on the *Wednesday*.
 [wait 1.4]
-Sym (soft): He says that there was a cheese roll on the railing.
-Agda (glad_tears): That was *his*. I'd left it there, in case. And he thought...
-Sym (soft): That somebody'd forgotten it.
+Sym (soft): He says there was a cheese roll on the railing.
+Agda (glad_tears): That was for *him*. I'd left it there, just in case. And he thought...
+Sym (soft): That somebody had forgotten it.
 [wait 0.6]
-She starts to laugh. She's got to hold on to the counter. She laughs with all of her sixty-four years, and it sounds like somebody who's got a bicycle.
+She starts to laugh. She has to hold on to the counter. She laughs with all of her sixty-four years, and it sounds like somebody on a bicycle, going downhill.
 [wait 0.8]
-Agda (focus): There's one word here that I can't make out. Just before his name.
+Agda (focus): There's one word here I can't read. Just before his name.
 - (offer to look)
     Agda (stern): Certainly not. It's addressed to *me*.
 - He'll know what it says.
@@ -136,10 +138,10 @@ She dries her eyes, and straightens her cuffs, and reaches for the stamp. She st
 Agda (stern): There's postage due on that. He'll have to come in and pay it himself.
 [wait 0.6]
 Sym (happy): He'll be walking past at four.
-Agda (calm): I know. I've known that for years. I thought that he liked the *wall*.
+Agda (calm): I know. I've known that for years. I thought he liked the *wall*.
 [wait 0.8]
-She takes a clean sheet of paper. She writes one word, and folds it, and puts it on the scales, from habit. The needle doesn't move.
+She takes a clean sheet of paper. She writes one word, and folds it, and puts it on the scales, out of habit. The needle doesn't move.
 Sym (soft): What did you write?
 Agda (peace): "Thursday." He did ask.
 She fetches a second chair, and a cup that she hasn't used for a long time. She holds it up to the light, and gives it to you.
-Agda (soft): There. I've got two of those. I always wondered what for. You have one. He'll drink out of mine.
+Agda (soft): There. I've got two of these, and I always wondered what for. You have this one. He can drink out of mine.

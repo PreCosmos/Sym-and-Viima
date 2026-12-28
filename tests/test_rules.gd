@@ -12,6 +12,7 @@ func run() -> void:
 	_quests()
 	_places()
 	_words()
+	_own_keys()
 	_saving()
 
 
@@ -168,6 +169,15 @@ func _quests() -> void:
 			ok(Quests.move_on(id) == (n == q.steps.size() - 1), "quest %s has as many steps as it has" % id)
 		for a: Array in q.get("after", []):
 			ok(ResourceLoader.exists("res://assets/models/%s.glb" % a[0]), "quest %s leaves something real behind" % id)
+	G.new_year(9)                                        # whoever is ill is left in peace, and it goes on afterwards
+	G.day = 37
+	G.like("osk", 60)
+	G.set_flag("maya_ill")
+	ok(not Quests.is_ready("wren"), "nobody is sent to Maya while Maya is ill")
+	G.set_flag("q_wren", 1)
+	ok(not Quests.is_ready("wren") and "ill" in Quests.goal("wren"), "the notebook says that Maya is ill")
+	G.set_flag("maya_well")
+	ok(Quests.is_ready("wren") and Quests.goal("wren") == Quests.next("wren").goal, "and it goes on when Maya is well")
 	G.new_year(9)                                        # a full satchel costs nobody a present
 	var stuff: Array = Items.ALL.keys().filter(func(k: String) -> bool: return k != "acorn")
 	for i in G.POCKETS:
@@ -210,6 +220,24 @@ func _words() -> void:
 	for id: String in Items.COUNTED:
 		ok(Items.has(id), "there is such a thing as %s" % id)
 	ok(Items.together(["a nest box", "two leaf piles", "a feeding bowl"]) == "a nest box, two leaf piles and a feeding bowl" and Items.together(["a leaf pile"]) == "a leaf pile", "lists have an 'and'")
+
+
+## Whoever chooses their own keys must never end up without one.
+func _own_keys() -> void:
+	var own := Keys.with({}, "jump", int(KEY_E))
+	Keys.use(own)
+	ok(Keys.first("jump", false) == KEY_E, "hop is on the key somebody chose")
+	ok(Keys.first("interact", false) == KEY_SPACE, "and talking has taken the old one")
+	own = Keys.with(own, "sprint", int(KEY_F))
+	Keys.use(own)
+	ok(Keys.first("use", false) == "mouse:1" and not KEY_F in Keys.of("use"), "a second key can be given away")
+	own = Keys.with(own, "knack", "pad:%d" % JOY_BUTTON_A)
+	Keys.use(own)
+	ok(Keys.first("interact", true) == "pad:%d" % JOY_BUTTON_Y, "buttons change places as well")
+	for a: String in Keys.ACTIONS:
+		ok(not Keys.of(a).is_empty() and not InputMap.action_get_events(a).is_empty(), "%s still has a key" % a)
+	Keys.use({})
+	ok(Keys.of("interact") == Keys.ACTIONS.interact, "and everything can be put back")
 
 
 func _saving() -> void:

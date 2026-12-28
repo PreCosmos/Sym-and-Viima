@@ -18,15 +18,15 @@ It rained all night, and in the morning none of us were wet.
 [fade in 2.5]
 [wait 1.2]
 My name is Vima. I'm going to tell you how I stole a mirror. But first you have to know how quiet it was before.
-This is Elun. It lies between two hills, and you can see it if you know how to look, and you don't. Don't feel bad. Nobody does.
+This is Elun. It lies between two hills. You can see it if you know how to look. You don't. Don't feel bad. Nobody does.
 Those two are Bel and Hask. They're playing a game.
 Bel (stern): You can't move the king on a Tuesday.
 Hask (flat): I started moving him on a Monday.
 Bel (cross): That was ninety years ago.
 Hask (calm): He's a heavy king.
-There is no king. They agreed on him three hundred years ago, and they haven't agreed on anything since.
+There is no king. They agreed to have one three hundred years ago, and they haven't agreed on anything since.
 We're called the Invi. We don't get hungry and we don't get cold. Doors don't stop us, so we never learned to knock.
-If you've ever walked into a room and forgotten why, that was probably one of us, standing where you meant to stand. Sorry. We were only looking.
+If you've ever walked into a room and forgotten why, that was probably one of us, standing exactly where you wanted to stand. Sorry. We were only looking.
 [look nim -93,-14]
 Nim: Vima. Vima. Vima.
 Nim (bright): Why are you standing by the door?
@@ -48,7 +48,7 @@ Nim (think): Why are you standing by where we remember the door?
 [look sava -93,-14]
 Sava (calm): The water won't know that you're in it, Vima.
 Vima: Good morning, Elder Sava.
-Sava (soft): Every day you go down there and put your hand on things, and then you wait. I once watched you wait for an apple branch.
+Sava (soft): Every day you go down there, put your hand on things, and wait for something to happen. I once watched you wait for an apple branch.
 Vima: It's a slow branch.
 Sava (stern): Longing is how a wound begins, child.
 Vima: Maybe a wound is only proof that something touched you.
@@ -70,7 +70,7 @@ That path isn't mine. The deer made it. I've walked on it every morning of my li
 [animal pear -11.75,6.7,85 eat]
 [camera eyes -7.6,10.6,222]
 [fade in 1.6]
-The Lake of Leth. In the mornings there's mist on it, and dew on the reeds, and when the sun comes through it looks as if somebody has lit every single drop by hand.
+The Lake of Leth. In the mornings there's mist on it, and dew on the reeds, and when the sun comes through it looks as if somebody lit every single drop by hand.
 I was going to say good morning to the apple branch. But there was somebody there already.
 Sym (soft): One for you.
 Sym (soft): One for me. No. That one *was* for me.
@@ -86,10 +86,10 @@ But I had never seen anybody be that kind when they thought nobody was looking.
     I whispered it. I don't know why. I could have shouted it into his ear.
     So then I did that.
 - (as loud as I can) SEE ME!
-    A heron went on standing there. That's how loud I am.
+    There was a heron right beside me. It didn't even look up. That's how loud I am.
 - (politely) Excuse me. Good morning. I'm Vima.
-    I waited for the answer. I'd been waiting for it for some time.
-Vima: You cut them thin! I saw that! You cut them thin so that it would take longer!
+    I waited for an answer. I'd been waiting for one for quite some time.
+Vima: You cut them thin! I saw that! You cut them thin so they'd last longer!
 Vima: That's the silliest, kindest thing I ever saw anybody do with a pear, and I've been watching for a *very* long time, and I'm right here!
 Vima: SEE ME!
 [pose sym idle]
@@ -100,7 +100,7 @@ And he looked up. He looked straight at me.
 [wait 0.8]
 Sym (awe): Oh, look at that.
 [wait 0.8]
-He meant the lake. The sun had just come up on it, and I was standing in front.
+He meant the lake. The sun had just come up on it, and I was standing in front of it.
 I've been invisible all my life. That was the first morning I took it personally.
 [fade out 1.4]
 [title Sym and Vima | A year in the valley]
@@ -131,7 +131,7 @@ Father: Nothing. Maya says you know all about people falling down. Says it's tim
 Sym (think): Coming up.
 Father: Out of the ground. You're to have a year in the garden. Grow what the healer's table needs. Grow what we need. See what you learn.
 Sym: A *year*? What am I supposed to learn from a garden?
-Father: I said that.
+Father: That's what I said.
 Sym: And what did Maya say?
 Father: "Exactly."
 [fade out 0.5]
@@ -155,7 +155,7 @@ Father (soft): It's a hoe. It's been standing against a wall for seven years, th
 [give sickle]
 [give axe]
 [sound pick]
-Father: And the can. And the sickle. Small axe is for what's lying about. Never for anything that's standing.
+Father: Take the can. And the sickle. Small axe is for wood that's lying about. Never for a tree that's standing.
 Sym: I know. She'd come back and haunt me.
 Father: She'd come back and haunt *me*.
 Sym (bright): And seeds? Have we got seeds?
@@ -167,7 +167,7 @@ Father: They were cheap.
 Sym (cross): I hate turnips. I've always hated turnips. You've *met* me.
 Father: They don't know that.
 [wait 0.5]
-Father (calm): First week of autumn. She always started the first week of autumn. "Everybody starts in spring," she said. "Spring doesn't need the help."
+Father (calm): First week of autumn. She always started then. "Everybody starts in spring," she said. "Spring doesn't need the help."
 He puts a hand on the gatepost, the way you'd touch somebody's shoulder. Then he goes back to his bowls.
 [walk father home/bench go]
 - (open the gate)
@@ -209,7 +209,7 @@ Sym: What is it?
 Father: Couldn't tell you. No label.
 Sym: She labelled *everything*. She labelled the box she kept the labels in.
 Father: Not that one.
-You both look at it for a while. It's very small to be looked at by two people.
+You both look at it for a while. It's a very small thing for two people to look at.
 Father: It's been in there for seven years. It won't come up.
 Sym: No.
 - I'm going to plant it anyway.
@@ -218,7 +218,7 @@ Sym: No.
 - What would she do?
     Father: Plant it. Then stand there and tell it to take its time.
 - (you're already looking for the right place)
-    Father: Corner by the wall. That's where it stays warm, after.
+    Father: Corner by the wall. Stays warm there, after sundown.
 [fade out 0.5]
 [place sym 46.5,26.9,180]
 [pose sym kneel]
@@ -226,12 +226,12 @@ Sym: No.
 [fade in 0.7]
 [take seed]
 [sound sow]
-You put it in the far corner, where the ground keeps the sun for a while after everybody else has lost it.
+You put it in the far corner, where the ground stays warm for a while after the sun has gone.
 [flag seed_planted]
 Sym (soft): There. Take your time.
 [place father 53.6,18.6,215]
 [wait 0.8]
-Father: It's late to be sowing anything there.
+Father: It's late in the year to be sowing anything there.
 [pose sym idle]
 [turn sym father]
 Sym: You came in.
@@ -269,35 +269,35 @@ Nim: Vima. Why are you looking at the mirrors?
 Vima: I'm not. I'm just standing here.
 Nim (think): Why are you just standing here looking at the mirrors?
 [look sava -92.6,-14.6]
-Sava (calm): They were made to throw light. From our side to the other. So it's said.
+Sava (calm): It is said that they were made to throw light. From our side to the other.
 Vima: And does it work?
-Sava (stern): It's also said that one shouldn't.
+Sava (stern): It is also said that nobody should.
 - Has anybody ever tried?
     Sava (sad): Once.
     Vima: And?
-    Sava (flat): And it's a long story, and it's got the wrong end on it.
+    Sava (flat): And it's a long story, and it has the wrong ending.
 - What would happen?
     Sava: The other side would look up.
-    Sava (soft): People never think past that part. They'd look up, Vima. And then? What would you do with it, being looked at?
+    Sava (soft): People never think past that part. They'd look up, Vima. And then? What would you do, once somebody was looking at you?
     Vima: I'd like the chance to find out.
 - (say nothing, and stand a bit closer)
     Sava (stern): Vima.
     Vima: I'm only standing.
     Sava: You are standing *towards* it.
 [look vima m2]
-I'd like to say that I thought it over. I've told it that way, since.
+I'd like to say that I thought it over. That's how I've told it ever since.
 [wait 0.4]
 [sound crystal]
 [remove m2]
-But I thought about it for exactly as long as it takes to lift something off a hook.
-And it was *heavy*. Nobody had told me that. Nothing had ever been heavy before. I was so happy that I nearly dropped it.
+But I thought about it for exactly as long as it takes to lift a mirror off a hook.
+And it was *heavy*. Nobody had told me it would be. Nothing had ever been heavy before. I was so happy I nearly dropped it.
 Sava (shock): VIMA!
 Nim (joy): Vima's stealing!
 Bel (shock): Is that allowed?
 Hask (think): In the game, or in general?
 Nim (joy): Why is Vima stealing?
 [play walk elun_arch 3.2 Run!]
-Nobody came after me. In all the years of Elun, nobody had ever run anywhere, so nobody knew how it's done.
+Nobody came after me. In all the years of Elun, nobody had ever run anywhere, so nobody knew how.
 It's easy. You lean towards something, and then you refuse to finish falling.
 [fade out 0.8]
 [flag mirror_stolen]
@@ -332,13 +332,13 @@ I held up the mirror. I didn't have a plan. I'd like to be clear about that.
 [act sym shield go]
 Sym (shock): AH!
 [walk pear 20,20 run go]
-The deer remembered an appointment. *He* took two steps backwards, and the second one was lake.
+The deer remembered an appointment. *He* took two steps backwards, and the second one went into the lake.
 [walk sym -11.6,5.5 go]
 [sound water]
 [ring -11.6,5.3]
 Sym (shock): Cold. Cold, cold, cold.
 [turn sym -13.9,4.9]
-Sym (worry): Ilo? Is that you? It's very clever, and I'd like to go on having eyes!
+Sym (worry): Ilo? Is that you? It's very clever, and I'd like to keep my eyes!
 It wasn't Ilo. It was quiet. He stood there with one boot in the water and a hand up against the light, and he looked at every reed, one after the other.
 [wait 0.6]
 Sym (soft): Is someone there?
@@ -352,7 +352,7 @@ In my whole life, nobody on his side had ever asked me a question.
     He looked so disappointed that my hands moved without me.
     [light yes]
 Sym (awe): You're not the sun. The sun doesn't wait for me to finish talking.
-[walk sym -12.2,6.6]
+[walk sym -12.1,5.2]
 [turn sym -13.9,4.9]
 Sym (think): There are stories. Thea tells them when it gets dark early. About people that nobody can see.
 Sym (awe): Are you... are you an Invi?
@@ -375,7 +375,7 @@ Sym (focus): Light the surface of the lake once for yes. Leave it dark for no. C
     Sym (laugh): That was a no. You used the *rules* to tell me that you can't use the rules.
     I liked him so much.
 Sym (happy): Good. My name is Sym.
-He waited a bit after that, in case I wanted to say mine. And I did say it. I said it four times.
+Then he waited a bit, in case I wanted to say mine. I did say it. I said it four times.
 He asked if I was near him.
 [light yes]
 [feel sym soft]
@@ -386,7 +386,7 @@ He asked if I lived in the lake.
 [light no]
 I'm not a carp.
 [camera eyes -13.75,6.25,70 low]
-So I sat down as well. He couldn't have known. It just seemed fair.
+So I sat down as well. He had no way of knowing. It just seemed fair.
 Sym (bright): Can you hear me?
 [light yes]
 Sym (bright): Can you talk?
@@ -442,8 +442,8 @@ Sym (soft): Will you be here tomorrow?
     [light steady]
 The whole lake. Every corner of it. They must have seen it on the mountain.
 Sym (joy): Tomorrow, then!
-[walk sym -9.9,12.4 go]
-He walked the first twenty steps backwards, waving at the wrong reeds.
+[walk sym -11.7,5.1 go]
+He came right down to the water to say goodbye, and waved at the wrong reeds.
 [light off]
 And the next day, it rained.
 [flag met_vima]
@@ -465,16 +465,17 @@ Thea (calm): Well, then someone was there. Was there anything else?
 Sym (shock): You're not even *surprised*!
 Thea: I was surprised once. I was thirty-seven. I'm still not over it.
 - So they're real? The Invi?
-    Thea (sly): Oh, they're real. The question is whether *we* are. I'm told that they have their doubts.
+    Thea (sly): Oh, they're real. The question is whether *we* are. I'm told they have their doubts.
 - Thea. Please.
     Thea (soft): All right. All right. I'm an old woman with one good joke a day, and you walked right into it.
 Thea: Before there were gods, there were two peoples. The Aena, that's us. The heavy ones. You can hug us, you can burn us, and we can't see past the ends of our own noses.
 Thea: And the Invi, who see everything and can't lift a spoon.
 Thea (soft): And one of them stole a mirror off the wall of heaven... No. That's wrong. It was a wall, and it was somewhere. I put heaven in because it was winter and the children were bored.
 Sym: Is there more?
-Thea: They say there's one of them for each one of us. Exactly one. Like shoes. And most people go through life with a cold foot and never find out why.
+Thea: They say there's one of them for every one of us. Exactly one. Like a pair of shoes.
+Thea: And most people go through life with a cold foot and never find out why.
 Sym (laugh): And if the two of them meet?
-Thea (think): Now, that's a funny thing. That's where it stops. Everybody I ever asked for the end of that story suddenly had to go and see about a goat.
+Thea (think): Now, that's a funny thing. That's where it stops. Whenever I asked somebody how the story ends, they suddenly had to go and see about a goat.
 [wait 0.5]
 Thea (soft): Give me your hand. There. You're shaking. Good, it ought to be a bit frightening.
 Thea: Now listen, three things. First: they talk with mirrors. No sun, no talk. So if it rains tomorrow, don't take it personally.
@@ -496,22 +497,22 @@ Sym (flat): How does *everybody* know about the turnips?
 === Rain, With Apologies ===
 [weather rain]
 [play lakeside]
-The rain is making small round holes in the lake. That's the only thing that's moving.
+The rain is making small round holes in the lake. Nothing else is moving.
 Sym (bright): Hello? It's me. It's Sym. From yesterday.
 [act vima mirror 2s]
 [wait 1.8]
 Sym (think): Right. "Dark means no." I did say that.
 Sym (think): So either you're not here, and you're telling me so...
-Sym: ...which would be a strange thing for somebody to do who isn't here.
+Sym: ...which would be a strange thing to do, if you're not here.
 [feel vima cross]
 [act vima shake go]
 Sym (focus): If you're not here, stay dark.
 [wait 1.6]
-Sym (flat): I did hear that, as I was saying it.
+Sym (flat): Yes. I heard it too, while I was saying it.
 - (talk anyway)
     Sym: Well, I'm here now, and I've got a hat at home. So I'll just tell you about my day.
-    Sym: My father gave me a garden. I've sown turnips in it. I don't like turnips. I want that understood.
-    Sym (soft): There's a seed in the corner without a name. I liked that one. I think you'd have liked it as well.
+    Sym: My father gave me a garden. I've sown turnips in it. I don't like turnips. I want to be very clear about that.
+    Sym (soft): There's also a seed in the corner, and nobody knows its name. I liked that one. I think you'd have liked it too.
 - (sit down in the rain)
     [pose sym ground]
     [pose vima ground]
@@ -520,9 +521,9 @@ Sym (flat): I did hear that, as I was saying it.
     [pose sym idle]
     [pose vima idle]
 - "Thea says it's the sun."
-    Sym: Thea says you do it with mirrors. No sun, no talk. So it isn't that you're gone. You're just... stuck. With your mouth full.
+    Sym: Thea says you do it with mirrors. No sun, no talk. So it doesn't mean you're gone. You're just... stuck. With your mouth full.
     [act vima cheer go]
-    Sym (soft): That must be awful. I can't be quiet for the length of a soup.
+    Sym (soft): That must be awful. I can't even stay quiet for one bowl of soup.
 [feel vima soft]
 Sym (worry): I brought you a pear. I don't know if you eat.
 [put pear -12.5,5.5 gift]
@@ -530,11 +531,13 @@ Sym (laugh): I don't know anything about you, actually. I lay awake half the nig
 [look vima gift]
 Sym: I'll leave it here. You don't have to do anything about it.
 [wait 0.6]
-Sym (soft): Sorry about the weather. I know it isn't mine. It just feels as if somebody ought to say it.
+Sym (soft): Sorry about the weather. I know it isn't my fault. It just feels as if somebody ought to say sorry.
 Sym (happy): Tomorrow, then. If it's dry. And if it isn't dry, the day after that. I'm not going anywhere. I've got turnips in.
-[camera wide vima 200 2s]
-[walk sym -10.6,13.5 go]
-[wait 1.6]
+[fade out 0.7]
+[place sym 6,14,250]
+[camera wide vima 200]
+[fade in 0.9]
+[wait 0.4]
 [walk vima -12.9,5.0 slowly]
 [pose vima kneel]
 [camera on gift 0 2s]
@@ -587,7 +590,7 @@ You feel like a locksmith.
     Sym (laugh): I was warming up.
 - Is it Marrow?
     [light confused]
-    Sym (flat): I don't know either. It was the first thing that came.
+    Sym (flat): No, I don't know why either. It was the first thing I thought of.
 You go through every name you know, and then through some that aren't names. The sun climbs up the willows to see what's taking so long.
 [hours 2]
 Sym (tired): Bela. Fenna. Moss. Mabel. Is that two? Vera. Vela. Vi... Vima.
@@ -635,21 +638,21 @@ Father: Nothing.
 Sym: You're making the face.
 Father: There's nothing wrong with it. That's what's wrong with it.
 [hold father nothing]
-Sym (soft): I wanted to ask you about the garden. What used to be where. I don't want to dig up something of hers.
+Sym (soft): I wanted to ask you about the garden. What used to grow where. I don't want to dig up something of hers.
 Father: Hm.
-The sixth. It means *this will take a minute, don't fill it*.
+The sixth. It means *this will take a minute, don't talk*.
 [wait 0.8]
-Father (calm): Peas on the fence. Sage by the gate, so that she'd brush against it going in. I'd come home and know what sort of day she'd had by what she smelled of.
+Father (calm): Peas on the fence. Sage by the gate, so she'd brush against it going in. I'd come home and smell what sort of day she'd had.
 Father: Pears were for the deer. She said they were for us.
 Sym (laugh): So that's where I get it.
 Father (soft): That's where you get it.
-Father (think): And by the wall, in the corner, there was something tall. Never saw it at its best. By the time it was, I was always in here with an order to finish.
+Father (think): And by the wall, in the corner, there was something tall. Never saw it at its best. When its time came, I was always in here, with an order to finish.
 Father (soft): Every year she'd stand and look at a patch of bare dirt. "It's late," she'd say. "It's always late. Wait for it."
 Father: I thought she meant me.
 - Maybe she meant both of you.
     Father: Hm.
     He turns that over for a while, the way he turns a piece of wood, looking for the grain in it.
-- Did you? Come, in the end?
+- Did you come, in the end?
     Father (soft): In the end. She'd have kept a plate warm for a glacier.
 - (pick up the other end of the plank he's planing)
     You hold it, and he planes it. It's one of the better conversations you've had with him.
@@ -676,7 +679,8 @@ You've been at it since sunrise. There are twenty-six letters in the mud, each a
 [camera auto vima sym]
 Sym (joy): Good morning, Vima! I've dug up the beach.
 [light confused]
-Sym: Yes and no is all very well. But yesterday I asked if you were happy, and you lit up half the lake, and then I asked *why*, and we both just stood there.
+Sym: Yes and no are a good start. But yesterday I asked if you were happy, and you lit up half the lake.
+Sym: And then I asked *why*, and we both just stood there.
 Sym (focus): So. Letters. You put the light on one, and I say it out loud. Then the next one. It'll be slow, and I'll get most of it wrong.
 Sym: Can you read?
 [light yes]
@@ -707,12 +711,12 @@ Your voice does something it hasn't done since you were fifteen. You look at the
 [camera at -13.1,1.7,11.6 -13.2,0.5,6.8 46]
 [feel vima happy]
 [snapshot glad]
-Sym (laugh): Four hours! You had every word there is, and four hours to choose, and *that's* the one you...
+Sym (laugh): Four hours! You could have said anything in the world, and it took four hours, and *that's* what you...
 Sym (soft): I'd have said "hello".
 [light laugh]
 [flag mud_done]
 [fact Her first sentence took a whole afternoon: I AM GLAD YOU CAME.]
-You could smooth it over, so that there's room for the next one. You walk around it instead.
+You could smooth the mud over, to make room for the next words. You walk around it instead.
 
 
 === Red Is a Kind of Loud ===
@@ -734,7 +738,7 @@ Two short flashes. *Again.* You've noticed that she also does it when she means 
     [shown apple 2]
 - (tell her what it reminds you of)
     Sym (soft): My mother used to rub them on her apron until you could see the window in them. She always put the best one on top.
-    Sym (soft): And then she took the one underneath, so that nobody could say she'd had the best one. I only worked that out last year.
+    Sym (soft): And then she took the one underneath, so nobody could say she'd had the best one. I only worked that out last year.
     [shown apple 3]
 [light steady]
 Sym (bright): And then there's the noise it makes.
@@ -792,7 +796,7 @@ Every corner of the lake goes white at once. And then it all goes out.
 [light off]
 Sym (stern): All right. This afternoon?
 [light yes]
-Sym (focus): Doro's got a week's flour airing in the yard. Rhea has all that cloth out on the line. Kass has the awning up. And Thea's on that porch, on top of the hill, under the tallest tree we have.
+Sym (focus): Doro's got a week's flour out in the yard. Rhea has all that cloth out on the line. Kass has the awning up. And Thea's on that porch, on top of the hill, under the tallest tree we have.
 Sym (worry): They're going to ask me how I know.
 [light confused]
 Sym (sly): I'll say it's my knee.
@@ -826,15 +830,16 @@ else:
 if flag warned_thea:
     Up on the hill the lightning finds the tall tree, and splits it down to the ground. Thea's rocker is thirty steps away, in the kitchen, with Thea in it.
 else:
-    Up on the hill the lightning finds the tall tree. Thea will tell you later that it was the first thing she's *seen* in years, and that she'd like to have been asked.
+    Up on the hill the lightning finds the tall tree. Thea will tell you later that it was the first thing she'd *seen* in years, and that somebody could have asked her first.
 [camera at 66.0,2.2,26.0 72.3,1.3,19.2 46]
 [sound thunder]
 if flag warned_kass:
-    Kass has taken the awning down, tied the shutters and roped the wheels. The wagon starts to roll all the same.
+    Kass has taken the awning down, tied the shutters and roped the wheels. The wagon starts to roll anyway.
 else:
     Kass's awning opens like a sail. The whole wagon sets off for the garden.
 [walk petra 73.0,18.5 run]
-And Petra comes out of the forge with a chain over her shoulder. She walks through the middle of that storm as if it owed her money, and chains the wagon to the anvil block.
+Then Petra comes out of the forge with a chain over her shoulder.
+She walks through the middle of that storm as if it owed her money, and chains the wagon to the anvil block.
 Kass (shock): You'll be struck by lightning!
 Petra (flat): It can try.
 Neither of them ever mentions it again.
@@ -906,7 +911,7 @@ Sym (worry): Are you hurt?
 Ilo: My knee is. It says there isn't going to be a storm.
 [camera wide sym 30 3s]
 [act sym reach 4s]
-It's an old rope. You don't think about that until afterwards.
+It's an old rope. You only think about that afterwards.
 [fade out 0.7]
 [place ilo 25.3,44.0,190]
 [place sym 25.1,42.7,8]
@@ -916,7 +921,7 @@ It's an old rope. You don't think about that until afterwards.
 [camera pair sym ilo]
 [feel ilo tired]
 [fade in 0.7]
-Ilo (tired): I fell in when it was still dark. I shouted until I ran out of it.
+Ilo (tired): I fell in when it was still dark. I shouted until I ran out of shouting.
 Ilo (soft): And then there was a light.
 Sym (think): What sort of light?
 Ilo (awe): On the wall. It came in from the top, and it went round and round, really slowly, and it never stopped. I counted. Four hundred and six times.
@@ -978,11 +983,11 @@ Maya (calm): How did you find the well?
 - If I tell you, you'll look in my ears.
     Maya: I'll look in your ears anyway.
     Maya (calm): They're clean. Go on.
-Maya (think): When somebody tells me where it hurts, and then looks at the door. Do you know what I do?
+Maya (think): When somebody tells me where it hurts, but keeps looking at the door, do you know what I do?
 Sym: You look at the door.
 Maya: I look at the door.
 [wait 0.6]
-Maya (soft): You've been looking at the lake, Sym. For a fortnight.
+Maya (soft): You've been looking at the lake, Sym. For two weeks.
 Maya doesn't ask. It's much worse than being asked.
 [wait 0.6]
 Maya (calm): Tell me about Ilo instead. Down there. What did Ilo need, first of all?
@@ -992,7 +997,8 @@ Sym: No.
 Maya: Was it cold?
 Sym (think): Not very. It was...
 Sym (soft): It was dark.
-Maya (soft): It was dark. And somebody sat with a child in the dark, for hours, and couldn't do a thing about the rope or the knee. And did the right thing.
+Maya (soft): It was dark. And somebody sat with a child in the dark, for hours.
+Maya (soft): Somebody who couldn't do a thing about the rope or the knee. And who did the right thing.
 Maya: I've known people who studied for nine years and never learned that.
 Maya goes back to the grinding.
 Maya (soft): Tell your instinct I said so.
@@ -1041,7 +1047,7 @@ Petra (flat): It's a lantern.
 [hang petra line#hook_3]
 [camera at 79.6,1.75,14.9 82.0,2.0,13.3 40]
 [camera drift 0.06,0,0.02]
-She made all the hooks. Nobody asked her to, and nobody has mentioned it. There's one more than there are people.
+She made all the hooks. Nobody asked her to, and nobody has mentioned it. There's one more hook than there are people.
 [camera close ilo]
 Ilo (bright): Mine's for the one in the well. The *light* one.
 Ilo (soft): I didn't write it down.
@@ -1053,7 +1059,7 @@ Thea has brought two. She hangs up the second one without a word, a little lower
 [put hand_lantern line#hook_8 hung_two]
 [camera close maya]
 Maya (soft): There's always one I was too late for.
-Maya doesn't look at you when that's said. You notice Maya not looking.
+Maya doesn't look at you while saying it. You notice.
 [hang maya line#hook_9]
 [wait 0.5]
 [place father 78.4,16.8,60]
@@ -1072,7 +1078,7 @@ Father (soft): It's late.
 Sym (glad_tears): It's always late.
 [wait 0.6]
 Father (glad_tears): Hm.
-You don't know that one. That makes twelve.
+You've never heard that one before. That makes twelve.
 [act father reach go]
 [wait 0.9]
 [hang father line#hook_4]
@@ -1105,13 +1111,15 @@ You've got a lantern left in your hand, and there's one hook left.
 [camera at -9.0,1.9,10.6 -12.9,0.8,4.6 42]
 [fade in 1.4]
 It's late, and it's cloudy, and there's nobody to be seen down at the lake.
-Sym (soft): It isn't the sun. I don't suppose you can say anything with it.
+Sym (soft): It's only a lantern. It isn't the sun. I don't suppose you can talk with it.
 [look vima lamp]
-Sym: You don't have to say anything. It's only so that you've got a light on.
-Sym (soft): It's what we do. When we know that somebody's home.
-[walk sym -10.8,13.0 go]
-[wait 1.2]
+Sym: You don't have to say anything. It's only so you've got a light on.
+Sym (soft): It's what we do. When we know somebody's home.
+[fade out 0.8]
+[place sym 6,14,250]
 [pose vima ground]
+[camera at -10.4,1.05,9.2 -13.0,0.6,5.4 40]
+[fade in 1.0]
 [camera at -10.6,1.0,8.6 -13.0,0.6,5.4 38 4s]
 [wait 3.4]
 [snapshot lantern]

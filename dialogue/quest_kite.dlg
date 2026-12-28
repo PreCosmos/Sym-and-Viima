@@ -4,39 +4,39 @@
 === quest kite 1 ===
 when: never
 Lunet (stern): Sit down. This is a meeting.
-You sit down on the grass. There's one more person at the meeting, and it's a brick. It's holding down the plans.
+You sit down on the grass. The only other person at the meeting is a brick. It's holding down the plans.
 Lunet (focus): I'm building a kite. It's going to be the biggest one there's ever been. It's got to be big enough to write on.
 Sym (think): What do you want to write on it?
 Lunet (calm): That's secret. It's on page four. You're only on page one.
 - How big, exactly?
     Lunet walks across the grass, counting. She goes on walking. She waves to you from a long way off.
 - What does your father say about it?
-    Lunet (calm): He says that it'll carry me off, get stuck on the church in the next valley, and catch *fire*. So he isn't against it.
+    Lunet (calm): He says it'll carry me off, get stuck on the church in the next valley, and catch *fire*. So he isn't against it.
 - Can it read as well?
-    Lunet (think): It has to. Or else how does it know what to *say*?
-Lunet (stern): I need cloth. Fabian's got some, but I can't ask him myself. Last time I asked him for a bit of string, and I had to try on a *cape*.
+    Lunet (think): It has to. How else would it know what to *say*?
+Lunet (stern): I need cloth. Fabian's got some, but I can't ask him myself. Last time I only asked him for a bit of string, and I had to try on a *cape*.
 Sym (laugh): I'll go.
-Lunet (calm): Say that it's for something important. And don't stand still.
+Lunet (calm): Tell him it's for something important. And don't stand still, or he'll measure you.
 
 
 === quest kite 2 ===
 when: never
-Fabian (joy, clap): Cloth! For *you?* At last! I've been lying awake because of those knees.
+Fabian (joy, clap): Cloth! For *you?* At last! I've been lying awake because of the knees of your trousers.
 Sym (worry): It isn't for me. It's for a kite.
 [wait 0.8]
 Fabian (awe): A kite.
 He turns round to the dummy. The dummy's called Augustin. They look at each other for a while.
-Fabian (stern): Augustin wants to know if it's for *day* or for *evening*.
+Fabian (stern): Augustin wants to know if the kite's for *day* or for *evening*.
 - Day.
     Fabian (nod): Then something light. Something that says, "I happened to be passing."
-- Both. It's to stay up.
+- Both. It's got to stay up.
     Fabian (shock): *Without changing?*
 - It's for Lunet. It has to be very big.
     Fabian (soft): For Lunet. Oh. That's another matter. She's the only one in this village who knows how to wear a *scarf*.
-Fabian disappears into a cupboard. Things fly out of it. In the end he's standing there with something pale over his arm, and there's no end to it.
-Fabian (happy): Sail silk. I'd been saving it for a wedding. But nobody ever gets *on* with it, in this place.
+Fabian disappears into a cupboard. Things fly out of it. At last he's standing there with a pale cloth over his arm, and it goes on and on.
+Fabian (happy): Sail silk. I'd been saving it for a wedding. But in this village nobody ever gets *round* to one.
 Sym (awe): Fabian, that's much too good.
-Fabian (stern): It's going to be seen from *underneath*, Sym. By *everybody*. I'll hem it. I won't have it said that anything went up from here with a raw edge.
+Fabian (stern): It's going to be seen from *underneath*, Sym. By *everybody*. I'll hem it. Nobody's going to say I let a thing go up with a ragged edge.
 [wait 0.6]
 Fabian (think): What's she going to write on it?
 Sym: It's a secret.
@@ -48,23 +48,23 @@ when: never
 Lunet (awe, reach): That's *silk*. It's got a *hem*.
 Sym (happy): And here are the reeds. And the yarn.
 She tests the reeds one after the other. She bends them, and lets go, and listens to them.
-Lunet (calm): This one's good. This one's good. This one wants to go home, but it'll get used to it.
+Lunet (calm): This one's good. This one's good. This one wants to go home, but it'll get used to us.
 You build all afternoon. That's to say, she builds. You hold.
 Lunet (stern): Hold this. And this. And put your foot there. Have you got anything free?
 - My nose.
     Lunet (focus): Good. Press.
 - My other foot.
-    Lunet (calm): You need that one to stand on. I've thought of that.
+    Lunet (calm): You need that one to stand on. I did think of it.
 [wait 0.6]
 It's big. It's so big that when it's lying on the grass the hens think it's evening.
 Lunet (worry): Now you've got to turn round. I'm going to write it.
-You turn round. You hear a brush. It goes on for quite a long time. She's breathing through her mouth, like somebody doing sums.
+You turn round. You hear a brush. It goes on for quite a long time. She's breathing through her mouth, the way people do when they're doing sums.
 [wait 1.0]
-Lunet (calm): You can look now. It's on the top. You can't see it from down here.
+Lunet (calm): You can look now. The writing's on the top side. You can't see it from down here.
 Sym (think): But then nobody can read it!
 Lunet (stern): Nobody *here*.
 [wait 0.6]
-Lunet (focus): You take it to the grass in front of the mill. I'll take the other end of the yarn. And you don't let go until I say. Not when *it* says. When *I* say.
+Lunet (focus): You take the kite to the grass in front of the mill. I'll take the other end of the yarn. And you don't let go until I say. Not when the *kite* says. When *I* say.
 
 
 === quest kite 4 ===
@@ -76,18 +76,18 @@ Nothing. She shakes her head. You can see it from here.
 The wind comes over the hill, and has a look at what you've got there. It lifts up one corner. It feels the cloth, like somebody in a shop.
 Sym (worry): *Now?*
 "NOT YET!" says the very small person. "IT'S ONLY LOOKING!"
-Your arms are shaking. Something in your hands wants to go up, and the rest of you thinks about it for a moment, and nearly goes along.
+Your arms are shaking. The kite in your hands wants to go up. The rest of you thinks about it for a moment, and nearly goes with it.
 - (hold on)
-    You hold on. Your heels come off the grass. It's only a finger. You decide that you won't tell anybody. You decide that you'll tell everybody.
+    You hold on. Your heels come off the grass. It's only a finger. You decide not to tell anybody. Then you decide to tell everybody.
 - (ask the kite to be patient)
     Sym (soft): Just a moment longer. I know. I'm not very good at it either.
-    It pulls. It's got a pull like a child who's seen the sea.
+    It pulls like a child who's just seen the sea.
 [wait 1.0]
-And then it's quite still. Even the mill stops. The whole hill breathes in.
+And then the wind drops. Even the mill stops. The whole hill breathes in.
 "NOW!"
 [wait 0.6]
 You let go.
-It doesn't go up straight away. It thinks it over. And then the wind takes it under the arms, and up it goes, and up, and it's as big as a barn, and as a door, and as a stamp.
+It doesn't go up straight away. It thinks it over. And then the wind takes it under the arms, and up it goes, and up, and it's as big as a barn, and then as a door, and then as a stamp.
 [wait 1.0]
 Sym (awe): Oh.
 Somebody's jumping up and down, over there at the other end. You can't hear a word of it.
@@ -97,7 +97,7 @@ One of the mill's windows has opened, and Garrick is leaning out. He's got a buc
 === quest kite 5 ===
 when: never
 Lunet has tied the yarn to the mill. She's done eleven knots. She's sitting underneath, with her head right back.
-Lunet (calm): It's staying up. The wind and I have talked about it. It's allowed to have it on weekdays, too.
+Lunet (calm): It's staying up. The wind and I have talked about it. The wind's allowed to play with it on weekdays, too.
 Sym (soft): Will you tell me now what you wrote on it?
 [wait 0.8]
 Lunet (think): That's page four.
@@ -107,21 +107,21 @@ Lunet (nod): That's true.
 - Is it your name?
     Lunet (stern): She *knows* my name.
 - Is it "Come home"?
-    Lunet (calm): No. She's got to do the light. I'm not *little*.
+    Lunet (calm): No. She's got to look after the light. I'm not *little*.
 - (don't guess, look up)
-    You put your head back as well. It's very small up there. It's very steady.
+    You put your head back as well. The kite's very small up there. It's very steady.
 Lunet (soft): A lighthouse can only say one thing. All night long. Mum told me. It doesn't say "come here", and it doesn't say "go away". It just says "HERE".
 Lunet: And then the ships know where they are. Because they know where *she* is.
 [wait 1.0]
 Sym (soft): And that's what you wrote.
 Lunet (nod): "HERE." In capitals. It took a whole pot of paint.
 [wait 1.0]
-Lunet (calm): She says it every night. And nobody's ever said it *back*.
+Lunet (calm): She says it every night. And nobody's ever said it *back* to her.
 [wait 1.2]
 You look up for a long time, both of you. It's getting cold on the grass, and neither of you mentions it.
-Lunet (worry): Do you think that she can see it?
+Lunet (worry): Do you think she can see it?
 Sym (soft): It's four days away, Lunet.
 Lunet (stern): I *know* that. That's why I made it so *big*.
 [wait 0.8]
-She puts something in your hand. You think it's the string. It's three feathers. They're from the tail, she says, they were left over.
+She puts something in your hand. You think it's the string. It's three feathers. They were left over from the tail, she says.
 Lunet (soft): You can let go now. It's up.

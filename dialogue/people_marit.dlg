@@ -16,7 +16,7 @@ when: autumn, from 3
 Marit (focus): You can tell everything from pockets. String, that's Tobin. Flour, that's Osk. A pencil, a pencil, a pencil, and one more pencil, that's Hollis, who's been looking for his pencil.
 Sym (laugh): And whose is that?
 There's a small heap of crumbs, a bent nail, and half a joke, written on a piece of paper.
-Marit (soft): Aldo's. It says, "What did the cow say to the..." and then it's been through the wash.
+Marit (soft): Aldo's. It says, "What did the cow say to the..." and then the wash got the rest.
 [wait 0.6]
 Marit (think): I've been lying awake over it since Monday, to be honest with you. What *did* she say?
 
@@ -25,7 +25,7 @@ Marit (think): I've been lying awake over it since Monday, to be honest with you
 when: autumn
 Marit (sly): I've heard something about somebody.
 Sym (think): What?
-Marit (calm): I can't tell you. It isn't clean yet. I've got to get the name out first, and then the bit with the ladder, and then I hang it out for a day and look if there's anything left.
+Marit (calm): I can't tell you. It isn't clean yet. I've got to get the name out first, and then the bit with the ladder, and then I hang it out for a day and see if there's anything left.
 [wait 0.8]
 Sym: And? Is there?
 Marit (happy): "Somebody was kind to somebody." There. You can have that. That's what's left of most of them, you'd be surprised.
@@ -33,11 +33,11 @@ Marit (happy): "Somebody was kind to somebody." There. You can have that. That's
 
 === Who Hangs next to Whom ===
 when: autumn, sun
-The line goes right across the green. All of the village is on it, by the shoulders.
-Marit (calm): People think that I just hang it up any old way. You can't put Col next to a crow-black stocking, he'd never dry. Garrick goes next to Aldo, or he hangs his head.
+The line goes right across the green. The whole village is hanging on it, by the shoulders.
+Marit (calm): People think I just hang it up any old way. But you can't put Col next to a stocking as black as a crow, he'd never dry. Garrick goes next to Aldo, or he hangs his head.
 Sym (think): And why's that apron right up against that shirt?
 [wait 0.6]
-You look closer. The apron's got scorch marks on it. The shirt's from the East, or says so.
+You look closer. The apron's got scorch marks on it. The shirt's from the East, or says it is.
 Marit (sly): There wasn't room anywhere else.
 There are twenty yards of empty line.
 
@@ -46,7 +46,7 @@ There are twenty yards of empty line.
 when: autumn, rain
 Marit (cross): Rain. On a washing day. I've got the whole choir in there, dripping, and Joss sits in the doorway and says, "Isn't it *nice*."
 - What are you going to do?
-    Marit (calm): What I always do. I'm going to say it's a disgrace to everybody who comes past, and by noon I'll feel marvellous.
+    Marit (calm): What I always do. I'm going to tell everybody who comes past that it's a disgrace, and by noon I'll feel marvellous.
 - It *is* quite nice.
     Marit (flat): You've been spending too much time with my brother.
     [wait 0.6]
@@ -56,7 +56,8 @@ Marit (cross): Rain. On a washing day. I've got the whole choir in there, drippi
 
 === The Tablecloth for the Supper ===
 when: day 13-14
-Marit (focus): That's the big cloth for the Lantern Supper. Every stain's still in it, I can get anything out, but these I leave in. That's the year Bram dropped the goose. That's Thea's wine. That's you.
+Marit (focus): That's the big cloth for the Lantern Supper. Every stain's still in it. I can get anything out, but these ones I leave in.
+Marit (focus): That's the year Bram dropped the goose. That's Thea's wine. That's you.
 Sym (worry): What did *I* do?
 Marit (soft): Blackcurrant. You were three. You'd put your whole hand in it, and then you leant over to give your mother a pat.
 It's a very small hand. You can count all the fingers.
@@ -71,12 +72,12 @@ when: winter, snow
 Marit is carrying shirts into the house. She carries them under her arm, like planks.
 Marit (happy): Frozen solid! Mind your head, that's Anselm. I'll stand them round the stove, and then they go soft one after the other, and sit down. It's like a very good party.
 Sym (laugh): Who goes first?
-Marit (calm): Bram. Always. And Petra's stands there till midnight and acts as if it weren't warm at all.
+Marit (calm): Bram. Always. And Petra's stands there till midnight and acts as if it wasn't warm at all.
 
 
 === A Soap for Every Season ===
 when: winter
-Marit (bright): Smell that. No, that one. That's pine, that's for Osk, that's honey, that's for people who won't admit that they're ill, and *that*...
+Marit (bright): Smell that. No, that one. That's pine, that's for Osk, that's honey, that's for people who won't admit they're ill, and *that*...
 Sym (think): That's lavender.
 Marit (sly): Petra's ordered three bars of it. Petra. Who washed with *sand* till I was thirty-five.
 - What did she say it was for?
@@ -90,12 +91,12 @@ Marit (sly): Petra's ordered three bars of it. Petra. Who washed with *sand* til
 === Reading the Long Table ===
 when: day 22-23
 The whole of the cloth from the Long Table is spread out in front of Marit. She's reading it like a newspaper.
-Marit (focus): Soup, soup, wax. Here's where Kass told the one with the camel, you can see that from the splashes.
+Marit (focus): Soup, soup, wax. Here's where Kass told the story with the camel, you can see it by the splashes.
 Marit (focus): Garrick had three helpings, and he pushed the crumbs under the rim so that nobody would think he was enjoying himself.
 Sym (awe): What's that ring?
 Marit (soft): A cup. Next to Thea's. Nobody was sitting there.
 [wait 0.8]
-Marit (calm): Every year there's one there, and it's always wet. I don't ask, I just rinse.
+Marit (calm): Every year there's a ring there, and it's always wet. I don't ask, I just rinse.
 
 
 === The Things I Haven't Said ===
@@ -113,7 +114,7 @@ Marit (soft): That last one weighs as much as a wet blanket. But you can't hang 
 when: spring
 Everything on the line is blue. It's a lovely, even, heavenly blue.
 Sym (awe): Is that... Rhea's goat?
-Marit (flat): It wanted to see what was in the tub. I'd got fourteen people's whites in there.
+Marit (flat): It wanted to see what was in the tub. I had fourteen people's whites in there.
 Sym (worry): What did you tell them?
 Marit (happy): That it's the fashion! In the city! Fabian went by and burst into tears, and Corvin's written it down, and now there are six people who want theirs done as *well*.
 [wait 0.6]
@@ -126,7 +127,7 @@ Marit (soft): Osk brings me his shirts himself, folded up like a letter, and he 
 Sym (soft): Poor Osk.
 Marit (calm): So I've started sewing them on with fishing line. My brother isn't using it for anything.
 [wait 0.6]
-Marit (happy): And yesterday he stood there, and he said, "They stay on now. I think that I'm getting better at it." And I said, "I'd noticed that." Because I *had*.
+Marit (happy): And yesterday he stood there, and he said, "They stay on now. I think I'm getting better at it." And I said, "I'd noticed that." Because I *had*.
 
 
 === Boiled Sheets ===
@@ -141,9 +142,9 @@ Marit (soft): No, well. It's my trade. Go on. Before they get cold.
 
 === Petals Don't Come Out ===
 when: day 41-42
-Marit (happy): I love Blossom Night, everybody brings me their good things and says, "It needn't be anything special," and they've gone *red*.
+Marit (happy): I love Blossom Night, everybody brings me their good clothes and says, "It needn't be anything special," and goes *red*.
 - Who's brought something?
-    Marit (sly): I'm saying nothing. But there's somebody who's got a clean shirt for the first time since the wheel broke, and somebody else has asked me if one can iron an apron.
+    Marit (sly): I'm saying nothing. But there's somebody who's got a clean shirt for the first time since the wheel broke, and somebody else has asked me if you can iron an apron.
 - I haven't brought you anything.
     Marit (calm): You don't have to. Your blue one's hanging over there. I got it from your father. He said, "Hm," and I said, "That's just what I thought."
 
@@ -152,7 +153,7 @@ Marit (happy): I love Blossom Night, everybody brings me their good things and s
 
 === The Best One I Ever Heard ===
 when: summer, until 53
-Marit (joy): Oh, Sym, I've heard something, it's the loveliest thing that I've heard in *nineteen years*, and I can't tell you.
+Marit (joy): Oh, Sym, I've heard something, it's the loveliest thing I've heard in *nineteen years*, and I can't tell you.
 Sym (bright): Just a little bit of it?
 Marit (worry): I can't! There's hay in it! It'd be all over the farm by noon, and then it would stop!
 She puts both hands over her mouth. She's shaking.
@@ -168,7 +169,7 @@ Sym (think): You've got a bet on with Joss.
 [act marit nod]
 Sym: You're not allowed to say anything. For a whole *minute?*
 [act marit nod]
-- (tell her that Corvin has bought a hat)
+- (tell her Corvin has bought a hat)
     Her eyes get very big. She bites into a pillowcase.
     [wait 0.8]
     Marit (shock): WHAT *KIND* OF A HAT?
@@ -178,26 +179,26 @@ Sym: You're not allowed to say anything. For a whole *minute?*
     The sheets move. A blackbird sings something, and stops, and thinks about it.
     Marit (soft): ...Is that always there?
     Sym (soft): The blackbird? Yes.
-    Marit (awe): Well. *He* never lets one get a word in, either.
+    Marit (awe): Well. *He* never lets you get a word in, either.
 
 
 === Smelling of the Line ===
 when: summer, evening
 Marit (peace): Here. Put your face in that.
 It's a sheet that's been hanging out all day. It smells of grass, and of wind, and a bit of bread, because the bakery's over there.
-Marit (soft): I can't get that into a soap. I've been trying for twenty years. I've had it smell of wind, and I've had it smell of grass. It's the *day* that I can't get in.
+Marit (soft): I can't get that into a soap. I've been trying for twenty years. I've had it smell of wind, and I've had it smell of grass. It's the *day* I can't get in.
 Sym (soft): Perhaps it only works fresh.
 Marit (calm): That's what I say about the news.
 
 
 === Your Good Shirt ===
 when: day 54-56
-Marit (calm): I've done your good shirt. Don't ask me why, I just thought that you might want it, it's ironed, the collar's a disgrace but nobody looks at that.
+Marit (calm): I've done your good shirt. Don't ask me why, I just thought you might want it, it's ironed, the collar's a disgrace but nobody looks at that.
 Sym (soft): I didn't bring you a shirt.
 Marit: No, I took it off the line at yours. Your father was standing there and he held the gate open for me.
 [wait 0.8]
 You wait for the question. She always asks. She takes a breath, and looks at you, and lets it out again.
-Marit (soft): It's got a clean handkerchief in the left pocket. And that's all that I'm going to say.
+Marit (soft): It's got a clean handkerchief in the left pocket. And that's all I'm going to say.
 
 
 # --- friendship
@@ -206,19 +207,19 @@ Marit (soft): It's got a clean handkerchief in the left pocket. And that's all t
 when: hearts 1
 Marit (sly): You've been leaning on your left elbow. All your shirts are thin there. On something flat, out of doors. There's moss in it.
 Sym (worry): I... sit about. Quite a lot.
-Marit (calm): I've put a patch on. On the inside, so that nobody asks.
+Marit (calm): I've put a patch on. On the inside, so nobody asks.
 [wait 0.6]
 Marit (happy): *I'm* not asking. You notice how much I'm not asking? It's nearly killing me.
 
 
 === The Drawer for Whatever Was in There ===
 when: hearts 2
-Marit (calm): That's the drawer. Whatever I find, and nobody asks for. I give everything back, but there are things that people don't miss, or they don't *say* that they miss them.
+Marit (calm): That's the drawer for things I find, and nobody asks for. I give everything back, but some things people don't miss, or they don't *say* they miss them.
 There's a pressed clover in it, and one glove, and a button shaped like a duck. And there's a postage stamp, forty years old at least.
 Sym (think): Has nobody ever licked it?
-Marit (calm): No. It's been in and out of the same waistcoat for as long as I've been washing. He's always got it on him, in case he should write to somebody.
+Marit (calm): No. It's been in and out of the same waistcoat for as long as I've been washing. He's always got it on him, in case he ever writes to somebody.
 [wait 0.6]
-Marit (soft): It only gets in here overnight. I iron it, and then I put it back in his pocket. He must think that it's very good *glue*.
+Marit (soft): It only spends the night in here. I iron it, and then I put it back in his pocket. He must think it's very good *glue*.
 
 
 === Whoever Does the Washing-Up ===
@@ -226,11 +227,11 @@ when: hearts 3
 Sym (think): Marit. Do you ever get tired of talking?
 [wait 0.8]
 Marit (soft): Shall I tell you something? When there's been a death in a house, everybody goes there, and nobody knows what to say.
-Marit (soft): So they sit there, and it gets quieter and quieter, and the ones it's happened to have to think of something.
+Marit (soft): So they sit there, and it gets quieter and quieter, and then it's the family who have to think of something to say.
 Marit (calm): So I go in, and I do the washing-up. And I talk. Hens, the price of thread, anything. Nobody has to listen, and nobody has to answer. They can just sit there and be sad *behind* it.
 [wait 1.0]
 Sym (soft): You did that at ours.
-Marit (calm): Three weeks. I'd run out by the second. I told your father the whole of the *soap recipe*.
+Marit (calm): For three weeks. I'd run out of things to say by the second. I told your father the whole *soap recipe*.
 Sym (tears): He still knows it. He says it sometimes, when he's sharpening things.
 [wait 0.8]
 [look marit away]
@@ -245,7 +246,7 @@ Marit (soft): There was her blue scarf in it. She'd only had it on the day befor
 [wait 1.2]
 Marit (soft): And I couldn't, Sym. It was the only thing in that whole bundle that wasn't dirty.
 Sym (tears): It still...
-Marit (calm): I should think so. I'm good with wax. I told him that I'd mislaid it. In nineteen years that's the only thing I've ever lost, and he's never said a word about it.
+Marit (calm): I should think so. I'm good with wax. I told him I'd lost it. In nineteen years that's the only thing I've ever lost, and he's never said a word about it.
 [wait 1.4]
 - (open it)
     You put your thumbnail under the wax. Then you stop.
@@ -253,8 +254,8 @@ Marit (calm): I should think so. I'm good with wax. I told him that I'd mislaid 
     Marit (soft): Yes. That's how it is with tins.
 - (give it back to her)
 - Does Father know?
-    Marit (think): He said, "You keep that somewhere dry." I'd only told him that it was *lost*.
-Sym (soft): Can it stay here? So that I know where it is?
+    Marit (think): He said, "You keep that somewhere dry." I'd only told him it was *lost*.
+Sym (soft): Can it stay here? So I know where it is?
 Marit (glad_tears): Top shelf, on the left. I dust it on Fridays.
 [wait 0.8]
 And then she tells you about the hens, and the price of thread, and you don't have to answer at all.
@@ -266,18 +267,18 @@ And then she tells you about the hens, and the price of thread, and you don't ha
 when: quest sock
 Marit (sly): Kass was here. He asked if there was any news of his sock.
 Sym (laugh): What did you say?
-Marit (calm): I said that I'm still looking. And he said, "No hurry," and I said, "These things take years," and he had such a spring in his step, he forgot to sell me anything.
+Marit (calm): I said I'm still looking. And he said, "No hurry," and I said, "These things take years," and he had such a spring in his step that he forgot to sell me anything.
 [wait 0.6]
-Marit (happy): It's in with my winter things. I wash it once a month. So that it's ready, in case I should ever *not* find it again.
+Marit (happy): It's in with my winter things. I wash it once a month. So it's ready, in case I ever have to *not* find it again.
 
 
 === The Twelfth Answer ===
 when: quest sock, from 14
-Marit (flat): There's been another one. About the notice. That makes twelve. Garrick says that it isn't his, but he's sure that he's *going* to lose one.
+Marit (flat): Somebody else has come about the notice. That makes twelve. Garrick says the sock isn't his, but he's sure he's *going* to lose one.
 Sym (laugh): What did you give him?
-Marit (soft): A pair. So that he's got one in hand. I knitted them myself, he looked at them as if I'd given him a horse.
+Marit (soft): A pair. So he's got one to spare. I knitted them myself, and he looked at them as if I'd given him a horse.
 - That was kind of you.
-    Marit (calm): It was wool, my dear. The kind part was not telling him that they're from Aldo's old jumper.
+    Marit (calm): It was wool, my dear. The kind part was not telling him it used to be Aldo's jumper.
 - What will he do if he doesn't lose one?
     Marit (happy): Worry. Oh, he'll be happy for *weeks*.
 

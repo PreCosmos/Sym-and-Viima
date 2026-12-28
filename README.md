@@ -15,7 +15,7 @@ The year begins on the first morning of autumn and ends in the last night of sum
 |---|---|
 | ![Vima, almost clear, in front of red autumn trees](docs/screens/vima.jpg) | ![Sym sits at the lake and asks a light: You're new at this too, aren't you?](docs/screens/first_meeting.jpg) |
 | ![Sym and a deer called Pear](docs/screens/deer.jpg) | ![The garden in spring](docs/screens/garden.jpg) |
-| ![Letters in the mud, and a long beam of light that means laughter](docs/screens/letters.jpg) | ![The same village square in all four seasons](docs/screens/four_seasons.jpg) |
+| ![Sym beside the alphabet he has drawn in the mud, waiting for the light to choose a letter](docs/screens/letters.jpg) | ![The same village square in all four seasons](docs/screens/four_seasons.jpg) |
 
 ![Five of the new neighbours: Calla, Saskia, Nessa, Lunet and Mirren, on the square in spring](docs/screens/neighbours.jpg)
 
@@ -27,6 +27,7 @@ The year begins on the first morning of autumn and ends in the last night of sum
   of their own.
 - **Forty-three side quests**: a letter that has been lying four steps from the person it is for, a war with a crow, a very good plank.
 - **56 days**, each with its own weather. When there is no sun, she can't answer.
+- A day takes about twenty-five minutes, or thirteen, or thirty-eight, as you like it.
 - Nobody can fail, nothing dies in the garden, and nothing has to be hurried.
 - Real hair on everybody, tens of thousands of single strands close up, that hangs, swings and settles.
 - Twenty-eight pieces of music that all grow out of the same four notes. Whoever walks past a door hears who lives there.
@@ -49,7 +50,11 @@ certificate. Choose *More info*, then *Run anyway*.
 3. Press **F5**.
 
 A graphics card is a good idea. The game looks at your computer when it first starts and chooses a quality
-that suits it. You can change that in the settings.
+that suits it.
+
+The settings have six pages: display, graphics (sixteen things, or all of them at once), sound, controls with keys and buttons of
+your own, the game (how long a day is, how fast words come, how far away the camera stays) and accessibility (bigger or plainer
+letters, strong contrast, help with colours, less movement, softer flashes).
 
 | | Keyboard and mouse | Gamepad |
 |---|---|---|
@@ -130,7 +135,7 @@ year. Linux and macOS builds come out of the same command, but nobody has tried 
 To publish a new version, raise the number in `project.godot` and `export_presets.cfg`, build, push, and then:
 
 ```powershell
-gh release create v0.4.0 "build/Sym-and-Vima-windows.zip" --title "Sym and Vima 0.4.0" --generate-notes
+gh release create v0.5.0 "build/Sym-and-Vima-windows.zip" --title "Sym and Vima 0.5.0" --generate-notes
 ```
 
 The download link at the top of this page always leads to the newest version, as long as the zip keeps its name.

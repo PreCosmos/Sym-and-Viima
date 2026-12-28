@@ -5,8 +5,8 @@
 when: until 12
 Garrick (happy, wave): Good morning, Sym! Dreadful autumn on the way!
 Sym (think): It's lovely out.
-Garrick (calm, nod): That's how it gets in.
-He breathes in deeply, and looks at the blue sky the way that other people look at a dog with a reputation.
+Garrick (calm, nod): That's how it sneaks up on you.
+He breathes in deeply, and looks at the blue sky the way other people look at a dog that bites.
 Garrick (bright): And how's the garden? All dead?
 Sym (worry): I've only just started.
 Garrick (happy): Ah! Then you've got it all *ahead* of you!
@@ -14,16 +14,16 @@ Garrick (happy): Ah! Then you've got it all *ahead* of you!
 
 === The Wrong Sort of Good Harvest ===
 when: autumn, from 3
-Garrick (worry): Forty sacks of corn. Best in ten years. Not a weevil in it.
+Garrick (worry): Forty sacks of corn. Best harvest in ten years. Not one beetle in it.
 Sym (happy): That's wonderful!
 Garrick (think): Is it? Where are they, then?
 Sym: Who?
-Garrick (focus, glance): The *weevils*, Sym. They've got to be somewhere. They're *planning* something.
+Garrick (focus, glance): The *beetles*, Sym. They've got to be somewhere. They're *planning* something.
 
 
 === Aldo Says It'll Be Fine ===
 when: autumn
-Garrick (calm): I'd supper with Aldo last night. He says that it's going to be a mild winter.
+Garrick (calm): I had supper with Aldo last night. He says it's going to be a mild winter.
 Sym (bright): That's good.
 Garrick (stern): He said the same thing the year the brook froze *upwards*.
 - So why do you ask him?
@@ -31,9 +31,9 @@ Garrick (stern): He said the same thing the year the brook froze *upwards*.
     [wait 0.6]
     Garrick (flat): A stove that makes puns.
 - What did you say?
-    Garrick (happy): I said that we'd all be eating our boots by Lantern Supper. He laughed so much he had to hold on to the cow. He's a very good listener.
+    Garrick (happy): I said we'd all be eating our boots by Lantern Supper. He laughed so much he had to hold on to the cow. He's a very good listener.
 - Who's usually right?
-    Garrick (think): We take the middle. If he says sun and I say flood, you want a light coat.
+    Garrick (think): The truth's in the middle. If he says sun and I say flood, you want a light coat.
 
 
 === I Did Say ===
@@ -42,27 +42,27 @@ Garrick (sad, shrug): Well. That was the storm.
 Sym (worry): Is the mill all right?
 Garrick (sad): Not a scratch.
 [wait 0.6]
-Garrick: I'd carried the beds down. I'd filled the bath with nails. I'd said goodbye to the roof, Sym. *Personally.* And there it still is. I don't know how to look at it.
+Garrick: I'd carried the beds down. I'd filled the bath with nails. I'd said goodbye to the roof, Sym. *Personally.* And there it still is. I don't know how to look it in the face.
 Sym (soft): You could be glad.
 Garrick (worry): I *am* glad. That's what makes me nervous.
 [wait 0.6]
-Garrick (soft): And Ilo was out in it. I'd thought of everything. I hadn't thought of that one. I counted Lunet four times last night, and there's only one of her.
+Garrick (soft): And Ilo was out in it. I'd thought of everything that could go wrong. I hadn't thought of that. I counted Lunet four times last night, and there's only one of her.
 
 
 === My Wife's in a Lighthouse ===
 when: autumn, from 5
-Garrick (happy): Letter from my wife! She says that the lamp's working, the sea's flat, and nobody's run into anything.
+Garrick (happy): Letter from my wife! She says the lamp's working, the sea's calm, and no ship's run into anything.
 Sym (happy): So everything's fine.
 Garrick (calm): She's hiding something. Look at that, there: "The gulls are well." Why would she mention the *gulls*?
 Sym (think): Perhaps she likes them.
-Garrick (think): Hm. She did marry a miller. She's got a soft spot for things that make a noise and get in the flour.
+Garrick (think): Hm. She did marry a miller. She must like things that make a noise and get flour everywhere.
 
 
 === That'll Be the Roof Gone ===
 when: winter, snow
-Garrick (happy): Snow! You know what that weighs? On a roof that size? As much as nine cows!
-You both look up at the roof. It's got its snow on, and looks very comfortable.
-Garrick (think): I've been standing here since seven. I thought that I'd better be here when it happens.
+Garrick (happy): Snow! Do you know how much snow weighs, on a roof that size? As much as nine cows!
+You both look up at the roof. It looks very comfortable under its snow.
+Garrick (think): I've been standing here since seven. I thought I'd better be here when it falls in.
 - (wait with him)
     You wait with him. It's cold, and very quiet. A bit of snow the size of a sandwich slides off and lands on his hat.
     Garrick (peace): *There.* I knew it. That's a weight off my mind.
@@ -76,30 +76,30 @@ Garrick (calm): We've got a mouse in the mill. I've been watching it. It's getti
 Sym (worry): It's eating the flour!
 Garrick (stern, shake): It can't go on like that. At that weight! With *its* heart!
 [wait 0.6]
-Garrick (soft): I've put the sack up one shelf. So that it gets some exercise.
+Garrick (soft): I've put the sack up one shelf. So it gets some exercise.
 
 
 === My Will, Ninth Edition ===
 when: winter, from 16
-Garrick (bright): Sit down, I've brought my will up to date. You're in it. I've left you the wheelbarrow.
+Garrick (bright): Sit down, I've just rewritten my will. You're in it. I've left you the wheelbarrow.
 Sym (worry): Are you ill?
-Garrick (happy): Never better! That's exactly when one should do it. Aldo gets my hat. Osk gets the good shovel. If the mill falls on *all* of us, it goes to Pim.
+Garrick (happy): Never better! That's exactly when you should do it. Aldo gets my hat. Osk gets the good shovel. If the mill falls on *all* of us, it goes to Pim.
 - Why Pim?
-    Garrick (calm): He's got a cave. He'll be the only one left. I've thought it through.
+    Garrick (calm): He lives in a cave. He'll be the only one left. I've thought it through.
 - I'd rather have you than the wheelbarrow.
     [wait 0.6]
     Garrick (shy, scratch): It's a very *good* wheelbarrow.
 - Does the wheelbarrow squeak?
-    Garrick (worry): It does. I should put that in. I don't want any bad feeling afterwards.
+    Garrick (worry): It does. I should put that in the will. I don't want any bad feeling afterwards.
 
 
 === Nobody Choked ===
 when: day 22-23
 Garrick (think): Thirty-odd people at one table. Fish bones. Candles. Paper stars, directly *over* the candles. Pim with a fork.
 Sym (think): It was a beautiful evening.
-Garrick (sad): I'd brought a bucket of sand, a bucket of water, and a ladder.
+Garrick (sad): And I'd brought a bucket of sand, a bucket of water, and a ladder.
 Sym (soft): Did you use any of it?
-Garrick (calm): Bram put the soup ladle in the water. Lunet built a beach. And your father sat on the ladder and hummed.
+Garrick (calm): Bram put the soup ladle in the water. Lunet made a beach with the sand. And your father sat on the ladder and hummed.
 [wait 0.6]
 Garrick (worry): I've never heard your father *hum*. I nearly fetched somebody.
 
@@ -119,9 +119,9 @@ Garrick (soft): Everything that falls out of that child comes back bigger. I can
 when: spring, rain
 Garrick (peace, stretch): Listen to that. It's coming in somewhere.
 Sym (worry): Is that a good thing?
-Garrick (happy): I've put out eleven bowls. If I only knew *where* it's going to drip! I've been looking forward to it all morning.
+Garrick (happy): I've put out eleven bowls. Now I've only got to find out *where* it's going to drip! I've been looking forward to it all morning.
 [wait 0.8]
-Plink. He's put out eleven bowls, and it's gone into his tea.
+Plink. Eleven bowls, and the drip's gone into his tea.
 Garrick (glad_tears): Now *that* I didn't see coming.
 
 
@@ -132,15 +132,15 @@ Garrick (calm): Maya's going to be all right.
 You feel yourself go cold all over.
 Sym (worry): What did you say?
 Garrick (soft, nod): Maya'll be fine. You'll see. Up and about in no time.
-He's smiling. It's terrible. He hasn't got the face for it. You've known him all your life, and he's never once said that a thing would be fine.
+He's smiling. It's terrible. He hasn't got the face for it. You've known him all your life, and he's never once said that anything would be fine.
 Sym (soft): Is it that bad?
 [wait 1.0]
-Garrick (worry): I just thought that somebody'd better say it, Sym. I don't know how Aldo does it every *day*.
+Garrick (worry): I just thought somebody'd better say it, Sym. I don't know how Aldo does it every *day*.
 
 
 === Blossom Is How It Starts ===
 when: spring, from 34
-Garrick (calm): Look at that apple tree. Covered in it. You know what comes after that.
+Garrick (calm): Look at that apple tree. Covered in blossom. You know what comes after that.
 Sym (happy): Apples?
 Garrick (nod): *Apples.* Hundreds of them. On branches as thin as that. And where will they come down?
 Sym (think): On the grass?
@@ -154,12 +154,12 @@ Garrick (shock): And miss it?
 when: summer, until 47
 Garrick (happy): No rain, no wind, not a cloud. The sails haven't turned since Tuesday. We're ruined!
 Sym (think): You look very relaxed.
-Garrick (peace): There's nothing one can *do*, you see. It's the best kind. I've put my feet up.
+Garrick (peace): There's nothing I can *do* about it, you see. That's the best kind of disaster. I've put my feet up.
 - Doro needs flour, though.
     Garrick (calm): Osk's turning the stone by hand. I told him not to. He said, "It's all right." He's ground two sacks, and apologised to the donkey.
     Sym (think): You haven't got a donkey.
     Garrick (worry): No. That's what he's apologising about.
-- Lunet says that the wind's on holiday.
+- Lunet says the wind's on holiday.
     Garrick (stern): Without notice! I had to hear it from my own *daughter*.
 
 
@@ -167,7 +167,7 @@ Garrick (peace): There's nothing one can *do*, you see. It's the best kind. I've
 when: day 48-50
 Garrick (soft): Sh. Not so loud. She's asleep.
 Sym (happy): Your wife's here?
-Garrick (awe): Since last night. A whole day early! I'd got the ladder out to look for her on the road, and she tapped me on the *foot*.
+Garrick (awe): Since last night. A whole day early! I was up the ladder, looking out for her on the road, and she tapped me on the *foot*.
 Sym (soft): How is she?
 Garrick (worry): She walked four days, she ate one piece of bread, she said, "It's quiet here," and fell asleep on the flour sacks. With one boot on.
 [wait 0.8]
@@ -176,24 +176,24 @@ Garrick (soft): I've been sitting next to her for three hours, thinking about wh
 
 === The Evidence Jar ===
 when: summer, from 51
-Garrick (calm): She's gone back. Somebody's got to put the light on.
+Garrick (calm): She's gone back to the lighthouse. Somebody's got to put the light on.
 Sym (soft): Do you miss her?
 Garrick: Miss her! She's left sand in the bed, in the butter, and in the *clock*. I'll be finding it till Lantern Supper.
 [wait 0.8]
-There's a jam jar on the window sill, and he's got a very small brush. He sweeps the bench with it. He gets about nine grains.
-Garrick (soft): Terrible stuff. You can't let any of it get away.
+There's a jam jar on the window sill. He sweeps the bench with a very small brush, and puts the sand in the jar. It's about nine grains.
+Garrick (soft): Terrible stuff. I can't let any of it get away.
 
 
 === The Best Year I Can Remember ===
 when: day 54-56
-Garrick (worry): I've added it up. The roof's on. The child's healthy. The corn's in. My wife laughed four times, and once it was at something I'd *said*.
+Garrick (worry): I've added up the year. The roof's still on. The child's healthy. The corn's in. My wife laughed four times, and once it was at something I'd *said*.
 Sym (tired): That sounds like a good year.
-Garrick (stern): It's the worst thing that could have happened. What do I compare the next one with?
+Garrick (stern): It's the worst thing that could have happened. What do I compare *next* year with?
 [wait 0.6]
 He looks at your face. He looks at it for longer than usual.
 Garrick (soft): You're expecting something bad.
 Sym (worry): Yes.
-Garrick (calm): Then let me do it. I've had the practice. You go and do whatever it is, and I'll stand here and expect the worst for *both* of us.
+Garrick (calm): Then let me do the expecting. I've had the practice. You go and do whatever it is, and I'll stand here and expect the worst for *both* of us.
 
 
 # --- friendship
@@ -202,9 +202,9 @@ Garrick (calm): Then let me do it. I've had the practice. You go and do whatever
 when: hearts 1
 There's a list on the inside of the mill door. It's very long, and it's been added to in four colours of ink.
 Sym (think): "Fire: Out by the back. Flood: Up. Cows: *Speak calmly.*" What's this one? "Visitors: Cake?"
-Garrick (calm): Everything that can happen. In order.
+Garrick (calm): That's everything that can happen. In order.
 Sym (happy): "Lightning. Locusts. Lunet has an idea." That's higher up than locusts.
-Garrick (flat): You weren't here for the hen.
+Garrick (flat): You weren't here for her idea with the hen.
 [wait 0.6]
 Right at the bottom there's one in pencil, with a question mark. "All goes well: ?"
 Garrick (worry): I haven't got a plan for that.
@@ -212,20 +212,20 @@ Garrick (worry): I haven't got a plan for that.
 
 === The Second Umbrella ===
 when: hearts 2
-Garrick has got two umbrellas under his arm. It isn't raining. It hasn't got the slightest intention of raining.
+Garrick has got two umbrellas under his arm. It isn't raining. It doesn't look the least bit like rain.
 Sym (think): Why two?
-Garrick (calm): One's for me. The other one's for whoever's come out without.
+Garrick (calm): One's for me. The other one's for whoever's forgotten theirs.
 Sym (happy): You carry that about with you every day?
 Garrick: Eleven years. And do you know what? There's *always* somebody. They stand there, they're wet, they look up, and I say, "I thought as much."
 [wait 0.6]
-Garrick (soft): People think it's the thought that gets me out of bed. The rain. It's the other bit.
+Garrick (soft): People think it's the bad weather that gets me out of bed. It isn't. It's the other umbrella.
 - (take the umbrella)
     Garrick (worry): But it isn't raining.
     Sym (sly): Not *yet*.
     [wait 0.6]
     Garrick (glad_tears): You're a boy after my own heart.
 - What if nobody needs it?
-    Garrick (think): Then I've had company. It's a very good listener, an umbrella. Shuts up when you want.
+    Garrick (think): Then I've had company. An umbrella's a very good listener. And it shuts up when you want.
 
 
 === The Morning of the Pancakes ===
@@ -234,29 +234,30 @@ Garrick (calm): I was a cheerful lad, you know. I used to whistle. You ask anybo
 Sym (soft): What happened?
 Garrick: It was a very fine morning. My father was going up to grease the sails, the way he always did. My mother was making pancakes. I said, "See you in a minute!"
 [wait 1.2]
-Garrick (calm): He was up there for a while. We'd kept them warm.
+Garrick (calm): He was up there for a long time. We kept the pancakes warm.
 [wait 1.0]
-Garrick (soft): It wasn't a fall. It was only his heart. He was sitting against the wall. He'd got a lovely view.
-Garrick (soft): But I'd said "in a minute", Sym. I hadn't thought of anything *else* at all.
+Garrick (soft): He didn't fall. It was only his heart. He was sitting against the wall. He had a lovely view.
+Garrick (soft): But I'd said "in a minute", Sym. It never crossed my mind that anything could *happen*.
 [wait 1.0]
-Sym (soft): I was fetching water. When it was my mother.
+Sym (soft): I was fetching water. When my mother died.
 Garrick doesn't say anything. He moves up a bit on the bench.
 [wait 1.2]
-Garrick (soft): So now I think of it beforehand. All of it. Every morning, before breakfast. It takes about a quarter of an hour, and then I can eat.
+Garrick (soft): So now I think of it all beforehand. Everything that could go wrong. Every morning, before breakfast. It takes about a quarter of an hour, and then I can eat.
 
 
 === Under the Bed ===
 when: hearts 4, evening
 Garrick (soft): Lunet can't get to sleep unless I've told her what's going to go wrong tomorrow.
 Sym (worry): Isn't that bad for her?
-Garrick (think): That's what I thought. So I tried the other thing. I said, "Tomorrow'll be a lovely day." She lay awake until midnight.
+Garrick (think): That's what I thought. So I tried it the other way round. I said, "Tomorrow'll be a lovely day." She lay awake until midnight.
 Sym (think): Why?
 Garrick (calm): She said, "But have you *looked*?"
 [wait 1.0]
-Garrick (soft): So I sit down on the edge of the bed, and I say, "The porridge will burn. There'll be a wasp. Somebody's going to lose a shoe." And she goes, "Mm. And then?" And she's gone, by the shoe.
+Garrick (soft): So I sit down on the edge of the bed, and I say, "The porridge will burn. There'll be a wasp. Somebody's going to lose a shoe."
+Garrick (soft): And she goes, "Mm. And then?" And by the time I get to the shoe, she's asleep.
 [wait 0.8]
-Sym (soft): Because you've already been there.
-Garrick (soft): I go on ahead a bit. With the lamp. That's all it is.
+Sym (soft): Because you've already been to tomorrow, and had a look.
+Garrick (soft): I go on ahead a bit. With the lamp. That's all.
 [wait 1.0]
 You get up to go. He gets up too, and brushes the flour off his knees, and doesn't know where to look.
 Garrick (shy): Well, then. See you tomorrow, Sym.
@@ -269,18 +270,18 @@ Garrick (worry): Roof permitting.
 
 === The Ceiling Has Been Informed ===
 when: quest crack
-Garrick (happy): Hollis has been about the beam! He's measured it. He's lost the pencil. He's coming back to measure the pencil.
+Garrick (happy): Hollis came to see about the beam! He's measured it. He's lost the pencil. He's coming back to measure the pencil.
 Sym (laugh): When will it be finished?
 Garrick (calm): Never! It's a complete catastrophe!
 [wait 0.6]
-Garrick (soft): Lunet's grown again. Half a finger. I heard it. I was lying in bed, and I thought: there it goes.
+Garrick (soft): Lunet's grown again. Half a finger. I heard it. I was lying in bed, and I thought: there she goes.
 
 
 === Aldo Wanted a Line Too ===
 when: quest crack, from 9
-Garrick (flat): Now everybody wants one. Aldo's been measured. He's *wider* than last year. We had to put him in sideways.
+Garrick (flat): Now everybody wants a line on the wall. Aldo's been measured. He's *wider* than last year. We had to put him in sideways.
 Sym (happy): And Osk?
-Garrick (stern): Osk's on the beam. The pencil wouldn't go any higher.
+Garrick (stern): Osk's line is up on the beam. There wasn't any wall left.
 Sym (soft): And where are you?
 He points. There's a line there, and next to it a second one. It's a bit lower.
 Garrick (happy): I've *shrunk!* A whole finger, since the spring! I *said* so! I told everybody! Nobody would believe me!

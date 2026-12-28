@@ -23,6 +23,9 @@ var _echo: AudioEffectReverb
 var _airs := {}                          # name -> [player, how loud it should be]
 var _cache := {}
 var _voice: AudioStreamPlayer
+var _press: AudioEffectCompressor
+var _width: AudioEffectStereoEnhance
+const FELT := {"chop": 0.5, "stone": 0.5, "hoe": 0.3, "thud": 0.45, "cut": 0.15, "harvest": 0.15, "craft": 0.25}      # these one can feel in one's hands
 
 
 func _ready() -> void:
@@ -104,6 +107,8 @@ func play(id: String, db := 0.0, pitch := 1.0) -> void:
 	p.volume_db = db
 	p.pitch_scale = pitch * randf_range(0.97, 1.03)
 	p.play()
+	if FELT.has(id):
+		Keys.rumble(FELT[id] * 0.6, FELT[id], 0.09)
 	made.emit(id, db)
 
 
@@ -216,6 +221,23 @@ func _process(delta: float) -> void:
 		var p: AudioStreamPlayer = a[0]
 		p.volume_db = linear_to_db(maxf(a[2], 0.0008))
 		p.stream_paused = a[2] < 0.005
+
+
+## mono: the same in both ears. even: nothing much louder than anything else, for late at night.
+func set_ears(mono: bool, even: bool) -> void:
+	if _press == null:
+		_press = AudioEffectCompressor.new()
+		_press.threshold = -26.0
+		_press.ratio = 3.5
+		_press.attack_us = 8000.0
+		_press.release_ms = 260.0
+		_press.gain = 7.0
+		_width = AudioEffectStereoEnhance.new()
+		_width.pan_pullout = 0.0
+		AudioServer.add_bus_effect(0, _press, 0)
+		AudioServer.add_bus_effect(0, _width, 1)
+	AudioServer.set_bus_effect_enabled(0, 0, even)
+	AudioServer.set_bus_effect_enabled(0, 1, mono)
 
 
 func set_loudness(bus: String, k: float) -> void:

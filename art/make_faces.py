@@ -264,8 +264,8 @@ def mouth_cell(s, kind):
 
 
 STYLES = {
-    "sym": (Style(lift=.50, open=.40, width=.63, outer=-.01, inner=-.05, lash=.72, wing=.22, crease=.9, lower=.6, flick=1, smile=(.60, .22), ink="#2c1f22", warm="#8c5240", skin="#bf7d62"),
-            dict(col="#79a650", deep="#33562a", glow="#e2ec8e")),
+    "sym": (Style(lift=.415, open=.42, width=.655, outer=-.055, inner=-.065, lash=.86, wing=.46, crease=1.15, lower=.75, flick=2, smile=(.70, .30), ink="#33211f", warm="#9c5c44", skin="#c47f64"),
+            dict(col="#6fa65c", deep="#2f5a3a", glow="#f3eda0")),
     "vima": (Style(lift=.58, open=.52, width=.66, outer=.17, lash=1.0, wing=.95, ink="#231a2c", warm="#8f4a52", skin="#c98a76"),
              dict(col="#e39b2a", deep="#6a2c18", glow="#ffe489")),
     "maya": (Style(lift=.43, open=.37, width=.62, outer=.13, lash=.85, wing=.5, crease=1.2, lower=.8, bags=1, flick=2, ink="#2b2630", warm="#8a5a50", skin="#bd8468"),

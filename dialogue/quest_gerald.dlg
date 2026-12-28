@@ -4,25 +4,25 @@
 
 === quest gerald 1 ===
 when: never
-The bakery door's shut. You've been through that door every day of your life, and you'd never known what colour it was.
-It opens. There's a foot in it, and a long way behind the foot there's Doro.
+The bakery door's shut. It's always open. You've been through it every day of your life, and you never knew what colour it was.
+It opens. There's a foot in the gap, and a long way behind the foot there's Doro.
 Doro (tears): He's *gone!*
 Sym (shock): Who's gone?
-Doro: *Gerald!* I was at the back for twenty minutes, with the plaits! And then it went BANG!
-She's got one foot in the door and both hands in the dough. The dough's on a chair. The chair's as far as she could pull it.
+Doro: *Gerald!* I was at the back for twenty minutes, plaiting the bread! And then the door went BANG!
+She's got one foot in the door and both hands in the dough. The dough's on a chair. She's pulled the chair as close as it would go.
 - Maybe he rolled away.
     Doro (stern): Gerald has never rolled in his *life*. He isn't the type.
 - Maybe somebody's eaten him.
     Doro (flat): What *with*?
 - Maybe he wanted some fresh air.
-    Doro (worry): He *is* in the fresh air! That's his *job!*
-Sym (soft): Use the chair, Doro. For the door.
+    Doro (worry): He's *always* in the fresh air! Holding the door is his *job!*
+Sym (soft): Hold the door open with the chair, Doro.
 Doro (worry): I tried. It isn't the same. It hasn't got the *weight*.
 Sym (focus): All right. What does he look like?
 Doro (tears): He's about so big. He's brown. He doesn't say much.
-Doro (soft): He's never been out by himself. He hasn't even got a cloth on.
+Doro (soft): He's never been out by himself. He hasn't even got a cloth round him.
 Sym (soft): I'll ask Ilo. Ilo's good at this.
-Doro (stern): Say that it's urgent. Say it's *family*.
+Doro (stern): Tell Ilo it's urgent. Say it's *family*.
 
 
 === quest gerald 2 ===
@@ -34,16 +34,16 @@ Ilo (focus): When was he last seen? Was he worried about anything? Did he have a
 - Only the bread knife.
     Ilo (awe): It's got *teeth*.
 - No. Everybody liked him.
-    Ilo (think): Then it's somebody who liked him. It nearly always is.
-Ilo drops down on all fours, and you go down as well. It seems only polite.
-Ilo (focus): Flour. Every eleven steps. And then there's a big bit, because somebody's put him down there and had a rest. He weighs more than I do.
+    Ilo (think): Then it was somebody who liked him. It nearly always is.
+Ilo gets down on all fours, and so do you. It seems only polite.
+Ilo (focus): Flour. Every eleven steps. And here's a big patch, because somebody put him down and had a rest. Gerald weighs more than I do.
 Sym (awe): Where does it go?
 Ilo: North. Up the lane, nearly to the school. And that's where I found *this*.
-It's a feather. It's black, and it looks as if it knew something.
+It's a feather. It's black, and it looks as if it knows something.
 Sym (shock): The *crow?*
-Ilo (happy): Col writes down everything that the crow does. With *times*. When I'm big, I'm going to have a crow as well.
+Ilo (happy): Ask Col! Col writes down everything the crow does. With *times*. When I'm big, I'm going to have a crow as well.
 [wait 0.8]
-Ilo (worry): Mum's been standing in that door the whole time. She won't let me hold it.
+Ilo (worry): Mum's been holding that door open the whole time. She won't let me do it.
 Sym (soft): She's worried about him.
 Ilo (soft): I know. I *know* he's bread.
 [wait 1.0]
@@ -54,24 +54,24 @@ Ilo (stern): Well, go *on!* He could be going stale!
 when: never
 Col (stern): You're here about the loaf.
 Sym (awe): How do you know about that?
-Col opens a notebook. Every line in it's as straight as a fence.
+Col opens a notebook. Every line in it is as straight as a fence.
 Col (flat): Fourteen hundred hours. Crow lands at bakery. Fourteen-oh-one. Crow inspects loaf.
 Sym (worry): And then?
 Col: Fourteen-oh-two. Crow attempts to lift loaf. Fourteen-oh-three. Crow attempts to lift loaf. Fourteen-oh-four. Crow sits down.
 Col (soft): Fourteen-oh-five. It looked round, to see if anybody was watching. I was. We've not spoken of it.
 Sym (think): So it wasn't the crow.
-Col (calm, shake): Negative. It hadn't got the lift.
+Col (calm, shake): Negative. It wasn't strong enough.
 - You sound sorry for it.
     Col (stern): I'm not sorry for the enemy. I put a crust out. That's *tactics*.
 - Did anybody else go by?
     Col (flat): I was coming to that. There's an order to these things.
 Col (focus): Fourteen-twenty. Bram, from the inn. In his apron. Something under his arm, in a tea towel. Size of a head.
 Sym (shock): A *head?*
-Col: Size of. He was talking to it.
+Col: *Size* of a head. He was talking to it.
 Sym (worry): What did he *say?*
 Col goes down the page with his finger.
 Col (flat): "Nearly there." Fourteen twenty-two, blew his nose. Fourteen twenty-three, blew it again.
-Col (calm): That's where I stop. I don't follow cooks. It's no life.
+Col (calm): That's where my notes stop. I don't follow cooks. That's no life.
 
 
 === quest gerald 4 ===
@@ -80,49 +80,49 @@ Bram (worry): You've come about Gerald.
 Sym (think): How did you know?
 Bram (tears): Because it's written all over me! I'm no good at crime, Sym! I've burnt two soups!
 Sym (stern): Bram. Where is he?
-Bram points. The long table's laid for supper. And at the end of it, at the one place too many, there's a plate, and a spoon, and Gerald.
+Bram points. The long table's laid for supper. There's always one place too many. And there, behind a plate and a spoon, sits Gerald.
 Sym (awe): He's got a *napkin*.
-Bram (sad): Odile did that. She never even looked up. She said, "Whoever comes in at that door gets a place."
+Bram (sad): Odile did that. She didn't even look up. She said, "Whoever comes in at that door gets a place."
 Sym (soft): But *why*, Bram?
-Bram (sad): I was going past, and there he was on that cold step, hard as anything. And I thought, I can do that! You wet the crust, and you put him in a slow oven, and he comes out like new.
+Bram (sad): I was going past, and there he was on that cold step, as hard as a stone. And I thought, I can help! You wet the crust, and you put him in a slow oven, and he comes out like new.
 Bram (glad_tears): I thought, I'll bring him back to her *soft*. I thought, won't she be pleased.
 [wait 0.8]
 Sym (soft): And then?
-Bram (tears): And then I picked him up. There's a place on him, here, on the side. It's quite smooth. It's from her hand. It's where she takes hold of him in the mornings.
+Bram (tears): And then I picked him up. There's a place on him, here, on the side. It's worn quite smooth. That's from her hand. That's where she takes hold of him every morning.
 [wait 1.4]
-Bram (tears): You can't put that in an oven, Sym. It'd be *gone*.
+Bram (tears): You can't put that in an oven, Sym. The smooth place would be *gone*.
 - (blow your nose)
     Bram (soft): Onions.
     Sym (soft): There aren't any onions.
     Bram (tears): No.
 - He looks well.
-    Bram (glad_tears): He's had a quiet afternoon. I think that he needed it.
+    Bram (glad_tears): He's had a quiet afternoon. I think he needed it.
 Bram folds him up in a clean tea towel, and tucks in the ends.
-Bram (soft, offer): Here. Tell her that he's been no trouble. And mind your toes.
+Bram (soft, offer): Here. Tell her he's been no trouble. And don't drop him on your toes.
 
 
 === quest gerald 5 ===
 when: never
-She's still standing there. By now she's leaning on the doorpost, and the doorpost's leaning back.
-Sym (soft): He was at Bram's. He'd been asked to supper.
+Doro's still standing in the door. By now she's leaning on the doorpost, and the doorpost's leaning on her.
+Sym (soft): He was at Bram's. He'd been invited to supper.
 Doro unwraps him. She doesn't say anything. She turns him round once, and her hand goes to the smooth place by itself.
 Doro (stern): And where have *you* been?
 [wait 1.0]
 Gerald doesn't answer.
-Doro (cross): Not a word! Not so much as a *note!* I've been standing here with the door! And you smell of *onions!*
+Doro (cross): Not a word! Not so much as a *note!* I've been standing here holding the door! And you smell of *onions!*
 Sym (worry): Doro, he was only gone for...
 You stop. She isn't talking to you.
-Doro (sad): Do you know what I thought? I heard it shut. And I thought, well. That's that, then. Now it's shut.
+Doro (sad): Do you know what I thought? I heard the door shut. And I thought, well. That's that, then. Now it's shut.
 [wait 1.6]
-She tells him all the things that one says to somebody who's late. There are a good many of them. She doesn't have to look for a single one.
+She tells him all the things you say to somebody who's late. There are a lot of them. She doesn't have to search for a single word.
 - (go and see to the rolls)
     You go and look at the rolls. You look at them for a long time, with your back to her. They're very good rolls.
 - (hold the door for her)
-    You put your foot where hers was. It's a heavy door. You'd never have thought so.
+    You put your foot where hers was. It's a heavy door. You never knew.
 [wait 1.2]
 Doro (soft): Well. You're here now.
-She gives him a kiss on the crust, and puts him down. He goes "tock". The door swings round, and leans on him, and stays where it is.
+She gives him a kiss on the crust, and puts him down. He goes "tock". The door swings round, and leans on him, and stays open.
 Doro (peace): *There.*
 You both stand and listen to it not shutting.
 Doro (think): Was that napkin *ironed?* Nobody's ever ironed anything for *me*.
-Doro (stern): And don't think that you're getting anything hot, at this hour! No, not you, Sym. You sit down.
+Doro (stern): And don't think you're getting a hot supper, at this hour! No, not you, Sym. You sit down.

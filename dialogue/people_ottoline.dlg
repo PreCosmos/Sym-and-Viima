@@ -14,9 +14,9 @@ Ottoline (soft): You have a book of mine. You've been hiding from it since the s
 
 === Two Biscuits, and One for the Soup ===
 when: autumn
-Ottoline (calm): One day late is one biscuit. A turned-down corner is two. This is soup.
+Ottoline (calm): One day late costs one biscuit. A turned-down corner costs two. And this is soup.
 Sym (worry): I was reading while I ate.
-Ottoline (think): Leek. Page forty. And again on page forty-one, so you didn't stop.
+Ottoline (think): Leek. Page forty. And again on page forty-one, so you didn't stop reading.
 [wait 0.6]
 Ottoline (soft): There's no fine for that. Do you know what most people have on page forty-one? *Nothing.*
 
@@ -29,9 +29,9 @@ Ottoline (nod): I have three for that.
 - Something with an adventure.
     Ottoline (soft): "Six Weeks up a Mountain." They've no food and no boots. You'll be so glad of your kitchen.
 - Something funny.
-    Ottoline (sly): "A Short Guide to Good Manners." It isn't meant to be. Don't read page twelve near a hot drink.
+    Ottoline (sly): "A Short Guide to Good Manners." It isn't meant to be funny. Don't read page twelve near a hot drink.
 - Something where nothing happens.
-    Ottoline (peace): Ah. A connoisseur. "The Heron", in two volumes. In the second one it moves.
+    Ottoline (peace): Ah. A connoisseur. "The Heron", in two volumes. In the second one the heron moves.
 
 
 === Renewed ===
@@ -42,7 +42,7 @@ Ottoline (calm): Ilo had two books out when Ilo was missing. "Caves" and "What L
 [wait 0.8]
 Ottoline (soft): So I renewed them. And five minutes later I renewed them again. I thought, as long as they're out, somebody has got to bring them back.
 [wait 1.0]
-Ottoline (soft): I was on the back of the card when I heard Doro's oven door. Nobody bangs an oven door like that who isn't happy.
+Ottoline (soft): I'd got to the back of the card when I heard Doro's oven door. Nobody bangs an oven door like that unless they're happy.
 
 
 === A Lantern with a Page in It ===
@@ -53,7 +53,7 @@ Ottoline (calm): Don't be vulgar. I copied it out. Page one of a story, on four 
 Sym (think): It stops in the middle of a sentence.
 Ottoline (soft): Yes. She could never bear that.
 [wait 0.6]
-Ottoline (soft): I thought that she might come and look for the rest.
+Ottoline (soft): I thought she might come and look for the rest.
 
 
 === Whispers in the Snow ===
@@ -88,14 +88,14 @@ Ottoline (sly): You see? He *does* know where they are.
 
 === Nobody Reads at a Table ===
 when: day 21-23
-Ottoline (soft): I took a book to the Long Table. I always do. One never knows.
+Ottoline (soft): I took a book to the Long Table. I always do. You never know.
 Sym (think): And how far did you get?
-Ottoline (calm): I had it open under the edge, on my knee. And then somebody small climbed onto the bench, and put a head on my arm, and said, "Read it out."
+Ottoline (calm): I had it open on my knee, under the table. And then somebody small climbed onto the bench, and put a head on my arm, and said, "Read it to me."
 [wait 0.8]
 Sym (soft): What was it?
 Ottoline: "The Drainage of Upland Meadows."
 [wait 0.6]
-Ottoline (soft): We did two chapters. There were nine of them in the end. Pim *roared* at the culvert.
+Ottoline (soft): We did two chapters. In the end I had nine children listening. Pim *roared* at the drainpipe.
 
 
 === Things Found between Pages ===
@@ -104,15 +104,15 @@ Ottoline (focus): I'm dusting. This is what people have used as bookmarks since 
 Sym (think): A feather. A key. A sock. A... is that *ham*?
 Ottoline (calm): It was in "Meals of the Hungry Years". I chose to see it as sympathy.
 Sym (soft): And this? It says, "Ask her on Sunday."
-Ottoline (soft): Since before my time. I always put it back again. Page eighty.
+Ottoline (soft): That was there before my time. I always put it back again. Page eighty.
 [wait 0.6]
 Sym (worry): But what if he never asked her?
-Ottoline (sly): Then I'd have a chapter with a mark in it, and no fine. People *finish* a book once they've asked.
+Ottoline (sly): Then he'd have stopped at page eighty, and there'd have been no fine. People *finish* a book once they've asked.
 
 
 === Corrected and Returned ===
 when: day 37-39
-Ottoline (calm): I went to see Maya. One takes something to an invalid. I took "The Complete Book of Fevers".
+Ottoline (calm): I went to see Maya. You take something along when somebody's ill. I took "The Complete Book of Fevers".
 Sym (worry): Ottoline! Maya's *got* one!
 Ottoline: I thought it might be nice to see a familiar face.
 [wait 0.6]
@@ -124,9 +124,9 @@ Ottoline (peace): I haven't been so relieved in years.
 === The Waltz, in a Low Voice ===
 when: day 40-42
 Sym (happy): Are you going to dance on Blossom Night?
-Ottoline (calm): I dance at the edge, where the grass is. One can waltz very quietly, if one takes one's shoes off.
-Sym (think): With whom?
-Ottoline (soft): I've generally got something with me. In octavo. One hand on its back.
+Ottoline (calm): I dance at the edge, where the grass is. You can waltz very quietly, if you take your shoes off.
+Sym (think): Who with?
+Ottoline (soft): I've usually got a book with me. A small one. One hand on its back.
 - May I cut in?
     Ottoline (shy): You'd have to mind the page.
 - Is it a good dancer?
@@ -138,10 +138,10 @@ when: spring, from 31
 Ottoline (calm): Ilo returned "Life in Ponds" this morning.
 She holds it up by one corner. It drips. Something in the chapter on newts moves.
 Sym (shock): Oh no.
-Ottoline: I asked what had happened. I was told that it had been taken to the pond. "So that they could check it."
+Ottoline: I asked what had happened. I was told the book had been taken to the pond. "So that the newts could check it."
 [wait 0.8]
 Sym (worry): How many biscuits is that?
-Ottoline (soft): I'd worked out nineteen. And then Ilo said that page thirty was *wrong*, and showed me a newt.
+Ottoline (soft): I'd worked out nineteen. And then Ilo said page thirty was *wrong*, and showed me a newt.
 Ottoline (peace): So I owe *Ilo* four.
 
 
@@ -149,7 +149,7 @@ Ottoline (peace): So I owe *Ilo* four.
 when: summer, until 50
 It's very hot in the reading room. Ottoline's fanning herself with a book. It isn't open.
 Sym (tired): Is that one any good?
-Ottoline (calm): "Principles of Taxation". It's the first time that it's moved anybody.
+Ottoline (calm): "Principles of Taxation". It's the first time it's ever moved anybody.
 
 
 === A Wasp in Geography ===
@@ -165,11 +165,11 @@ Ottoline (calm): I told it how long the opening hours are.
 
 === All of the Sea, Four Volumes ===
 when: summer, from 45
-Ottoline (soft): Nessa's had "The Sea" out again. All four volumes. She carries them home on her head, so as to have her hands free.
+Ottoline (soft): Nessa's had "The Sea" out again. All four volumes. She carries them home on her head, to keep her hands free.
 Sym (think): She must know them by heart.
 Ottoline (calm): She does. I tested her. I asked if she'd like something else, for a change. A river, perhaps.
 Sym (laugh): What did she say?
-Ottoline (sly): She looked at me as one looks at a *puddle*.
+Ottoline (sly): She looked at me the way you'd look at a *puddle*.
 [wait 0.8]
 Ottoline (soft): One day she'll go, and take volume four with her, by mistake. I've already written it off. I'd think less of her if she didn't.
 
@@ -177,7 +177,7 @@ Ottoline (soft): One day she'll go, and take volume four with her, by mistake. I
 === Closing Time Has Been Moved ===
 when: day 54-56
 Ottoline (calm): You've been standing in front of that shelf for a while.
-Sym (tired): I'm looking for something. I don't think that it's in a book.
+Sym (tired): I'm looking for something. I don't think it's in a book.
 Ottoline (soft): No. I'd have seen it.
 [wait 0.8]
 She doesn't ask. She takes the little sign that says "Closed" off its hook, and puts it away in a drawer.
@@ -192,21 +192,21 @@ Sym (think): Have you ever shouted, Ottoline? Just once?
 Ottoline (calm): Once. I was six. I'd found a mistake in the hymn book.
 [wait 0.6]
 Sym (laugh): In *church*?
-Ottoline (soft): It was very quiet. And then I heard it come back from the roof. "THERE'S AN E MISSING." Four times.
+Ottoline (soft): It was very quiet. And then my own voice came back from the roof. "THERE'S AN E MISSING." Four times.
 [wait 0.6]
-Ottoline (sly): I was right, too. But I thought that I'd better find a job where one can be right *quietly*.
+Ottoline (sly): I was right, too. But I thought I'd better find a job where you can be right *quietly*.
 
 
 === Written in the Margins ===
 when: hearts 2
-Ottoline (calm): Sit down. I have something that you may look at, and may not take away.
+Ottoline (calm): Sit down. I have something you may look at, but not take away.
 It's a book about garden plants. There's pencil in the margins. You know that handwriting. It's on the jars at home.
 Sym (awe): "Not true." "Not true either." "Has he ever *met* a bean?"
 Sym (glad_tears): That's Mum.
 Ottoline (soft): I fined her twenty-six biscuits. She baked them all at once. And then she took out volume two, and did it again.
 [wait 1.0]
 Sym (soft): You never rubbed it out.
-Ottoline (calm): I've got a clean copy too. That one I give to people who only want to know about *beans*.
+Ottoline (calm): I've got a clean copy too. I give that one to people who only want to know about *beans*.
 
 
 === How One Gets into the Habit ===
@@ -214,17 +214,17 @@ when: hearts 3
 Sym (soft): Why do you whisper? Really?
 [wait 0.8]
 Ottoline (calm): My mother slept badly. All her life. So I used to read to her in the evenings, until she dropped off. It could take a very long time.
-Ottoline (soft): And when she'd gone, I mean when she'd gone to *sleep*, I'd get up. And I'd wash the cups, and bank the stove. And if there was somebody at the door, I'd say...
+Ottoline (soft): And when she'd gone, I mean when she'd gone to *sleep*, I'd get up. And I'd wash the cups, and see to the stove. And if there was somebody at the door, I'd say...
 She shows you. A finger on her lips. The smallest voice in the world.
 Ottoline (soft): "Sh. She's only just dropped off."
 [wait 1.4]
-Ottoline (soft): One gets into the habit. And then there's never quite a morning on which one decides to stop.
+Ottoline (soft): You get into the habit. And then there's never quite a morning when you decide to stop.
 
 
 === Chapter Twenty ===
 when: hearts 4
 There's a book on the arm of her chair, and there's a ribbon in it. The ribbon has been there so long that it's left a stripe.
-Ottoline (calm): We got as far as nineteen. She always fell asleep at the good parts. I'd read on to the end of the chapter anyway. She might have been pretending.
+Ottoline (calm): We got as far as chapter nineteen. She always fell asleep at the good parts. I'd read on to the end of the chapter anyway. She might have been pretending.
 Sym (soft): And you've never read what comes next?
 Ottoline (soft): I know what's in every book in this house, Sym. I don't know what's in *that*.
 - Read it to me.
@@ -232,7 +232,7 @@ Ottoline (soft): I know what's in every book in this house, Sym. I don't know wh
     Ottoline (worry): I'm out of practice.
 - (sit down on the footstool, and shut your eyes)
     [wait 1.2]
-    You hear a page. You hear her take a breath, as one does before cold water.
+    You hear a page. You hear her take a breath, the way people do before they get into cold water.
 Ottoline (soft): "Chapter Twenty. In which it stops raining."
 [wait 1.0]
 She does all the voices. You'd never have thought it. There's a general, and a goose. You don't move, and after a while you hear her stop.
@@ -256,7 +256,7 @@ Ottoline (soft): Bram went home and wrote to his cousin. No book's ever done tha
 
 === The First Instalment ===
 when: quest overdue, from 12
-Ottoline (soft): Petra has been. She brought the first of the biscuits.
+Ottoline (soft): Petra's been here. She brought the first of the biscuits.
 Sym (happy): She *baked*?
 Ottoline (calm): I would call it "made". It's got a rivet in it.
 There's a plate on the desk, with something dark and square on it. It's got a very good finish.
@@ -270,9 +270,9 @@ Ottoline (sly): That's the longest talk we've had in thirty-one years. I've made
 when: quest hooks
 Ottoline (soft): Wim came in yesterday. By himself. With his hat in his hand.
 Sym (soft): What did he want?
-Ottoline: He wanted one with not many words, and a lot of wheels. And then he put his finger on the cover, and he read me the title.
+Ottoline: He wanted a book with not many words, and a lot of wheels. And then he put his finger on the cover, and he read me the title.
 [wait 0.8]
-Ottoline (soft): It took him eleven minutes. There was a queue. Nobody in it so much as coughed.
+Ottoline (soft): It took him eleven minutes. There was a queue. Nobody even coughed.
 [wait 0.8]
 Ottoline (glad_tears): And when he'd got to the end of it, he looked up, and he said, "*I* could have written that."
 
@@ -287,18 +287,18 @@ Sym (laugh): What did he say?
 Ottoline (soft): He said, "Quiet is just loud that hasn't been *printed* yet." I ought to have fined him on the spot.
 [wait 0.6]
 Sym (think): You could ask him to stop.
-Ottoline (sly): He goes out at noon, and I can't hear myself *read*. It's far too still. I've had to take up humming.
+Ottoline (sly): When he goes out at noon, I can't hear myself *read*. It's far too quiet. I've had to take up humming.
 
 
 === Tamsin Wants a Word ===
 when: spring, from 33
 Ottoline (soft): Tamsin was here. She needs a word that means "sad, but with good shoes on".
 Sym (think): Is there one?
-Ottoline (calm): I gave her three. She said that they were all too long, and she sighed, and lay down on the floor in Poetry.
+Ottoline (calm): I gave her three. She said they were all too long, and she sighed, and lay down on the floor in Poetry.
 - And now?
     Ottoline (calm): I dust round her. She's in the right section.
 - What about "wistful"?
-    Ottoline (think): No shoes in it. One can be wistful barefoot.
+    Ottoline (think): There are no shoes in it. You can be wistful barefoot.
 - "Sunday."
     [wait 0.6]
     Ottoline (awe): Sym. Go and tell her that. *Walk*, please.

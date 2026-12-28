@@ -17,8 +17,15 @@ var pitch := -0.26
 var distance := 5.6
 var mode := FOLLOW
 var subject: Node3D                      ## whom it follows
-var sensitivity := 1.0
+var sensitivity := 1.0                   ## of the mouse
+var stick := 1.0                         ## and of the right stick
 var upside_down := false
+var left_right := false                  ## the same, sideways
+var wide := 50.0                         ## degrees, when it follows Sym
+var behind := false                      ## it goes round behind him by itself
+var shaking := 1.0
+var still := false                       ## no drifting, no swaying
+var _alone := 0.0                        # seconds since somebody last turned it
 var shake := 0.0
 var hands_off := false                   ## true while menus are open
 ## For EYES: where Vima stands, and whether she may walk.
@@ -64,7 +71,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if hands_off:
 		return
 	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		_turn(-e.relative.x * 0.0032, -e.relative.y * 0.0026)
+		_turn(-e.relative.x * 0.0032, -e.relative.y * 0.0026, sensitivity)
 	elif e is InputEventMouseButton and e.pressed and mode == FOLLOW and e.ctrl_pressed:
 		if e.button_index == MOUSE_BUTTON_WHEEL_UP:
 			distance = maxf(NEAREST, distance * 0.9)
@@ -72,9 +79,17 @@ func _unhandled_input(e: InputEvent) -> void:
 			distance = minf(FARTHEST, distance * 1.1)
 
 
-func _turn(x: float, y: float) -> void:
-	yaw = wrapf(yaw + x * sensitivity, -PI, PI)
-	pitch = clampf(pitch + (y if not upside_down else -y) * sensitivity, -1.2, 1.1 if mode == EYES else 0.35)
+func _turn(x: float, y: float, fast: float) -> void:
+	if absf(x) + absf(y) > 0.0:
+		_alone = 0.0
+	yaw = wrapf(yaw + (x if not left_right else -x) * fast, -PI, PI)
+	pitch = clampf(pitch + (y if not upside_down else -y) * fast, -1.2, 1.1 if mode == EYES else 0.35)
+
+
+## Something heavy.
+func jolt(k: float) -> void:
+	shake = k * shaking
+	Keys.rumble(k * 2.0, k * 3.0, k + 0.05)
 
 
 ## Behind Sym, right now.
@@ -135,7 +150,7 @@ func picture() -> Dictionary:
 
 
 func _drifted() -> Transform3D:
-	return _shot.translated(_drift * SETTLES * (1.0 - exp(-_t / SETTLES)))
+	return _shot if still else _shot.translated(_drift * SETTLES * (1.0 - exp(-_t / SETTLES)))
 
 
 func show_again(p: Dictionary) -> void:
@@ -157,8 +172,8 @@ func _aim() -> Vector3:
 func _process(delta: float) -> void:
 	_sway += delta
 	if not hands_off and mode != SHOT:
-		var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
-		_turn(-stick.x * delta * 2.9, -stick.y * delta * 1.9)
+		var push := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+		_turn(-push.x * delta * 2.9, -push.y * delta * 1.9, stick)
 	match mode:
 		FOLLOW: _follow(delta)
 		SHOT: _show(delta)
@@ -200,12 +215,15 @@ func _follow(delta: float) -> void:
 	if subject == null:
 		return
 	_look = _look.lerp(_aim(), 1.0 - exp(-delta * 14.0))
+	_alone += delta
+	if behind and _alone > 1.2 and subject is Player and subject.actor.speed > 1.0:
+		yaw = lerp_angle(yaw, subject.actor.rotation.y + PI, 1.0 - exp(-delta * 1.3))
 	var dir := Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, pitch) * Vector3.BACK
 	var room := _room(_look, dir, distance)
 	_away = minf(room, lerpf(_away, room, 1.0 - exp(-delta * 5.0)))
 	global_position = _look + dir * _away
 	look_at(_look + Vector3.UP * 0.12)
-	fov = lerpf(fov, 50.0, 1.0 - exp(-delta * 5.0))
+	fov = lerpf(fov, wide, 1.0 - exp(-delta * 5.0))
 
 
 ## How far back the camera can go before it is inside a wall or a hill.
@@ -255,7 +273,7 @@ func _be_vima(delta: float) -> void:
 		yaw = lerp_angle(yaw, atan2(-d.x, -d.z), k)
 		pitch = lerpf(pitch, clampf(atan2(d.y, Vector2(d.x, d.z).length()), -0.7, 0.7), k)
 	var ground := maxf(Land.floor_at(eyes_at.x, eyes_at.z), -0.6)
-	var hover := eyes_high + sin(_sway * 1.1) * 0.025
+	var hover := eyes_high + (0.0 if still else sin(_sway * 1.1) * 0.025)
 	global_position = global_position.lerp(Vector3(eyes_at.x, ground + hover, eyes_at.z), 1.0 - exp(-delta * 9.0)) if global_position.distance_to(eyes_at) < 6.0 else Vector3(eyes_at.x, ground + hover, eyes_at.z)
 	global_basis = Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, pitch)
 	fov = lerpf(fov, 58.0, 1.0 - exp(-delta * 3.0))

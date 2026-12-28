@@ -20,8 +20,8 @@ He touches something in his left pocket. He always does that before he goes up a
 
 === By Rank ===
 when: autumn
-Rook (focus): One stripe, that's a corporal. The one with half a tail's the Colonel. And that fat one on the inn sign, that's a civilian, but don't let on that you've noticed.
-Sym (think): And what happens if you greet one of them wrong?
+Rook (focus): One stripe, that's a corporal. The one with half a tail's the Colonel. And that fat one on the inn sign, that's a civilian, but don't let him see you've noticed.
+Sym (think): And what happens if you greet one of them the wrong way?
 Rook (stern): Have you never wondered why Garrick's cart's got a wheel missing?
 - (bow to the Colonel)
     You bow. The Colonel looks at you, first with one eye and then with the other one. He says something short.
@@ -36,7 +36,7 @@ Rook (stern): Have you never wondered why Garrick's cart's got a wheel missing?
 when: autumn, from 4
 Rook (worry): I knocked over the salt at Doro's. So I threw three pinches over my left shoulder, quick as anything.
 Sym (calm): That's what you're supposed to do.
-Rook (sad): It was flour. And Corvin was behind me. Then *he* sneezed, so I had to say "bless you" and turn round twice, and I caught the tray.
+Rook (sad): It was flour. And Corvin was behind me. Then *he* sneezed, so I had to say "bless you" and turn round twice, and I hit the tray.
 Sym (shock): The one with the buns?
 Rook (calm): Eleven buns, all lying butter side *up*, Sym. I've been trying to work out for two days what that means.
 
@@ -47,13 +47,13 @@ Rook (tired, sad): Have you got anything to eat?
 Sym (worry): Haven't you had breakfast?
 Rook (calm): I'm not allowed any. When Ilo was gone, I went to the Colonel, and I said, "You see everything. You keep an eye out, and you can have my breakfast."
 [wait 0.6]
-Rook (soft): And at noon somebody rang the bell. So he'd kept his side of it.
-Sym (soft): And how long do you have to give it to him for?
+Rook (soft): And at noon somebody rang the bell. So he'd kept his side of the bargain.
+Sym (soft): And how long does he get your breakfast for?
 [wait 0.8]
 Rook (worry): I didn't say. I was in a hurry. I just said *breakfast*.
 - (give him something for elevenses)
     Rook (awe): Elevenses. *Elevenses* isn't breakfast. Sym, you ought to have been a lawyer.
-- Maybe you could ask him.
+- Maybe you could ask for it back.
     Rook (stern): You don't go asking for your money back. Not for *that*.
 
 
@@ -61,7 +61,7 @@ Rook (worry): I didn't say. I was in a hurry. I just said *breakfast*.
 when: autumn, rain
 Rook (happy, laugh): Nineteen people have shouted at me today! "Rook, it's coming in!" It isn't coming *in*, I tell them. It's only looking in.
 Sym (laugh): And does that calm them down?
-Rook (calm): Thea's got one that comes through right over the second chair. I offered to do it for nothing. She said, "Leave it, dear. I like to hear somebody over there."
+Rook (calm): Thea's got a leak right over the second chair. I offered to mend it for nothing. She said, "Leave it, dear. I like to hear somebody over there."
 [wait 0.6]
 Rook (soft): I've put a bowl under it for her. A wooden one. It sounds nicer.
 
@@ -70,11 +70,12 @@ Rook (soft): I've put a bowl under it for her. A wooden one. It sounds nicer.
 
 === What the Smoke Says ===
 when: winter, snow
-Rook (happy, point): You can read it, if you've been inside them. That's Doro, thick and white, that's birch. That's Petra, that's coal and bad temper. That's the inn, somebody's burnt the milk.
+Rook (happy, point): You can read the smoke, if you've been inside the chimneys. That one's Doro. Thick and white, that's birch.
+Rook (happy): That one's Petra. Coal and bad temper. And that's the inn. Somebody's burnt the milk.
 Sym (awe): And that one there? That thin one?
-Rook (soft): That's yours. Pear wood. Your dad's got the shavings on.
+Rook (soft): That's yours. Pear wood. Your dad's burning his shavings.
 [wait 0.6]
-Rook (think): It goes straight up, lately. It used to hang about over the roof a bit, that one.
+Rook (think): It goes straight up, lately. It used to hang about over the roof a bit.
 
 
 === Twelve and a Jump ===
@@ -88,8 +89,8 @@ Rook (cross): Calla counts out loud when she comes down. She does it on purpose.
 
 === One for the Colonel ===
 when: day 21-23
-Rook (happy): I counted, at the Long Table. You've got to, somebody has to. We were thirty-nine at our end.
-Sym (think): Is that a bad one?
+Rook (happy): I counted, at the Long Table. Somebody has to. There were thirty-nine of us at our end.
+Sym (think): Is that a bad number?
 Rook: It's three thirteens, Sym! In a *row!* I nearly swallowed my spoon. And Odile looks at me, and she doesn't say anything, and she puts down another plate.
 Sym (soft): She always does that.
 Rook (soft): I know. But she put it on the *wall*. With a dumpling on it.
@@ -101,17 +102,17 @@ Rook (sly): The Colonel came at ten. He'd brought his wife.
 when: winter, from 24
 Rook (sad, sad): Don't ask.
 He's got a plaster on his nose, and he's walking like an old chair.
-Sym (worry): Did you come off a roof?
-Rook (flat): I've never come off a roof in my life.
+Sym (worry): Did you fall off a roof?
+Rook (flat): I've never fallen off a roof in my life.
 - Off a ladder?
     Rook (stern): Do I look like an amateur?
     [wait 0.6]
     Rook (sad): Off a stool. I was reaching for the jam.
 - (don't ask)
-    You don't ask. You don't ask so loudly that he can't stand it.
+    You don't ask. You do it so loudly that he can't stand it.
     Rook (cross): A stool! All right? It was a stool! It had *three legs!* That's not even furniture!
 - What does the Colonel say?
-    Rook (shy): He was at the window. He laughed. I didn't know that they could.
+    Rook (shy): He was at the window. He laughed. I didn't know they could.
 
 
 # --- spring
@@ -120,7 +121,7 @@ Rook (flat): I've never come off a roof in my life.
 when: spring
 Rook (stern): I've stopped the job on the inn roof. Until further notice. There are swallows moving in.
 Sym (happy): What does Odile say?
-Rook (calm): I told her that there were two of them, that they'd come from Africa, and that they'd been on the road for six weeks.
+Rook (calm): I told her there were two of them, they'd come from Africa, and they'd been on the road for six weeks.
 [wait 0.6]
 Rook (soft): She said, "*How* hungry?"
 
@@ -133,7 +134,7 @@ Rook: The umbrella! In the inn! Next to the *cheese!* I threw myself on it!
 Sym (shock): On the cheese?
 Rook (cross): On the *umbrella!* I saved everybody in that room!
 [wait 0.8]
-Rook (sad): Bram says that it was a very good cheese.
+Rook (sad): Bram says it was a very good cheese.
 
 
 === A Horseshoe for Maya's Door ===
@@ -148,18 +149,18 @@ Rook (worry): Only, which way up? If it's open at the top, the luck stays in. If
     Rook (soft): Over whoever's going in. That's you, at the moment. Yes. I think that's what Maya would have said.
 - Can't you put up two?
     Rook (awe): Two. One on top of the other. Then it runs out of one, and into the *other*. That's not a horseshoe any more, Sym, that's a *fountain*.
-Rook (stern): I don't know if it helps. But I know what it's like if you *haven't* hung it up.
+Rook (stern): I don't know if it helps. But I know how you feel afterwards if you *didn't* hang it up.
 
 
 === The Colonel Has Been Promoted ===
 when: day 40-42
-Rook (laugh, laugh): Fabian's looking for a brooch! Glass, blue, belongs on Linnea's dress for Blossom Night. He's turned the entire house upside down!
+Rook (laugh, laugh): Fabian's looking for a brooch! Blue glass, for Linnea's dress on Blossom Night. He's turned the entire house upside down!
 Sym (think): Do you know where it is?
 Rook (sly, glance): Third chestnut, on the left. High up. *She's* wearing it.
 Sym (shock): The Colonel's *wife?*
 [wait 0.6]
 Rook (soft): He laid it down in front of her. And he took three steps back, and he didn't know what to do with his wings. I couldn't take it away from him, Sym.
-Rook (calm): I told Fabian that it was called up.
+Rook (calm): I told Fabian the brooch had been called up. For military service.
 
 
 # --- summer
@@ -168,7 +169,7 @@ Rook (calm): I told Fabian that it was called up.
 when: summer
 Rook (focus): Straw hat? Let me see that. No. No, no. Who laid this?
 Sym (worry): It's just a hat.
-Rook (stern): A hat's a roof with one tenant. Look, that's been put on against the wind. The first shower, and you've got it all down the back of your neck.
+Rook (stern): A hat's a roof with one tenant. Look, that straw's been laid the wrong way for the wind. One shower, and it'll all run down the back of your neck.
 [wait 0.6]
 He pulls out three straws, and he puts them back the other way round. It takes a moment. He bows to it.
 Rook (happy): There. That'll last you thirty years. Don't grow.
@@ -176,11 +177,11 @@ Rook (happy): There. That'll last you thirty years. Don't grow.
 
 === The Backs of Everything ===
 when: summer, from 45
-Rook (calm): Everybody's got a front, and they sweep it. I only ever see the backs.
+Rook (calm): Everybody sweeps the front of their house. I only ever see the backs.
 Sym (sly): So you know everybody's secrets.
-Rook (think): I know who dances when they're hanging up the washing. I know who goes round behind a barn, and I know who's got a cake that they haven't told anybody about.
+Rook (think): I know who dances when they're hanging up the washing. I know who goes round behind a barn, and I know who's got a cake they haven't told anybody about.
 Sym (awe): *Who?*
-Rook (soft): I've forgotten. You've got to do that before you come down. It's the only thing my grandad was really strict about.
+Rook (soft): I've forgotten. You've got to forget it all before you come down. It's the only thing my grandad was really strict about.
 [wait 0.8]
 Rook (sly): Good cake, though.
 
@@ -191,7 +192,7 @@ Rook (awe): The whole storm, Sym! On the weathercock! He just *sat* there! Rain 
 Sym (worry): Couldn't he have gone somewhere dry?
 Rook (soft): The nest's in the chestnut. There are four in it now. You can see the chestnut from there.
 [wait 0.8]
-Rook (calm): I got the big umbrella from Kass, and I went and stood underneath. It didn't help him at all. I only thought that somebody ought to.
+Rook (calm): I got the big umbrella from Kass, and I went and stood underneath. It didn't help him at all. I just thought somebody ought to.
 
 
 === Both Hands ===
@@ -201,7 +202,7 @@ Sym (glad_tears): Rook...
 Rook (stern): Don't thank me! You *never* say thank you for crossed fingers! Now I've got to start again from the thumb!
 - (cross your fingers too)
     Rook (think): What are you crossing yours for?
-    Sym (soft): So that you'll get some soup.
+    Sym (soft): So you'll get some soup.
     [wait 0.6]
     Rook (happy): It'll work. That sort always works.
 - (don't say thank you)
@@ -216,8 +217,8 @@ Rook (stern): Don't thank me! You *never* say thank you for crossed fingers! Now
 === How to Fall Off ===
 when: hearts 1
 Rook (happy): I'll teach you the most important thing about roofs. How to fall off one.
-Sym (worry): Shouldn't one rather *not*...
-Rook (stern): Everybody says that! And then they're lying there! So. First of all you shout. What do you shout?
+Sym (worry): Isn't it better *not* to...
+Rook (stern): Everybody says that! And then there they are, lying on the ground! So. First of all you shout. What do you shout?
 - "Help!"
     Rook (shake): Too late for that. You shout, "*Mind out!*" There might be somebody underneath. You've got to have manners on the way down as well.
 - "Aaaah!"
@@ -226,7 +227,7 @@ Rook (stern): Everybody says that! And then they're lying there! So. First of al
     [wait 0.6]
     Rook (soft): You'd really shout that, wouldn't you? All the way down.
     Sym (shy): Probably.
-Rook (focus): And second, you think of something soft. That's all. It doesn't change anything. But they say that you *land* better.
+Rook (focus): And second, you think of something soft. That's all. It doesn't change anything. But they say you *land* better.
 
 
 === It Costs a Pinch of Salt ===
@@ -240,8 +241,8 @@ Rook (calm): It's a bit of salt, Sym. It doesn't know what I want. I'm not *daft
 Rook: But look. You've got everybody down there. And there's nothing you can do about any of it. They get ill, and they fall in wells, and the wind changes.
 Rook (calm): And you're standing there with your hands hanging down.
 [wait 0.8]
-Rook (soft): And then somebody tells you that there's a thing you can do. And it only costs a pinch of salt.
-Rook (stern): I'd feel a right fool if it turned out that I'd only had to *bow*.
+Rook (soft): And then somebody tells you there's one thing you can do. And it only costs a pinch of salt.
+Rook (stern): I'd feel a right fool if something happened, and all I'd had to do was *bow*.
 
 
 === He Bowed to Everything ===
@@ -250,15 +251,16 @@ Rook (calm): I got the bowing from my grandad. He bowed to magpies. He bowed to 
 Sym (happy): For luck?
 Rook (think): That's what I thought. I was twelve before I asked him. He said, "Luck? No. They were here first."
 [wait 0.8]
-Rook (soft): When we took him up to the churchyard, it was only eight of us. He hadn't been one for company. It was February. And I look up, and the wall's full of magpies.
+Rook (soft): When we took him up to the churchyard, there were only eight of us. He was never one for company. It was February.
+Rook (soft): And I look up, and the wall's full of magpies.
 Rook: I hadn't put anything out for them. I counted, I couldn't help it. I got to nineteen. There isn't even a *rhyme* for nineteen.
 [wait 1.2]
-Rook (glad_tears): And I thought, now one of you's got to. After all those years. Just *one* of you.
+Rook (glad_tears): And I thought, now one of you's got to bow. After all those years. Just *one* of you.
 [wait 1.0]
 Sym (soft): And did they?
 Rook (laugh): No! They're *birds!* They stole the ribbon off the wreath!
 [wait 0.8]
-Rook (soft): So I did it. To the lot of them. He'd have wanted somebody to begin.
+Rook (soft): So I bowed. To all of them. He'd have wanted somebody to start.
 
 
 === Under the Ladder ===
@@ -271,11 +273,11 @@ Rook (tired): Seven bad days. That's the going rate. I've broken a plate as well
 [wait 0.8]
 Sym (think): What on earth are you doing that for?
 [wait 0.8]
-He looks at his boots. He'd obviously hoped that you'd come by a minute later.
-Rook (shy): You've been looking a bit thin, this last while. Round the eyes. And I thought, there's only so much of it to go round, isn't there? Bad luck. In one village.
+He looks at his boots. He'd obviously hoped you'd come by a minute later.
+Rook (shy): You've been looking a bit thin lately. Round the eyes. And I thought, there's only so much of it to go round, isn't there? Bad luck. In one village.
 [wait 1.2]
 Rook (soft): So if I've got it, it can't be round at your place.
-You can't think of a single thing to say. So you do the only thing that there is to do. You go and stand under the ladder, next to him.
+You can't think of a single thing to say. So you do the only thing there is to do. You go and stand under the ladder, next to him.
 Rook (shock): Sym! That's not how it *works!* Now it's all been for *nothing!*
 [wait 0.8]
 Sym (soft): Three and a half days each.
@@ -287,7 +289,7 @@ Rook (glad_tears): ...Shove up, then.
 
 === Sewn On with Eleven Threads ===
 when: quest button
-Rook (happy, point): Look! On the inside, where nobody can see it! Fabian sewed it on for me. With eleven threads. He says that the coat'll come off me before that button does.
+Rook (happy, point): Look! On the inside, where nobody can see it! Fabian sewed it on for me. With eleven threads. He says the coat'll fall apart before that button comes off.
 Sym (happy): But now you can't touch it before you go up.
 Rook (soft): I don't have to. I can feel it. It's a bit cold, and then it isn't.
 [wait 0.6]
@@ -303,7 +305,7 @@ Rook (focus): He came out of the workshop with a bowl in his hand. He looked at 
 Rook (soft): And then he said, "Hm."
 - Was it a long one or a short one?
     Rook (think): Long. It went down at the end.
-    Sym (soft): That's the one for people who used to come round.
+    Sym (soft): That's the "Hm" for people who used to visit us.
 - What did you do?
     Rook (shy): I bowed to him. Then he bowed to me. We'd still be standing there if the kettle hadn't boiled over.
     [wait 0.6]

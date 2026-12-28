@@ -409,7 +409,7 @@ func _quests() -> void:
 				if Game.count(k) < int(Quests.needs(s)[k]):
 					_make_room()
 					Game.give(k, int(Quests.needs(s)[k]) - Game.count(k))      # help
-			if not Quests.is_ready(id):
+			if not Quests.is_ready(id):                            # or somebody is ill in bed
 				continue
 			var n := Quests.stage(id)
 			if s.at == "spot":

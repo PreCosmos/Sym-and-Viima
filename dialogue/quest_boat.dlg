@@ -6,19 +6,19 @@ when: never
 Saskia (joy, hands): Sym! I'm building a boat!
 You look at the boat. It's been standing in the yard behind her for years. It's got a mast.
 Sym (think): Yes?
-Saskia (laugh): Not *that* one! That's the big one! A small one! Every ship's got to have a small one, for getting from the ship to the land!
+Saskia (laugh): Not *that* one! That's the big one! This one's small! Every ship's got to have a small boat, for getting from the ship to the land!
 Sym (worry): But the ship's... already on land.
 [wait 0.8]
 Saskia (calm): Yes. So she's going to need it in the other direction.
 - That's completely logical.
     Saskia (happy): *Thank* you! Hollis had to sit down!
 - Who's going to row it?
-    Saskia (think): Whoever's in it. That's the beauty of the small ones. You can't be only a passenger.
-- Couldn't you make something for on land? A cart?
-    She looks at you as you'd look at somebody who had asked a swallow whether it had ever thought of walking.
-Saskia (focus): I've got the shape, and I've got the nails. I need ten pieces of wood for the planks. And four reeds. They go in between, and then they swell up, and then she's tight.
+    Saskia (think): Whoever's in it. That's the beauty of the small ones. You can't just be a passenger.
+- Couldn't you make something for dry land? A cart?
+    She looks at you as if you'd asked a swallow whether it had ever thought of walking.
+Saskia (focus): I've got the shape, and I've got the nails. I need ten pieces of wood for the planks. And four reeds. The reeds go in between, and then they swell up, and no water gets in.
 [wait 0.6]
-Saskia (soft): It's been a while since I had one on the water. I'd like to have that noise again. The first one that they make, when they stop being wood.
+Saskia (soft): It's been a while since I had a boat on the water. I'd like to hear that noise again. The first noise they make, when they stop being wood.
 
 
 === quest boat 2 ===
@@ -42,7 +42,7 @@ Saskia (happy): Well? What is it? You've all got faces like wet washing!
 Sym (worry): Nothing! It's only... she's so very *finished*.
 Saskia (soft): Yes.
 She strokes the bow with one hand, and she looks south for a moment, over all of your heads.
-Sym (think): *Somebody* must know what one does with a boat. The Captain, perhaps.
+Sym (think): *Somebody* must know what you do with a boat. The Captain, perhaps.
 
 
 === quest boat 3 ===
@@ -50,23 +50,23 @@ when: never
 Sunniva (stern): Report.
 Sym (worry): Saskia's finished a boat, Captain. And there isn't any sea.
 Sunniva (calm): I'd noticed. I walked for four days to make sure of it.
-Sym (soft): Nobody dares to say it to her. What does one *do* with a boat?
-Sunniva (flat): One puts it in, boy.
+Sym (soft): Nobody dares to say it to her. What do you *do* with a boat?
+Sunniva (flat): You put it in, boy.
 Sym (sad): In what?
 Sunniva puts down her mug. She lays both hands on the table, as if there were a chart on it.
-Sunniva (focus): How much water does she draw, that little one?
+Sunniva (focus): How deep does the water have to be, for that little one?
 - I don't know. A lot?
     Sunniva (stern): Look at her bottom. It's flat as a flounder.
 - About up to here?
     You show her with your hand. She takes hold of your hand, and pushes it down. And then down a bit further.
-Sunniva (calm): Four inches. A boat like that needs *four inches*. I've sailed across places where it was three miles to the bottom, and she never used more than the top bit.
+Sunniva (calm): Four inches. A boat like that needs *four inches*. I've sailed across places where it was three miles to the bottom, and my ship never used more than the top bit.
 [wait 1.0]
 Sunniva (sly): The rest is only there to frighten people.
 Sym (awe): Four *inches?*
 Sunniva (calm): Forty years, and I couldn't tell you one thing about the other three miles. We never met.
 [wait 0.8]
 Sym (think): The lake's got four inches.
-Sunniva (stern): The lake's got a good deal more than that. Go down to the east shore, where Joss sits. See that it's shallow, and that there's something to tie up to. And take your boots *off*, sailor.
+Sunniva (stern): The lake's got a good deal more than that. Go down to the east shore, where Joss sits. Make sure it's shallow, and there's something to tie up to. And take your boots *off*, sailor.
 
 
 === quest boat 4 ===
@@ -78,7 +78,7 @@ You need four inches. You put in your foot, and measure it against your ankle. O
 - (one step further)
     Four. And then, rather suddenly, eighteen.
     [wait 0.6]
-    So that's what one knee's for. You're soaked, but now you know where it is.
+    So that's what knees are for. You're soaked, but now you know where it is.
 - (stop there, and use a stick)
     You use a stick. It says four, and just behind that it says nine. A moorhen's watching you, as if you'd come to read the meter for the reeds.
 The ground's all sand here, and it goes down as gently as a good slide.
@@ -87,7 +87,7 @@ You shake it. It doesn't move. It's been waiting for something to do.
 [wait 1.2]
 You sit down on the bank and let your feet dry. Little waves come in. They're only as high as a finger. *Shhh*, they go, and then they think it over, and then, *shhh*.
 [wait 1.0]
-You shut your eyes. You've never been to the sea. But if you didn't know how big it was, you couldn't hear the difference.
+You shut your eyes. You've never been to the sea. But if you didn't know how big it was, you wouldn't hear any difference.
 [wait 0.8]
 You ought to tell her that.
 
@@ -95,9 +95,9 @@ You ought to tell her that.
 === quest boat 5 ===
 when: never
 Saskia's sitting in the little boat, on the grass. She's got the oars in her lap. She's not laughing, and it takes you a moment to work out what's wrong with the picture.
-Saskia (calm): I'm not blind, you know. They all looked at the hills.
+Saskia (calm): I'm not blind, you know. I saw them all look at the hills.
 [wait 0.8]
-Saskia (sad): It's four days, Sym. I say it's the sea's problem. It doesn't seem to be losing any sleep over it.
+Saskia (sad): It's four days, Sym. I always say it's the sea's problem. It doesn't seem to be losing any sleep over it.
 - How big does it have to be?
     Saskia (think): What?
     Sym (soft): The sea.
@@ -105,18 +105,18 @@ Saskia (sad): It's four days, Sym. I say it's the sea's problem. It doesn't seem
     Saskia (think): Who says so?
     Sym (soft): The Captain. The rest's only there to frighten people.
 [wait 1.0]
-Sym (shy): There's a place on the east shore. It's sand. There's a post there, that hasn't got anything to do. And it goes "shhh". Quite small. But it's the right word.
+Sym (shy): There's a place on the east shore. It's sand. There's a post there that hasn't got anything to do. And the water goes "shhh". Only a small one. But it's the right word.
 [wait 1.6]
 Saskia (awe): Show me.
 They all come. Osk takes the front and Petra takes the back, and Hollis walks beside it with his hand on the rail, as if it were a horse.
 The Captain goes on ahead, with the oar on her shoulder. Nobody asks her what it is.
 Saskia gives a push. The boat slides down over the sand.
 [wait 1.4]
-*Tk*, she says. And then there's a sort of long breath. And she isn't wood any more.
+*Tk*, says the boat. And then there's a sort of long breath. And she isn't wood any more.
 [wait 1.2]
 Saskia (tears): There. That's it. *That's* the noise.
 She's up to her waist in the water, with all her clothes on, and she's laughing so loudly that the ducks get up.
-Saskia (joy): It's *tiny!* Look at it! One can see the other side! It's the smallest sea that I've ever *seen!*
+Saskia (joy): It's *tiny!* Look at it! You can see the other side! It's the smallest sea I've ever *seen!*
 "But it came," says Pim.
 [wait 1.6]
 Saskia (glad_tears): Yes. It did. It was here the whole time, the silly thing.

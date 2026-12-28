@@ -4,7 +4,7 @@
 === A Full Bowl ===
 when: until 9, flag beat_ask_thea
 Thea (calm): Good morning, Sym.
-Sym (think): How do you always know that it's me?
+Sym (think): How do you always know it's me?
 Thea: Everybody walks like something. Petra walks like a decision. Kass walks like somebody who's just about to turn round.
 Sym: And me?
 Thea (soft): Like somebody who's carrying a full bowl. You've walked like that for years.
@@ -16,7 +16,7 @@ Thea (sly): You spilled some, just now, on the way up. It suits you.
 when: autumn, from 4
 Thea (happy): Ilo reads to me in the afternoons.
 Sym: That's nice.
-Thea: The words that are too long get left out. We've done the whole of the history of the kingdom in twenty minutes.
+Thea: Ilo leaves out the words that are too long. We've done the whole history of the kingdom in twenty minutes.
 Sym (laugh): And how does it end?
 Thea (sly): "And then there was a something, and everybody was something." I've known historians who put it worse.
 
@@ -26,7 +26,7 @@ when: day 9-13
 Sym (worry): Have you got a theory about the light on the lake too?
 Thea (calm): What would I know about lights? I'm blind.
 Sym: Thea.
-Thea (sly): It flashed twice yesterday, a bit after noon. And then you laughed, and then you said that wasn't funny.
+Thea (sly): It flashed twice yesterday, a bit after noon. And then you laughed, and then you said, "That's not funny."
 Sym (shock): How do you *know* that?
 Thea (soft): I heard you, child. It's a very still lake, and you've got a very happy laugh. I hadn't heard it for some time. I'd wondered where it had got to.
 
@@ -53,14 +53,14 @@ Thea (soft): There's a draught over there, by the other chair.
 when: winter, snow
 Thea (soft): Sh. Do you hear that?
 Sym: I can't hear anything.
-Thea (happy): Yes. Isn't it marvellous? It's the only day on which the world sounds the way that it looks to me.
+Thea (happy): Yes. Isn't it marvellous? It's the only day the world sounds the way it looks to me.
 
 
 === The Tall Tree ===
 when: winter, from 16
-Thea (soft): I miss the tree. It used to be so cross in the wind.
-Sym: Father has got the wood in his workshop. He says that it has to lie there for three years before you can do anything with it.
-Thea (sly): I'm seventy-eight. Tell him that we'll *see* who's had to lie down longer.
+Thea (soft): I miss the tall tree. It used to be so cross in the wind.
+Sym: Father has got the wood in his workshop. He says it has to lie there for three years before he can use it.
+Thea (sly): I'm seventy-eight. Tell him we'll *see* who lies down longer, that tree or me.
 
 
 === The Woman Who Lost Her Shadow ===
@@ -75,7 +75,7 @@ Thea (sly): That depends on who's telling it. When Doro tells it, the shadow's g
 
 === They Smell Worried ===
 when: spring, until 40
-Thea (happy): The trees are out. That's the one behind the bakery. It always overdoes it.
+Thea (happy): The trees are out. The one I can smell now is behind the bakery. It always overdoes it.
 Sym (awe): You can tell them *apart*?
 Thea: The one on the green's a bit shy. And the little one by the forge smells worried. Every single year. Every year I'd like to go down there and tell it that it's doing very well.
 Sym (soft): I could go and tell it.
@@ -86,12 +86,12 @@ Thea (soft): Would you? But don't shout.
 when: flag knows_oru, spring
 Thea (cross): *Sugar!*
 Sym (worry): What about sugar?
-Thea: I put two spoons in for him. Every evening, for forty-one years. And last night I thought: I've never even asked.
+Thea: I put two spoons in his cup. Every evening, for forty-one years. And last night I thought: I've never even asked.
 [wait 0.4]
 Thea (worry): What if he doesn't take it?
-- I'm sure that he'd have said something.
+- I'm sure he'd have said something.
     Thea (flat): He'd have *what?*
-    Sym (worry): ...Yes. I heard it as well.
+    Sym (worry): ...Yes. I heard it too.
 - Ask him now.
     Thea (calm): Oru. Do you take sugar?
     [wait 1.4]
@@ -119,17 +119,17 @@ when: flag tea_poured, no flag knows_wish
 Sym (worry): What do you wish for most? In the whole world?
 Thea (calm): At my age? That somebody else gets up first and lights the stove.
 [wait 0.8]
-Thea (soft): Only once. I'd lie there and listen to it. The door, and the wood, and the match. I wouldn't get up at all. I'd just lie there and know that there was somebody.
+Thea (soft): Just once. I'd lie there and listen to it. The door, and the wood, and the match. I wouldn't get up at all. I'd just lie there and know somebody was there.
 [wait 0.6]
 Thea (sly): Is that any help?
-Sym (soft): I don't know. I think that it is.
+Sym (soft): I don't know. I think it is.
 
 
 === You're Carrying It Differently ===
 when: day 56, urgent
 Thea (calm): You're walking differently today.
 Sym (tired): Like what?
-Thea (think): Like somebody who's carrying an *empty* bowl, and is taking just as much care of it.
+Thea (think): Like somebody who's carrying an *empty* bowl, and taking just as much care of it.
 [wait 0.6]
 Sym (soft): I promised her something, Thea. And I haven't got it.
 Thea (soft): For forty-one years I've had a guest who's never brought me anything. No flowers. Not a word. Do you know what I think, every evening, when he comes?
@@ -147,7 +147,7 @@ Thea (sly): I know. It's just what I say.
 when: hearts 2
 Thea (calm): Come here. Hold still. I want to know what you look like by now.
 She puts her hands on your face. They're dry, and light, and they go about it like somebody reading.
-Thea (think): That's your mother's forehead. And that's what your father thinks about it.
+Thea (think): That's your mother's forehead. And that frown is what your father thinks about it.
 Sym (laugh): Thea!
 Thea (soft): That's new, that line there. And that one's from laughing, that's *quite* new.
 [wait 0.6]
@@ -160,9 +160,9 @@ Thea (soft): You're all there. That's what I wanted to know.
 when: hearts 3
 Thea (calm): It didn't get dark all at once, you know. People always think that. It was like an evening. A long one. It took a year.
 Sym (soft): Were you frightened?
-Thea (sly): I was *furious*. I ran about and looked at everything. I looked at a bucket for a whole afternoon. I thought, you're the last bucket that I'll ever see, and you're not even a good one.
+Thea (sly): I was *furious*. I ran about and looked at everything. I looked at a bucket for a whole afternoon. I thought, you're the last bucket I'll ever see, and you're not even a good one.
 [wait 0.6]
-Sym (soft): What was the last thing?
+Sym (soft): What was the last thing you saw?
 Thea (soft): Snow, on the windowsill. I wasn't paying attention. You never are.
 [wait 0.8]
 Thea (calm): I'd have liked it to be somebody's face. But then, faces get older. And that snow's still *perfectly* white.
@@ -172,17 +172,17 @@ Thea (calm): I'd have liked it to be somebody's face. But then, faces get older.
 when: hearts 4, flag knows_oru
 Thea (worry): Can you ask her something for me? Your friend at the lake.
 Sym (soft): Of course.
-Thea: When I'm telling him things, in the evening. I'm quite funny, you know. At least, I always thought so.
+Thea: When I'm telling Oru things, in the evening. I'm quite funny, you know. At least, I always thought so.
 [wait 0.6]
 Thea (soft): Does he laugh?
 [fade out 0.6]
 [wait 0.4]
 [fade in 0.6]
 You run down to the lake, and you run all the way back. You're out of breath. She hasn't moved.
-Sym (soft): I asked her. It was one flash. It was there before I'd got to the end.
+Sym (soft): I asked her. It was one flash. It came before I'd finished asking.
 [wait 0.6]
 Thea (tears): One.
-Sym (soft): One is yes. And then she wouldn't stop. It was that long one, the one that's laughing. I think that she was *doing* him.
+Sym (soft): One is yes. And then she wouldn't stop. It was that long flash, the one that means laughing. I think she was doing *his* laugh.
 Thea (glad_tears): Well.
 [wait 0.8]
 Thea (sly): Then I'll tell him the one about the bishop tonight. I'd been saving it. I didn't know how he'd take it.
@@ -202,14 +202,14 @@ Thea (sly): He *fidgets*.
 when: hearts 3
 Thea (calm): Come here. I want to see how you've turned out.
 She puts both her hands on your face. They're dry, and they're quick, and they don't miss anything out.
-Thea (happy): There's your mother's forehead. It always looked as if it was just about to ask something. Your father's chin. It's waiting for it to stop.
+Thea (happy): There's your mother's forehead, always just about to ask something. And your father's chin, waiting for the questions to stop.
 Sym (laugh): And the nose?
 Thea (soft): That's your own. You'll grow into it.
 [wait 0.8]
 Sym (soft): And what do you look like, Thea?
 Thea (calm): Me? Thirty-seven.
 [wait 0.8]
-Thea (sly): Brown hair, very good teeth. I haven't seen any evidence to the contrary.
+Thea (sly): Brown hair, very good teeth. I haven't seen anything to prove me wrong.
 - You haven't changed a bit.
     Thea (happy): *There's* a boy who'll go far.
 - It suits you.
@@ -256,13 +256,13 @@ Thea (happy): There's a bee that comes at four o'clock. We don't talk. It's a ve
 
 === Thea small 6 ===
 when: always, evening
-Thea (calm): It's getting dark, is it? You all go so quiet when it's getting dark. You ought to try it. One gets a lot done.
+Thea (calm): Is it getting dark? You all go so quiet when it does. You ought to try being in the dark. You get a lot done.
 
 
 === Thea small 7 ===
 when: always
 Thea (sly): Tell me what the sky's doing. And don't say "blue". Everybody says "blue".
-Sym (think): It looks as if it had been washed, and nobody's folded it yet.
+Sym (think): It looks as if it's been washed, and nobody's folded it yet.
 Thea (happy): There. That wasn't so hard.
 
 
@@ -285,14 +285,14 @@ when: urgent, flag storm_coming, no flag warned_thea, day 11
 Sym (worry): Thea, you've got to go inside. There's a storm coming this afternoon.
 Thea (calm): My knee hasn't said anything.
 Sym: It's coming all the same.
-Thea (think): So it's not from my knee. And it's not from yours. You've got knees like a foal.
+Thea (think): So you didn't hear it from my knee. And you didn't hear it from yours. You've got knees like a foal.
 [wait 0.6]
 Thea (soft): Was it a clear answer? One flash?
 Sym (soft): Three. Short ones. Over and over again.
 [wait 0.6]
 Thea (stern): Then why are you standing here talking to an old woman? Take that rocker in. And the cups. *Both* of them.
 You carry in the rocker. You carry in the cups. At the door she takes hold of your sleeve.
-Thea (soft): She could've just watched, you know. Nobody can do anything to *her*.
+Thea (soft): She could've just watched, you know. A storm can't do anything to *her*.
 [sound swing]
 [flag warned_thea]
 
@@ -306,10 +306,10 @@ Sym: Do you dream in colour?
 Thea (soft): I'm blind, child. That's the only place where I do.
 [wait 0.8]
 Sym (soft): What are they like?
-Thea (soft): Green, mostly. I don't know why. I never cared for it when I had it. There's a hill, and nothing happens. I just stand there and look, and look.
+Thea (soft): Green, mostly. I don't know why. I never cared for green when I could see it. There's a hill, and nothing happens. I just stand there and look, and look.
 [wait 0.6]
-Thea (glad_tears): Tell her that it was a lovely question. Nobody's dared to ask me one of those for years.
-Sym (shock): I never said that it was a *her*.
+Thea (glad_tears): Tell her it was a lovely question. Nobody's dared to ask me one like that for years.
+Sym (shock): I never said it was a *her*.
 Thea (sly): No.
 [flag answer_thea]
 [fact Thea: "That's the only place where I do." Hers are mostly green.]
@@ -321,9 +321,9 @@ Thea (sly): No.
 when: winter
 Thea (happy): Agda brought me a letter this morning. She didn't tell me what was in it. She never does.
 Sym (think): She always knows, though. She weighs them.
-Thea (sly): And I knew before she'd got the gate open. It's a long hill. With bad news she stops four times on the way up. Today it was only two.
+Thea (sly): And I knew what was in it before she'd got the gate open. It's a long hill. With bad news she stops four times on the way up. Today it was only two.
 Sym (awe): So you hear *her*, and she weighs the *letter*.
-Thea (calm): Between us we've got no need to open them at all.
+Thea (calm): Between the two of us, we don't need to open letters at all.
 [wait 0.6]
 Thea (soft): She read it to me anyway. My niece has had a boy. We were both extremely surprised.
 
@@ -336,7 +336,7 @@ Thea (calm): To sit in the shade, and to tell me what he's invented. Today it wa
 Thea: I said, "Wim, I haven't had any use for mine in forty-one years." And he thought about it for a bit.
 [wait 0.8]
 Thea (happy): And he said, "Then you're owed the money back." And he gave me a button.
-She's sewn it on. It's right at the top, where one can't miss it.
+She's sewn it on. It's right at the top, where you can't miss it.
 
 
 === How Far Everything Is ===
@@ -344,8 +344,8 @@ when: hearts 2, from 6
 Thea (calm): Calla comes by sometimes, when it's dark. She tells me what's up there. And how far.
 Sym (think): In numbers?
 Thea (happy): In numbers! Everybody else says, "Oh, Thea, it's so beautiful." And then they feel dreadful, and pat my hand. She says, "That one's four hundred years away."
-Sym (soft): She means the light. It's been on its way for that long.
-Thea (soft): So I asked her if it's still there. And do you know, she couldn't tell me. She only sees what it was like when it set out.
+Sym (soft): She means the light. It takes that long to get here.
+Thea (soft): So I asked her if the star's still there. And do you know, she couldn't tell me. She only sees what it was like when the light set out.
 [wait 1.0]
 Thea (sly): I said, "Sit down, dear. That's just how I look at everybody."
 
@@ -358,18 +358,18 @@ Thea (awe): She does all the voices, Sym. In a *whisper*. There's a giant in it.
 Sym (laugh): So it's going well?
 Thea (calm): She takes one biscuit, and she eats it very slowly. And then she says, "Three thousand six hundred and ninety-one."
 [wait 0.6]
-Thea (soft): I've started making them smaller. I don't want her to get through them too fast.
+Thea (soft): I've started making the biscuits smaller. I don't want her to get through them too fast.
 
 
 === Somebody Sings, When the Wind's Right ===
 when: evening, from 6
-Thea (soft): Sit down, and be quiet. The wind's from the mill. Sometimes one gets something.
+Thea (soft): Sit down, and be quiet. The wind's from the mill. Sometimes you hear something.
 You sit down. There's the wind. There's a gate. And then, very thin and very far away, there's somebody singing.
-Sym (awe): Is that Linnea? She says that nobody's ever heard her.
+Sym (awe): Is that Linnea? She says nobody's ever heard her sing.
 Thea (sly): She says that to me as well.
 - You've got to tell her how good she is!
-    Thea (calm): If you tell a bird that you're listening, it starts to think about its feet.
+    Thea (calm): If you tell a bird you're listening, it starts to think about its feet.
 - (listen)
     [wait 1.6]
     It goes up, and it stays up there for a while, just to look round. Then somebody shuts a window.
-Thea (soft): I clap, of course. One has to. I do it with my gloves on.
+Thea (soft): I clap, of course. You have to. I do it with my gloves on.

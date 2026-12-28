@@ -5,22 +5,22 @@
 when: never
 Odile (stern): Sym. Come here. You go everywhere, and people tell you things. I need that.
 There's a chair by the door of the inn. It's old, and it doesn't match the others, and nobody's ever allowed to move it.
-Odile (calm): I sat on that. Thirty years ago. I came up the lane one night, in the snow, with one bag, and I sat down there in my wet coat, because I didn't think that I was staying.
-Sym (soft): And somebody said that you could.
+Odile (calm): I sat on that. Thirty years ago. I came up the lane one night, in the snow, with one bag, and I sat down there in my wet coat, because I didn't think I was staying.
+Sym (soft): And somebody said you could stay.
 Odile: Nobody said anything. I looked up, and there was a table in the corner, and a plate on it, with steam coming off. Nobody was sitting there.
 Odile (soft): And a voice out of the dark said, "There you are." As if I'd been *late*.
 - Who was it?
     Odile (cross): That's what I'd like to know! I had my face in the plate!
 - What was on the plate?
     Odile (soft): Leek pie. I didn't look up again until it was gone.
-Odile: And by then there was nobody there. I asked the old landlord. He swore that it wasn't him. I asked Bram, and he cried, but he'd have done that anyway.
+Odile: And by then there was nobody there. I asked the old landlord. He swore it wasn't him. I asked Bram, and he cried, but he'd have cried anyway.
 [wait 0.5]
 Odile (focus): All I've got is this. It was lying next to the plate.
 It's an old bill. "Two suppers." And under it, in a different hand, large and slanting downhill, somebody's written, "The second supper is paid for."
 Sym (awe): "The *second supper*." That's what the inn's called.
 Odile (calm): Well, what else would I have called it?
 [wait 0.6]
-Odile (stern): Take it to Agda, at the post office. She knows every hand in this valley. And if they're still alive, I want to know *how hungry*.
+Odile (stern): Take it to Agda, at the post office. She knows every hand in this valley. And if whoever wrote that is still alive, I want to know *how hungry*.
 
 
 === quest chair 2 ===
@@ -28,20 +28,20 @@ when: never
 Agda takes the bill by its edges. She doesn't read it. She weighs it on her palm, and then she smells it.
 Agda (calm): Thirty years. A winter. Leeks.
 Sym (awe): You can smell the *leeks?*
-Agda (calm): I can smell gravy, and I can read. One mustn't make a mystery of everything.
+Agda (calm): I can smell gravy, and I can read. You mustn't make a mystery of everything.
 She puts on her glasses, and goes along the line with one finger, very slowly.
-Agda (think): The letters are large, so that they can be felt. And the line runs downhill. Whoever wrote that wasn't looking at the paper.
+Agda (think): The letters are large, so that a finger can feel them. And the line runs downhill. Whoever wrote that wasn't looking at the paper.
 Sym (think): Because it was dark?
-Agda (soft): One might put it that way.
+Agda (soft): You might put it that way.
 - So you know who it was!
-    Agda (stern): I know who everything's from, young man. I've never yet said so across this counter. That's why people still write.
+    Agda (stern): I know who everything's from, young man. I've never once said it across this counter. That's why people still write.
 - Can you tell me anything at all?
     Agda (calm): I'm not permitted to say who wrote a thing. It would be the end of the post.
 Agda (think): But nobody's ever forbidden me to talk about *handwriting*. Do you see that S?
 Agda: It sits there like a cat with its tail round its feet. Only one person ever taught it like that. Miss Ambrose, up at the school.
 Sym (focus): And who did she teach?
 Agda (calm): Thea, for one.
-Sym (happy): So it's somebody who was in Thea's class! I'll ask her if she can remember who that might be!
+Sym (happy): So it's somebody who was in Thea's class! I'll ask her if she can remember who it might be!
 [wait 1.0]
 Agda looks at you over her glasses for quite some time.
 Agda (soft): Yes. You do that, dear.
@@ -58,13 +58,14 @@ Thea (sly): He's quick, once he's going.
 Sym (shock): *Thea!* It was *you!*
 Thea (stern): I was blind already. How could I have written a bill?
 - You could have felt for the edge.
-    Thea (flat): One's finger gets very cross when one asks it to do two things at once. So I'm told.
-- Agda says that the S is yours.
+    Thea (flat): A finger gets very cross when you ask it to do two things at once. So I'm told.
+- Agda says the S is yours.
     Thea (cross): Agda never said that in her life.
     Sym (worry): No. She said it by *not* saying it.
     Thea (happy): Good girl.
 [wait 0.6]
-Thea (calm): My stove was smoking. So I went over to the inn for my supper. And I had them lay two. I always have two laid, everybody knows that, and nobody asks, so don't you start.
+Thea (calm): My stove was smoking. So I went over to the inn for my supper. And I had them lay two places.
+Thea (calm): I always do. Everybody knows that, and nobody asks, so don't you start.
 Thea (soft): And then the door opened. And there was somebody standing there who didn't walk like anybody. She walked like somebody who's run out of road.
 [wait 0.8]
 Sym (soft): So you gave her the second one.
@@ -82,20 +83,20 @@ Sym (soft): It was Thea.
 [wait 1.2]
 Odile (flat): Thea.
 Sym: She'd had two places laid. She always does.
-Odile (shock): *Thea?* Thea's been coming in here for thirty years! She says that my gravy's *timid!* She sent back a *dumpling!*
+Odile (shock): *Thea?* Thea's been coming in here for thirty years! She says my gravy's *timid!* She sent back a *dumpling!*
 - She didn't want you to thank her.
     Odile (cross): Well, she's managed that! I've charged her for the *mustard!*
-- She says that you were late for it.
+- She says you were late for it.
     [wait 0.6]
     Odile (tears): She said that? "Late"?
-Sym (soft): I asked her why she never told you. She said that there was no need to interrupt. You were eating.
+Sym (soft): I asked her why she never told you. She said there was no need to interrupt. You were eating.
 [wait 1.4]
 Odile sits down. She does it on the chair by the door. In all these years you've never seen anybody sit on it.
-Odile (soft): I was, too. I'd had nothing since the Tuesday. I ate that pie as if somebody were going to take it away.
+Odile (soft): I was, too. I'd had nothing since the Tuesday. I ate that pie as if somebody was going to take it away.
 [wait 0.6]
-Odile (soft): I've laid that plate ten thousand times, Sym. And I always thought that I was the one it *started* with.
+Odile (soft): I've laid that plate ten thousand times, Sym. And I always thought it *started* with me.
 She wipes her eyes on her apron. Then she stands up, and she's a general again.
 Odile (stern): Right. Corner table. Tonight. Leek pie. One for her.
 Sym (soft): Two.
 Odile (soft): Two. And one for whoever comes in.
-Odile (stern): And the gravy, Sym. Go into the kitchen, and tell Bram that the gravy's got to be *brave*.
+Odile (stern): And the gravy, Sym. Go into the kitchen, and tell Bram the gravy's got to be *brave*.

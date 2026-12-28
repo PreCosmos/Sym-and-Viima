@@ -335,7 +335,7 @@ func _chop(t: Vector2i) -> void:
 		world.player.face(p)
 	_swing("chop", "axe", 0.5, 2.0, func() -> void:
 		Sound.play("stone" if stony else "chop")
-		world.cam.shake = 0.12
+		world.cam.jolt(0.12)
 		world._puff(p + Vector3.UP * 0.2, 7, Color("b9b4b8") if stony else Color("d9b080"), 0.16)
 		if s.is_empty():
 			Game.clear(t, "axe")
@@ -532,7 +532,7 @@ func use_knack() -> void:
 					if Game.debris.get(q, "") == "rubble":
 						Game.clear(q, "axe")
 					Game.till(q)
-				world.cam.shake = 0.2
+				world.cam.jolt(0.2)
 				world._puff(Garden.middle(t), 16, Color("8a6448"), 0.3))
 		"rill":
 			_do(cost, "water", 0.45, func() -> void:

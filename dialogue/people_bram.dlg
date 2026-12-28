@@ -7,7 +7,7 @@ Bram (glad_tears): Sym! Look at you! Come here! Don't mind me, it's the onions.
 Sym (think): Bram, there aren't any onions here.
 Bram (tears): No. They're down in the cellar.
 [wait 0.6]
-Bram (glad_tears): But I know that they're *there*.
+Bram (glad_tears): But I know they're *there*.
 
 
 === What Sort of Soup Are You ===
@@ -15,7 +15,7 @@ when: autumn, from 3
 Sym (happy): How are you, Bram?
 Bram (peace): Like a dumpling that's just been told it can float.
 Sym (laugh): That sounds good.
-Bram (focus): And you... hold still. You're a broth. Very clear. One sees right down to the bottom, and there's something lying there, and one doesn't like to ask.
+Bram (focus): And you... hold still. You're a broth. Very clear. You can see right down to the bottom. There's something lying there, and nobody likes to ask what.
 - It's a turnip.
     Bram (soft): Oh, my boy. It so often is.
 - It'll come up when it's ready.
@@ -33,7 +33,7 @@ Bram (sad): Does it? Did it say so?
 [wait 0.6]
 - (cut it quickly, before anybody can feel anything)
     Bram makes a noise like a kettle. Then the smell comes out.
-    Bram (glad_tears): Oh. Oh, it was *lovely* inside. One never knows that, from the edge.
+    Bram (glad_tears): Oh. Oh, it was *lovely* inside. You'd never know that from the edge.
 - (say a few words first)
     Sym (soft): You were very round. Nobody could've asked for more.
     Bram (tears): That's what I want on *mine*.
@@ -43,12 +43,12 @@ Bram (sad): Does it? Did it say so?
 
 === No Salt Needed ===
 when: day 13-15
-Bram (calm): On the morning when Ilo was gone, I made a soup. I didn't know what else to do with my hands.
+Bram (calm): The morning Ilo was missing, I made a soup. I didn't know what else to do with my hands.
 Bram: Eleven litres. I didn't need to salt it.
 Sym (soft): Oh, Bram.
 Bram (tears): And then somebody came running up the lane and shouted, "Found!" And I didn't need to salt the *second* pot, either.
 [wait 0.6]
-Bram (glad_tears): I took a bowl of that one over to Doro. She was so happy that she'd baked eighteen loaves without noticing. We swapped. We couldn't say a word. It was like two weathers meeting.
+Bram (glad_tears): I took a bowl of that one over to Doro. She was so happy, she'd baked eighteen loaves without noticing. We swapped. We couldn't say a word. It was like two weathers meeting.
 
 
 === The Peel in One Piece ===
@@ -58,10 +58,10 @@ He's peeling an apple. The peel's as long as his arm, and it's still all in one 
 [wait 0.8]
 Bram (glad_tears): THERE! From the top to the bottom! You were *there*, Sym! We'll tell people about this!
 Sym (happy): What do we do with it now?
-Bram (soft): You throw it over your shoulder, and it falls in the letter of the one you're going to marry.
+Bram (soft): You throw it over your shoulder, and it lands in the shape of a letter. That's who you're going to marry.
 He throws it. It falls down behind the cupboard.
 - Shall I fetch it out?
-    Bram (peace): Leave it. Thirty years I've thrown them, and they all go down there. It's a round gap. I've always taken that for an O.
+    Bram (peace): Leave it. I've been throwing them for thirty years, and they all end up down there. It's a round gap. I've always taken that as an O.
 - What if it's the wrong letter?
     Bram (stern): Then the *apple's* got it wrong.
 
@@ -91,10 +91,10 @@ Bram (glad_tears): I brought him some soup.
 
 === What Everybody Put In ===
 when: day 21-23
-Bram (soft): Doro says that nobody's allowed to ask who brought what for the big soup. I didn't ask. But I *know*, Sym. I had one spoonful, and there they all were.
+Bram (soft): Doro says nobody's allowed to ask who brought what for the big soup. I didn't ask. But I *know*, Sym. I had one spoonful, and there they all were.
 Bram: Carrots cut into tiny squares, all the same: that's Edda. A whole cabbage, not cut at all: Petra. A pinch of something from very far away, out of a paper that says "from very far away".
 Sym (laugh): Kass.
-Bram (tears): And at the back, quite shy, a bit of leek that somebody had tied in a bow. That was Matthis. I had to go behind the tree.
+Bram (tears): And at the back, quite shy, a bit of leek somebody had tied in a bow. That was Matthis. I had to go behind the tree.
 [wait 0.5]
 Sym (worry): And the turnip?
 Bram (soft): I'd know your handwriting anywhere.
@@ -106,14 +106,14 @@ Bram (stern): Say "ah".
 Sym: That's what *I* say to people.
 Bram (focus): Yes, and then you give them something bitter. Say "ah".
 He puts a spoon in. It's chicken, and thyme, and something that goes down like a warm cat.
-Bram (glad_tears): There. Maya mends them, and I persuade them that it was worth it.
+Bram (glad_tears): There. Maya makes people better, and I persuade them it was worth it.
 
 
 === Eleven in One Pod ===
 when: spring, from 30
 Bram (awe): Look. Eleven. Eleven peas in *one* pod.
 Sym (think): Is that a lot?
-Bram (tears): Eight's normal. Nine's a good year. And here somebody's moved up, and moved up, and moved up.
+Bram (tears): Eight's normal. Nine's a good year. And here everybody's moved up, and moved up, and moved up.
 [wait 0.6]
 Sym (soft): You can't cook them now, can you?
 Bram (glad_tears): I've put them in a little bowl. On the windowsill, with a view.
@@ -125,7 +125,7 @@ Bram (glad_tears): Maya wrote back! I sent up a broth, and the bowl came home, a
 Sym (happy): What does it say?
 He holds it out. It's wet right through, but you'd know the writing anywhere. There are two words on it.
 Sym: "More pepper."
-Bram (joy): That's a *complaint!* Oh, my boy! Anybody who's really ill says that it was lovely!
+Bram (joy): That's a *complaint!* Oh, my boy! People who are really ill just say it was lovely!
 
 
 === Two Yolks ===
@@ -147,9 +147,9 @@ Bram (glad_tears): For the dancing I've got Odile's shoulder. She has a dress fo
 
 === Cold ===
 when: summer
-Bram (sad): She said it at breakfast. Quite calmly. "Cold soup."
+Bram (sad): Odile said it at breakfast. Quite calmly. "Cold soup."
 Sym (worry): People do eat it, in summer.
-Bram: People do all kinds of things. A cold soup, Sym, is a soup that somebody was too late for.
+Bram: People do all kinds of things. Cold soup, Sym, is soup that somebody came too late for.
 - What if it's *meant* to be cold?
     Bram (shock): On *purpose?*
     [wait 0.6]
@@ -162,14 +162,14 @@ Bram: People do all kinds of things. A cold soup, Sym, is a soup that somebody w
 
 === Don't Call It a Salad ===
 when: summer, from 46
-Bram (soft): Smell that. No, not the red part. The green, where it was holding on.
+Bram (soft): Smell that. No, not the red part. The green part, where it was holding on to the plant.
 You smell it. It's a tomato. It smells of a whole afternoon.
 Bram: I cut it, and I put a bit of salt on it, and that's all. I don't do anything else.
 Sym (happy): So it's a sal...
 - A tomato, then.
     Bram (glad_tears): Yes. Thank you. That's all it ever wanted to be.
 - A *sad* salad?
-    Bram has to go and stand in the pantry for a moment. When he comes out, he's written it on the menu, and it costs two coins more.
+    Bram has to go and stand in the pantry for a moment. When he comes out, he's written "sad salad" on the menu, and it costs two coins more.
 
 
 === Waving Someone Off ===
@@ -180,13 +180,13 @@ Sym (soft): Was he here for long?
 Bram: One night. He had the potato cakes.
 The man's stopped. He's put down his rucksack. He's coming back.
 [wait 0.8]
-Sym (think): I think that he thinks something's happened.
+Sym (think): I think he thinks something's happened.
 Bram (glad_tears): They nearly always come back. That's how we sell so many second breakfasts.
 
 
 === Thunder and Pancakes ===
 when: day 50-52
-Bram (happy): Do you know what you do when there's thunder? Pancakes. You pour one at the flash, and you turn it at the bang.
+Bram (happy): Do you know what you do when there's thunder? Pancakes. You pour one when you see the flash, and you turn it when you hear the bang.
 Sym (awe): Does that work?
 Bram (calm): If the storm's three miles off, they're perfect. At one mile they're pale. When it was right over the roof I threw four of them at the ceiling, and Rook caught three.
 
@@ -195,7 +195,7 @@ Bram (calm): If the storm's three miles off, they're perfect. At one mile they'r
 when: day 54-56
 Bram (soft): I don't want to ask you anything.
 Sym (soft): Thank you, Bram.
-Bram (tears): I've only noticed that you've got something on your mind, like a pot with the lid on. And I thought that a pot like that can boil over, if one hasn't got a...
+Bram (tears): I've only noticed that you've got something on your mind, like a pot with the lid on. And I thought, a pot like that can boil over, if you haven't got a...
 [wait 0.6]
 Bram (glad_tears): It's a cheese pasty. It's still warm. It hasn't got anything to do with anything.
 [rest 10]
@@ -207,8 +207,8 @@ Bram (glad_tears): It's a cheese pasty. It's still warm. It hasn't got anything 
 when: autumn, day 6-14
 Bram (soft): I'd never say anything against Doro's bread.
 Sym: No.
-Bram: It's a *proud* bread. It's got a crust like a front door. You have to dip it in, to let it know that it's among friends.
-Sym (worry): She says that you drown it.
+Bram: It's a *proud* bread. It's got a crust like a front door. You have to dip it in the soup, so it knows it's among friends.
+Sym (worry): She says you drown it.
 Bram (shock): I *bathe* it!
 
 
@@ -216,7 +216,7 @@ Bram (shock): I *bathe* it!
 when: winter, from 17
 Bram (tears): Aldo's told me a joke.
 Sym (worry): Was it that bad?
-Bram: There's a man who goes to the baker, and he says, "I'd like a loaf that isn't fresh." And the baker says, "I'm afraid the polite ones are all we've got."
+Bram: There's a man who goes to the baker, and he says, "I'd like a loaf that isn't fresh." And the baker says, "I'm afraid we've sold all the polite ones."
 [wait 0.8]
 Sym (think): And?
 Bram (tears): But then he *never got his loaf*, Sym! He just goes home!
@@ -227,7 +227,7 @@ Bram (tears): But then he *never got his loaf*, Sym! He just goes home!
 === The Ring in the Pie ===
 when: hearts 1
 Sym (bright): How did you ask Odile to marry you?
-Bram (glad_tears): With a pie. I'd baked the ring into it. In the middle, so that she'd come to it slowly.
+Bram (glad_tears): With a pie. I'd baked the ring into it. In the middle, so she'd come to it slowly.
 Sym (happy): That's beautiful. What did she say?
 Bram (soft): She said, "That was good. Is there any more?"
 [wait 1.0]
@@ -237,11 +237,11 @@ Bram (calm): She's always been a quick eater. We got married four days later tha
 
 === Between Two Spoonfuls ===
 when: hearts 2
-Bram (calm): People think that it's sad, when I cry. Your Maya examined me once. My chest, and my eyes, with a little lamp.
+Bram (calm): People think I'm sad when I cry. Your Maya examined me once. My chest, and my eyes, with a little lamp.
 Sym (think): And what was it?
-Bram (happy): "Nothing's wrong with it," said Maya. "It's only that yours hasn't got a lid."
+Bram (happy): "There's nothing wrong with your heart," said Maya. "It just hasn't got a lid."
 [wait 0.6]
-Bram (soft): My father had one. A big, heavy one. At his own wedding he said, "Pleasant." My mother told me that. She said, "Bram, if it comes up, let it come up. It's only soup."
+Bram (soft): My father's heart had a lid. A big, heavy one. At his own wedding he said, "Pleasant." My mother told me that. She said, "Bram, if it comes up, let it come up. It's only soup."
 
 
 === Four Rows of Holes ===
@@ -270,9 +270,9 @@ Bram (calm): So I took the little pot. I took two carrots, and two potatoes. I d
 [wait 0.8]
 Bram (soft): I'd got three plates down.
 [wait 0.6]
-Bram: I put one back. And I stood there. And then I thought, no, but there's got to be one over, that's the rule of the house. So I got it down again.
+Bram: I put one back. And I stood there. And then I thought, no, but there's got to be one plate extra, that's the rule of the house. So I got it down again.
 [wait 1.0]
-Bram (glad_tears): And that's three! It'll *always* be three, Sym! I needn't practise at all!
+Bram (glad_tears): And that's three! It'll *always* be three, Sym! I don't have to practise at all!
 There it is. You've never been so glad to see anybody cry.
 
 
@@ -281,7 +281,7 @@ There it is. You've never been so glad to see anybody cry.
 === Mother's, on Wednesdays ===
 when: quest soup
 Bram (happy): I make it every Wednesday now. My mother's.
-Sym (happy): And who gives it to you?
+Sym (happy): And who serves it to you?
 Bram (glad_tears): They take turns! Odile does it like an order. Tamsin does it with a bow. Last week I had Col. He put it down in front of me, and he said, "Soup. 1200 hours." I could hardly *hold the spoon*.
 
 
@@ -312,9 +312,9 @@ Bram (peace): Today I'm a rice pudding. Nothing special. But warm all the way th
 when: always
 Bram (focus): Taste this. What does it need?
 Sym (think): Nothing.
-Bram (glad_tears): *Nothing*. He says that it needs nothing. Odile! He says that it needs *nothing!*
+Bram (glad_tears): *Nothing*. He says it needs nothing. Odile! He says it needs *nothing!*
 
 
 === Bram small 4 ===
 when: always
-Bram (soft): You came the short way today. I can hear it from your breath. Sit, sit. The soup won't run away. I've asked it.
+Bram (soft): You came the short way today. I can hear it in your breath. Sit, sit. The soup won't run away. I've asked it.

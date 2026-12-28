@@ -34,7 +34,7 @@ homes for wild animals, and talk to somebody you cannot see.
 
 It begins on the first morning of autumn and ends in the last night of summer. A season
 is 14 days, so the year is 56 days. A day runs from 06:00 to midnight and lasts
-twelve and a half minutes. The clock stands still while people talk, and anybody may go to bed
+twenty-five minutes. The clock stands still while people talk, and anybody may go to bed
 early. (`scripts/core/calendar.gd` has the days, their titles, and what the sky does on each.)
 
 | Season | What it is about | What happens |

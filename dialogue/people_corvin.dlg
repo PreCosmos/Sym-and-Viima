@@ -15,7 +15,7 @@ Corvin (tired): "BAKER STILL AWAKE." That's page one. On page two there's a draw
 when: autumn
 Corvin (stern): I've got to print a correction. On Thursday I wrote that Berit's pumpkin weighed as much as Aldo.
 Sym (think): And it doesn't?
-Corvin: It weighs as much as Aldo *said* that he weighs.
+Corvin: It weighs as much as Aldo *said* he weighs.
 [wait 0.5]
 Corvin (worry): Berit brought the scales to the office. She brought Aldo. I've never had a story develop like that.
 
@@ -24,11 +24,11 @@ Corvin (worry): Berit brought the scales to the office. She brought Aldo. I've n
 when: autumn, from 4
 Corvin (think): What will the weather do tomorrow? You're out of doors a lot.
 - It'll rain.
-    Corvin (focus): "RAIN FEARED." By whom?
+    Corvin (focus): "RAIN FEARED." Who by?
     Sym: Nobody. The turnips are quite looking forward to it.
     Corvin (happy): "RAIN *AWAITED*." You've got a gift for this.
 - It'll be fine.
-    Corvin (sad): You can't print "fine". I've tried. People think that you're hiding something.
+    Corvin (sad): You can't print "fine". I've tried. People think you're hiding something.
 - It'll be the same as today.
     Corvin (awe): "WEATHER TO CONTINUE." I can use that *every week*.
 
@@ -38,7 +38,7 @@ when: day 12-13, flag ilo_saved
 There are letters lying all over the floor behind the library, hundreds of them, as if somebody had dropped a drawer.
 Corvin (tired): I know. I'll pick them up.
 Sym (soft): What happened?
-Corvin (calm): When Ilo was gone, I came in here and I started on the page. One does. It's what I was trained for. The hands do it by themselves.
+Corvin (calm): When Ilo was gone, I came in here and started putting the front page together. It's what I was trained for. My hands do it by themselves.
 [wait 0.8]
 Corvin (soft): And I'd got the I, and the L, and I was holding the O.
 [wait 1.0]
@@ -48,7 +48,7 @@ Corvin (soft): So I dropped it, and got my boots, and went out with the rest of 
 === Number of Lanterns Disputed ===
 when: day 13-14
 Corvin (focus): How many lanterns will there be? I need a figure.
-Sym (soft): As many as there are people who aren't there.
+Sym (soft): One for everybody who isn't here any more.
 He writes that down. Then he looks at it, and he takes the pencil from behind his ear, and puts it back again.
 Corvin (think): That's not a figure.
 Sym (soft): No.
@@ -62,7 +62,7 @@ Sym (think): Couldn't you use shorter words?
 Corvin shows you page one. It's about the cold.
 Sym (focus): "ICY. VRY ICY. TWO MN SLIP ON HILL. NO BONS BROKN."
 [wait 0.5]
-Corvin (sad): Doro thinks that it's about *buns*. She's written me a letter.
+Corvin (sad): Doro thinks it's about *buns*. She's written me a letter.
 
 
 === An Interview with Gerald ===
@@ -76,22 +76,22 @@ Corvin (awe): Forty minutes. I ended up telling him about my *father*.
 
 === Editor Finds Seat ===
 when: day 21-23
-Corvin (soft): I was going to report on the Long Table. I stood at the end of it with my notebook. That's how it's done. One stands at the end.
+Corvin (soft): I was going to report on the Long Table. I stood at the end of it with my notebook. That's how it's done. You stand at the end.
 Sym (think): I didn't see you standing.
 Corvin (worry): No. Odile came by. She said, "Are you a guest, or are you a coat stand?" And she took the notebook, and she put a *spoon* in my hand.
 [wait 0.8]
-Corvin (soft): So there's no report. I couldn't tell you what happened. I know that somebody sang, and that my feet were warm.
+Corvin (soft): So there's no report. I couldn't tell you what happened. I know somebody sang, and my feet were warm.
 
 
 === Signed, A Reader ===
 when: winter, from 19
 Corvin (happy): Letters to the editor! Five this week! "Sir, there is a comma missing on page two."
 Corvin: "Sir, there is a comma *too many* on page two." "Sir, I have found the comma. It's on page three." They're all signed "A Reader".
-Sym (sly): They smell a bit of library.
+Sym (sly): They smell a bit like the library.
 Corvin (shock): No! Do you think so?
 [wait 0.6]
 Behind the wall there's a silence. It's a very careful one.
-Corvin (soft): Don't say anything. She thinks that I don't know. I leave one out for her every week. I put it somewhere different each time.
+Corvin (soft): Don't say anything. She thinks I don't know. I leave out one comma for her every week. Somewhere different each time.
 
 
 === The Goat Has No Comment ===
@@ -108,7 +108,7 @@ Corvin (awe): "GOAT SEIZES EVIDENCE."
 when: day 37-39
 A sheet of paper is pinned to the library door. There's another one pinned over it, and another one over that.
 Sym (focus): "NINE: Maya asleep. TEN: Asleep. ELEVEN: Asleep. Snored. TWELVE: Denies snoring. Asleep."
-Corvin (worry): People kept on coming by to ask. They pretended that they wanted books. *Petra* took out a book of poems.
+Corvin (worry): People kept on coming by to ask. They pretended they wanted books. *Petra* took out a book of poems.
 [wait 0.6]
 Sym (soft): There's one here for four in the morning.
 Corvin (calm): There was somebody standing there at four in the morning.
@@ -120,9 +120,9 @@ Corvin (soft): Several people, as a matter of fact. We had tea.
 when: day 40-42
 Corvin (happy): I've already set the page for Blossom Night. "SMITH ASKED TO DANCE."
 Sym (worry): But it hasn't happened yet.
-Corvin (calm): I set it every year. Then I take it apart again. I've got the letters lying ready in a little box, so that I shan't have to look for them.
+Corvin (calm): I set it every year. Then I take it apart again. I keep the letters ready in a little box, so I won't have to look for them.
 - What does Kass say about it?
-    Corvin (sly): He bought the box from me. And then he brought it back, and he said that I should "look after it for the time being".
+    Corvin (sly): He bought the box from me. And then he brought it back, and he said I should "look after it for the time being".
 - And if she says yes?
     [wait 0.8]
     Corvin (worry): Do you know, I haven't got a letter big enough.
@@ -140,7 +140,7 @@ Corvin (think): I've got room for one more. Do you want anything?
     [wait 0.4]
     Corvin (soft): No, it won't.
 - "THANK YOU."
-    Corvin (think): To whom?
+    Corvin (think): Who to?
     Sym (soft): They'll know.
     Corvin (soft): Five people will come in and ask me if it was them. I'll say yes.
 
@@ -165,20 +165,20 @@ Sym: He's standing in it.
 Corvin (sad): In the city I had four robberies a day, and I didn't know any of the people. Here I can't get through *one* without somebody being nice.
 
 
-=== Storm Leaves Umbrella ===
+=== Storm Leaves Hat ===
 when: day 51-53
 Corvin (bright): I had a whole page ready about the storm. "DAMAGE." And then I went round, and I asked everybody what they'd lost.
 Sym (soft): What did they lose?
 Corvin (focus): Eleven tiles, one gate, and a hat. And by the time I'd written it down, Rook had done the tiles, and your father was carrying the gate.
 Sym (think): And the hat?
-Corvin (soft): There were two in the tree. So somebody's one up. "STORM LEAVES HAT."
+Corvin (soft): There were two hats in the tree. So somebody's gained one. "STORM LEAVES HAT."
 
 
 === Space Reserved ===
 when: day 54-56
 There's an empty square in the middle of the front page. He's drawn a very neat line round it.
 Sym (tired): What goes in there?
-Corvin (calm): I don't know yet. One gets a nose for it. I was in the square this morning, and I thought, somebody here's about to have a day.
+Corvin (calm): I don't know yet. You get a nose for these things. I was in the square this morning, and I thought, somebody here's about to have a big day.
 [wait 0.6]
 Corvin (soft): No, don't tell me. I'm not asking. I'd only get it wrong.
 [wait 0.6]
@@ -193,7 +193,7 @@ Corvin (happy): Have you ever noticed? You can tell who's read what. There's alw
 Sym (think): Who's got the most?
 Corvin (sly): Your father. He told me he only takes it to light the stove. He's got the whole of the harvest report on his left hand.
 [wait 0.6]
-Corvin (soft): I came round once with a new ink. It doesn't come off on you. It was very expensive. Everybody could deny everything.
+Corvin (soft): I once tried a new ink that doesn't come off on your hands. It was very expensive. Suddenly everybody could deny everything.
 Corvin (calm): I went back to the old one.
 
 
@@ -202,9 +202,9 @@ when: hearts 2
 Sym (think): Was it exciting? On the paper in the city?
 Corvin (bright): Every day! Fires! Scandals! I had a desk by the window, and a boy who did nothing but *run*!
 [wait 0.6]
-Corvin (think): There was a man who lived below me. He whistled in the mornings, on the stairs. And one day I was setting the page, and there was his name. Page five, at the bottom.
+Corvin (think): There was a man who lived below me. He whistled in the mornings, on the stairs. And one day I was setting the death notices, and there was his name. Page five, at the bottom.
 [wait 0.8]
-Corvin (soft): I'd had him in my hand. Twelve letters. It was only afterwards that I noticed it was quiet on the stairs.
+Corvin (soft): I'd had his name in my hand. Twelve letters. Only afterwards did I notice it was quiet on the stairs.
 [wait 1.0]
 Corvin (calm): Joss had a cold last month. I put it on page *one*.
 
@@ -224,12 +224,12 @@ Corvin (soft): That one was factually wrong.
 
 === Not Enough for Both ===
 when: hearts 4
-There's a tray at the very back of the shelf. The letters in it have been tied up with string, all ready to print. Everything's the wrong way round, so it takes you a while.
+There's a tray at the very back of the shelf. The letters in it have been tied up with string, all ready to print. Everything's back to front, so it takes you a while to read it.
 Sym (focus): "EDITOR LEAVES."
-Corvin (calm): I set that in my first week. I'd only come for the one summer. I thought, then I'll have it ready.
+Corvin (calm): I set that in my first week. I'd only come for one summer. I wanted to have the headline ready.
 [wait 0.8]
-Sym (think): There are holes in it.
-Corvin (worry): I ran out of E's. It was only a loan. I needed one for "BEES". And one for "PEAS EARLY". And then there was "NEW BENCH", and I took the V for "VILLAGE EATS"...
+Sym (think): There are gaps in it.
+Corvin (worry): I ran out of E's. I was only borrowing. I needed one for "BEES". And one for "PEAS EARLY". And then there was "NEW BENCH", and I took the V for "VILLAGE EATS"...
 You turn the tray to the light. There isn't much left. There's a D, and an I, and a very small full stop.
 [wait 1.2]
 Sym (soft): You could always buy some more.
@@ -245,7 +245,7 @@ Corvin (calm): I really must get round to that.
 when: quest news
 Corvin (awe): I've been round the houses. Do you know where that front page is? The one with everybody on it?
 Sym (soft): Father's got it over the workbench.
-Corvin: Odile's got it over the stairs! Garrick has it on the mill door, he says that it's "only a matter of time". Agda has *framed* it.
+Corvin: Odile's got it over the stairs! Garrick has it on the mill door, he says it's "only a matter of time". Agda has *framed* it.
 [wait 0.8]
 Corvin (soft): In the city they used to wrap fish in me.
 
@@ -256,14 +256,14 @@ Corvin (happy): It's a regular column now. Ilo hands it in every Thursday. Ilo w
 Sym (laugh): What does it say this week?
 He gives you the slip of paper. There's jam on it.
 Sym (soft): "All here. Counted twice. The goat stood behind Osk, but I got it."
-Corvin (soft): I don't change a word of it. It hasn't got a single comma, and next door there hasn't been so much as a *cough*.
+Corvin (soft): I don't change a word of it. It hasn't got a single comma, and from the library next door there hasn't been so much as a *cough*.
 
 
 === Eleven People and a Sock ===
 when: quest sock
 Corvin (bright): Eleven replies to one sock! I've never had anything like it! I once offered a free *cow*, and I got two.
 Sym (think): Why did they all write, if it wasn't theirs?
-Corvin (think): I asked them. Garrick said that it was nice to see something in there that he could help with.
+Corvin (think): I asked them. Garrick said it was nice to see something in the paper he could help with.
 [wait 0.6]
 Corvin (sly): So this week I've put in, "LOST, one button." I haven't lost a button. I'm just curious to see who comes by.
 

@@ -32,7 +32,7 @@ Sym (happy): Do you wipe your feet?
 [light yes]
 Sym (laugh): You haven't got anything *on* them!
 [light confused]
-Sym (soft): No. You're right. That isn't what it's about.
+Sym (soft): No. You're right. That isn't the point.
 
 
 === Can you smell things? ===
@@ -41,7 +41,8 @@ Sym (worry): Not even bread?
 [light no]
 Sym (sad): Not even *Kass*?
 [light laugh]
-Sym (focus): All right. I'll have to get a lot better at describing. Bread smells the way a hand feels on the back of your neck, when you're small, and it's somebody nice.
+Sym (focus): All right. I'll have to get a lot better at describing things.
+Sym (focus): You know when you're small, and somebody nice puts a hand on the back of your neck? Bread smells the way that feels.
 [light again]
 Sym (soft): On the back of your neck. When you're small.
 [light steady]
@@ -57,8 +58,8 @@ Sym (bright): Do you want me to tell you what it's like?
     [light steady]
 - It's horrible, and then somebody gives you soup.
     [light yes]
-    Sym (think): I think that cold might have been invented by soup.
-Sym (soft): It isn't all bad. You always know exactly how far you go.
+    Sym (think): I think cold might have been invented by soup.
+Sym (soft): It isn't all bad. You always know exactly where you end.
 
 
 === Can the deer see you? ===
@@ -67,7 +68,7 @@ Sym: You don't know either?
 [light no]
 Sym (think): When he lies down here by the water, he always leaves a gap between us. A big one. As if he were making room.
 [wait 0.6]
-Sym (soft): I thought that he didn't like my boots.
+Sym (soft): I thought he didn't like my boots.
 [light steady]
 
 
@@ -79,7 +80,7 @@ Sym: Fewer?
 [light no]
 Sym (awe): The *same*? Exactly the same?
 [light yes]
-Sym (think): Thea says that it's like shoes.
+Sym (think): Thea says it's like shoes. There's exactly one for each of us.
 [light laugh]
 Sym (soft): I wonder which one is mine.
 [wait 1.0]
@@ -122,8 +123,8 @@ Sym (worry): Was that all of it?
 [light laugh]
 Sym (laugh): You're laughing at your own joke!
 [light yes]
-Sym (happy): I'm sure that it was very good.
-You tell it to Kass later on. Kass says that he's heard it before.
+Sym (happy): I'm sure it was very good.
+Later on you tell it to Kass. Kass says he's heard it before.
 
 
 === Is there a monster in the lake? ===
@@ -193,11 +194,11 @@ Sym (soft): That was very fast.
 
 === Do the Invi have a king? ===
 [light no]
-Sym: Is there somebody who's in charge?
+Sym: Is anybody in charge?
 [light yes]
 Sym (think): And does everybody do what they're told?
 [light laugh]
-Sym (happy): It's the same with us and Maya. Maya only has to raise one eyebrow, and then we all go on doing it, but very *quietly*.
+Sym (happy): It's the same with us and Maya. Maya only has to raise one eyebrow, and we all go on with what we were doing, but very *quietly*.
 
 
 === Can you sit on a chair? ===
@@ -233,7 +234,7 @@ Sym (pout): I wasn't thinking anything.
 Sym: Is she ever?
 [wait 0.6]
 [light no]
-Sym (think): Once, at harvest time, she fell asleep standing up, and nobody noticed until somebody paid.
+Sym (think): Once, at harvest time, she fell asleep standing up, and nobody noticed until somebody wanted to pay.
 
 
 === Is Kass really going to leave tomorrow? ===
@@ -257,7 +258,7 @@ Sym (happy): I'll put down "no". Have you got a nose?
 [light yes]
 Sym: Is it a good one?
 [light confused]
-Sym (think): No, you're right. Nobody knows that about their own. I'll just put down "nose".
+Sym (think): No, you're right. Nobody knows that about their own nose. I'll just put down "nose".
 [fact Vima: long hair (not tidy). Nose.]
 
 
@@ -294,7 +295,7 @@ when: from 8, hearts father 1
 Sym (soft): No. Nobody's told you either.
 [light no]
 [wait 0.6]
-Sym (sad): I thought that you might have seen something. I'd just have liked to know that she got there all right.
+Sym (sad): I thought you might have seen something. I'd just have liked to know that my mother got there all right.
 [light at -12.1,5.3]
 [light steady]
 The light comes in to the shore and stays by your knee. It doesn't try to say anything. It's good at that.
@@ -333,7 +334,7 @@ Sym: Is it something that could happen today?
 Sym (soft): Is it that one day I just don't come?
 [wait 1.0]
 [light yes]
-Sym (soft): I'm afraid of that as well. That I come, and it's sunny, and it's dark.
+Sym (soft): I'm afraid of that as well. That I come, and the sun's out, and the lake stays dark.
 [light steady]
 [wait 0.8]
 Sym (happy): Well. At least there are two of us now.
@@ -372,7 +373,7 @@ Sym (soft): No, that's not a yes or no. Is it like talking?
 [light no]
 Sym: Is it like waving?
 [light no]
-Sym (think): Is it like... when you've had your hands in your pockets, and then you take them out, because there's somebody coming that you know?
+Sym (think): Is it like... when you've had your hands in your pockets, and then you take them out, because somebody you know is coming?
 [wait 0.6]
 [light steady]
 Sym (soft): I thought so. It looks like that.
@@ -383,7 +384,7 @@ when: flag fox_given
 [light confused]
 Sym (bright): With the light. If you hold your hands like this, there's a rabbit on the wall.
 [light no]
-Sym (worry): Oh. No. You'd need hands that are in the way of something.
+Sym (worry): Oh. No. You'd need hands that the light doesn't go straight through.
 [wait 0.6]
 Sym (happy): I'll do the rabbit. You hold the sun.
 [act sym hands 5s]
@@ -410,7 +411,8 @@ Sym (think): But you can't have *heard* it. She signs.
 [light yes]
 Sym (awe): Can you *read* signing?
 [light yes]
-Sym (joy): Then Rhea can talk to you! But you can't talk to Rhea. And I can talk to Rhea about you, but if you want to say something back, then I have to...
+Sym (joy): Then Rhea can talk to you! But you can't talk to Rhea.
+Sym (think): And I can talk to Rhea about you, but if you want to say something back, then I have to...
 Sym (think): I'm going to need to draw this.
 [light laugh]
 
@@ -418,9 +420,10 @@ Sym (think): I'm going to need to draw this.
 === Do you want to know a secret? ===
 when: from 9
 [light yes]
-Sym (soft): When I was nine I told everybody that the brook had taken my shoe. It hadn't. I'd thrown it in. I wanted to see if anybody would come and look for it.
+Sym (soft): When I was nine I told everybody the brook had taken my shoe. It hadn't. I'd thrown it in.
+Sym (soft): I wanted to see if anybody would come and look for it.
 [light yes]
-Sym (soft): My mother did. She was in there up to her waist. She never found it. She said that it was the best shoe-hunting she'd had in years.
+Sym (soft): My mother did. She was in there up to her waist. She never found it. She said it was the best shoe-hunting she'd had in years.
 [wait 0.6]
 [light steady]
 
@@ -429,7 +432,7 @@ Sym (soft): My mother did. She was in there up to her waist. She never found it.
 [light yes]
 Sym (awe): So they're always there.
 [light yes]
-Sym (think): And everybody goes to bed at night and thinks that somebody's just switched them on.
+Sym (think): And every night everybody thinks somebody's just switched them on.
 [light laugh]
 Sym (soft): I'll be thinking about that all day now. I'll be standing in the leeks, and there'll be *stars*.
 
@@ -453,9 +456,9 @@ when: from 14
 [light yes]
 Sym (worry): I don't mean the talking. I mean healing people.
 [light yes]
-Sym (soft): I only ever notice the ones that I'm not good at.
+Sym (soft): I only ever notice the ones I can't help.
 [wait 0.8]
 [light yes]
-Sym (think): Is that a yes, I do? Or a yes, you know?
+Sym (think): Is that "yes, you do"? Or "yes, I know you do"?
 [light yes]
 Sym (laugh): That's no help at all.

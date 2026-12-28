@@ -7,7 +7,7 @@
 
 === gift maya love 1 ===
 when: always
-Maya (happy): You looked at what I ran out of. That's what the present is. This I could have got by myself.
+Maya (happy): You noticed what I'd run out of. That's the real present. The thing itself I could have got on my own.
 
 
 === gift maya love 2 ===
@@ -44,7 +44,7 @@ Maya (flat): I see. And how long have you had this?
 === gift father love 1 ===
 when: always
 Father: Hm.
-He turns it over, and round, and then he puts it where he can see it from the lathe. That was the fifth. *Your mother would have liked that.*
+He turns it over, and round, and then he puts it where he can see it from the lathe. That was the fifth "Hm". *Your mother would have liked that.*
 
 
 === gift father love 2 ===
@@ -83,7 +83,7 @@ Father: Soup.
 === gift father bowl ===
 when: always
 Father (think): I made this.
-Sym (worry): Yes. It's... I thought that you might like it.
+Sym (worry): Yes. It's... I thought you might like it.
 Father (happy): Do like it. Nice work.
 
 
@@ -115,7 +115,7 @@ Ilo (sad): Oh. I've never had one.
 
 === gift ilo other ===
 when: always
-Ilo (think): I'll put it with the things that I don't understand yet.
+Ilo (think): I'll put it with the things I don't understand yet.
 Sym: Is that a big pile?
 Ilo (stern): It's a *room*.
 
@@ -134,7 +134,7 @@ Thea (happy): Don't tell me. Let me... oh. *Oh*, you clever boy.
 
 === gift thea love 2 ===
 when: always
-Thea (soft): I'll put it here, on the table, in the middle. So that everybody can reach.
+Thea (soft): I'll put it here, on the table, in the middle. So everybody can reach it.
 
 
 === gift thea like 1 ===
@@ -213,7 +213,7 @@ Kass (soft): Neither do I. I'm not selling it.
 
 === gift kass love 2 ===
 when: always
-Kass (glad_tears): Nobody ever gives me anything. They always think that I've already *got* one.
+Kass (glad_tears): Nobody ever gives me anything. They always think I've already *got* one.
 
 
 === gift kass like 1 ===
@@ -225,7 +225,7 @@ Kass (happy): Magnificent! I'd have charged you *double* for that!
 when: always
 Kass (joy): What do I owe you?
 Sym: Nothing. It's a present.
-Kass (worry): I don't know how that goes. Do I still get to haggle?
+Kass (worry): I don't know how presents work. Can I still haggle?
 
 
 === gift kass other ===
@@ -237,7 +237,7 @@ Kass (calm): He's got three.
 
 === gift kass turnip ===
 when: always
-Kass (sad): I've sold sand in the desert, Sym. I've sold a man his own hat. And I can't do anything for you there.
+Kass (sad): I've sold sand in the desert, Sym. I've sold a man his own hat. And I can't help you with that.
 
 
 # --- Petra
@@ -258,7 +258,7 @@ Petra (calm): Good.
 === gift petra like 1 ===
 when: always
 Petra (calm): Useful.
-That's her highest praise but one.
+That's the second-highest praise she has.
 
 
 === gift petra like 2 ===
@@ -293,7 +293,7 @@ Rhea (awe, sign): Do you see that colour? No, you don't. Come here, stand where 
 
 === gift rhea like 1 ===
 when: always
-Rhea (happy, sign): Thank you. I'm going to be unbearable about this to the goat.
+Rhea (happy, sign): Thank you. I'm going to show this off to the goat. I'll be unbearable.
 
 
 === gift rhea like 2 ===
@@ -310,4 +310,4 @@ Rhea (think, sign): It's so ugly. I love it. Don't take it away.
 
 === gift rhea turnip ===
 when: always
-Rhea makes a sign that you've never seen before. She didn't teach you that one when you were six.
+Rhea makes a sign you've never seen before. She didn't teach you that one when you were six.

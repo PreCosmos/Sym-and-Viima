@@ -12,7 +12,7 @@ He waits. He's got the most hopeful face in four valleys.
     Berit (flat): I heard. Fetch the pails.
 - (groan)
     Aldo (joy, clap): A groan! From down in the boots! Do you know how long you have to work for one of those?
-- "And he's never moved up?"
+- "And he's never moved up in the job?"
     Aldo looks at you. His lip trembles.
     Aldo (awe): He hasn't got a leg to... Sym. *Sym*. You're one of *us*.
 
@@ -31,7 +31,7 @@ Aldo (happy): There were *forty*! We've never had such leeks!
 - "You should have told the cabbages."
     Aldo (awe): Because they keep things to their *hearts!* Sym! Say it again! Say it to Berit!
 - "What was the secret?"
-    Aldo (soft): I'm very fond of my wife. It turned out that people knew.
+    Aldo (soft): I'm very fond of my wife. It turned out everybody knew already.
 In the next row Berit pulls up a cabbage as if it had said something.
 
 
@@ -40,29 +40,29 @@ when: autumn, from 3
 Berit's voice comes over the hedge. It says, "ALDO. WHAT is the PIG doing down there?"
 Aldo (bright): You wrote it down for me, my love! It's on the slate! "Aldo: sow in the lower field."
 [wait 0.8]
-There's nothing to be heard from behind the hedge. It's a very large nothing.
-Aldo (sly): I can see her from here. She's having a lovely time.
+It goes quiet behind the hedge. It's a very large quiet.
+Aldo (sly): I can see the pig from here. She's having a lovely time.
 Sym (worry): Are you in trouble?
 Aldo (peace): Oh, terrible. But Theodora's turned over half the field by herself, and I haven't lifted a spade.
 
 
 === Yesterday It Was Ajar ===
 when: day 12-13
-There's a barn, and there's a hole in the front of it, in the shape of a door.
+There's a hole in the front of the barn. It's the shape of a door.
 Sym (worry): Was that the storm?
 Aldo (sad): Yesterday, it was ajar.
 [wait 0.6]
 Aldo (bright): Today, it's *afar!*
 Sym (think): How far?
-Aldo (happy, point): Garrick's got it. It landed flat, in his yard, right the way up. He looked at it for a while, and then he knocked.
+Aldo (happy, point): Garrick's got it. It landed flat in his yard. He looked at it for a while, and then he knocked.
 
 
 === The One That Came Too Late ===
 when: day 13-14
-Aldo (soft): Mine's for my dad. He never laughed either. It runs in the people I'm fond of.
+Aldo (soft): My lantern's for my dad. He never laughed either. It runs in the people I'm fond of.
 Sym (soft): Never?
-Aldo (calm): He shook a bit. If you'd got a good one in. You had to know where to look.
-Aldo (sad): When he was lying there, that last evening, he said, "Well, go on, then." And I couldn't think of one, Sym. *Me*. I had nothing.
+Aldo (calm): He shook a bit, if the joke was good. You had to know where to look.
+Aldo (sad): When he was lying there, that last evening, he said, "Well, go on, then." And I couldn't think of a joke, Sym. *Me*. I had nothing.
 [wait 1.0]
 Aldo (soft): It came to me seven weeks later, in the turnips. It was a beauty.
 Sym (soft): Did you tell it to anybody?
@@ -71,10 +71,10 @@ Aldo (soft): I'm going to tell it to the lantern. I hung it where there's a drau
 
 === The Potato of Honour ===
 when: autumn, from 5
-Aldo (happy): Garrick says that it'll rain on Thursday. I say that it won't. The loser gets the potato.
+Aldo (happy): Garrick says it'll rain on Thursday. I say it won't. The loser gets the potato.
 Sym (think): What potato?
 He takes it out of his waistcoat. It's very small, and quite black, and it's got a ribbon on it.
-Aldo (awe): It's been back and forth for eleven years. He's had it for six of them. He says that he expected that.
+Aldo (awe): It's been back and forth for eleven years. He's had it for six of them. He says he expected that.
 - "What happens if somebody eats it?"
     Aldo (shock): *Eats* it? Sym. It's older than Pim.
 - "Could I join in?"
@@ -82,7 +82,7 @@ Aldo (awe): It's been back and forth for eleven years. He's had it for six of th
 - (salute the potato)
     You salute. So does Aldo. For a moment it's really quite solemn.
 [wait 0.4]
-Aldo (sly): I lose on purpose now and then. He does worry about it, when it's here.
+Aldo (sly): I lose on purpose now and then. He worries about the potato when it's here.
 
 
 === Something Has to Break It ===
@@ -102,7 +102,7 @@ Aldo (worry): Not a smile. I told it to the cows, the goose and Wim. The only on
 Sym (think): Who was in the tool shed?
 Aldo (joy): Hoe! Hoe! *Hoe!*
 [wait 0.8]
-He waits. A bit of snow falls off the roof, and he turns round to see if it was at him.
+He waits. A bit of snow falls off the roof, and he turns round, in case that was a laugh.
 
 
 === Rhea Laughed First ===
@@ -110,7 +110,7 @@ when: day 21-23
 Aldo (awe, clap): Did you hear it? At the Long Table? I got a *laugh!*
 Sym (happy): From Rhea.
 Aldo (joy): From Rhea! She was falling off the bench! And I hadn't even got to the end yet!
-Sym (think): She told me about it. She said that she couldn't see a word, because of your moustache.
+Sym (think): She told me about it. She said she couldn't read your lips at all, because of your moustache.
 Aldo (worry, scratch): Then what was she laughing at?
 Sym (soft): She said, "He looks at you like a man who's holding a present behind his back."
 [wait 0.8]
@@ -123,7 +123,7 @@ Aldo (happy): I've made four coins out of jokes this week.
 Sym (awe): People *pay* you?
 Aldo (bright): Kass does! I told him the one about the ladder, and he gave me a coin to stop. So I went round again after lunch.
 Sym (laugh): Aldo!
-Aldo (calm): He knows a bargain. He says that it used to be two.
+Aldo (calm): He knows a bargain. He says the old price was two.
 
 
 === Nessa Has Hurt Her Calf ===
@@ -145,18 +145,18 @@ Aldo (calm): I sent a card. I wrote "GET WELL" on it, nice and big. Nico took it
 Aldo (awe): And do you know what came back? In that tidy handwriting? "Thank you. Have got one. It's by the gate."
 [wait 0.8]
 Sym (laugh): *Maya* wrote that?
-Aldo (glad_tears): With a fever! Twenty years, Sym! I never knew that Maya was *listening!*
+Aldo (glad_tears): With a fever! Twenty years, Sym! I never knew Maya was *listening!*
 
 
 === Two Hundred Posts ===
 when: spring, rain
 Aldo (worry): There's no post again. That poor boy won't come past Margaret.
-Sym (think): I could bring it for you.
+Sym (think): I could bring your letters for you.
 Aldo (bright): It's not that we're short of them. I've got two hundred and twelve, all round the field. I put them in myself.
 [wait 0.6]
 Sym (worry): Two hundred and twelve *what?*
 Aldo (joy): Fence posts! And I can't get a single one of *Fenn's posts!*
-You wish that you hadn't laughed. It's raining into your mouth.
+You wish you hadn't laughed. It's raining into your mouth.
 
 
 === One Good Dancer ===
@@ -168,11 +168,11 @@ Aldo (worry): That's why it's got to be good. Be Berit for a moment.
 - "I'll see."
     Aldo (awe): That's *exactly* it! I got goose pimples!
 - (hold out your hand)
-    Aldo (worry): No, no. Too easy. I'd think that something was wrong.
+    Aldo (worry): No, no. Too easy. I'd think something was wrong.
 - (moo)
     Aldo (calm): No, you're thinking of Hilda.
 Aldo (soft): Look. I've got two left feet. That's well known.
-Aldo (soft): But Berit, she's got two right ones. I worked it out on the night that I met her.
+Aldo (soft): But Berit, she's got two right ones. I worked it out the night I met her.
 [wait 0.6]
 Aldo (peace): Between us there's one very good dancer. And somebody left over to hold the coats.
 
@@ -185,12 +185,12 @@ Aldo's face comes out between two leaves.
 Aldo (sly): Don't mind me. I'm only *stalking*.
 [wait 0.8]
 Sym (think): How long have you been in there?
-Aldo (calm): Since half past nine. Berit went by, but she had a bucket.
-- "Budge up."
+Aldo (calm): Since half past nine. Berit went by, but she was busy with a bucket.
+- "Move over."
     You stalk together. It's hot, and it tickles. At noon somebody comes by at last. It's a hen.
     Aldo (happy): She *stopped*, though. Did you see?
 - "The corn must have heard that one."
-    Aldo (joy): It's all *ears!* But I can't ever get it to laugh. It just stands there, and rustles.
+    Aldo (joy): It's all *ears!* But I can never get it to laugh. It just stands there, and rustles.
 
 
 === A Long One, with a Handle ===
@@ -224,9 +224,9 @@ Aldo (bright): Sym! Why did the...
 He looks at your face. He puts the rest of it back where he got it from.
 Aldo (soft): No. Not that one.
 [wait 0.8]
-Aldo (think): I've got one for toothache. I've got one for rain, and one for if you've been jilted by a vet. I haven't got one for that.
+Aldo (think): I've got a joke for toothache. I've got one for rain, and one for when a vet breaks your heart. I haven't got one for this.
 Sym (soft): It's all right.
-Aldo (calm): Budge up, then. I'll sit here until I have.
+Aldo (calm): Move over, then. I'll sit here until I've got one.
 [wait 1.2]
 He doesn't say another word. It must be costing him a fortune.
 
@@ -244,9 +244,9 @@ Aldo (shock): Sh! Don't tell people. They'll stop groaning.
 
 === With This Ring ===
 when: hearts 2
-Aldo (soft): I'd got no money for a ring when I asked her. So I gave her the one that we'd bought for the bull.
+Aldo (soft): I'd got no money for a ring when I asked her. So I gave her the one we'd bought for the bull.
 Sym (shock): Out of his *nose?*
-Aldo (stern): It was new! I went down on one knee, there by the pump, and I said, "Berit, with this ring, nobody'll ever say that I'm leading you by the nose."
+Aldo (stern): It was new! I went down on one knee, there by the pump, and I said, "Berit, with this ring, nobody'll ever say I'm leading you by the nose."
 [wait 0.6]
 Sym (think): And what did she say?
 Aldo (glad_tears): She laughed so much that she had to hold on to the bull.
@@ -271,7 +271,7 @@ Aldo (soft): But Wim put down his spoon, and he said, "I invented that."
 when: hearts 4
 The cows are coming in from the meadow, one behind the other. Aldo counts them through the gate. Then he takes off his hat, and smooths down his hair.
 Sym (think): What are you doing?
-Aldo (calm): I made her a promise, when we got married. In front of everybody. I said that I'd love her till the cows come home.
+Aldo (calm): I made her a promise, when we got married. In front of everybody. I said I'd love her till the cows come home.
 [wait 0.6]
 Sym (laugh): But they come home every *evening*.
 Aldo (soft, nod): At six. I hadn't thought it through.
@@ -300,19 +300,19 @@ when: quest day_off
 Aldo (joy): I'm doing the milking on Sundays now! Prudence prefers me!
 There's a hoof mark on his hat.
 Sym (think): Does she?
-Aldo (calm): She only kicks people that she's got plans for.
+Aldo (calm): She only kicks people she's got plans for.
 [wait 0.6]
-Aldo (soft): You should see Berit, of a Sunday. She sits there on that chair, and she tells me everything that I'm doing wrong. She's never been so happy.
+Aldo (soft): You should see Berit on a Sunday. She sits there on that chair, and tells me everything I'm doing wrong. She's never been so happy.
 
 
 === Credited in a Song ===
 when: quest rhyme
-Aldo (awe): I'm in a song. Tamsin came by to tell me. She says that I was no help at all, and that it was just what she'd needed.
+Aldo (awe): I'm in a song. Tamsin came by to tell me. She says I was no help at all, and it was just what she needed.
 Sym (happy): She meant that nicely.
 Aldo (glad_tears): I know! I've had it put over the mantelpiece!
 [wait 0.5]
 Aldo (sly): Mind you, I've thought of another one for her since. It came to me on the moor. "Table *moth*." What do you think?
-Sym (soft): I think that you should send it by Fenn. Slowly.
+Sym (soft): I think you should let Fenn take it to her. Slowly.
 
 
 # --- any day
@@ -325,7 +325,7 @@ He waits. You could have gone home and come back.
 
 === Aldo small 2 ===
 when: always
-Aldo (worry): I can't find the eggs anywhere. I asked the hen. She says that she's *mislaid* them.
+Aldo (worry): I can't find the eggs anywhere. I asked the hen. She says she's *mislaid* them.
 
 
 === Aldo small 3 ===

@@ -6,7 +6,7 @@ when: never
 Oona (focus): "The rose: sweet, with a hint of the sublime." What's *that* supposed to mean? What's a *hint* of the sublime? Is it like pepper?
 She's got three big books open on the counter, and she's comparing them.
 Sym (think): What are you doing?
-Oona (calm): There's a man coming who's buying flowers for his wife. He's going to ask me what they smell of. They always do. And I say, "Sweet, with a hint of the sublime," and they nod.
+Oona (calm): There's a man coming to buy flowers for his wife. He's going to ask me what they smell of. They always do. And I say, "Sweet, with a hint of the sublime," and they nod.
 [wait 0.6]
 Oona (soft): I've got no *idea*, Sym.
 Sym (soft): None at all?
@@ -15,21 +15,21 @@ Oona (calm): I get this close. And I think, now. And then I... aa... *aa*...
 [act oona shake]
 Oona (cross): TSCHAA!
 A tulip loses its head. She catches it with one hand, without looking.
-Oona (sad): And that's every single time. Since I was born. I've known them all my life, and I've never once been *introduced*.
-- What do you imagine?
-    Oona (soft): I think that it's like when somebody comes into the room, and you've got your back to them, and you know who it is. Is it like that?
+Oona (sad): And that happens every single time. Since I was born. I've known them all my life, and I've never once been *introduced*.
+- What do you imagine it's like?
+    Oona (soft): I think it's like when somebody comes into the room behind you, and you know who it is. Is it like that?
     Sym (soft): Yes. It's just like that.
     Oona (cross): I *knew* it! Why doesn't it say so in the *books?*
 - Perhaps you're not missing that much.
     Oona (flat): You've got a very kind face, and you're lying with all of it.
 [wait 0.6]
-Sym (focus): I'm going to ask Maya. There's got to be something that one can do.
+Sym (focus): I'm going to ask Maya. There's got to be something that helps.
 Oona (soft): I only want one. I wouldn't be greedy. I'd just like to know what I've been *selling*.
 
 
 === quest sneeze 2 ===
 when: never
-Sym (worry): Maya, what can one do about a nose?
+Sym (worry): Maya, what can you do about a nose?
 Maya (calm): Whose?
 Sym: Oona's. She's never smelled a flower.
 Maya puts down the spoon. You don't often see that.
@@ -40,15 +40,15 @@ Sym: She's the florist.
 [wait 1.0]
 Maya (soft): I've been giving that girl peppermint for eighteen years, and she's always said, "Thank you, that's much better."
 - Can it be cured?
-    Maya (calm): No. But one can make it look the other way for a bit.
+    Maya (calm): No. But you can make it look the other way for a bit.
 - What would you do?
     Maya (sly): What would *you* do, colleague? ...No? Then listen.
-Maya (focus): Green salve, under the nose, not too little. Then something hot, and she's to breathe over it till her ears go red. Chamomile. The nose thinks that it's off duty.
+Maya (focus): Green salve, under the nose, not too little. Then something hot, and she's to breathe over it till her ears go red. Chamomile. Then the nose thinks it's off duty.
 Sym (bright): And then she can smell?
 Maya (calm): For a minute. Perhaps a bit more. After that it remembers who it is.
 Sym (sad): *One* minute?
 [wait 0.8]
-Maya (soft): I've known people get a good deal out of a minute, Sym. Take her a jar of salve and a cup of quiet tea. And think beforehand about what you're going to hold out to her.
+Maya (soft): I've known people do a lot with a minute, Sym. Take her a jar of salve and a cup of quiet tea. And decide beforehand which flower you're going to hold out to her.
 
 
 === quest sneeze 3 ===
@@ -58,15 +58,15 @@ Sym (calm): It goes under your nose. And then you breathe over the tea.
 Oona (focus): How much of it?
 Sym (think): Maya said, "Not too little."
 She puts on the whole jar. She looks like somebody who's been kissed by a pond.
-Oona (flat): If you laugh, I'll tell Corvin that you iron your hat.
+Oona (flat): If you laugh, I'll tell Corvin you iron your hat.
 Sym (worry): I'm not laughing. That's how my face goes when it's being medical.
 She bends down over the cup, with a tea towel over her head. For a long time there's nothing but steam.
 [wait 1.2]
 Her voice comes out from under the towel. It's quite small.
 Oona (worry): Sym? What if I don't like it?
 - Then you'll know. That's something, too.
-    Oona (soft): I've told people for years that they're wonderful. I'd have to write such a lot of letters.
-- You liked them without it. For twenty years.
+    Oona (soft): I've told people for years that flowers smell wonderful. I'd have to write such a lot of letters, to say sorry.
+- You've liked them without smelling them. For twenty years.
     [wait 0.8]
     Oona (soft): ...Yes. That's true. That was all *looks* and *character*.
 [wait 0.8]
@@ -82,14 +82,14 @@ when: never
 [place sym 70.9,37.9,250]
 [camera two oona sym]
 [fade in 0.5]
-She's standing in front of her own stall, with her eyes screwed shut, and both hands out in front of her. Everything that she's grown this year is looking at you. You've got a minute.
+She's standing in front of her own stall, with her eyes screwed shut, and both hands out in front of her. Everything she's grown this year is looking at you. You've got a minute.
 - (a rose, because everybody asks about them)
-    Oona (focus): That's... oh, that's a *lady*. She's just come from somewhere, and she isn't going to tell me where. She knows that she's good.
+    Oona (focus): That's... oh, that's a *lady*. She's just come from somewhere, and she isn't going to tell me where. She knows she's good.
     Oona (flat): That's the hint of the sublime. It's *cheek*.
 - (lavender)
     Oona (peace): That's clean. That's somebody who's folded something for you, and put it on the end of the bed, and gone out on tiptoe.
 - (a dandelion that's come up next to the bucket)
-    Oona (laugh): That's *green!* That's a knee! That's somebody who's fallen over in a meadow, and couldn't care less!
+    Oona (laugh): That's *green!* That's a grass stain on a knee! That's somebody who's fallen over in a meadow, and couldn't care less!
 [wait 0.8]
 Oona (awe): They're all *somebody*. Another one! What's that? No, don't tell me! That's *yellow!* I can smell that it's yellow! Why does nobody ever *say* that?
 Half a minute. She's stopped waiting for you. She feels her way along the stall and puts her whole face in, wherever she is. Stocks. Sweet peas. Phlox.
@@ -101,8 +101,8 @@ Oona (soft): Sym.
 Sym (worry): What is it?
 Oona (tears): That's Gran.
 [wait 1.4]
-Oona (tears): That's her apron. That's when you were small, and you ran into her with your face. I've known that all my life. I thought that that was just what *she* smelled of.
-Oona (glad_tears): I *have* smelled flowers, Sym. She used to bring them in to me. She just never said.
+Oona (tears): That's her apron. That's being small, and running up to her, and burying your face in it. I've known that all my life. I thought that was just what *she* smelled of.
+Oona (glad_tears): I *have* smelled flowers, Sym. She used to bring them in to me. She just never said it was flowers.
 [wait 1.4]
 She stays there, with her arms round the bucket. You count the seconds, and then you stop counting.
 [wait 1.0]
@@ -111,6 +111,6 @@ Sym (soft): Is it over?
 Oona (glad_tears): Aa... *aa*...
 [act oona shake]
 Oona (joy): TSCHAAA!
-There isn't a petal left on that side of the stall. She's sitting in the middle of it with a green nose, laughing and crying, and you couldn't say where the one stops.
+There isn't a petal left on that side of the stall. She's sitting in the middle of it with a green nose, laughing and crying, and you couldn't say where one stops and the other starts.
 [wait 0.8]
 Oona (happy): "Smells of home. Three coins a bunch." I'm throwing those *books* out.

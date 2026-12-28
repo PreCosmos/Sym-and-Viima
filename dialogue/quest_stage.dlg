@@ -13,16 +13,16 @@ Linnea (worry): It was here when I moved in. I walk round it. I'm very good at w
 Linnea (soft): I was a singer, you know. In the city. I had a dress. I had my name on a wall, *this* big. I walked out there, and the orchestra played the introduction.
 Linnea: And I opened my mouth, and there was nothing in it.
 [wait 0.6]
-Linnea (sad): So they played it again. They were very kind. They played it four times. I've never been able to hear a flute since.
+Linnea (sad): So they played it again. They were very kind. They played it four times. I haven't been able to listen to a flute since.
 - What did you do?
     Linnea (calm): I curtsied. I thought, at least I can do *that*. And then I walked out through the kitchen, and I went on walking, and in the end there was a hill, and a pink house.
 - That could happen to anybody.
-    Linnea (flat): It happened in front of a thousand of them.
+    Linnea (flat): It happened in front of a thousand people.
 Sym (soft): But you do still sing?
 Linnea (shy): To my hat stand. He's very fair.
 [wait 0.6]
 Linnea (soft): I'd so like to, Sym. Just once more. But there'd have to be somebody there, or else it's only noise in a cupboard. And if there's somebody there, then they can *hear* me.
-Linnea (worry): You don't understand. You've never stood up there. You go and stand on it, and then come and tell me that it's only wood!
+Linnea (worry): You don't understand. You've never stood up there. You go and stand on it, and then come and tell me it's only wood!
 
 
 === quest stage 2 ===
@@ -32,18 +32,18 @@ There. It's only wood. You're a bit higher up than usual, that's all. You can se
 [wait 1.0]
 The sparrow looks at you.
 Sym (worry): Good evening.
-It isn't evening. You've no idea why you said that. The sparrow puts its head on one side, as if it had paid for this.
+It isn't evening. You've no idea why you said that. The sparrow puts its head on one side, as if it had paid for a ticket.
 [wait 0.8]
 You've got hands. You'd never noticed how many. There's nowhere to put them.
 - (sing something)
-    What comes out is the first line of the song about the miller's cow. What doesn't come out is the second. You've known that song since you were three.
+    The first line of the song about the miller's cow comes out. The second one doesn't. You've known that song since you were three.
 - (recite something)
     Sym (worry): "The turnip. By Sym. The turnip is a... it's a sort of a..."
     It's gone. You sowed four rows of them. You couldn't tell anybody what they look like.
 - (bow, and get down again)
-    You bow. When you come up again there are two sparrows. It seems that word has got about.
+    You bow. When you come up again there are two sparrows. Word seems to have got about.
 [wait 0.8]
-And then you've got it. It isn't being heard that's so bad. It's the little bit before, when it's quiet, and they've all turned their faces to you, and are *waiting to hear*.
+And then you understand. Being heard isn't the bad part. It's the moment before, when it's quiet, and all the faces are turned to you, *waiting to hear*.
 Sym (think): She'd need somebody who comes to listen, and doesn't wait for a sound.
 You stamp your foot, to cheer yourself up. The whole stage hums. You can feel it right up to your knees.
 [wait 0.8]
@@ -57,7 +57,7 @@ when: never
 Sym (soft): Rhea, would you do something for me? Linnea wants to sing for somebody. But it's got to be somebody who can't hear her.
 [wait 0.8]
 Rhea puts down the shuttle. She does it slowly. You start to wonder if that was a very rude thing to ask.
-Rhea (think, sign): Let me see if I've got this right. All my life people have asked me to things *although* I'm deaf.
+Rhea (think, sign): Let me see if I've got this right. All my life people have invited me to things *although* I'm deaf.
 Rhea (glad_tears, sign): And she wants me *because*?
 Sym (worry): Is that bad?
 Rhea (joy, sign): It's an *honour!* I'm going to put my good shawl on!
@@ -65,11 +65,11 @@ Rhea (joy, sign): It's an *honour!* I'm going to put my good shawl on!
     Rhea (soft, sign): Of course she is. She opens her mouth, and she hasn't any idea what it looks like. I could tell her. She sings with her eyebrows.
 - What'll you do, if you can't hear it?
     Rhea (sly, sign): What I always do. I'll be the only one who's paying attention.
-Rhea (focus, sign): But I've got conditions. I'm not sitting on that bench. You don't get anything on a bench. It's all grass.
+Rhea (focus, sign): But I've got conditions. I'm not sitting on that bench. You can't feel anything on a bench. There's only grass under it.
 Sym (think): Where do you want to sit, then?
 She shows you. She lays one hand out flat, for the stage. She puts the other one underneath, and wriggles it.
 Sym (laugh): *Under* it?
-Rhea (happy, sign): Best seat in the house. My back on the ground, and both hands on the boards. Up there she can only sing. Down there it comes in at the *elbows*.
+Rhea (happy, sign): Best seat in the house. My back on the ground, and both hands on the boards. Up there she's only singing. Down there it comes in at my *elbows*.
 Rhea (sign): After six. I've got four rows to finish first. And don't tell her where I am. She'd come and look, and then we'd both be under there.
 
 
@@ -85,7 +85,7 @@ A hand comes out from under the front edge, between the dandelions. It's blue up
 Sym (focus): She says, "Good evening. I've been here since half past four. I've met a spider."
 [wait 0.6]
 Linnea (glad_tears): She's lying *under* there?
-Sym (soft): She says that it's the best seat in the house. She says, whenever you like. She isn't waiting for anything.
+Sym (soft): She says it's the best seat in the house. She says, start whenever you like. She isn't waiting for anything.
 [wait 1.2]
 Linnea walks out into the middle. She puts both feet flat on the wood. She opens her mouth.
 [wait 1.6]
@@ -98,7 +98,7 @@ Osk is in the middle of the road with two sacks under each arm. He hasn't put th
 Then it's over. Linnea hasn't seen any of them. She's looking at the dandelions.
 Linnea (worry): What does she say?
 The hand comes out. It thinks about it.
-Sym (think): She says that you were a little flat in the second verse.
+Sym (think): She says you were a little flat in the second verse.
 Linnea (shock): How would *SHE* know?
 Sym (laugh): She says, "I knew it. The spider left."
 [act linnea laugh]
@@ -112,7 +112,7 @@ Sym (soft): "Again."
     [wait 1.0]
     Linnea (glad_tears): Don't let them clap yet. I'm in the middle of something.
 - (don't tell her about the lane)
-    You catch Col's eye. He nods. He lowers the broom, a hair at a time. There'll be a day for telling her. It'll keep.
+    You catch Col's eye. He nods. He lowers the broom, a hair at a time. You can tell her another day. It'll keep.
 [wait 0.8]
 She gets up. She puts her feet on the wood, and she breathes in.
 And behind you, very, very slowly, Osk sits down in the road, sacks and all, so as not to miss the beginning.

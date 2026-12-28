@@ -14,6 +14,7 @@ var valley: Valley
 var village: Village
 var daylight: Daylight
 var lake: Lake
+static var calm := false                  ## no sudden white: Settings
 var weather: Weather
 var garden: Garden
 var gleanings: Gleanings
@@ -264,7 +265,7 @@ func sleep(kind := "bed") -> void:
 	await story.night()
 	Game.next_day()
 	if kind == "floor":
-		Game.strength = 70.0
+		Game.strength = Game.FULL * 0.7
 	if Game.day > Calendar.LAST_DAY:
 		await story.the_end()
 		return
@@ -282,6 +283,9 @@ func _midnight() -> void:
 
 
 func drop_veil(seconds := 0.8, tone := Color(0.07, 0.04, 0.08)) -> void:
+	if calm and tone.get_luminance() > 0.5:
+		tone = Color(0.62, 0.54, 0.46)
+		seconds = maxf(seconds, 1.2)
 	veil.color = Color(tone, veil.color.a)
 	var t := create_tween()
 	t.tween_property(veil, "color:a", 1.0, seconds)

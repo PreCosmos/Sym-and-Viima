@@ -10,7 +10,8 @@ He waits. But he isn't looking at you. He's looking past you, over at the yard, 
 [wait 0.8]
 Aldo (sad): Nineteen years.
 Sym (worry): What is?
-Aldo (soft): Since she last laughed at one. I tell her a new one every morning. That's six thousand, nine hundred and thirty-nine. I've counted the leap years.
+Aldo (soft): Since Berit last laughed at one of my jokes. I tell her a new one every morning.
+Aldo (soft): That's six thousand, nine hundred and thirty-nine jokes. I've counted the leap years.
 Sym (soft): And she's never laughed *once?*
 Aldo (shake): She says "no". Then she goes round behind the barn for a bit. I expect she's got something to see to.
 - "Some of them are really good."
@@ -18,11 +19,12 @@ Aldo (shake): She says "no". Then she goes round behind the barn for a bit. I ex
     [wait 0.6]
     Sym (worry): ...I'd have to look them up.
 - "Have you ever thought of stopping?"
-    Aldo looks at you as though you'd asked it of a brook.
+    Aldo looks at you as if you'd asked a brook to stop.
     Aldo (calm): And what would she have for breakfast?
 [wait 0.5]
-Aldo (think): I think that I need one from outside. Something professional. Kass sells everything. But he won't serve me any more. He says that I bring them back used.
-Aldo (soft, reach): Would you ask him? For a better one? It needn't be long.
+Aldo (think): I think I need a joke from outside. Something professional. Kass sells everything.
+Aldo (think): But he won't serve me any more. He says I bring his jokes back used.
+Aldo (soft, reach): Would you ask Kass for me? For a better joke? It needn't be long.
 
 
 === quest laugh 2 ===
@@ -30,8 +32,8 @@ when: never
 Sym (think): Kass, have you got any jokes?
 Kass (bright): Have I got jokes! From the south! From the north! I've got one from a widow, hardly used!
 Sym: It's for Berit. It has to be the best one you've got.
-Kass takes off his hat. He goes round to the back of the wagon, and he comes out with nothing at all, holding it in both hands.
-Kass (soft): This has been in my family for nine years. I've sold it in four towns. A mayor cried. Lean over here.
+Kass takes off his hat. He goes round to the back of the wagon. He comes back with nothing at all, and he's carrying it in both hands.
+Kass (soft): This joke's been in my family for nine years. I've sold it in four towns. A mayor cried. Lean over here.
 [wait 0.5]
 Kass (sly): "What do you call half a cow?"
 Sym (think): I don't know.
@@ -41,18 +43,19 @@ Kass (joy): "A *calf!*"
     Sym (laugh): That's *awful!*
     Kass (peace): Isn't it? You'll be saying it to yourself at night.
 - "Kass. That sounds like one of Aldo's."
-    Kass (calm): It *is* one of Aldo's. He told it to me the week that I got here. I've been living on it ever since.
-    Kass (worry): You needn't mention that. He'd want to give me another.
+    Kass (calm): It *is* one of Aldo's. He told it to me the week I got here. I've been living on it ever since.
+    Kass (worry): Don't tell him that. He'd want to give me another.
 - "What about the other half?"
     Kass (think): People do ask that. That's the *second* laugh. That one's free.
 [wait 0.5]
-You carry it to the farm while it's still warm. Berit's scrubbing a pail. You take a deep breath, and you say it.
-She looks at you for a long time. "A third," she says. "By weight." And she puts down the pail, and walks round the back of the barn, rather quickly.
+You carry the joke to the farm while it's still warm. Berit's scrubbing a pail. You take a deep breath, and you say it.
+She looks at you for a long time. "A calf's a third of a cow," she says. "By weight."
+And she puts down the pail, and walks round the back of the barn, rather quickly.
 
 
 === quest laugh 3 ===
 when: never
-You go round the barn on tiptoe. There's a noise coming from there. It's like a goose falling down a flight of stairs.
+You go round the barn on tiptoe. There's a noise coming from there. It sounds like a goose falling down the stairs.
 [wait 0.8]
 It's Berit. She's got her forehead against the wall and her apron stuffed in her mouth, and her shoulders are shaking.
 Sym (worry): She's crying. I've made her *cry*.
@@ -61,17 +64,17 @@ Then the apron falls out.
 "*Half a cow*," says Berit to the wall, and she honks.
 [wait 1.0]
 Sym (awe): Oh.
-She slides down as far as her knees. She hits the barn with her flat hand, three times, like somebody asking to be let in. Tears are running down as far as her chin.
-There's a place on the boards, just there, where the paint's quite gone. It's as high as her hand. It must have taken years.
+She slides down the wall until she's on her knees. She hits the barn with her flat hand, three times, like somebody asking to be let in. Tears are running down as far as her chin.
+Just there, at the height of her hand, the paint has worn off the boards. That must have taken years.
 [wait 0.8]
 - (go away again, very quietly)
     You walk backwards. You tread on a bucket. The honking stops.
 - (stay where you are)
-    You ought to go. But you've never seen anybody so happy with a wall.
+    You ought to go. But you've never seen anybody so happy in front of a wall.
 [wait 0.6]
 Berit wipes her face. She does up her sleeves, and ties her apron, and puts her mouth straight with two fingers. Then she turns round, and there you are.
 She goes red right up into her hair. She puts one finger to her lips. Then she thinks of something, and snorts, and has to turn back to the wall again.
-Sym (think): Nineteen years. Every *morning*. And he's round on the other side, waiting.
+Sym (think): Nineteen years. Every *morning*. And Aldo's round on the other side, waiting.
 
 
 === quest laugh 4 ===
@@ -79,8 +82,8 @@ when: never
 Aldo (worry): Well? Did she?
 [wait 0.6]
 Sym (worry): She said "a third, by weight".
-Aldo (sad, nod): She would. And then she went round the back.
-- "Aldo, there's something that I ought to tell you."
+Aldo (sad, nod): That sounds like her. And then she went round the back.
+- "Aldo, there's something I ought to tell you."
     Aldo (soft): You needn't. I know where she goes.
 - "She... had something to see to."
     Aldo (soft): You're a kind lad. I know where she goes.
@@ -90,8 +93,8 @@ Aldo (sad, nod): She would. And then she went round the back.
 Aldo (sad): I saw her there once. From the top of the hay. I only saw her back. Her shoulders were going. I thought, she's got so much to carry, and she won't cry where we can see it.
 Aldo (soft): So I thought, tomorrow I'll have to find a *better* one.
 [wait 1.2]
-Sym (awe): You thought that she was *crying?*
-Aldo (nod): Every morning. I've never let on. And Margaret always goes round there and honks at her, poor thing. I thought, at least she's got the goose.
+Sym (awe): You thought she was *crying?*
+Aldo (nod): Every morning. I've never let on. And I always hear Margaret the goose round there, honking at her, poor thing. I thought, at least she's got the goose.
 [wait 0.8]
 Sym (soft): Aldo. Where's Margaret now?
 Aldo (think, point): Over there. By the pump.
@@ -104,10 +107,10 @@ Aldo (tears): That's not Margaret.
 Sym (glad_tears): No.
 Aldo (awe): I *know* that laugh. That's the one with the bull.
 [wait 1.0]
-He takes off his hat. He holds it in front of him in both hands, as you would in a concert.
+He takes off his hat. He holds it in front of him in both hands, like somebody listening to a concert.
 Aldo (glad_tears): What was it that did it? What did Kass sell you?
 Sym (soft): "What do you call half a cow?"
 [wait 1.0]
 Aldo (glad_tears): But that's one of *mine*.
 [wait 0.8]
-Aldo (soft): I'm going to put a bench there. She's been standing up for the whole of it.
+Aldo (soft): I'm going to put a bench there. For nineteen years she's been standing up to laugh.

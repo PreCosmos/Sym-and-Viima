@@ -6,7 +6,7 @@
 when: until 12
 Linnea (joy, wave): Sym! Stop! Don't move! Walk back to the gate and come in again!
 Sym (worry): What did I do?
-Linnea (awe): You've got a *skip*. In the left one. You didn't have that in the summer. Whatever have you been doing with it?
+Linnea (awe): You've got a *skip*. In the left one. You didn't have that in the summer. What have you been doing with it?
 Sym (shy): Nothing. Walking to the lake.
 Linnea (stern, point): The right one doesn't know about it yet. I'd tell it soon, or you'll go round in circles.
 
@@ -15,7 +15,7 @@ Linnea (stern, point): The right one doesn't know about it yet. I'd tell it soon
 when: autumn
 Linnea (awe, point): Look at that one! Look how it's coming down! Turn, turn, wait... and *down*.
 Sym (soft): That's lovely.
-Linnea (cross): It's unbearable! Eleven years I've been working on that, and it's a *leaf*! It's never had a lesson in its life!
+Linnea (cross): It's unbearable! I've been working on that turn for eleven years, and that's a *leaf*! It's never had a lesson in its life!
 [wait 0.6]
 A second one comes down like a dropped plate.
 Linnea (happy): Oh, thank goodness.
@@ -42,7 +42,7 @@ Linnea (tired): Don't make me talk. I've only got this one bit of voice left, an
 Sym (soft): You were out looking for Ilo too.
 Linnea (soft): I climbed up the mill, as far as it goes, and I shouted "Ilo". High, and low, and long. You need to go up at the end. It carries further.
 [wait 0.8]
-Linnea (worry): And afterwards it came to me that the whole village had been standing down there. Listening to me.
+Linnea (worry): And afterwards I realised the whole village had been standing down there. Listening to me.
 Sym (soft): Were you frightened?
 Linnea (think): I hadn't got *time*.
 
@@ -51,7 +51,7 @@ Linnea (think): I hadn't got *time*.
 when: day 13-14
 Linnea (happy): Fabian and I are making the lanterns. That one's got a collar. And that one's got sleeves.
 Sym (think): What does a lantern need sleeves for?
-Linnea (stern): Fabian says that if it's going to stand for somebody, then it can make an *effort*.
+Linnea (stern): Fabian says if it's going to stand for somebody, it can make an *effort*.
 [wait 0.6]
 There's a very small one at the back, with nothing on it at all.
 Linnea (calm): That's mine. It's for a girl who was going to be famous. I didn't dress her up. She'd had enough of that.
@@ -59,7 +59,7 @@ Linnea (calm): That's mine. It's for a girl who was going to be famous. I didn't
 
 === The Word with an S ===
 when: autumn, no quest stage, from 6
-Sym (bright): Corvin says that the inn could put on a play! They'd only need a stage, and...
+Sym (bright): Corvin says the inn could put on a play! They'd only need a stage, and...
 [wait 0.6]
 Linnea was in the middle of a turn. She comes to a stop like a cart.
 Linnea (worry): A what?
@@ -87,23 +87,23 @@ Linnea (calm): He got up on the beat.
 when: winter
 Linnea (happy): Osk's been here. He carried my trunk upstairs. He's such a help!
 Sym (think): Wasn't it upstairs already?
-Linnea: Yes, I had him bring it down on Monday. It wasn't right down here either.
+Linnea: It was, but I had him bring it down on Monday. It didn't look right down here either.
 [wait 0.6]
-Linnea (think): He's a bit odd, though. He always puts it down, and then he just stands there and looks at his feet. So I said, "What have they done?"
+Linnea (think): He's a bit odd, though. He always puts it down, and then he just stands there and looks at his feet. So I said, "What have your feet done?"
 Sym (soft): And what did he say?
 Linnea: He said, "Nothing. That's just it." And then he apologised to the *stairs*.
 [wait 0.8]
-You look at her for a long time. She's counting something on her fingers. It isn't that.
+You look at her for a long time. She's counting something on her fingers. It's got nothing to do with Osk.
 
 
 === Chewing Is a March ===
 when: day 21-23
 Linnea (bright): Do you know what I did at the Long Table? I listened to the spoons.
 Sym (laugh): And how were we?
-Linnea (awe): *Terrible!* Everybody was in a different time! Bram's a waltz, and Petra's a march, and your father comes in half a bar after everybody else.
+Linnea (awe): *Terrible!* Everybody was eating in a different time! Bram's a waltz, and Petra's a march, and your father comes in half a bar after everybody else.
 [wait 0.6]
 Linnea (soft): And then somebody told a joke. And for one moment all the spoons went up, and nobody put theirs down.
-Linnea (glad_tears, hands): Forty people! And a rest! You can rehearse for *years* and not get a rest like that!
+Linnea (glad_tears, hands): Forty people! And one pause! You can rehearse for *years* and not get a pause like that!
 
 
 === The Splits, and What Came of Them ===
@@ -127,7 +127,7 @@ Linnea (cross): The frogs behind the pottery are ready for Blossom Night. They c
 Sym (think): That's good, isn't it?
 Linnea (sad): And then I went to hear Kass practise.
 [wait 0.8]
-Linnea (stern): Sym. Do you know how one would ask a frog?
+Linnea (stern): Sym. Do you know how you'd ask a frog to take his place?
 
 
 === On Tiptoe, with Soup ===
@@ -135,7 +135,7 @@ when: day 37-39
 Linnea (soft): Sh! Not so *flat*! Heel up! There's somebody ill in there!
 There's a queue in front of Maya's house. Everybody has got a pot. They're all standing on their toes.
 Sym (awe): Did you teach them that?
-Linnea (stern): They were *stamping*. Like cows. With *dumplings*. So I showed them how one puts a pot down on the third beat, and turns, and off.
+Linnea (stern): They were *stamping*. Like cows. With *dumplings*. So I showed them how to do it. Pot down on the third beat, turn, and off.
 [wait 0.6]
 Osk comes past, with a cauldron. He puts it on the step. You don't hear a thing. It's like watching a hill put something down.
 Linnea (awe): Did you *see* that?
@@ -161,11 +161,11 @@ Linnea (calm): I'm counting. Somebody has to count.
 when: spring
 Linnea (stern): I spoke to your father about his clapping.
 Sym (shock): You did *what*?
-Linnea: He's half a beat behind! Every year! It drives me up the wall! So I went over there, and I said, "One, two, *clap*." And he looked at me.
+Linnea: He's half a beat behind! Every year! It drives me up the wall! So I went over there and said, "One, two, *clap*." And he looked at me.
 Sym (worry): Did he say "Hm"?
 Linnea (soft): He said, "It's where she'd come in."
 [wait 1.0]
-Linnea (glad_tears): So I've told all the others that they're half a beat early.
+Linnea (glad_tears): So I've told all the others they're half a beat early.
 
 
 === Too Hot for Knees ===
@@ -183,15 +183,15 @@ Linnea (tired, bow): Thank you. I couldn't do it twice.
 when: summer
 Linnea (joy): I've been down at the farm. I've taught the geese the quadrille!
 Sym (awe): How did you do that?
-Linnea (sly): I didn't. Nico whistled something, and they went two and two, and changed over. I only stood there and shouted, as if it were me.
+Linnea (sly): I didn't. Nico whistled something, and they lined up in pairs, and swapped places. I only stood there and shouted, as if I was doing it.
 [wait 0.6]
 Linnea (worry): Margaret bit me at the end. I think it was a *note*. I think I'd come in early.
 
 
 === Thunder Has No Discipline ===
 when: summer, rain
-Linnea (cross): One, two, three, four... and now it comes on *five*! And the time before that it was three!
-Sym (soft): It's telling you how far away it is.
+Linnea (cross): One, two, three, four... and now the thunder comes on *five*! And last time it was three!
+Sym (soft): It's telling you how far away the storm is.
 Linnea (think): Really? Then it could say so in *four*.
 [wait 0.6]
 Linnea (soft): I'm not frightened of it, by the way. I'm only counting. If you're counting, you haven't got a hand free to be frightened with.
@@ -203,8 +203,8 @@ Linnea (think): Both of your feet are quiet today.
 Sym (tired): I haven't slept much.
 Linnea (soft): No. It isn't that. I know tired feet. Those are feet that are about to *do* something.
 [wait 0.6]
-She walks once round you, the way one walks round a horse.
-Linnea (calm): The jump isn't the hard part, you know. Any idiot can go up. Only don't stop in the middle to think about it.
+She walks round you once, the way you'd walk round a horse.
+Linnea (calm): The jump isn't the hard part, you know. Any idiot can go up. Just don't stop in the middle to think about it.
 Sym (worry): Why not? What happens if you do?
 Linnea (happy): You come down on the Baron.
 
@@ -231,7 +231,7 @@ when: hearts 2
 There are footprints drawn all over her floor in chalk. They go round in pairs. The small ones are Linnea's.
 Sym (think): Whose are the big ones?
 Linnea (calm): Nobody's. It's just a normal size.
-You put your own foot into one. There's room in there for the other one, and for lunch.
+You put your own foot into one. There's room in there for your other foot as well, and for lunch.
 Sym (sly): That's a normal size?
 Linnea (shy): I measured them on the stairs. In the flour. Somebody had been carrying a *trunk*.
 [wait 0.8]
@@ -246,9 +246,9 @@ Linnea: I was, then. I hadn't said a word for eight days. I thought, that's it. 
 [wait 0.8]
 Linnea (soft): I lasted till the Thursday. Then I danced down the stairs, and I fell over the viola. And I stood there and thought, now he'll throw me out.
 Sym (soft): What did Anselm say?
-Linnea (glad_tears): He said, "Thank heaven. I was afraid that you might really be."
+Linnea (glad_tears): He said, "Thank heaven. I was afraid you might really be quiet."
 [wait 0.6]
-Linnea (happy): He'd only written "quiet" because Klara used to say that he ought to try it.
+Linnea (happy): He'd only written "quiet" because Klara used to say he should try it.
 
 
 === The Only One Who Clapped ===
@@ -260,8 +260,8 @@ Linnea (soft): My mother was there. She'd come four days by cart. She'd never be
 Linnea: So I stood there. And nothing came. And they played the beginning again, and again. And then they stopped, and it was so quiet, Sym. A thousand people.
 Linnea (tears): And then somebody clapped. One person. With gloves on. For *ages*.
 [wait 1.2]
-Sym (soft): She'd wanted to help you.
-Linnea (glad_tears, shake): No! She thought that was *it*! She thought that was the piece!
+Sym (soft): She wanted to help you.
+Linnea (glad_tears, shake): No! She thought that was *it*! She thought me standing there was the piece!
 [wait 0.8]
 Linnea (laugh): She came round to the back door, and her eyes were shining. She said, "You stood there so *beautifully*."
 [wait 1.4]
@@ -276,23 +276,23 @@ Linnea (joy): I did it again! On Tuesday! There were *three* people! And one of 
 Sym (bright): How was it?
 Linnea (happy): My knees shook so hard that Rhea thought it was a second verse.
 [wait 0.6]
-Linnea (soft): I still go grey. I've asked the Baron, he says it's a kind of putty. But it turns out that one can sing in any colour.
+Linnea (soft): I still go grey. I've asked the Baron, and he says it's more the colour of putty. But it turns out you can sing in any colour.
 
 
 === Would the Big Ones Care To ===
 when: quest stage, from 22
 Linnea (shy): I asked Osk.
 Sym (awe): To carry something?
-Linnea: That's what *he* thought! I said, "Would you like to dance?" And he looked round for what it was that had to be lifted.
+Linnea: That's what *he* thought! I said, "Would you like to dance?" And he looked round for the thing he was supposed to lift.
 Sym (laugh): And then?
-Linnea (glad_tears, hands): And then he took hold of my hand like an *egg*. And he said, "Say when it hurts." And I said, "What?" And he said, "I don't know. Something always does."
+Linnea (glad_tears, hands): And then he took hold of my hand like an *egg*. He said, "Say when it hurts." I said, "When what hurts?" And he said, "I don't know. Something always does."
 [wait 1.0]
 Linnea (soft): We went round nine times. He counted under his breath. He didn't break anything, Sym. He looked back at the floor the whole time, to make sure.
 
 
 === The Forge Has a Groove in It ===
 when: quest steps
-Linnea (sly): I've been to look at the groove that Petra's worn into her floor.
+Linnea (sly): I've been to look at the groove Petra's worn into her floor.
 Sym (happy): Is it a good one?
 Linnea (awe): It's the best waltz I've ever seen, and there's nobody *in* it. You could pour lead in there and hang it on the wall.
 [wait 0.5]
@@ -303,11 +303,11 @@ Linnea (soft): One of the turns goes a bit wide. There, where there'd be room fo
 
 === Trousers Are a Conversation ===
 when: autumn, from 9
-Linnea (happy): Fabian's making me a skirt for turning. It's got nine metres of hem in it. He cried at metre six.
+Linnea (happy): Fabian's making me a skirt for spinning round in. The hem's nine metres long. He cried at metre six.
 Sym (worry): Because it was sad?
 Linnea (calm): Because it was *straight*.
 [wait 0.5]
-Linnea (sly): I told him that he ought to come and dance in one of his own coats, for once. He looked behind him. He really did. He thought that I meant Augustin.
+Linnea (sly): I told him he should come and dance in one of his own coats, for once. He looked behind him. He really did. He thought I meant Augustin.
 
 
 === Pim Is Not a Swan ===
@@ -319,7 +319,7 @@ Linnea: I said, "Pim, dear, can the dragon be a swan, just for today?" And he th
     Linnea (happy): Shorter!
 - Couldn't the swans be dragons?
     Linnea (awe): Sym! Four dragons! In *white*!
-    She's already running. Somewhere on Lower Green a tailor doesn't yet know what's coming to him.
+    She's already running. Somewhere on Lower Green there's a tailor who doesn't know yet what's coming.
 
 
 # --- any day

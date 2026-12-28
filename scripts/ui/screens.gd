@@ -536,7 +536,7 @@ func _page_quests(v: VBoxContainer) -> void:
 		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(c)
 		c.add_child(Look.words("%s  (%s)" % [q.title, People.called(q.who)], 27, "bold"))
-		_para(c, s.get("goal", ""), 25, "hand")
+		_para(c, Quests.goal(id), 25, "hand")
 		var needs := Quests.needs(s)
 		if not needs.is_empty():
 			c.add_child(_needs(needs))
@@ -722,7 +722,8 @@ func _leave() -> void:
 
 
 func settings() -> void:
-	Settings.page(sheet("Settings", Vector2(760, 640), ""), world)
+	var room := get_viewport().get_visible_rect().size
+	SettingsPage.open(sheet("Settings", Vector2(minf(1120, room.x - 30), minf(740, room.y - 24))), world)
 
 
 func keys() -> void:
@@ -745,4 +746,4 @@ func keys() -> void:
 		h.add_child(cap)
 		h.add_child(Look.words(k[1], 24))
 		g.add_child(h)
-	_para(v, "Walk with W A S D or the left stick, look around with the mouse or the right stick. The numbers and the wheel choose what is in your hand. Ctrl and the wheel move the camera closer.", 22, "italic", Look.INK_SOFT)
+	_para(v, "Walk with %s %s %s %s or the left stick, look around with the mouse or the right stick. The numbers and the wheel choose what is in your hand. Ctrl and the wheel move the camera closer. You can change the keys in the settings." % ["up", "left", "down", "right"].map(func(a: String) -> String: return Keys.name_of(a, false)), 22, "italic", Look.INK_SOFT)

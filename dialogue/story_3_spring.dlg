@@ -54,21 +54,22 @@ The last one is still there, at the bottom of the page. You know who that one's 
 Sym (happy): I've got answers! Some of them are even about the questions.
 [light again]
 if flag answer_thea:
-    Sym: Do we dream in colour. Thea says: "I'm blind, child. That's the only place where I do."
-    Sym (soft): She said that hers are mostly green.
+    Sym: Do we dream in colour? Thea says, "I'm blind, child. Dreams are the only place I see any."
+    Sym (soft): She said hers are mostly green.
     [light steady]
 if flag answer_ilo:
-    Sym: Why do we say good morning when it's raining. Ilo says it isn't a report. It's a *request*.
+    Sym: Why do we say good morning when it's raining? Ilo says it isn't a report. It's a *request*.
     [light laugh]
 if flag answer_petra:
     Sym: The heaviest thing Petra ever carried is a wheel. She carried it forty steps. She didn't say why that one was heavy.
     [light confused]
-    Sym (think): No. I'm still working on that.
+    Sym (think): No, I don't know either. I'm still working on that.
 if flag answer_kass:
-    Sym (soft): How do you know which chair is yours. Kass laughed, and said that a travelling man hasn't got one. And then he sat down in the one he always sits in.
+    Sym (soft): How do you know which chair is yours? Kass laughed, and said a travelling man hasn't got one. And then he sat down in the one he always sits in.
     [light yes]
 if flag answer_rhea:
-    Sym (happy): What's it like when it's quiet. Rhea says, "You tell me, I've never had anything else." And then she said it's like snow. It isn't empty. It's only that everything's been covered up very carefully.
+    Sym (happy): What's it like when it's quiet? Rhea says, "You tell me. I've never had anything else."
+    Sym (happy): And then she said it's like snow. It isn't empty. Everything's just been covered up, very carefully.
     [light steady]
 if flag answer_doro:
     Sym: And Doro says no. Bread never tastes as warm as it smells. She says that's how she's made a living.
@@ -87,9 +88,9 @@ Sym (laugh): You just want to watch me eat.
 [wait 0.6]
 if flag answer_father:
     Sym (soft): There's one left. If a hand can remember another hand.
-    Sym (soft): I asked my father. He didn't say anything. He just held up his own, and showed me the place where her ring used to be cold.
+    Sym (soft): I asked my father. He didn't say anything. He just held up his hand, and showed me where he used to feel her ring. It was always cold.
 else:
-    Sym (soft): There's one left. If a hand can remember another hand. I didn't ask anybody about that one.
+    Sym (soft): There's one left. Can a hand remember another hand? I didn't ask anybody about that one.
 [light off]
 [wait 0.8]
 [walk sym -12.0,5.5 slowly]
@@ -102,10 +103,10 @@ You kneel down and lay your hand on the water, flat, the way you'd put it on som
 [act vima reach 5s]
 [light at -12.4,4.0]
 [light steady]
-The light comes over the lake and lies down on top of it. Five fingers of it. You can't feel a thing.
+The light comes over the lake and lies down on top of your hand. Five fingers of light. You can't feel a thing.
 [camera at -9.9,0.95,3.9 -12.2,0.38,4.5 40]
 You stay like that until your arm goes to sleep.
-Sym (soft): I'll let you know.
+Sym (soft): I'll let you know if mine remembers.
 [light off]
 [wait 0.6]
 [pose sym idle]
@@ -130,9 +131,11 @@ Sym (pout): I've got a question. I've had it since the Long Table. It's all Rhea
     [light confused]
     Sym (pout): No. That wasn't it.
 - (go home)
-    [walk sym -10.7,13.4]
+    [fade out 0.6]
+    [place sym -10.7,11.4,190]
     [wait 0.6]
     You go home. You get as far as the first bend.
+    [fade in 0.5]
     [walk sym lake run]
     You come back.
 [camera close sym]
@@ -167,7 +170,7 @@ Sym (soft): Then I will decide you are.
 [wait 2.4]
 [camera behind sym light]
 [light laugh]
-It's the long one. But it wobbles, halfway across the lake, and it takes her a while to finish it.
+It's the long one, her laugh. But it wobbles halfway across the lake, and it takes her a while to finish it.
 [camera auto vima sym]
 Sym (happy): It's decided. There's nothing you can do about it. I've written it down.
 [light yes]
@@ -198,7 +201,7 @@ Maya: Very good. And what will you do?
 Sym (stern): I'll go and get Maya.
 [camera close sym]
 [wait 1.0]
-It was out before you could stop it. It has been the right answer for eleven years.
+You've said it before you can stop yourself. For eleven years, it has been the right answer.
 [camera close maya]
 Maya (soft): Maya's busy.
 [wait 0.8]
@@ -207,9 +210,10 @@ Sym (tears): I know what this is.
 Maya (soft): Yes.
 Sym (tears): It's the grey fever. It's what *she* had.
 [camera close maya]
-Maya (soft): You were fifteen. You sat on that step there, and you didn't ask me why. You asked me what it was called. I thought: that one. I want to teach that one.
-Sym (sad): There's nothing for it. You said so.
-Maya (calm): I said that *I* had nothing for it. That's a different sentence.
+Maya (soft): You were fifteen. You sat on that step there, and you didn't ask me why. You asked me what it was called.
+Maya (soft): And I thought: that one. I want to teach that one.
+Sym (sad): There's no cure for it. You said so.
+Maya (calm): I said that *I* had no cure for it. That's a different sentence.
 [wait 0.6]
 Maya (tired): The key is on the hook. There'll be people at the door by eight. They will want me.
 Maya (soft): Give them you.
@@ -246,9 +250,9 @@ Kass (think): I see. Is it going to hurt?
 - Kass, it's a splinter.
     Kass (sad): That's what they told my grandfather.
     Sym (worry): Why, what happened to him?
-    Kass (sad): He'd got a splinter.
+    Kass (sad): He had a splinter.
 [act sym pick go]
-It's out before he has finished being brave. He looks at his thumb with real respect, and then he gives a bit of the same look to you.
+The splinter is out before he has finished being brave. He looks at his thumb with real respect. Then he gives you a bit of the same look.
 [walk kass 90,8 go]
 [walk ilo 98.7,5.0]
 [turn ilo sym]
@@ -265,10 +269,10 @@ Ilo (worry): Is Maya going to die?
 - Not if I can help it.
     Ilo (think): *Can* you help it?
     Sym (soft): I don't know yet.
-Ilo (soft): Maya says that if you tell somebody a true thing, you have to give them something to do as well. Or else it just sits there.
+Ilo (soft): Maya says if you tell somebody a true thing, you have to give them something to do as well. Otherwise it just sits there.
 Sym (think): Can you count?
 Ilo (stern): Obviously.
-Sym: Go and sit by the bed, and count the breaths. When the sand runs out, write down the number and turn the glass over. I need every single number.
+Sym: Go and sit by the bed, and count Maya's breaths. When the sand runs out, write down the number and turn the glass over. I need every single number.
 Ilo (focus): *Every* single number.
 [walk ilo 98.8,1.2 go]
 [walk petra 98.7,5.0]
@@ -277,7 +281,7 @@ Ilo (focus): *Every* single number.
 Petra (flat): Door squeaks.
 Sym (tired): Petra, I haven't got time for the door today.
 Petra: You don't need time. *I* need time. Sick people hate a squeak.
-She has already got the pin out.
+She already has the pin out of the hinge.
 [fade out 0.9]
 [leave everybody]
 [hour 19.6]
@@ -286,7 +290,8 @@ She has already got the pin out.
 [place sym near father]
 [camera auto sym father]
 [fade in 1.0]
-Twenty-two people, if you count the goat. Doro brought soup. Rhea has been sitting with Maya since noon and holding one hand, because you can talk that way even when somebody's eyes are shut.
+Twenty-two people, if you count the goat. Doro brought soup.
+Rhea has been sitting with Maya since noon, holding one hand. You can talk that way even when somebody's eyes are shut.
 Your father is on the step.
 Father: Go and sleep.
 Sym (tired): Somebody's got to stay with...
@@ -303,7 +308,7 @@ Father (soft): I know how to do this part.
 [feel sym focus]
 [camera on sym 24]
 [fade in 0.9]
-You don't sleep. You take all of Maya's notebooks out to the bench, and somewhere after ten o'clock you find the page. You know the date.
+You don't sleep. You take all of Maya's notebooks out to the bench, and some time after ten o'clock you find the page. You know the date.
 Sym (soft): "Sixth day. It will not break. Cold water from under stone would do it, the kind that has never seen the sun. There is none in this valley. I have looked every night."
 [wait 0.6]
 There's another line under it, and it's smaller.
@@ -321,13 +326,13 @@ Sym (tears): "I have not told the boy what would have helped. It is of no use to
 Sym (worry): Vima! Is there cold water in this valley? From under stone? *Anywhere?*
 [act vima mirror 3s]
 [wait 2.0]
-It's dark. That means no. Or else it means clouds.
+It's dark. That means no. Or it just means clouds.
 Sym (focus): The other way round, then. Is there *no* cold water from under stone?
 [act vima shake go]
 [wait 1.8]
-Sym (awe): So it isn't true that there's none.
+Sym (awe): No. So it isn't true that there's none.
 [wait 0.5]
-Sym (sad): Or else there's nobody...
+Sym (sad): Or else there's nobody there...
 Sym (stern): No. I've decided that already. I'm not deciding it twice.
 [look sym dawn]
 Sym (soft): I need tomorrow to be sunny. I need one hour. I've never asked for anything.
@@ -357,7 +362,7 @@ Sym (stern): Show me.
 [camera at -20.9,1.9,-48.9 -16.9,0.55,-51.9 42]
 [camera drift 0.10,-0.03,-0.02]
 [fade in 0.7]
-Behind the ferns there's a slab of rock, and under the slab there's a place that you've walked past all your life.
+Behind the ferns there's a slab of rock, and under the slab there's a place you've walked past all your life.
 [pose sym touch]
 [camera at -17.0,1.25,-49.1 -17.4,0.66,-51.9 44]
 The water comes out of the stone without any sound. That's why nobody ever mentioned it. It never mentioned itself.
@@ -367,7 +372,7 @@ The water comes out of the stone without any sound. That's why nobody ever menti
 Sym (shock): It's so *cold*. I can feel every single tooth.
 [sound fill]
 [hold sym flask]
-You fill the flask. And then you go on kneeling there.
+You fill the flask. And then you just stay there, on your knees.
 [pose sym kneel]
 [camera at -16.4,0.92,-52.35 -17.95,1.0,-51.85 38]
 Sym (sad): It's forty steps from the bridge.
@@ -379,7 +384,7 @@ Sym (soft): You'd have told us. All of you would have. If you'd had anything to 
 [light yes]
 [wait 0.6]
 [camera at -16.9,1.1,-50.0 -17.95,0.98,-51.9 38]
-Sym (soft): I know. I *know*. I'm not cross. There's nobody to be cross with. I did look.
+Sym (soft): I know. I *know*. I'm not cross. There's nobody to be cross with. I did look for somebody.
 [wait 0.4]
 [pose sym idle]
 [camera at -17.0,1.35,-49.7 -18.0,1.42,-51.85 38]
@@ -391,7 +396,7 @@ Sym (stern): Right. Maya.
 [fade in 0.5]
 [light at -11.0,11.0]
 The light comes along with you, all the way back around the lake. There's one more question. It has been in your pocket for weeks.
-Sym (worry): Vima, it's nothing to do with... it's just that I'll never dare to ask it on a good day.
+Sym (worry): Vima, this has nothing to do with... I just know I'll never dare to ask it on a good day.
 Sym (soft): Thea puts out two cups. Every evening. We all look at our boots and don't say anything.
 Sym (soft): Is there somebody in the other chair?
 [wait 0.8]
@@ -403,7 +408,7 @@ She runs back to the letters for that one. You have to walk quite fast.
 [play letters FORTY ONE YEARS]
 Sym (awe): Has he... has it got a name?
 [play letters ORU]
-You write it on the back of your hand, so as not to drop it on the way.
+You write it on the back of your hand, so you don't lose it on the way.
 [flag knows_chair]
 [flag has_spring_water]
 [hold sym nothing]
@@ -433,14 +438,14 @@ Maya is standing at the table, wrapped in a blanket, holding on to the edge with
 [place sym near maya]
 [camera auto sym maya]
 Sym (shock): You should be lying down!
-Maya (tired): Very probably. Who told you that?
+Maya (tired): Very likely. Who told you that?
 Sym (cross): *You* did!
-Maya: That's sound advice.
+Maya: That's good advice.
 Maya goes on standing.
 [wait 0.4]
 Maya (think): What was in the cup?
 Sym: Water.
-Maya: I've been drinking water for sixty years. It has never sat me up in bed and slapped me.
+Maya: I've been drinking water for sixty years. It has never made me sit up in bed and then slapped me.
 Sym (soft): It comes from under a rock. Up past the bridge.
 [wait 0.6]
 Maya (soft): There's no spring past the bridge. I looked for it.
@@ -453,7 +458,7 @@ Maya (happy): I was wondering when you'd introduce us.
 [pose maya idle]
 [hours 1]
 [fade in 0.8]
-You tell Maya everything. The mirror, and the mud, and the soup, and the fox. It takes an hour. In all that time Maya only asks one single question.
+You tell Maya everything. The mirror, and the mud, and the soup, and the fox. It takes an hour. In all that time, Maya only asks one question.
 Maya (soft): And who looks after *her*?
 [wait 0.6]
 Sym (think): I...
@@ -463,7 +468,7 @@ Maya nods, as if that were a treatment.
 [walk maya 98.0,2.6]
 [turn maya lake]
 [camera on maya -30]
-Maya walks to the edge of the yard, on two rather uncertain feet, and looks down the valley to where the lake is. And bows.
+Maya walks to the edge of the yard, a little unsteadily, and looks down the valley to where the lake is. And bows.
 [act maya bow]
 Maya (soft): Thank you, colleague.
 [light at 97.2,3.5]
@@ -471,12 +476,12 @@ Maya (soft): Thank you, colleague.
 A small round light comes on, on the grass by Maya's slippers. It's shaking a little.
 [wait 0.8]
 [camera auto sym maya]
-Sym (sad): Maya. It was there. When she... it was there the whole time.
+Sym (sad): Maya. The spring was there. When she... it was there the whole time.
 Maya (sad): Yes.
 Sym (sad): What do you do with that?
-Maya (soft): I don't know yet. I've only had it for one night longer than you have.
+Maya (soft): I don't know yet. I've only had one more night with it than you have.
 [wait 0.6]
-Maya (soft): We could not know together, if you like.
+Maya (soft): We could both not know, together, if you like.
 [fade out 0.4]
 [place maya 98.264,2.979,60]
 [place sym 98.611,3.178,240]
@@ -524,7 +529,7 @@ Thea (flat): Because one looks like a mistake.
 Sym (soft): Thea. There's somebody in that chair.
 [camera close thea]
 [wait 1.4]
-Thea (stern): That's not a thing to be kind about, Sym. If you're being kind, you stop it right now.
+Thea (stern): That's not something to be kind about, Sym. If you're only being kind, you stop it right now.
 [camera over sym thea]
 Sym: I'm not being kind. I asked somebody who can see him.
 [camera close sym]
@@ -534,8 +539,8 @@ Sym (soft): He comes every evening. He's been coming for forty-one years.
 Thea (soft): Forty-one.
 [camera at 87.95,1.28,-22.55 85.8,1.02,-23.4 34]
 [camera drift -0.03,0,0.01]
-Thea (tears): That was the year my eyes went. I was sitting here, feeling sorry for myself at the top of my voice. And then all at once I wasn't alone.
-Thea (soft): That's all. Nobody said a word. It was only that the chair wasn't... empty. So I put out a cup. What else do you do?
+Thea (tears): That was the year my eyes went. I was sitting here, feeling sorry for myself at the top of my voice. And then suddenly I wasn't alone.
+Thea (soft): That's all. Nobody said a word. The chair just wasn't... empty. So I put out a cup. What else do you do?
 [camera over sym thea]
 Thea (sad): I never told anyone. You get to a certain age, and people start counting your cups.
 [camera close sym]
@@ -543,7 +548,7 @@ Sym (soft): His name is Oru.
 [camera close thea]
 [wait 0.8]
 Thea (awe): Oru.
-She says it the way you'd put your foot on a stair in the dark.
+She says it carefully, the way you feel for a stair in the dark.
 [wait 0.8]
 [camera at 85.95,1.34,-22.6 87.4,1.24,-23.45 27]
 [feel oru glad_tears]
@@ -551,7 +556,7 @@ She says it the way you'd put your foot on a stair in the dark.
 [camera at 87.95,1.28,-22.55 85.8,1.02,-23.4 30]
 Thea (worry): Is he... is he usually on time?
 [camera auto sym thea]
-Sym (happy): Early. He stands by the fence until you've put the kettle on. So as not to be a bother.
+Sym (happy): Early. He stands by the fence until you've put the kettle on. He doesn't want to be a bother.
 [wait 0.6]
 [camera close thea]
 Thea (laugh): Forty-one years I've been talking to a *chair*!
@@ -568,9 +573,9 @@ Thea (soft): Good evening, Oru. I'm sorry about the tea. It must be stone cold e
 A small spot of light comes all the way up from the lake, and settles on the rim of the second cup.
 Sym (soft): That's a yes.
 Thea (soft): What did I ask him?
-Sym (happy): I think he's been saving it up.
+Sym (happy): I think he's been saving up that yes.
 [wait 0.8]
-Thea (happy): You can go home now, child. We've got some catching up to do. He's very quiet, so I had better start.
+Thea (happy): You can go home now, child. We've got some catching up to do. He's very quiet, so I'd better start.
 [snapshot two_cups]
 [flag knows_oru]
 [hearts thea 120]
@@ -607,7 +612,7 @@ Thea (happy): You can go home now, child. We've got some catching up to do. He's
 [fade in 1.2]
 When all the trees are in bloom at once, nobody in the village gets any work done anyway. So somebody made it a holiday.
 [camera auto kass petra]
-Kass (worry): Petra. Would you... it's only that there's music.
+Kass (worry): Petra. Would you... I mean, there's music.
 Petra (flat): I don't dance.
 Kass (happy): Neither do I. And I'm leaving tomorrow.
 Petra (think): Then we'd better be quick.
@@ -616,12 +621,12 @@ Petra (think): Then we'd better be quick.
 [camera on thea]
 Thea is dancing with one arm held out in front of her, as if there were somebody on the end of it. People smile, and make room. They make room for two.
 [camera on father]
-Your father is clapping along. He's half a beat behind, and he always has been. Your mother used to say that he was dancing with the echo.
+Your father is clapping along. He's half a beat late, and he always has been. Your mother used to say he was dancing with the echo.
 [camera auto rhea sym]
 [pose rhea idle]
 [turn rhea sym]
-Rhea dances barefoot, so that the drum can come up through her heels.
-Rhea (sly, sign): Where's yours?
+Rhea dances barefoot, so she can feel the drum through her heels.
+Rhea (sly, sign): Where's your partner?
 Sym (soft): Down by the lake.
 Rhea (cross, sign): Then what on earth are you doing up *here*?
 [wait 0.5]
@@ -648,7 +653,7 @@ Sym (soft): May I?
 [place sym -12.75,8.85,234]
 [place vima -13.42,8.36,54]
 [camera auto vima sym]
-When you stop, it's quiet. The music up in the village has been over for a while. Neither of you had noticed.
+When you stop, it's quiet. The music up in the village stopped a while ago. Neither of you noticed.
 [wait 0.6]
 Sym (soft): Vima?
 [light yes]

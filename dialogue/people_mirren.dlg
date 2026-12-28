@@ -3,11 +3,11 @@
 
 === The Bees Have Been Informed ===
 when: until 12
-Mirren (calm, wave): Good morning, Sym. They knew that you were coming.
+Mirren (calm, wave): Good morning, Sym. They knew you were coming.
 Sym (worry): The *bees* did? How?
 Mirren (calm): I told them. "Here's Sym, coming up the lane with his bootlace undone."
 You look down.
-Mirren (soft): They think that you're too thin.
+Mirren (soft): They think you're too thin.
 Sym (think): All of them?
 Mirren (think): No, it was close. We had to count twice.
 
@@ -19,15 +19,15 @@ when: autumn, from 3
 Mirren (calm): I'm just telling them the news. Doro slept for two hours. Garrick's roof is still on. Kass is leaving tomorrow.
 The hives hum. At the last one it sounds a bit like laughing.
 Mirren (happy): And now you. What shall I put down for Sym?
-- Say that my turnips are doing well.
+- Say my turnips are doing well.
     Mirren (think): I won't lie to them, Sym. They've *been* in your garden.
-- Say that nothing's happened.
-    Mirren (calm): "Sym says that nothing's happened, and he's gone red." There. That's them busy until supper.
+- Say nothing's happened.
+    Mirren (calm): "Sym says nothing's happened, and he's gone red." There. That'll keep them busy until supper.
 - (bend down and tell them yourself)
     You whisper it. It isn't long. The hive goes quiet, and then it hums on, one note higher.
     Mirren (soft): I won't ask them.
     [wait 0.6]
-    Mirren (sly): They'd tell me, mind. They're dreadful.
+    Mirren (sly): They'd tell me if I did, though. They're dreadful.
 
 
 === What One Leaves in the Jar ===
@@ -38,7 +38,7 @@ Mirren (calm): I think of how much I'd like to have taken off *me*.
 Sym (think): And then?
 Mirren: Then I take half of that, and say thank you, and shut the door quietly.
 [wait 0.6]
-Mirren (sly): Wim says to take the lot and leave a note. That's how he got the ear.
+Mirren (sly): Wim says to take the lot and leave a note. That's how his ear got like that.
 
 
 === One of Them Tried It ===
@@ -55,8 +55,8 @@ Mirren (soft): It's been very peaceful since. They've got their feet up. Thirty-
 when: day 12-13
 Mirren (tired): I didn't get any sleep either. *They* didn't, so I couldn't.
 Sym (worry): The bees? Because of Ilo?
-Mirren (soft): I'd told them that there was one missing. They know what that is.
-Mirren (soft): When one hasn't come home, they stand at the door all night and hum, so that it's warm there, and loud. So that it can be found.
+Mirren (soft): I'd told them somebody was missing. They know what that means.
+Mirren (soft): When a bee hasn't come home, they stand at the door all night and hum, so it's warm there, and loud. So the door's easy to find.
 [wait 0.8]
 Mirren (happy): And then Ilo was back, in three blankets, and sent word to ask if anybody had *seen anything*.
 Sym (laugh): What did the bees say?
@@ -72,7 +72,7 @@ Mirren (calm): They make a ball. All of them, as close as they can get. In the m
 Sym (think): And on the outside?
 Mirren: On the outside it's January. So they take turns.
 Sym: Who says whose turn it is?
-Mirren (think): I asked my... I used to ask that, too. Nobody does. It gets a bit too nice in the middle, and one of them starts to feel embarrassed.
+Mirren (think): I asked my... I used to ask that, too. Nobody says it. It gets a bit too nice in the middle, and one of them starts to feel embarrassed.
 
 
 === Two Knocks and an Ear ===
@@ -93,7 +93,7 @@ Mirren (happy): They say that every time. It's how I know they're well.
 
 === Minutes of the Long Table ===
 when: day 22-23
-Mirren (calm): I've told them about the Long Table. It took me half the night. They want it in the order in which people sat.
+Mirren (calm): I've told them about the Long Table. It took me half the night. They want it in the order people sat in.
 Sym (think): All of us?
 Mirren (happy): Odile, then Bram, who cried at the leeks. Then you, and the turnip. They made me tell the turnip twice.
 [wait 0.6]
@@ -101,7 +101,7 @@ Mirren (soft): And when I'd got all the way round, they asked if that was everyb
 Sym (soft): What did you say?
 [wait 1.0]
 [look mirren away]
-Mirren (calm): I said that the soup was very good.
+Mirren (calm): I said the soup was very good.
 
 
 === The Man Who Invented the Bee ===
@@ -110,7 +110,7 @@ Mirren (flat): Wim's been. He's told the bees that he invented them.
 Sym (laugh): How did they take it?
 Mirren (calm): They'd like a word with him about the design.
 Sym (think): Which part?
-Mirren: You sting once, and that's you finished. They think that that's a *first draft*.
+Mirren: The part where you sting once, and then you're finished. They think that's a *first draft*.
 [wait 0.5]
 Mirren (sly): He's promised to look into it. They've given him until spring.
 
@@ -121,22 +121,22 @@ Mirren (sly): He's promised to look into it. They've given him until spring.
 when: spring, from 29
 Mirren (happy, point): There! Did you see her? The first one this year!
 Sym (bright): Where's she going?
-Mirren (soft): Once round the yard. She has a look at whether it's true. And then she goes in again and tells them.
+Mirren (soft): Once round the yard. She checks if it's really spring. And then she goes back in and tells them.
 You wait together. Nothing happens for quite a while.
 Sym (think): Perhaps they don't believe her.
 Mirren (calm): I never do, either. I always make somebody go and look again.
-Then they come, all at once, like a kettle going over.
+Then they come, all at once, like a kettle boiling over.
 
 
 === They've Settled on Fenn ===
 when: spring, from 31
 Mirren (calm): We had a swarm yesterday. It settled on Fenn.
 Sym (shock): On *Fenn?*
-Mirren: On the bag, mostly. I said, "Don't run." He said that he didn't know how one did that.
+Mirren: On the bag, mostly. I said, "Don't run." He said he didn't know how to do that.
 [wait 0.6]
-Mirren (soft): He stood under the apple tree for an hour and ten minutes. I read him the postcards out of his own bag, so that he wouldn't get bored.
+Mirren (soft): He stood under the apple tree for an hour and ten minutes. I read him the postcards out of his own bag, so he wouldn't get bored.
 Sym (worry): Was he frightened?
-Mirren (happy): He said that he'd never been asked to stay so *firmly*.
+Mirren (happy): He said he'd never been asked to stay so *firmly*.
 
 
 === Whom the Queen Is Named After ===
@@ -146,7 +146,7 @@ Mirren (calm): Only the queen. Margaret.
 Sym (worry): Like Berit's *goose?*
 Mirren (stern): The goose is named after *her*. There was a ceremony. Berit was against it.
 - How do you tell which one's Margaret?
-    Mirren (calm): She's the one that nobody pushes. It's the same with the goose.
+    Mirren (calm): She's the one nobody pushes. It's the same with the goose.
 - And what are the others called?
     Mirren (think): "Ladies."
     She says it into the hive. Everybody in there goes a bit straighter.
@@ -154,21 +154,21 @@ Mirren (stern): The goose is named after *her*. There was a ceremony. Berit was 
 
 === They Want to Know Who's Doing Yours ===
 when: day 37-39
-Mirren (soft): I've told them about Maya. And that you're doing all the rounds by yourself.
+Mirren (soft): I've told them about Maya. And that you're doing all Maya's rounds by yourself.
 Sym (tired): What did they say?
 Mirren (calm): That it's a long way to go for nine spoons of syrup. And they asked who's doing *yours*.
 Sym (think): My what?
-Mirren (stern): Your round. Sit down. Mouth open.
+Mirren (stern): Your round. Who's visiting *you*. Sit down. Mouth open.
 It's bread, with so much honey on it that it has to be eaten quickly and from below.
 [wait 0.8]
-Mirren (soft): There. That's you visited.
+Mirren (soft): There. Now you've been visited.
 
 
 # --- summer
 
 === The Limes Are Out ===
 when: summer
-Mirren (calm): Careful where you step. The lime trees are out, and they've all been at it since four.
+Mirren (calm): Careful where you step. The lime trees are in flower, and the bees have been at them since four.
 A bee lands on the bench beside you. It misses.
 Sym (worry): Is she *drunk?*
 Mirren (soft): She's happy. She's had quite a lot of happy.
@@ -184,8 +184,8 @@ Mirren (calm): They've sent one back. For the dahlias.
 Sym (think): Who's right?
 - Oona. She planted them.
     Mirren (think): I'll pass that on. I'd go home by the other gate, if I were you.
-- The bees. Without them, there aren't any.
-    Mirren (sly): They thought that you'd say that. You're no longer too thin. You're *slender*.
+- The bees. Without them, there wouldn't be any dahlias.
+    Mirren (sly): They thought you'd say that. You're no longer too thin. You're *slender*.
 - They should split the difference.
     Mirren (soft): That's what honey is, Sym.
 
@@ -197,17 +197,17 @@ A thousand bees go by on both sides of your head. Not one of them so much as bru
 Sym (awe): They're going *round* me.
 Mirren (soft): You're on the map now. Tomorrow they'll come round this bit whether you're here or not.
 [wait 0.8]
-Mirren (calm): There's a bend by the gate, just there. I've never been able to find out who that was.
+Mirren (calm): There's a bend by the gate, just there. I've never been able to find out who used to stand there.
 
 
 === They've Been Up since Four ===
 when: day 54-56
-Mirren (calm): You've got something on. I can hear it in how you shut the gate.
+Mirren (calm): You're planning something. I can hear it in the way you shut the gate.
 Sym (worry): I'd rather not say what.
-Mirren (soft): Then I'll tell them that. "Sym's got something on, and he'd rather not say what."
+Mirren (soft): Then I'll tell them that. "Sym's planning something, and he'd rather not say what."
 She goes from hive to hive and says it, every word, five times.
 [wait 0.6]
-Mirren (calm): They say that you should have breakfast first. They say it's the one thing they've never regretted.
+Mirren (calm): They say you should have breakfast first. They say it's the one thing they've never regretted.
 
 
 # --- friendship
@@ -216,7 +216,7 @@ Mirren (calm): They say that you should have breakfast first. They say it's the 
 when: hearts 1
 Mirren (think): You stand well.
 Sym (worry): I'm just... standing.
-Mirren (calm): Most people stand as if they were about to leave. They notice that. Kass makes them quite giddy.
+Mirren (calm): Most people stand as if they were about to leave. The bees notice that. Kass makes them quite giddy.
 Sym (shy): And how do I stand?
 Mirren (soft): As if you'd trodden on something, and were going to stay until it felt better.
 
@@ -227,7 +227,7 @@ There are two hats with veils by the door. One of them is Mirren's. You reach fo
 Mirren (worry): Not that one.
 [wait 0.6]
 Mirren (soft): Come round here a moment.
-She takes you by the sleeve, round the corner of the house and behind the water butt, where one can't be seen from the hives.
+She takes you by the sleeve, round the corner of the house and behind the water butt, where you can't be seen from the hives.
 Mirren (soft): That's my mother's.
 Sym (soft): I know, Mirren.
 Mirren (sad): Of course you know. You were there. The whole village was there.
@@ -239,19 +239,19 @@ Then she goes back round the corner, and tells the bees in a bright voice that y
 
 === Tell the Bees, I'm Busy ===
 when: hearts 3
-Mirren (soft): Shall I tell you why I tell them everything? It isn't wisdom. People always think that it's wisdom.
+Mirren (soft): Shall I tell you why I tell them everything? It isn't wisdom. People always think it's wisdom.
 Sym (think): Isn't it?
 Mirren (calm): I was six, and I talked from morning till night. And my mother had four hundred jars to fill. So she said, "Mirren. Tell the bees. I'm busy."
 Sym (laugh): And you did?
 Mirren (happy): For three hours! And when I'd come to the end, I turned round, and she was sitting on the step with her hands in her lap. There wasn't one jar filled.
 [wait 1.0]
-Mirren (soft): She'd wanted to know how it ended. The one about the snail.
+Mirren (soft): She'd wanted to know how it ended. My story about the snail.
 
 
 === One Word for Each Year ===
 when: hearts 4
 At the very back of the honey shelf stands a row of small jars. They've never been opened. There's one for each year, and one word on every label, in handwriting like a row of beans.
-Mirren (soft): Those were my mother's. She said that a year only needs the one word, if you pick it properly.
+Mirren (soft): Those were my mother's. She said a year only needs one word, if you pick the right one.
 Sym (think): "Hail." "Hail." "Tobin."
 Mirren (laugh): Same thing. That was a loud year.
 You go along the row with your finger. And then there's one that says "Sym".
@@ -260,7 +260,7 @@ Sym (worry): Why does that say...
 Mirren (soft): That was the year of your mother. All that autumn, you came here every single day. You stood by the hives, and you didn't say one word, not to anybody. For weeks.
 Mirren (soft): I wanted to take you some cake. She held me back. She said, "Leave him. He's found the only place where somebody else is doing the humming."
 [wait 1.4]
-Sym (tears): I thought that nobody had noticed me.
+Sym (tears): I thought nobody had noticed me.
 Mirren (calm): She put it on the *label*, Sym.
 [wait 0.8]
 Mirren (soft): It's a good one. It's mostly clover.
@@ -270,7 +270,7 @@ Mirren (soft): It's a good one. It's mostly clover.
 
 === They Only Knew Her Professionally ===
 when: quest bees
-Mirren (happy): I tell them one thing about her every evening now. Yesterday it was the one with the ladder and the plum jam.
+Mirren (happy): I tell them one thing about her every evening now. Yesterday it was the story with the ladder and the plum jam.
 Sym (soft): Don't they know all that?
 Mirren (calm): They'd only known her professionally.
 [wait 0.6]
@@ -282,7 +282,7 @@ when: quest bees, from 32
 Mirren (calm): Look. But quietly.
 The second hat isn't on its nail any more. It's on a post by the wall, and there are bees going in and out under the brim.
 Sym (awe): They've moved *in?*
-Mirren (soft): I put it out to air it. It took them ten minutes.
+Mirren (soft): I only put it out to air. It took them ten minutes.
 - Are you going to take them out again?
     Mirren (happy): Out of *her* hat? I'd like to see somebody try.
 - She'd have had something to say about that.

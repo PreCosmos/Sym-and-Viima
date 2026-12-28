@@ -5,7 +5,7 @@
 when: always
 Sunniva (awe): Lad. I've been given a medal by an admiral. He read my name off a card.
 [wait 0.6]
-Sunniva (soft): This is going in the captain's cabin. Next to the bunk. Where one keeps what one saves first.
+Sunniva (soft): This is going in the captain's cabin. Next to the bunk. That's where you keep the things you'd save first.
 
 
 === gift sunniva like ===
@@ -17,7 +17,7 @@ Sunniva (happy): Taken aboard with thanks! Shipshape. You may salute.
 when: always
 Sunniva (think): Is it ballast?
 Sym: It's a present.
-Sunniva (calm): Good ballast is one, lad.
+Sunniva (calm): Good ballast *is* a present, lad.
 
 
 === gift sunniva turnip ===

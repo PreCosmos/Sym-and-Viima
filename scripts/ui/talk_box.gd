@@ -11,6 +11,13 @@ const WIDE := 1060.0
 
 var speed := 1.0                         ## letters per tick, from the settings
 var skipping := false
+var goes_on := 0.0                       ## 0 = waits for a key, otherwise how long it leaves a line there
+var may_hurry := true                    ## holding the key runs through it
+var write_light := true
+var _patience := 0.0
+var _held := 0.0
+var _plain := false
+var _clear := false
 var mirror: Interludes                   ## answers for Vima, who has no buttons
 var _root: Control
 var _panel: PanelContainer
@@ -103,6 +110,18 @@ func _ready() -> void:
 	_hide_all()
 
 
+## How big the letters are, whether everybody has the same ones, and whether they are light on black.
+func dress(big: float, plain: bool, clear: bool) -> void:
+	_plain = plain
+	_clear = clear
+	for k: String in ["normal_font_size", "italics_font_size", "bold_font_size"]:
+		_text.add_theme_font_size_override(k, roundi(30 * big))
+	_text.custom_minimum_size.y = 104 * big
+	_name.add_theme_font_size_override("font_size", roundi(26 * lerpf(1.0, big, 0.5)))
+	_paper.bg_color = Color("0c090d") if clear else Look.PAPER
+	_paper.border_color = Color.WHITE if clear else Look.INK
+
+
 func _hide_all() -> void:
 	for c: Control in [_panel, _name_bg, _more, _list, _light]:
 		c.visible = false
@@ -150,8 +169,8 @@ func say(node: Dictionary) -> void:
 		_name.text = People.called(who)
 		_name_bg.add_theme_stylebox_override("panel", _tag(Color(People.ALL[who].ink as String)))
 	var narrator := who == ""
-	_text.add_theme_font_override("normal_font", Look.font("title_italic") if narrator else (Look.font("italic") if who == "vima" or who == "universe" else Look.font("body")))
-	_text.add_theme_color_override("default_color", Color("6b4f5c") if narrator else (Color("8a5410") if who == "vima" else Look.INK))
+	_text.add_theme_font_override("normal_font", Look.font("body") if _plain else Look.font("title_italic") if narrator else (Look.font("italic") if who == "vima" or who == "universe" else Look.font("body")))
+	_text.add_theme_color_override("default_color", (Color("ffe9a8") if narrator else Color.WHITE) if _clear else Color("6b4f5c") if narrator else (Color("8a5410") if who == "vima" else Look.INK))
 	_text.text = decorated(node.text)
 	_text.visible_characters = 0
 	_more.visible = false
@@ -163,6 +182,7 @@ func say(node: Dictionary) -> void:
 	_more.position = _more_at
 	await _type(who)
 	_more.visible = true
+	_patience = (1.1 + _text.get_parsed_text().length() * 0.046) * goes_on
 	await _pressed
 	_turned += 1
 	_more.visible = false
@@ -261,7 +281,7 @@ func choose(texts: Array) -> int:
 
 ## Writes down what the light just said.
 func show_light(kind: String) -> void:
-	if kind == "off" or not LIGHT_WORDS.has(kind):
+	if not write_light or kind == "off" or not LIGHT_WORDS.has(kind):
 		_light.visible = false
 		return
 	_light_pic.texture = load("res://assets/icons/ui/light_%s.png" % kind)
@@ -296,7 +316,16 @@ func aside() -> void:
 	_open = false
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_held = _held + delta if may_hurry and _open and _panel.visible and not _list.visible and Input.is_action_pressed("interact") else 0.0
+	if _held > 0.55:
+		_held -= 0.11
+		push()
+	elif goes_on > 0.0 and _more.visible and not _list.visible:
+		_patience -= delta
+		if _patience <= 0.0:
+			_patience = 1000.0
+			_pressed.emit()
 	if _more.visible:
 		_more.position.y = _more_at.y + 3.0 * sin(Time.get_ticks_msec() * 0.005)
 

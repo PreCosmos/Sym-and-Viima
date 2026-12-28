@@ -3,12 +3,12 @@
 
 === quest violin 1 ===
 when: never
-Anselm (worry): Sym. Would you shut the door? I shouldn't like the others to hear this.
+Anselm (worry): Sym. Would you shut the door? I'd rather the other violins didn't hear this.
 He takes a violin out of its case. It's the most beautiful one you've ever seen. It's the colour of a pear that somebody's forgotten on the window sill.
 Anselm (soft): This is the Sixty-First. Listen.
 He puts the bow to the strings, and shuts his eyes, and plays.
 [wait 1.4]
-You wait for it to begin. Then you notice that he's halfway through.
+You wait for it to begin. Then you notice he's halfway through.
 Sym (worry): I can only hear the bow.
 Anselm (sad, nod): Three years. I've changed the strings. I've moved the bridge. I've read to it.
 - Perhaps it's shy.
@@ -16,7 +16,7 @@ Anselm (sad, nod): Three years. I've changed the strings. I've moved the bridge.
 - Perhaps it's asleep.
     Anselm (worry): I've tried coffee. On the *outside*, naturally.
 - What did you read to it?
-    Anselm (shy): Reviews. Of the others. I see now that that was a mistake.
+    Anselm (shy): Concert reviews. Of the other violins. I see now that was a mistake.
 Anselm (soft): It's pear wood. It's from my wife's tree, the one that came down in the big wind. Klara planted that tree. I can't have done it *wrong*, Sym. Not this one.
 Sym (soft): Father knows pear wood.
 Anselm (bright): Your father! In thirty years he's said eleven words to me, and every one of them was right. Would you take it to him? Ask him what's the matter with the wood.
@@ -33,7 +33,7 @@ Father (think): Hm.
 That's one. He's looking at the front.
 He turns it over. He runs his thumb down the grain, all the way, and stops at a place near the bottom.
 Father (soft): Hm.
-Two. That one was for the back, and it was a good deal warmer.
+Two. That one was for the back, and it was much warmer.
 [wait 0.8]
 Father (calm): That's Klara's tree.
 Sym (awe): You can *tell*?
@@ -57,13 +57,13 @@ Father (soft): That.
 === quest violin 3 ===
 when: never
 Anselm (worry): How many?
-Sym (focus): Three. One for the front, one for the back, and one that I didn't understand. He says that there's nothing wrong with the wood.
+Sym (focus): Three. One for the front, one for the back, and one I didn't understand. He says there's nothing wrong with the wood.
 Anselm (sad): Then it's me.
 [wait 0.6]
 Anselm (focus): One more coat. The old masters put honey in the last one. A spoonful. You've brought it? You're a good boy.
 There's one spoonful for the varnish. There's one for the violin maker, because his hand's shaking. There's one for you, because you're there.
 He paints it on, and holds it up to the stove, and turns it, like toast. It smells of summer and turpentine.
-Anselm (soft): So. Now, my dear. You've had everything that I've got.
+Anselm (soft): So. Now, my dear. You've had everything I've got.
 [wait 1.0]
 He plays. He plays it so carefully that you forget to breathe.
 [wait 1.6]
@@ -77,18 +77,18 @@ Anselm (sad): Take it away, Sym. Give it to somebody. Anybody. I've asked that w
 - I can't just take it!
     Anselm (soft): You can. I'll look out of the window. Take it to Lunet, at the mill. She's asked for one since she was four.
 Sym (think): Can she play?
-Anselm (calm): Not a note. They ought to suit each other very well.
+Anselm (calm): Not a note. They should suit each other very well.
 
 
 === quest violin 4 ===
 when: never
 Lunet (stern): Is that the violin that doesn't go?
-Sym (soft): Yes. Anselm says that you can have it.
-She doesn't jump up and down. She puts down everything that she was holding, one thing after the other, and wipes both hands on you.
+Sym (soft): Yes. Anselm says you can have it.
+She doesn't jump up and down. She puts down everything she was holding, one thing after the other, and wipes both hands on you.
 Lunet (focus): I've got a place ready for it. I've had it ready since I was four.
 Sym (worry): Lunet, you mustn't be disappointed. It doesn't make any sound. He's tried everything. He asked it as nicely as anybody can.
 Lunet (think): That's silly. You can't *ask* it. I asked the wind nicely once, and it went and sat on the roof.
-- And what should one do?
+- And what should you do?
     Lunet (calm): You've got to start without it. And then it's afraid of missing something.
 - Shall I show you how to hold it?
     Lunet (stern): You hold the *box*.
@@ -96,14 +96,14 @@ She puts it under her chin. She takes the bow in her fist, like a spoon. She loo
 [wait 0.8]
 And then she saws.
 [wait 0.6]
-It isn't a note. It's what a gate would say, if it had been left out in the rain and had only just been told.
+It isn't a note. It's what a gate would say, if it had been out in the rain for years and somebody had only just told it.
 It goes straight through you, and through the mill, and off across the valley.
 Up on the bend a crow falls off a lamp.
 Sym (shock): It's *LOUD!*
 Lunet (joy): IT ISN'T BROKEN! IT ONLY WANTED TO *SHOUT!*
 The door of the mill opens. Garrick looks out. He looks up at the roof, and then he looks at his daughter.
-He's been waiting for that noise for years, and he'd always thought that it would be the beams. He sits down on the step. He looks quite content.
-Lunet (bright): THERE'S A SECOND ONE! DO YOU WANT TO HEAR THE SECOND ONE?
+He's been waiting for that noise for years, and he'd always thought it would be the beams. He sits down on the step. He looks quite content.
+Lunet (bright): THERE'S A SECOND NOTE! DO YOU WANT TO HEAR THE SECOND NOTE?
 
 
 === quest violin 5 ===
@@ -116,13 +116,13 @@ He turns round. There are tears running into his beard, and he's laughing so har
 Anselm (glad_tears): That's Klara!
 [wait 0.8]
 Sym (think): What is?
-Anselm (joy): *That!* That's her to the life! She used to sing up in that tree, every September, the whole time she was picking. Oh, Sym. She was *dreadful*. The geese left early.
+Anselm (joy): *That!* That's exactly her! She used to sing up in that tree, every September, the whole time she was picking. Oh, Sym. She was *dreadful*. The geese left early.
 Sym (awe): You could hear her from the road.
 Anselm (soft): Your father said so? He never said a word! The whole village knew, and nobody ever said a single word to me. They only used to shut their windows. Very gently.
 [wait 1.0]
-Anselm (soft): Forty years that tree stood there and listened to her. And I went and begged it for a *beautiful* sound.
+Anselm (soft): That tree stood there for forty years and listened to her. And I went and begged it for a *beautiful* sound.
 - Did you ever tell her?
-    Anselm (sly): I told her that it was lovely. Every year. She said, "Anselm, you've got the best ears in the country, and you're a shocking liar."
+    Anselm (sly): I told her it was lovely. Every year. She said, "Anselm, you've got the best ears in the country, and you're a shocking liar."
 - Shall I ask Lunet if she'd like lessons?
     Anselm (shock): Lessons? Heaven forbid! She might *improve!*
 It starts up again over at the mill. It climbs, and it climbs, and it reaches for something at the top, and misses it by the width of a barn.
@@ -131,4 +131,4 @@ Anselm (soft): Now she'll go flat.
 [wait 1.0]
 She goes flat.
 [wait 1.0]
-Anselm (glad_tears): There. She always did, there.
+Anselm (glad_tears): There. She always did, just there.
