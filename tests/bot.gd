@@ -84,6 +84,7 @@ func go(p: Vector3, look := Vector3.ZERO) -> void:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	await get_tree().process_frame
+	await get_tree().process_frame                       # the first one comes before anybody has looked again
 
 
 func hold(id: String) -> bool:
