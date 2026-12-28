@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/hair.gdshader" id="1_vk17j"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="2_gf8p2"]
+
+[resource]
+resource_name = "hair_core"
+render_priority = 0
+shader = ExtResource("1_vk17j")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(0.8509804, 0.5411765, 0.5019608, 1)
+shader_parameter/edge_width = null
+shader_parameter/softness = null
+shader_parameter/turn = null
+shader_parameter/occlusion = 0.6
+shader_parameter/rim = null
+shader_parameter/flatten_light = null
+shader_parameter/noise = ExtResource("2_gf8p2")
+shader_parameter/shine = null
+shader_parameter/shine_amount = 0.0
+shader_parameter/ring = null
+shader_parameter/strands = 0.4

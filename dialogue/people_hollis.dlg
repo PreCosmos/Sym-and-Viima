@@ -1,0 +1,349 @@
+# Hollis, carpenter. Starts sentences well. Pats himself down for the pencil in the middle of them.
+
+
+=== The Pencil Was Just Here ===
+when: until 12
+Hollis (happy, wave): Sym! Good. Stand there. Hold that end. I've only got to mark the... where's my pencil?
+- It's behind your ear.
+    He feels behind his ear. He takes it out and looks at it.
+    Hollis (calm): No. That's the *other* one.
+    There's one behind his other ear as well. That's not the one either.
+- (help him look)
+    You look under the plank, and in the shavings, and in the glue. You find three pencils. He thanks you for every one of them, and goes on looking.
+[wait 0.8]
+Hollis (think): Never mind. I know roughly where it goes.
+[wait 0.6]
+Hollis (worry): I've been saying that since I was twenty.
+
+
+# --- autumn
+
+=== First It Was a Table ===
+when: autumn, from 2
+Sym (happy): That's a nice footstool.
+Hollis (calm): It's a table. It wobbled. So I took a bit off one leg.
+Sym (think): And then?
+Hollis (focus): Then it wobbled the other way.
+[wait 0.8]
+You both look at it. It comes up to your ankle.
+Sym (soft): Does it wobble now?
+Hollis (peace): Not in the least. You couldn't get a letter under it.
+Sym: What are you going to do with it?
+Hollis (think): It'd make a very good tray.
+
+
+=== The Shed, Nearly ===
+when: autumn, rain
+Hollis is standing in his shed. It's raining on his head.
+Hollis (happy): Come in! Come in out of the wet!
+Sym (worry): Hollis. It hasn't got a roof.
+Hollis (calm): Not *yet*. I had to wait for some rain first. So that I can see which way it runs.
+Sym (think): And which way does it run?
+[wait 0.8]
+Hollis (flat): Down.
+He writes that on the wall. He's very satisfied, and he's dripping.
+
+
+=== Measuring Is the Best Part ===
+when: autumn, from 5
+Hollis (focus): One metre twelve. Good. I'll just measure it again.
+Sym (think): That was the fifth time.
+Hollis (soft): As long as I'm measuring, it's perfect. Look at it. There isn't one mistake in the whole plank.
+- And when you saw it?
+    Hollis (worry): Then it's a plank that I've sawn.
+- What does it say the sixth time?
+    Hollis (happy): One metre twelve!
+    He's as pleased as if it had come first in a race.
+- (hand him the saw)
+    Hollis (calm): Thank you. That's kind.
+    He lays it on the plank, and measures the saw.
+
+
+=== A Lantern with Three Sides ===
+when: day 13-14
+Sym (happy): Is that yours for the Lantern Supper? It's beautiful.
+Hollis (worry): There's a side missing.
+Sym (think): Did you run out of time?
+Hollis (stern): No! It's got to be open, on one side. Otherwise how's the light supposed to get out?
+[wait 0.6]
+From the house you hear Saskia laughing. She laughs for some time.
+Hollis (flat): Matthis said that there's such a thing as glass.
+
+
+# --- winter
+
+=== It Only Turns Left ===
+when: winter, snow, no quest eleven
+Something green on a sledge goes past you, from right to left. A bit later it goes past you again, from right to left.
+Hollis (shy): I've only got the one runner done.
+Sym (worry): Doesn't Pim mind?
+Hollis (think): I asked him. He said that the other children have to walk back *up*.
+"ROAR," says the sledge, coming round.
+
+
+=== Wim Is Owed for the Hinge ===
+when: winter, from 16
+Hollis (think): Wim was here. He says that he invented the hinge.
+Sym (happy): And what did you say?
+Hollis (calm): I said, thank you very much. It's a good thing, a hinge. I use it every week.
+[wait 0.6]
+Hollis (soft): He went quite quiet. I don't think that anybody's ever said it to him.
+Sym (soft): That was nice of you.
+Hollis (worry): Now he comes every morning. Yesterday it was *wood*, Sym. I had to thank him for wood.
+
+
+=== How the Trestles Got Finished ===
+when: day 22-23
+Sym (awe): You made the trestles for the Long Table? *All* of them? They were *finished!*
+Hollis (tired): Odile stood next to me.
+Sym: Did she help?
+Hollis (worry): She had a ladle. She didn't *do* anything with it. She only said, "And now that peg." And then, "And now that one."
+[wait 0.8]
+Hollis (awe): Fourteen trestles. I've never seen so many ends in one afternoon. I had to go and lie down with a plank.
+
+
+=== The Cave with Rockers On ===
+when: winter, evening, no quest eleven
+Through the window you can see into the little room. There's a cradle standing there. There's a dragon in it. His knees are next to his ears.
+Sym (worry): Hollis, does Pim still sleep in the *cradle?*
+Hollis (calm): He fits.
+Sym: His feet are hanging out.
+Hollis (think): That's for the air.
+[wait 0.8]
+- Isn't he uncomfortable?
+    Hollis (soft): He says that it's a cave. It's got to be tight, or it's only a hole.
+- What about the bed that you were making him?
+    Hollis (shy): That's nearly finished.
+    He says it quite fast. Then he looks for his pencil, although he's holding it.
+
+
+# --- spring
+
+=== Occupied until June ===
+when: spring
+Hollis (happy): I can't finish the cupboard! It's quite impossible!
+Sym (worry): You sound *delighted*.
+Hollis (soft, point): Look. Second shelf. Don't breathe.
+There's a nest in the cupboard. There are five open beaks in it, and one very tired mother.
+Hollis (joy): I can't put the doors on! They've got to get in and out! It's out of my hands till *June!*
+[wait 0.6]
+Hollis (peace): Agda ordered it. I went to tell her. She came to look, and she's cancelled the plates.
+
+
+=== Don't Tell Anybody It's Done ===
+when: day 37-38
+Hollis (soft): Here. For Maya. So that Maya can have the soup in bed.
+It's a tray. It's got four legs that fold away, and a little rim, so that nothing slides off. You turn it over. You look for the thing that's missing.
+Sym (awe): Hollis. It's *finished*.
+Hollis (worry): Sh!
+Sym: When did you...
+Hollis (tired): Last night. I just didn't stop. I thought, if I stop now, then it's a tray for *next* time.
+[wait 0.8]
+Hollis (stern): There isn't going to be a next time. Tell Maya that. It's a tray for one use only.
+
+
+=== Berit Had to Be Measured Standing ===
+when: spring, from 33
+Hollis (focus): Aldo's ordered a bench. For two. I went over to measure them.
+Sym (happy): Did Berit sit down for you?
+Hollis (worry): No. So I measured her standing up, and I folded her. On paper.
+Sym (think): And Aldo?
+Hollis (tired): Aldo said that he'd be glad if I could *bench* it in this week.
+[wait 1.2]
+Hollis (flat): I waited to see if there was any more. There wasn't. He was waiting too.
+
+
+=== You Can Tell by the Nose ===
+when: spring, from 30
+Hollis (happy): Shut your eyes. Smell that. What is it?
+It smells sweet, and a little like the inside of a cupboard at your grandmother's.
+- Pear.
+    Hollis (joy): Pear! You're your father's son!
+    Sym (soft): Our whole house smells of that.
+    Hollis (calm): He was here on Thursday. We smelled planks for an hour. He said "Hm" to the ash. I'd have put it exactly the same way.
+- Biscuits.
+    Hollis (think): That's Pim. He's sitting under the bench.
+    Something under the bench stops chewing.
+- A very old horse.
+    [wait 0.8]
+    Hollis (worry): That's my glove.
+
+
+# --- summer
+
+=== Five Steps, Going Up ===
+when: summer
+There's a staircase in the yard. It's got five steps and a banister, and then it stops.
+Sym (think): Where does it go?
+Hollis (calm): Up.
+Sym: And then?
+Hollis (think): I've been wondering that myself. I started it for the mill. But Garrick said that he'd only fall down it.
+- (go up)
+    You go up. You can see over the hedge, right as far as the hull, where Marit's hanging out somebody's enormous nightshirt.
+    Sym (happy): It goes to the *view!*
+    Hollis (awe): Then it's finished?
+    [wait 0.6]
+    Hollis (worry): Come down, please. I've got to get used to that slowly.
+- Pim must love it.
+    Hollis (soft): It's a mountain. I'm allowed on it on Sundays. I have to roar at the third step.
+
+
+=== The Summerhouse Has a Good Shadow ===
+when: summer, from 45
+Hollis is sitting in the summerhouse. It's four posts. He's sitting exactly in the middle.
+Hollis (peace): Nice and cool in here.
+Sym (think): You haven't got any walls.
+Hollis (calm): That's why.
+Sym: Or a roof.
+Hollis (happy, point): Look at the walnut tree. At three o'clock its shadow comes in at the door, and at half past it's covered the lot. I'd only get in its way.
+[wait 0.6]
+He moves his chair a little to the left. It's twenty-five past.
+
+
+=== What Creaks ===
+when: summer, evening
+The whole joinery's cracking and ticking. It sounds as if it were settling down into a chair.
+Hollis (soft): That's the beams. They've been warm all day, and now they're letting go. That was the oak. That was the stairs.
+Something goes *rrrrk*. Then there's a pause, and it goes *rrrrk* again.
+Sym (think): And that?
+Hollis (think): That's either the old saw, or Saskia's having a nap.
+[wait 0.8]
+Hollis (stern): I've been married for eleven years. I'm not going in to check.
+
+
+=== If It's Something with Corners ===
+when: day 54-56
+Hollis looks at you. He puts the plane down in the middle of a plank. He never does that. He usually stops at the end, by mistake.
+Hollis (soft): Is it something with corners?
+Sym (tired): What?
+Hollis (calm): Whatever it is. If it's got corners, I could do something.
+- No. It hasn't got any corners.
+    Hollis (think): Hm. Those are the hard ones.
+- I don't know yet what it's got.
+    Hollis (soft): Then I'd measure it. You needn't do anything. Only so that you know how big it is.
+[wait 0.6]
+He takes the pencil from behind his ear and puts it behind yours.
+Hollis (calm): You keep that. I'd only be looking for it.
+
+
+# --- friendship
+
+=== The Whole List ===
+when: hearts 1, no quest eleven
+Sym (think): *What* exactly are the eleven things?
+Hollis (happy): A stool. It's only got to be sat on. A ladder, there's a rung missing. Not an important one.
+Sym (worry): Which one?
+Hollis (think): The fourth. And a birdhouse. A picture frame. Agda's drawer. A coat rack, it's lovely, it just can't hold a coat.
+Hollis: A shed, a shelf, a sledge, and a box. I've forgotten what goes into the box.
+Sym (focus): That's ten.
+[wait 1.0]
+Hollis (calm): Is it?
+Hollis (shy, scratch): Well. Then it's ten.
+
+
+=== Find It, Hollis ===
+when: hearts 2
+Hollis (soft): I was nine when I came here to learn. Old Marten, he was the master. He was always losing his pencil. And I was so small that I couldn't do anything else. So that was my job.
+Sym (happy): Finding the pencil?
+Hollis (happy): "Hollis! We can't go on without you!" The whole workshop stopped. Grown men, with their saws in the air. And I'd look, and then I'd find it. Behind his ear.
+Sym (think): Every time?
+Hollis (laugh): Every single time!
+[wait 1.0]
+Hollis (soft): I was thirty, Sym, before I saw it. I was planing a door. And I put down the plane, and I said it out loud. "He *knew*."
+[wait 1.2]
+From the yard there comes a small, important voice. It's asking if anybody's lost a pencil.
+Hollis (joy): Thank heaven! Pim! We can't go on without you!
+
+
+=== The First Thing I Ever Finished ===
+when: hearts 3
+Hollis (shy): I made Saskia a box, when I asked her. Cherry wood. Fourteen dovetails. I didn't sleep for a week.
+Sym (awe): And it was *finished?*
+Hollis (happy): Completely! She opened it, and she looked in, and she looked at me. And she said, "It's empty."
+[wait 0.8]
+Hollis (worry): I'd forgotten the ring.
+Sym (shock): No!
+Hollis (sad): I'd been so pleased about the hinges.
+- What did you say?
+    Hollis (soft): I said, "Yes. That's so that there's room."
+    [wait 0.8]
+    Hollis (glad_tears): She keeps nails in it. She says that it's the best answer she's ever had, and also the worst.
+- What did *she* do?
+    Hollis (soft): She took my hand, and put it in the box, and shut the lid. And she said, "There. That's what I'm keeping."
+    [wait 0.6]
+    Hollis (think): I had a bruise until we were married.
+
+
+=== Not One Peg Left Over ===
+when: hearts 4
+Hollis (calm): My father finished everything. He was famous for it. He'd say three weeks, and it was three weeks.
+Hollis: He built us the house. And a table, and beds, and a gate. And one evening he hung up his hammer, and said, "There. That's all of it."
+[wait 1.0]
+Hollis (sad): He died that same winter. I came home, and I wanted to do something for him. You know. Finish something.
+[wait 0.8]
+Hollis (soft): I looked everywhere. I looked in the shed. There wasn't anything, Sym. There wasn't so much as a peg lying about.
+[wait 1.6]
+Out in the yard stand a ladder, a bench and half a gate. You've always thought that it was a mess.
+Hollis (think): I'd like there to be something for Pim to do.
+[wait 1.0]
+- (pick up a peg, and knock it into the gate)
+    Tock. It sits a little crooked.
+    Hollis (glad_tears): That's good. That's very good. Leave the next one.
+- He's going to be busy until he's ninety.
+    Hollis (laugh): That's what I thought! With a break for lunch!
+
+
+# --- after quests
+
+=== The Twelfth Thing ===
+when: quest eleven
+Hollis (joy): Eleven things! Finished! I walked round them on Sunday, all of them, with my hands behind my back.
+Sym (happy): And how was it?
+Hollis (worry): Very tidy.
+[wait 1.0]
+Hollis (think): So I've started a chair.
+Sym (soft): How's it getting on?
+Hollis (peace): It's got everything except a place to sit.
+
+
+=== Nearly, in Blue Paint ===
+when: quest boat
+Hollis (happy): Did you see the name? On the bow? That's mine. That's my lettering.
+Sym (think): "NEARLY". I thought that it was meant to be longer.
+Hollis (shy): It was going to be "NEARLY THERE". But it was Saskia's supper time, and then the paint was dry.
+- You could still add it.
+    Hollis (think): She won't let me. She says that every boat she knows is nearly something.
+- I like it as it is.
+    Hollis (soft): So does Joss. He's asked me to paint it on his fishing rod.
+
+
+# --- any day
+
+=== Hollis small 1 ===
+when: always
+Hollis (think): Have you got a moment? Put your finger there. No, there. Don't move.
+[wait 1.2]
+He goes off to look for something. After a while you take your finger away. Nothing happens. You put it back, all the same.
+
+
+=== Hollis small 2 ===
+when: always
+Hollis (happy): It's nearly finished!
+Sym (happy): What is?
+Hollis (think): Which one were you looking at?
+
+
+=== Hollis small 3 ===
+when: always
+Hollis (calm): Careful, that's wet glue.
+[wait 0.6]
+Hollis (worry): Was.
+Sym (worry): Is that why I can't...
+Hollis (soft): It's a very good glue.
+
+
+=== Hollis small 4 ===
+when: always
+Hollis (soft): Run your hand over that. The way the grain goes.
+You run your hand over it. It's like stroking something that's asleep.
+Hollis (peace): There. That's my whole job. The rest's only noise.

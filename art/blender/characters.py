@@ -11,8 +11,29 @@ from lib import *
 from sdf import *
 
 
+def drawn(sp):
+    """From an ordinary person to one that somebody has drawn: a bigger and rounder head, a small nose and chin, great big
+    eyes, narrow shoulders, small hands. What makes everybody different is kept, only milder where it would not be kind."""
+    sp = {**sp, "body": dict(sp.get("body", {})), "face": dict(sp.get("face", {}))}
+    b, f = sp["body"], sp["face"]
+    calm = lambda d, k, by, plus=0.0, one=1.0: d.__setitem__(k, one + (d.get(k, one) - one) * by + plus)
+    calm(b, "slim", .85, -.05), calm(b, "shoulders", .78, -.10), calm(b, "hand", .60, -.10), calm(b, "foot", .7, -.03)
+    calm(b, "neck_len", .6, -.16), calm(b, "fore", .7), calm(b, "upper", .75), calm(b, "traps", .5, 0, 0)
+    if "neck" in b:
+        b["neck"] *= .90
+    calm(f, "jaw", .7, -.07), calm(f, "wide", .7, .035), calm(f, "nose", .30, -.52), calm(f, "tip", .6, -.05)
+    calm(f, "chin", .75, -.011, 0), calm(f, "bones", .3, 0, 0), calm(f, "square", .55, 0, 0), calm(f, "full", .8, .45, 0), calm(f, "cheeks", .8, .25)
+    sp["head"] = sp.get("head", 1.0) * 1.28
+    x, z, size = sp.get("eye", (EYE_X, EYE_Z, EYE_S))
+    sp["eye"] = (x + .0025, z - .0085, .0410 + (size - .0410) * .75 + .0125)
+    sp["mouth"] = sp.get("mouth", (-.0815, .0205))
+    sp["rosy"] = .55 + sp.get("rosy", 1) * .75
+    return sp
+
+
 class Person:
     def __init__(s, name, sp):
+        sp = drawn(sp)
         s.name, s.sp = name, sp
         s.b = Body(**sp.get("body", {}))
         k = sp.get("head", 1.0)
@@ -31,7 +52,9 @@ class Person:
     def rig(s):
         o, k = s.h.o, s.h.k
         brows = {"Brow_L": s.h.at(.046, .024, 0), "Brow_R": s.h.at(-.046, .024, 0)}
-        return s.b.rig(o.z + .145 * k, s.chains, brows)
+        rig = s.b.rig(o.z + .145 * k, s.chains, brows)
+        rig.data["head"] = k / .945
+        return rig
 
     def near(s, p):
         return s.b.weight_at(p)
@@ -110,6 +133,12 @@ class Person:
         bake_ao(parts, calm={"Body": 4, "Hair": 1, "Face": -1, "Brows": -1})
         tick("occlusion")
         obs = []
+        fine = s.hair.__dict__.get("fine")
+        if fine:                                     # every single hair is as dark as the lock it lies on
+            fine.ao = [s.hair.ao[i] for i in fine.source]
+        crumbs(parts)
+        if fine:
+            parts.append(fine)
         for m in parts:
             check(m)
             ob = m.build()
@@ -118,13 +147,46 @@ class Person:
             mod.object = rig
             obs.append(ob)
         tick("mesh")
-        anims.make_all(rig, sp.get("stand", "loose"), couple=s.name in ("sym", "vima"), who=s.name, body=s.b)
+        anims.make_all(rig, sp.get("stand", "loose"), couple=s.name in ("sym", "vima"), who=s.name, body=s.b, only=os.environ.get("CLIPS", "").split() or sp.get("clips"))
         tick("animation")
         export(s.name, [rig] + obs, anims=True, sub="people", save_blend=blend)
         tick("export")
 
 
 FRECKLES = [(m * x, z) for m in (1, -1) for x, z in ((.030, -.050), (.041, -.056), (.052, -.050), (.062, -.057), (.036, -.063), (.048, -.066), (.020, -.055), (.058, -.045))] + [(.004, -.046), (-.007, -.052)]
+
+
+def crumbs(parts):
+    """Scraps of cloth that touch nothing: sweep them up."""
+    from mathutils.kdtree import KDTree
+    pieces = []
+    for m in parts:
+        up = list(range(len(m.v)))
+
+        def root(i):
+            while up[i] != i:
+                up[i] = up[up[i]]
+                i = up[i]
+            return i
+        for f in m.f:
+            a = root(f[0][0])
+            for i in f[0][1:]:
+                up[root(i)] = a
+        got = {}
+        for f in m.f:
+            got.setdefault(root(f[0][0]), set()).update(f[0])
+        pieces += [(m, ids) for ids in got.values()]
+    tree = KDTree(sum(len(i) for _, i in pieces))
+    owner = []
+    for k, (m, ids) in enumerate(pieces):
+        for i in ids:
+            tree.insert(m.v[i], len(owner))
+            owner.append(k)
+    tree.balance()
+    for k, (m, ids) in enumerate(pieces):
+        if len(ids) < 200 and all(owner[i] == k for v in list(ids)[:6] for _, i, d in tree.find_range(m.v[v], .02)):
+            m.f = [f for f in m.f if f[0][0] not in ids]
+            print(f"[crumbs] {m.name}: {len(ids)} points")
 
 
 def check(m):
@@ -239,7 +301,8 @@ def hair_vima(s):
             axis = (d + up * -.75 * g).normalized()
             n0 = len(s.hair.v)
             col = mix(s.sp["hair"], s.sp["hair_tip"], .30 + .25 * (i % 2))
-            s.hair.tube([q - axis * .0078 * k * size, q, q + axis * .0078 * k * size], [(.0022 * k, .0018 * k), (.0058 * k * size, .0046 * k), (.0022 * k, .0018 * k)], col, 9, 6, "hair", up=nor, ws={"Head": 1})
+            s.hair.tube([q - axis * .0078 * k * size, q, q + axis * .0078 * k * size], [(.0022 * k, .0018 * k), (.0058 * k * size, .0046 * k), (.0022 * k, .0018 * k)], col, 9, 6, "hair_core", up=nor, ws={"Head": 1})
+            H.tuft(q - axis * .0084 * k * size, q + axis * .0084 * k * size, up, nor, .0061 * k * size, .0050 * k, {"Head": 1}, n0 + (len(s.hair.v) - n0) // 2)
             for v in range(n0, len(s.hair.v)):
                 e = s.hair.v[v] - q
                 s.hair.n[v] = (e - axis * e.dot(axis) + nor * .003).normalized()
@@ -579,9 +642,9 @@ def wear_sym(s):
     ve.relax(.4)
     ve.relax(.3)
     cover = ve.bvh()
-    sh.limit(b.tree, lambda p: .0110 if cover.find_nearest(p)[3] < .036 and abs(p.x) < J["shoulder_L"].x else None)
+    sh.limit(b.tree, lambda p: lerp(.0110, .0050, smooth(.55, .80, abs(p.x) / J["shoulder_L"].x)) if cover.find_nearest(p)[3] < .036 and abs(p.x) < J["shoulder_L"].x + .008 else None)       # closest at the ribs, where the arms rub
     sh.limit(b.tree, lambda p: .0050 if p.z > nk.z - .012 and Vector((p.x, p.y - nk.y, 0)).length < .088 else None)       # tucked under the neckerchief
-    sh.emit(mb, lambda p, n: linen, near, soft_n=2, back=False)
+    sh.emit(mb, lambda p, n: linen, b.tucked(near, cover), soft_n=2, back=False)
     ve.part, ribs = ["trunk"] * len(ve.v), lambda p: b.weight_on("trunk", p)       # stays where the ribs are, whatever the arms do
     ve.emit(mb, lambda p, n: mix(teal, "#386570", smooth(nk.z, waist, p.z)), ribs, soft_n=2, thick=.0042, inner="#d9b98a")
     for r in ve.loops():
@@ -840,14 +903,15 @@ def resample(poly, n):
 CAST = {
     "vima": dict(body=dict(male=0.0, leg=1.06, slim=.88), head=.915, face=dict(jaw=.94, chin=.006, wide=.97), skin="#fde0cd", flush="#ef8f78", hair="#463a60", hair_tip="#94719f",
                  brow="#4a3a55", brows=dict(thick=.72, arch=1.2), style=hair_vima, wear=wear_vima, stand="soft"),
-    "sym": dict(body=dict(male=.62, leg=1.045, height=.985, slim=.93), head=.945, face=dict(jaw=1.03, nose=1.15, chin=.011, wide=.965), skin="#f8d2b0", flush="#e58a63", hair="#4b3536", hair_tip="#8f604c",
-                brow="#4b3536", brows=dict(thick=1.15, arch=.5), eye=(.0465, -.0175, .0385), rosy=.5, style=hair_sym, wear=wear_sym, stand="strap"),
+    "sym": dict(body=dict(male=.62, leg=1.045, height=.985, slim=.93), head=.945, face=dict(jaw=.98, nose=.95, chin=.004, wide=1.0, cheeks=1.4, full=.35), skin="#fad6b6", flush="#e58a63", hair="#4b3536", hair_tip="#8f604c",
+                brow="#5d4340", brows=dict(thick=.95, arch=1.5, length=.96), eye=(.0470, -.0180, .0415), mouth=(-.0805, .0250), rosy=1.35, style=hair_sym, wear=wear_sym, stand="strap"),
 }
 
 
 def everyone():
     from cast import VILLAGERS
-    return {**CAST, **VILLAGERS}
+    from folk import FOLK
+    return {**CAST, **VILLAGERS, **FOLK}
 
 
 def build(name):

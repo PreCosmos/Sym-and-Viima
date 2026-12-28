@@ -37,6 +37,10 @@ python tools/dev.py build windows         a game to give away
   pictures, so that tests can play a year in a second. The world, the hud and the story listen to its signals.
 - `scripts/story/story.gd` decides which of the fifty scenes happens when (`BEATS`). The words and stage directions are in `dialogue/*.dlg`,
   read by `playbook.gd`, performed by `teller.gd` and `world_stage.gd`. What one plays instead of reads is in `interludes.gd`.
+- Fifty people: the first fifteen are in `people.gd`, `cast.py` and `characters.py`, the thirty-five of the two lanes in `folk.gd`,
+  `art/folk_looks.py` and `art/blender/folk.py`, their houses in `quarters.py`. Who they are: [docs/PEOPLE.md](docs/PEOPLE.md).
+- Side quests are data in `scripts/core/quests.gd`, with words in `dialogue/quest_<id>.dlg` and places and lasting things in
+  `scripts/world/favours.gd`. The flag `q_<id>` counts the steps done, 99 is finished. In a `when:` line: `quest crow`, `no quest crow`.
 - `scripts/world/world.gd` builds the valley and lets time pass. The land itself is data from `art/make_world.py`.
 - Everything in `assets/models` and `materials` is generated. Change the script in `art/` or `tools/`, never the result.
   A Blender material called `toon` becomes `res://materials/toon.tres` while a model is being imported (`tools/toon_import.gd`).
@@ -49,12 +53,15 @@ python tools/dev.py build windows         a game to give away
 - In `--script` runs the name `Game` doesn't exist. Tools that need it are scenes (see `tools/make_portraits.tscn`).
 - `RenderingServer.frame_post_draw` never comes in headless runs.
 - Shader instance uniforms are numbered by hand, and they are shared: 0 in_sun, 1 presence, 2 made, 3 eyes, 4 mouth, 5 gaze, 6 air,
-  7 lit, 8 blush.
-- People move in layers: the clip (`art/blender/anims.py`), then `Seat`, `Arms`, `Life` (weight, breath, mood, feet on the slope) and `Gaze`, in
+  7 lit, 8 blush, 9 toss.
+- People move in layers: the clip (`art/blender/anims.py`), then `Seat`, `Arms`, `Life` (weight, breath, mood, feet on the slope) `Gaze` and `Tresses` (hair), in
   that order. A clip in which two people touch belongs in `Life.EXACT`, one without feet on the floor in `Life.NO_FEET`.
 - Everybody has a body of their own (`cast.py`, `characters.py`) and ways of their own (`manners.py`: walk, stances, talking, fidgets, and
   which version of a gesture they use). The clips of a person are baked with these, and what the game needs to know about them (pace,
-  stances, habits) goes into `assets/models/people/<name>.json`. After changing `anims.py` or `manners.py`, build all fifteen.
+  stances, habits) goes into `assets/models/people/<name>.json`. After changing `anims.py` or `manners.py`, build everybody. Hair sways by `tresses.gd`: long hair on bones called `Hair*`, short hair by
+  `toss` in the shaders (instance uniform 9). Everybody's hair is single hairs (`strands()` in `hair.py`, shader `strand`)
+  over a thinner dark core (`hair_core`). The model holds one layer, `tresses.gd` draws up to twelve near the camera and fewer further away.
+- Under a long skirt go stockings, or whoever walks has no legs between hem and boots. The springs of skirts are in `actor.gd`.
 - What lies on a garment has to have the weights of that garment (`weight_on("trunk", p)` for waistcoats), or it sinks in when the arms move.
 - Music by day: `Story.choose_music` plays the tune of a house (`DOORS`) near its door, otherwise the season. A new tune belongs in
   `score.py`, `Sound.EVERYDAY` and, if it is a house, in `DOORS`. `A^` in a form is A, a whole step higher.

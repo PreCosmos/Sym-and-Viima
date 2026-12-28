@@ -1,0 +1,102 @@
+# It Will All Come Down. Lines on the wall of the mill, and every year there are more.
+
+
+=== quest crack 1 ===
+when: never
+Garrick (joy): Sym! Come here! It's *happening!*
+Sym (worry): What is?
+Garrick (happy): The mill's coming down! I've found the cracks!
+You've never seen him so cheerful. He's got a candle, and a helmet. The helmet's a saucepan.
+Garrick (focus): Inside, behind the flour bins. Lines! On the wall! One above the other, up to *here*. And there are more of them every year. I've been counting.
+- How long has this been going on?
+    Garrick (calm): Nine years. The first one's down by my knee. It's climbing, Sym. It wants to get to the *roof*.
+- You look really happy about it.
+    Garrick (peace): I've been saying it for twenty-five years. Do you know what it's like, to be *early* for that long?
+- Hadn't we better go outside?
+    Garrick (worry): Yes. No. The kettle's on.
+Garrick (stern): Not a word to Lunet. I don't want her to lie awake. I've told her that the saucepan's for the soup.
+Sym (soft): I could ask Hollis. He knows about walls.
+Garrick (nod): Do that. Ask him how long we've got. If it's before supper, I needn't peel the potatoes.
+
+
+=== quest crack 2 ===
+when: never
+Sym (worry): Hollis, what does it mean when a wall's got lines in it, and every year there are more?
+Hollis (think): Depends. Hold on, I'll draw it. Where's my pencil?
+Sym (soft): Behind your ear.
+Hollis (calm, scratch): No, that's my *good* one. What sort of lines? Zigzag? Like lightning? Like a river, from above?
+Sym (think): Garrick says that they're quite straight. Side to side. One above the other.
+Hollis: How long?
+Sym: About as long as my hand.
+[wait 0.8]
+Hollis stops looking for the pencil. For Hollis, that's a great deal.
+Hollis (think): And how far apart are they?
+- Not quite the same every time.
+    Hollis (soft): No. They wouldn't be.
+- About three fingers.
+    Hollis (think): Three fingers a year. Hm.
+Hollis (calm): Cracks don't come in straight lines, Sym. A crack goes wherever it's *easiest*. I ought to know. That's how I run the business.
+Sym (think): So what is it, if it isn't a crack?
+He looks across at a door frame that's leaning against his house. It's one of the eleven.
+There are lines on that, too. They're quite low down. Next to them, somebody's drawn a small dragon.
+Hollis (soft): I'd ask somebody who's in there every day. Osk, say. I'd ask him who's got a pencil.
+
+
+=== quest crack 3 ===
+when: never
+Sym (soft): Osk? Do you know anything about the lines on the wall? Behind the flour bins?
+Osk goes red. It takes a while. There's a lot of him.
+Osk (worry): I didn't press hard.
+Sym (think): *You* did them?
+Osk (soft): Only with a pencil. Every first of autumn. She stands with her back to the wall, and I put the book on her head. Flat. Then I do the line.
+[wait 0.8]
+Sym (awe): Lunet. It's how *tall* she is.
+Osk (nod): The bottom ones were there before me. Her mother did those. Then she got the lighthouse, and she showed me how to do it. So that she can see it when she comes. How much there's been.
+- Why didn't you tell Garrick?
+    Osk (worry): Lunet said not to. She said, "Papa only gets worried when something's going well."
+- Is Lunet there when her mother looks at it?
+    Osk (soft): She sits down on the floor, at midsummer. She goes up it with her finger. From one line to the next one. She doesn't say anything.
+    [wait 0.6]
+    Osk (calm): Then she measures her *again*. In case I got it wrong.
+[wait 0.8]
+Sym (soft): Garrick thinks that the mill's falling down.
+Osk (shock): Because of *me*?
+Sym (worry): No! Osk, no. Nothing's broken. There's nothing in the whole mill that's less broken than that wall.
+[wait 1.0]
+Osk (think): He's been wearing the saucepan.
+Sym (soft): I'd better tell him.
+
+
+=== quest crack 4 ===
+when: never
+Garrick (bright): Well? How long have we got?
+Sym (soft): Take the saucepan off for a minute, Garrick.
+Garrick (worry): As bad as *that?*
+Sym (soft): They aren't cracks. It's Lunet.
+[wait 1.0]
+Garrick (think): Lunet's in the *wall?*
+- It's how tall she is. One line a year.
+    [wait 1.0]
+- The one by your knee. How old was she then?
+    Garrick (think): When that one came? She'd just learnt to stand. She was holding on to the...
+    [wait 1.0]
+He takes the candle, and goes in, and kneels down behind the flour bins. You go in after him.
+He puts his hand flat on the lowest line. Then he puts the other hand on the next one. He goes up the wall like that, like somebody climbing a ladder, until he has to stand up.
+[wait 1.4]
+Garrick (soft): That's the winter with the ear. She slept on my chest for a week. And here she couldn't say "disaster". She said "dizzer". And that's... that's *last* year. That was only just now.
+[wait 1.0]
+Garrick (tears): I've been waiting for nine years for something to come *down*.
+Sym (soft): Yes.
+Garrick (glad_tears): And it's been going *up!* Behind my back! In my own *mill!*
+He sits down on a sack. He gets out his handkerchief, and there's so much flour in it that afterwards he looks like a rice pudding.
+[wait 0.8]
+Then he looks up. You can see him start to calculate.
+Garrick (focus): Three fingers a year. How high's that beam? Sym. *Sym.* She's going to hit her *head!*
+Sym (laugh): In about ten years!
+Garrick (stern): That's no time at *all!* I'll have to talk to Hollis. He'll have to raise the beam.
+Sym (think): But Hollis never finishes anything.
+[wait 0.8]
+Garrick looks at the wall. There's a lot of it left, above the last line. It's quite white.
+Garrick (soft): No. Well. He needn't hurry.
+[wait 0.6]
+Garrick (shy): Have you got a pencil? I'd like to do the next one myself. I'd only watch how Osk does it.

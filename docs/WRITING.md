@@ -25,6 +25,8 @@ python tools/dev.py scene 7 "Letters in the Mud"
 | `lake_show` | What Sym says about the things he brings along |
 | `people_*` | Everyday conversations, one file for each villager |
 | `gifts` | What people say when they are given something |
+| `gifts_*` | The same, for each neighbour on [the two new lanes](PEOPLE.md): love, like, other, turnip |
+| `quest_*` | Side quests, one file each. The steps are called `quest <id> <number>` and belong to `scripts/core/quests.gd` |
 | `animals` | Meeting the animals, and what they are like |
 | `little_things` | Waking up, going to bed, looking at places |
 
@@ -95,6 +97,9 @@ come first. `never` ones are only reached by `>`.
 `friends 4` · `has pear 2` · `coins 50` · `knack frogsong` · `errand mill` ·
 `told apple 2` (what Sym said about it) · `flag x` or `flag x value` · `today x` ·
 `heard Two Cups` · `random 0.3`. Put `no` in front of any of them. Commas mean "and".
+
+`quest crow` means that this side quest is finished, `quest crow 2` that at least two steps of it are done, `no quest crow` that
+it isn't finished. A conversation that would give a quest away, or that its ending makes untrue, needs one of these.
 
 ### Moods
 

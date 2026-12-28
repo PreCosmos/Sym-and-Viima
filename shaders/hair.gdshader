@@ -8,15 +8,18 @@ render_mode cull_back, ambient_light_disabled, specular_disabled;
 
 uniform sampler2D noise : filter_linear_mipmap, repeat_enable;
 uniform vec4 shine : source_color = vec4(1.0, 0.92, 0.82, 1.0);
-uniform float shine_amount : hint_range(0.0, 2.0) = 0.55;
+uniform float shine_amount : hint_range(0.0, 2.0) = 0.85;
 uniform float ring : hint_range(0.0, 1.0) = 0.74;
-uniform float strands : hint_range(0.0, 1.0) = 0.30;
+uniform float strands : hint_range(0.0, 1.0) = 0.13;
+
+instance uniform vec3 toss : instance_index(9) = vec3(0.0);   // which way the tips are thrown right now, in metres (tresses.gd)
 
 varying float ao;
 varying vec3 head_n;
 
 void vertex() {
 	ao = COLOR.a;
+	VERTEX += toss * UV.y * UV.y;
 }
 
 void fragment() {

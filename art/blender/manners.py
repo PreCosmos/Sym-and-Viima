@@ -14,7 +14,7 @@ Nobody shares a walk, a way of standing, or a shrug. For each person there is
 """
 import random
 
-from anims import P, ankle, flip, grab, other, step
+from anims import PINCH, POINT, P, ankle, flip, grab, other, step
 from lib import *
 
 # ------------------------------------------------------------------- standing
@@ -65,7 +65,7 @@ HANDS = {
     "one_back": dict(Grab_L=_g(.092, .120, -.180, (1, .55, .15), (-.60, .30, -.50), (-.3, -.95, 0)), Curl_L=.18, UpperArm_R=(-5, 2, 0), LowerArm_R=(-28, 0, 0), Curl_R=.3),
     "wrist": dict(Grab_L=_g(.026, -.190, -.170, (1, .45, -.3), (-.90, -.10, -.40), (-.1, .95, .2)), Curl_L=.60, Grab_R=_g(-.018, -.176, -.150, (1, .35, -.3), (-.80, -.05, -.58), (0, 1, -.2)), Curl_R=.35),
     "braid": dict(Grab_R=_g(.080, -.205, -.010, (.9, .3, -.9), (-.45, -.25, .85), (-.80, .55, -.1)), Curl_R=.62, Grab_L=_g(-.072, -.220, -.065, (1, .15, -.6), (-.85, -.05, .50), (-.10, 1, .1)), Curl_L=.55),
-    "wings": dict(UpperArm=(8, -14, 0), LowerArm=(-22, 0, 0), Hand=(-34, 0, 0), Curl=.02),            # held away, as if the air were water
+    "wings": dict(UpperArm=(8, -14, 0), LowerArm=(-22, 0, 0), Hand=(-30, 0, 62), Curl=.05),            # held away, as if the air were water
     "chest": dict(Grab_R=HEART, Curl_R=.14, UpperArm_L=(1, 12, 0), LowerArm_L=(-22, 0, 0)),
     "present": dict(Grab_R=_g(.125, -.225, -.060, (.8, .6, -.6), (.10, -.95, .15), (-.1, .05, 1)), Curl_R=.12, Grab_L=_g(.034, -.176, -.170, (1, .45, -.35), (-.93, -.15, -.10), (-.10, .95, .2)), Curl_L=.35),
 }
@@ -106,13 +106,13 @@ SHAPES = {
     "low": dict(Grab_R=O(.15, -.24, -.10), Curl_R=.16, Head=(2, 2, 0)),
     "chop": dict(Grab_R=O(.10, -.32, -.02, (-.05, -.98, .15), (-1, 0, 0)), Curl_R=.04, Head=(5, 0, 0), Chest=(3, 0, 0)),
     "lifted": dict(Grab_R=O(.12, -.27, .12, (-.05, -.80, .60), (-1, 0, 0)), Curl_R=.04, Head=(-2, 0, 0)),
-    "pinch": dict(Grab_R=O(.09, -.29, .11, (-.25, -.60, .75), (-.55, -.75, .2)), Curl_R=.58, Head=(3, 3, 0)),
+    "pinch": dict(Grab_R=O(.09, -.29, .11, (-.25, -.60, .75), (-.55, -.75, .2)), Curl_R=PINCH, Head=(3, 3, 0)),
     "heart": dict(Grab_R=HEART, Curl_R=.14, Head=(2, 4, 0)),
     "wide": dict(Grab=O(.27, -.22, .03, (.42, -.86, .20), (-.1, -.1, 1)), Curl=.06, Chest=(-3, 0, 0), Head=(-3, 0, 0)),
     "huge": dict(Grab=O(.34, -.12, .20, (.60, -.45, .65), (-.2, -.8, .5)), Curl=.02, Chest=(-6, 0, 0), Head=(-7, 0, 0)),
     "ball": dict(Grab=O(.115, -.285, .04, (-.12, -.90, .35), (-1, 0, .2)), Curl=.16, Head=(4, 0, 0)),
-    "count": dict(Grab_L=O(.055, -.255, -.020, (-.55, -.80, .1), (-.1, .1, 1)), Curl_L=.12, Grab_R=O(.020, -.285, .045, (-.60, -.45, -.62), (-.2, .4, -1)), Curl_R=.55, Head=(9, 0, 4)),
-    "finger": dict(Grab_R=O(.125, -.235, .175, (-.12, -.22, 1), (-.2, -1, 0)), Curl_R=.62, Head=(0, -4, 3)),
+    "count": dict(Grab_L=O(.055, -.255, -.020, (-.55, -.80, .1), (-.1, .1, 1)), Curl_L=.12, Grab_R=O(.020, -.285, .045, (-.60, -.45, -.62), (-.2, .4, -1)), Curl_R=(.10, .80, .88, .90, .6), Head=(9, 0, 4)),
+    "finger": dict(Grab_R=O(.125, -.235, .175, (-.12, -.22, 1), (-.2, -1, 0)), Curl_R=POINT, Head=(0, -4, 3)),
     "away": dict(Grab_R=O(.27, -.24, .10, (.50, -.62, .58), (.1, -1, .1)), Curl_R=.08, Head=(-2, 0, -9), Chest=(0, 0, -5)),
     "hip": dict(Grab_L=HIP, Curl_L=.30, Grab_R=O(.16, -.28, .0), Curl_R=.10),
     "hips": dict(Grab=HIP, Curl=.30, Chest=(-3, 0, 0)),
@@ -159,11 +159,11 @@ def gestures(up, F):
         "shrug": {
             "big": s2((0, {}), (9, dict(Grab=both(.300, -.175, .035, (.62, -.70, .35), (.05, -.1, 1)), Curl=.05, Lift=(13, 0, 0), Chest=(-4, 0, 0), Head=(5, 11, 0), loc=(-.02, 0, .006))),
                       (26, dict(Grab=both(.292, -.180, .025, (.62, -.70, .32), (.05, -.1, 1)), Curl=.07, Lift=(11, 0, 0), Chest=(-4, 0, 0), Head=(3, 10, 0))), (31, dict(UpperArm=(0, 4, 0), LowerArm=(-20, 0, 0), Curl=.3, loc=(0, 0, -.012))), (40, {})),
-            "small": s2((0, {}), (8, dict(Lift=(12, 0, 0), Head=(3, 9, -4), Hand=(-14, 0, 0), Curl=.05)), (20, dict(Lift=(10, 0, 0), Head=(3, 9, -6), Hand=(-12, 0, 0), Curl=.05)), (30, {})),
+            "small": s2((0, {}), (8, dict(Lift=(12, 0, 0), Head=(3, 9, -4), Hand=(-14, 0, -50), Curl=.08)), (20, dict(Lift=(10, 0, 0), Head=(3, 9, -6), Hand=(-12, 0, -48), Curl=.05)), (30, {})),
             "one": s2((0, {}), (9, dict(Grab_R=both(.245, -.200, .010, (.50, -.82, .25), (.1, 0, 1)), Curl_R=.06, Lift=(7, 0, 0), Head=(2, -9, 6), Chest=(-1, -3, -4))), (24, dict(Grab_R=both(.240, -.200, .0, (.50, -.82, .25), (.1, 0, 1)), Curl_R=.08, Lift=(6, 0, 0), Head=(1, -8, 7), Chest=(-1, -3, -4))), (36, {})),
             "hm": s2((0, {}), (12, dict(Lift=(5, 0, 0), Head=(-5, 5, 0), Chest=(-2, 0, 0))), (24, dict(Head=(9, 3, 0), Lift=(-2, 0, 0), Chest=(1, 0, 0))), (40, {})),
-            "drop": s2((0, {}), (7, dict(Lift=(17, 0, 0), UpperArm=(-10, -26, 0), LowerArm=(-34, 0, 0), Hand=(-24, 0, 0), Curl=.0, Head=(-4, 0, 0), loc=(0, -.01, .024), Step=step(.080, 0, 0, -6, 22))),
-                       (14, dict(Lift=(17, 0, 0), UpperArm=(-10, -26, 0), LowerArm=(-34, 0, 0), Hand=(-24, 0, 0), Curl=.0, Head=(-3, 8, 0), loc=(0, -.01, .022), Step=step(.080, 0, 0, -6, 20))), (19, dict(UpperArm=(4, 14, 0), LowerArm=(-6, 0, 0), Spine=(8, 0, 0), Chest=(8, 0, 0), Head=(12, 0, 0), Lift=(-5, 0, 0), loc=(0, 0, -.03))), (32, {})),
+            "drop": s2((0, {}), (7, dict(Lift=(17, 0, 0), UpperArm=(-10, -26, 0), LowerArm=(-34, 0, 0), Hand=(-18, 0, -50), Curl=.04, Head=(-4, 0, 0), loc=(0, -.01, .024), Step=step(.080, 0, 0, -6, 22))),
+                       (14, dict(Lift=(17, 0, 0), UpperArm=(-10, -26, 0), LowerArm=(-34, 0, 0), Hand=(-18, 0, -50), Curl=.04, Head=(-3, 8, 0), loc=(0, -.01, .022), Step=step(.080, 0, 0, -6, 20))), (19, dict(UpperArm=(4, 14, 0), LowerArm=(-6, 0, 0), Spine=(8, 0, 0), Chest=(8, 0, 0), Head=(12, 0, 0), Lift=(-5, 0, 0), loc=(0, 0, -.03))), (32, {})),
             "sleeves": s2((0, {}), (14, dict(Grab=both(.150, -.260, -.020, (.10, -.95, .10), (-.1, .05, 1)), Curl=.08, Head=(4, 7, 0), Lift=(4, 0, 0))), (30, dict(Grab=both(.156, -.262, -.026, (.14, -.95, .06), (-.1, .05, 1)), Curl=.08, Head=(6, 7, 0))), (46, {})),
         },
         "wave": {
@@ -180,14 +180,14 @@ def gestures(up, F):
             "raise": s2((0, {}), (13, dict(Grab_R=_g(.215, -.180, .240, (.9, .4, -.9), (.10, -.10, 1), (-.1, -1, 0)), Curl_R=.08, Head=(-3, 0, 0))), (30, dict(Grab_R=_g(.215, -.180, .245, (.9, .4, -.9), (.10, -.10, 1), (-.1, -1, 0)), Curl_R=.10, Head=(4, 0, 0))), (46, {})),
         },
         "point": {
-            "arm": s2((0, {}), (8, dict(Grab_R=grab(.10, -.44, .16, elbow=(.8, .3, -.9), fingers=(0, -1, .05), palm=(-.7, 0, -.7)), Curl_R=.10, Chest=(2, 0, 9), Head=(-1, 0, -5))), (30, dict(Grab_R=grab(.10, -.43, .155, elbow=(.8, .3, -.9), fingers=(0, -1, .05), palm=(-.7, 0, -.7)), Curl_R=.10, Chest=(2, 0, 9), Head=(-1, 0, -5))), (42, {})),
+            "arm": s2((0, {}), (8, dict(Grab_R=grab(.10, -.44, .16, elbow=(.8, .3, -.9), fingers=(0, -1, .05), palm=(-.7, 0, -.7)), Curl_R=POINT, Chest=(2, 0, 9), Head=(-1, 0, -5))), (30, dict(Grab_R=grab(.10, -.43, .155, elbow=(.8, .3, -.9), fingers=(0, -1, .05), palm=(-.7, 0, -.7)), Curl_R=POINT, Chest=(2, 0, 9), Head=(-1, 0, -5))), (42, {})),
             "palm": s2((0, {}), (13, dict(Grab_R=O(.170, -.385, .060, (.10, -.98, .15), (-.35, 0, .94)), Curl_R=.08, Chest=(2, 0, 7), Head=(0, 4, -3))), (34, dict(Grab_R=O(.176, -.390, .064, (.12, -.98, .15), (-.35, 0, .94)), Curl_R=.08, Chest=(2, 0, 7), Head=(1, 4, -3))), (50, {})),
-            "both": s2((0, {})) + [(t, up(**{**hop(z, h), **dict(Grab=O(.075, -.42, .17 + z, (-.05, -1, .05), (-.7, 0, -.7)), Curl=.12, Spine=(5, 0, 0), Head=(-6, 0, 0))})) for t, z, h in ((6, .0, 0), (11, .06, 34), (16, -.03, 0), (21, .05, 30), (26, -.02, 0))] + s2((38, {})),
+            "both": s2((0, {})) + [(t, up(**{**hop(z, h), **dict(Grab=O(.075, -.42, .17 + z, (-.05, -1, .05), (-.7, 0, -.7)), Curl=POINT, Spine=(5, 0, 0), Head=(-6, 0, 0))})) for t, z, h in ((6, .0, 0), (11, .06, 34), (16, -.03, 0), (21, .05, 30), (26, -.02, 0))] + s2((38, {})),
             "chin": s2((0, {}), (10, dict(Head=(-13, 4, 9), Neck=(-4, 0, 3), Chest=(-2, 0, 3))), (26, dict(Head=(-12, 4, 10), Neck=(-4, 0, 3), Chest=(-2, 0, 3))), (38, {})),
             "sweep": s2((0, {}), (8, dict(Grab_R=O(.00, -.250, .060, (-.75, -.60, .2), (-.3, .5, .8)), Curl_R=.1, Chest=(2, 0, 10), Head=(2, 0, 4))), (20, dict(Grab_R=_g(.330, -.300, .200, (.8, .3, -.8), (.55, -.75, .35), (-.2, -.1, 1)), Curl_R=.04, Chest=(-4, -3, -10), Head=(-5, -4, -12))),
                         (36, dict(Grab_R=_g(.330, -.300, .195, (.8, .3, -.8), (.55, -.75, .35), (-.2, -.1, 1)), Curl_R=.05, Chest=(-4, -3, -10), Head=(-3, -4, -4))), (52, {})),
-            "jab": s2((0, {}), (6, dict(Grab_R=O(.105, -.250, .080, (0, -.95, .25), (-.8, 0, -.5)), Curl_R=.5, Chest=(0, 0, -5))), (11, dict(Grab_R=O(.085, -.400, .070, (0, -1, 0), (-.8, 0, -.5)), Curl_R=.42, Chest=(4, 0, 8), Head=(4, 0, -4))), (16, dict(Grab_R=O(.095, -.330, .080, (0, -.98, .1), (-.8, 0, -.5)), Curl_R=.45, Chest=(1, 0, 3))),
-                      (21, dict(Grab_R=O(.085, -.405, .065, (0, -1, 0), (-.8, 0, -.5)), Curl_R=.42, Chest=(5, 0, 8), Head=(5, 0, -4))), (34, {})),
+            "jab": s2((0, {}), (6, dict(Grab_R=O(.105, -.250, .080, (0, -.95, .25), (-.8, 0, -.5)), Curl_R=POINT, Chest=(0, 0, -5))), (11, dict(Grab_R=O(.085, -.400, .070, (0, -1, 0), (-.8, 0, -.5)), Curl_R=POINT, Chest=(4, 0, 8), Head=(4, 0, -4))), (16, dict(Grab_R=O(.095, -.330, .080, (0, -.98, .1), (-.8, 0, -.5)), Curl_R=POINT, Chest=(1, 0, 3))),
+                      (21, dict(Grab_R=O(.085, -.405, .065, (0, -1, 0), (-.8, 0, -.5)), Curl_R=POINT, Chest=(5, 0, 8), Head=(5, 0, -4))), (34, {})),
         },
         "nod": {
             "twice": s2((0, {}), (6, dict(Head=(17, 0, 0), Neck=(4, 0, 0))), (12, dict(Head=(-3, 0, 0))), (18, dict(Head=(12, 0, 0))), (26, {})),
@@ -201,7 +201,7 @@ def gestures(up, F):
             "plain": s2((0, {}), (6, dict(Head=(3, 0, 24))), (13, dict(Head=(3, 0, -24))), (20, dict(Head=(3, 0, 18))), (28, {})),
             "slow": s2((0, {}), (12, dict(Head=(9, 3, 17), Neck=(3, 0, 5))), (26, dict(Head=(10, 3, -17), Neck=(3, 0, -5))), (38, dict(Head=(11, 2, 10), Neck=(3, 0, 3))), (54, {})),
             "body": s2((0, {})) + [(4 + 4 * i, up(Head=(2, 0, 32 * m), Chest=(0, 0, -9 * m), UpperArm=(0, -6, 0), LowerArm=(-20, 0, 0), Curl=.5)) for i, m in enumerate((1, -1, 1, -1, 1, -.6))] + s2((34, {})),
-            "finger": s2((0, {})) + [(8 + 5 * i, up(Grab_R=O(.125 + .030 * m, -.250, .165, (-.10 + .30 * m, -.25, .95), (-.1, -1, 0)), Curl_R=.62, Head=(4, 0, -9 * m), Chest=(3, 0, 0))) for i, m in enumerate((1, -1, 1, -1, .5))] + s2((42, {})),
+            "finger": s2((0, {})) + [(8 + 5 * i, up(Grab_R=O(.125 + .030 * m, -.250, .165, (-.10 + .30 * m, -.25, .95), (-.1, -1, 0)), Curl_R=POINT, Head=(4, 0, -9 * m), Chest=(3, 0, 0))) for i, m in enumerate((1, -1, 1, -1, .5))] + s2((42, {})),
             "hand": s2((0, {}), (8, dict(Grab_R=O(.040, -.300, .060, (-.45, -.60, .65), (.1, -1, .1)), Curl_R=.05, Head=(0, 0, 14))), (18, dict(Grab_R=O(.230, -.300, .040, (.25, -.75, .55), (.1, -1, 0)), Curl_R=.05, Head=(2, 0, -15), Chest=(-2, 0, -4))), (34, {})),
         },
         "bow": {
@@ -236,8 +236,8 @@ def gestures(up, F):
         "facepalm": {
             "palm": s2((0, {}), (9, dict(Grab_R=HD(-.045, -.170, .050, (-.45, .25, .85), (0, 1, .1), (.8, -.2, -1)), Curl_R=.12, Head=(16, 0, 0), Chest=(5, 0, 0))), (32, dict(Grab_R=HD(-.045, -.170, .046, (-.45, .25, .85), (0, 1, .1), (.8, -.2, -1)), Curl_R=.14, Head=(18, 0, 3), Chest=(6, 0, 0))), (46, {})),
             "both": s2((0, {}), (9, dict(Grab=HD(.040, -.178, -.030, (-.20, .20, .95), (-.15, 1, .1), (1, -.1, -.8)), Curl=.10, Head=(12, 0, 0), Chest=(6, 0, 0), Lift=(6, 0, 0))), (32, dict(Grab=HD(.040, -.178, -.036, (-.20, .20, .95), (-.15, 1, .1), (1, -.1, -.8)), Curl=.12, Head=(17, 0, 0), Chest=(8, 0, 0), Lift=(4, 0, 0))), (46, {})),
-            "bridge": s2((0, {}), (12, dict(Grab_R=HD(-.004, -.168, -.028, (-.30, .35, .88), (-.55, .80, 0)), Curl_R=.60, Head=(13, 0, 0), Lift=(3, 0, 0))), (36, dict(Grab_R=HD(-.004, -.168, -.032, (-.30, .35, .88), (-.55, .80, 0)), Curl_R=.62, Head=(15, 0, -4), Lift=(-3, 0, 0), Chest=(4, 0, 0))), (52, {})),
-            "sky": s2((0, {}), (9, dict(Head=(-24, 0, 0), Neck=(-6, 0, 0), Chest=(-7, 0, 0), UpperArm=(-4, 2, 0), LowerArm=(-8, 0, 0), Hand=(-20, 0, 0), Curl=.05)), (26, dict(Head=(-25, 0, 5), Neck=(-6, 0, 0), Chest=(-7, 0, 0), UpperArm=(-4, 2, 0), LowerArm=(-8, 0, 0), Hand=(-20, 0, 0), Curl=.05)), (42, {})),
+            "bridge": s2((0, {}), (12, dict(Grab_R=HD(-.004, -.168, -.028, (-.30, .35, .88), (-.55, .80, 0)), Curl_R=PINCH, Head=(13, 0, 0), Lift=(3, 0, 0))), (36, dict(Grab_R=HD(-.004, -.168, -.032, (-.30, .35, .88), (-.55, .80, 0)), Curl_R=PINCH, Head=(15, 0, -4), Lift=(-3, 0, 0), Chest=(4, 0, 0))), (52, {})),
+            "sky": s2((0, {}), (9, dict(Head=(-24, 0, 0), Neck=(-6, 0, 0), Chest=(-7, 0, 0), UpperArm=(-4, 2, 0), LowerArm=(-8, 0, 0), Hand=(-16, 0, -55), Curl=.10)), (26, dict(Head=(-25, 0, 5), Neck=(-6, 0, 0), Chest=(-7, 0, 0), UpperArm=(-4, 2, 0), LowerArm=(-8, 0, 0), Hand=(-16, 0, -55), Curl=.10)), (42, {})),
             "hands_up": s2((0, {}), (7, dict(Grab=SKULL, Curl=.15, Head=(6, 0, 0), Chest=(4, 0, 0))), (15, dict(Grab=SKULL, Curl=.25, Head=(9, 0, 9), Chest=(5, 0, 0))), (23, dict(Grab=SKULL, Curl=.25, Head=(9, 0, -9), Chest=(5, 0, 0))), (38, {})),
         },
         "stretch": {
@@ -310,18 +310,18 @@ def fidgets(up, F):
         "shade": s2((0, {}), (13, dict(turn(24), Grab_R=BROW, Curl_R=.06)), (34, dict(turn(26), Grab_R=BROW, Curl_R=.06)), (60, dict(turn(-26), Grab_R=BROW, Curl_R=.06)), (78, dict(turn(-28), Grab_R=BROW, Curl_R=.06)), (96, {})),
         "rock": s2((0, {}), (13, dict(heels(1), **BEHIND)), (24, dict(heels(1.1), **BEHIND, Head=(-5, 3, 0))), (36, dict(BEHIND, loc=(0, .016, -.008), Step=step(.080, 0, 0, 6, -12))), (50, dict(heels(1), **BEHIND)), (72, {})),
         "dust": s2((0, {})) + [(9 + 5 * i, up(Grab_L=O(.030 + .012 * m, -.270, -.020 + .045 * m, (-.25, -.85, .4), (-1, .1, .1)), Grab_R=O(.030, -.275, -.020 - .045 * m, (-.25, -.85, .4), (-1, .1, .1)), Curl=.05, Head=(13, 0, 0))) for i, m in enumerate((1, -1, 1, -1, 1))] + s2((36, dict(Grab=O(.16, -.27, -.05, (.1, -.95, .1), (-.2, 0, 1)), Curl=.05, Head=(10, 0, 0))), (52, {})),
-        "glasses": s2((0, {}), (12, dict(Grab_R=HD(.010, -.185, -.030, (-.15, .30, .95), (-.60, .75, 0)), Curl_R=.62, Head=(6, 0, 0))), (20, dict(Grab_R=HD(.010, -.185, -.018, (-.15, .30, .95), (-.60, .75, 0)), Curl_R=.62, Head=(-3, 0, 0), Neck=(5, 0, 0))), (30, dict(Head=(-6, 0, 5), Neck=(8, 0, 0), Chest=(5, 0, 0))), (52, dict(Head=(-6, 0, -5), Neck=(8, 0, 0), Chest=(5, 0, 0))), (68, {})),
+        "glasses": s2((0, {}), (12, dict(Grab_R=HD(.010, -.185, -.030, (-.15, .30, .95), (-.60, .75, 0)), Curl_R=PINCH, Head=(6, 0, 0))), (20, dict(Grab_R=HD(.010, -.185, -.018, (-.15, .30, .95), (-.60, .75, 0)), Curl_R=PINCH, Head=(-3, 0, 0), Neck=(5, 0, 0))), (30, dict(Head=(-6, 0, 5), Neck=(8, 0, 0), Chest=(5, 0, 0))), (52, dict(Head=(-6, 0, -5), Neck=(8, 0, 0), Chest=(5, 0, 0))), (68, {})),
         "roll": s2((0, {}), (10, dict(Lift=(13, 0, 0), Chest=(4, 0, 0))), (20, dict(Lift=(7, 0, 0), UpperArm=(16, 4, 0), Chest=(-7, 0, 0))), (30, dict(Lift=(-6, 0, 0))), (40, dict(Head=(2, 19, 0), Neck=(0, 6, 0))), (54, dict(Head=(2, -19, 0), Neck=(0, -6, 0))), (70, {})),
-        "knuckles": s2((0, {}), (12, dict(Grab_L=O(.022, -.250, .000, (-.95, -.15, .1), (-.1, .9, .3)), Grab_R=O(.034, -.262, .010, (-.60, -.60, .5), (-.6, .7, 0)), Curl_L=.85, Curl_R=.70, Head=(9, 0, 0))), (19, dict(Grab_L=O(.022, -.270, .010, (-.95, -.15, .1), (-.1, .9, .3)), Grab_R=O(.034, -.282, .020, (-.60, -.60, .5), (-.6, .7, 0)), Curl_L=1, Curl_R=.85, Head=(7, 5, 0), Lift=(6, 0, 0))), (34, dict(Curl=.05, UpperArm=(0, 0, 0), LowerArm=(-34, 0, 0), Hand=(-16, 0, 0))), (48, {})),
+        "knuckles": s2((0, {}), (12, dict(Grab_L=O(.022, -.250, .000, (-.95, -.15, .1), (-.1, .9, .3)), Grab_R=O(.034, -.262, .010, (-.60, -.60, .5), (-.6, .7, 0)), Curl_L=.85, Curl_R=.70, Head=(9, 0, 0))), (19, dict(Grab_L=O(.022, -.270, .010, (-.95, -.15, .1), (-.1, .9, .3)), Grab_R=O(.034, -.282, .020, (-.60, -.60, .5), (-.6, .7, 0)), Curl_L=1, Curl_R=.85, Head=(7, 5, 0), Lift=(6, 0, 0))), (34, dict(Curl=.05, UpperArm=(0, 0, 0), LowerArm=(-34, 0, 0), Hand=(-10, 0, 30))), (48, {})),
         "tug": s2((0, {}), (12, dict(Grab=O(.045, -.165, .135, (-.45, -.05, .88), (-.4, .9, 0)), Curl=.72, Head=(-5, 0, 0))), (18, dict(Grab=O(.055, -.180, .115, (-.45, -.05, .88), (-.4, .9, 0)), Curl=.80, Head=(-7, 4, 5))), (26, dict(Grab=O(.045, -.168, .135, (-.45, -.05, .88), (-.4, .9, 0)), Curl=.75, Head=(-4, -4, -5))), (42, {})),
         "hat": s2((0, {}), (12, dict(Grab_R=HD(.070, -.185, .125, (-.75, .15, .55), (.1, .6, -.8), (1, 0, -.5)), Curl_R=.55, Head=(7, 0, 0))), (22, dict(Grab_R=HD(.090, -.170, .120, (-.75, .15, .55), (.1, .6, -.8), (1, 0, -.5)), Curl_R=.55, Head=(4, -5, 6))), (34, dict(Grab_R=HD(.070, -.185, .125, (-.75, .15, .55), (.1, .6, -.8), (1, 0, -.5)), Curl_R=.55, Head=(5, 3, 0))), (50, {})),
-        "moustache": s2((0, {}), (12, dict(Grab_R=HD(.028, -.155, -.075, (-.35, .30, .88), (-.70, .60, -.1)), Curl_R=.66, Head=(-3, 5, 0))), (22, dict(Grab_R=HD(.060, -.150, -.062, (-.20, .30, .92), (-.80, .45, -.1)), Curl_R=.60, Head=(-5, 6, 3))), (32, dict(Grab_R=HD(.030, -.155, -.075, (-.35, .30, .88), (-.70, .60, -.1)), Curl_R=.66, Head=(-3, 5, 0))), (42, dict(Grab_R=HD(.062, -.150, -.060, (-.20, .30, .92), (-.80, .45, -.1)), Curl_R=.60, Head=(-5, 7, 4))), (58, {})),
+        "moustache": s2((0, {}), (12, dict(Grab_R=HD(.028, -.155, -.075, (-.35, .30, .88), (-.70, .60, -.1)), Curl_R=PINCH, Head=(-3, 5, 0))), (22, dict(Grab_R=HD(.060, -.150, -.062, (-.20, .30, .92), (-.80, .45, -.1)), Curl_R=PINCH, Head=(-5, 6, 3))), (32, dict(Grab_R=HD(.030, -.155, -.075, (-.35, .30, .88), (-.70, .60, -.1)), Curl_R=PINCH, Head=(-3, 5, 0))), (42, dict(Grab_R=HD(.062, -.150, -.060, (-.20, .30, .92), (-.80, .45, -.1)), Curl_R=PINCH, Head=(-5, 7, 4))), (58, {})),
         "brow": s2((0, {}), (12, dict(Grab_R=HD(.095, -.165, .050, (-.90, .15, .3), (.1, .55, -.8), (1, 0, -.6)), Curl_R=.35, Head=(3, 0, 6))), (24, dict(Grab_R=HD(-.020, -.175, .055, (-.90, .15, .3), (.1, .55, -.8), (1, 0, -.6)), Curl_R=.35, Head=(0, 0, -8), Chest=(-3, 0, 0))), (33, dict(UpperArm=(-6, 2, 0), LowerArm=(-22, 0, 0), Curl=.05, Lift=(-5, 0, 0), Head=(3, 0, 0))), (46, {})),
         "kick": s2((0, {}), (9, dict(Step_L=step(.085, .160, .060, 6, 40), Head=(20, 0, 4), loc=(-.045, .010, -.012), UpperArm=(0, 2, 0))), (14, dict(Step_L=step(.075, -.300, .070, 6, -8), Head=(17, 0, 4), loc=(-.045, .020, -.004), Chest=(-3, 0, -6), UpperArm=(4, -6, 0))), (22, dict(Step_L=step(.080, -.200, .030, 6, 0), Head=(4, 0, 5), loc=(-.040, .010, -.004))), (32, dict(Head=(-4, 0, 6))), (56, {})),
         "tap": s2((0, {})) + [(6 + 6 * i, up(Step_L=step(.120, -.070, 0, 15, -20 * (i % 2)), Head=(3, 6, 7), loc=(-.026, .004, -.010))) for i in range(8)] + s2((62, {})),
         "balance": s2((0, {}), (12, dict(Step_L=step(.060, -.090, .200, 6, 10, (.3, -1, 0)), UpperArm=(0, -52, 0), LowerArm=(-8, 0, 0), Curl=.02, loc=(-.064, 0, 0), Chest=(0, 4, 0), Head=(9, 0, 0))), (24, dict(Step_L=step(.075, -.110, .220, 6, 10, (.3, -1, 0)), UpperArm_L=(0, -40, 0), UpperArm_R=(0, 64, 0), Curl=.02, loc=(-.060, 0, -.006), Chest=(0, -8, 0), Head=(4, 7, 0))),
                       (36, dict(Step_L=step(.060, -.090, .200, 6, 10, (.3, -1, 0)), UpperArm_L=(0, -62, 0), UpperArm_R=(0, 42, 0), Curl=.02, loc=(-.066, 0, 0), Chest=(0, 8, 0), Head=(4, -7, 0))), (46, dict(Step_L=step(.120, -.060, 0, 8), loc=(.01, 0, -.035))), (60, {})),
-        "count": s2((0, {}), (12, SHAPES["count"]), (20, dict(SHAPES["count"], Curl_R=.35)), (28, SHAPES["count"]), (36, dict(SHAPES["count"], Curl_R=.35)), (44, SHAPES["count"]), (56, dict(Head=(-9, 6, 5))), (74, {})),
+        "count": s2((0, {}), (12, SHAPES["count"]), (20, dict(SHAPES["count"], Curl_R=(.22, .80, .88, .90, .6))), (28, SHAPES["count"]), (36, dict(SHAPES["count"], Curl_R=(.22, .80, .88, .90, .6))), (44, SHAPES["count"]), (56, dict(Head=(-9, 6, 5))), (74, {})),
         "pouch": s2((0, {}), (13, dict(Grab_R=_g(.150, -.110, -.245, (1, .5, 0), (-.35, -.30, -.88), (-.75, .65, 0)), Curl_R=.35, Head=(20, 0, -14), Chest=(4, 0, -5))), (22, dict(Grab_R=_g(.150, -.115, -.225, (1, .5, 0), (-.35, -.30, -.88), (-.75, .65, 0)), Curl_R=.60, Head=(21, 0, -15), Chest=(4, 0, -5))), (31, dict(Grab_R=_g(.150, -.110, -.245, (1, .5, 0), (-.35, -.30, -.88), (-.75, .65, 0)), Curl_R=.20, Head=(20, 0, -14), Chest=(4, 0, -5))), (46, {})),
         "braid": s2((0, {}), (13, dict(HANDS["braid"], Head=(9, 8, 6))), (26, dict(HANDS["braid"], Curl_R=.4, Head=(11, 9, 8))), (39, dict(HANDS["braid"], Curl_R=.7, Head=(8, 8, 6))), (52, dict(HANDS["braid"], Curl_R=.4, Head=(10, 9, 4))), (70, {})),
         "swish": s2((0, {})) + [(12 + 11 * i, up(**HANDS["skirt"], Hips=(0, 0, 19 * m), Chest=(0, 0, -8 * m), Head=(9, 5 * m, -4 * m), loc=(.012 * m, 0, -.006))) for i, m in enumerate((1, -1, 1, -1))] + s2((62, {})),
@@ -470,13 +470,58 @@ MANNERS = {
 }
 for _s in SHAPES.values():                      # hands that talk are never flat
     for _c in ("Curl", "Curl_L", "Curl_R"):
-        if _c in _s and _s[_c] < .14:
+        if _c in _s and not isinstance(_s[_c], tuple) and _s[_c] < .14:
             _s[_c] = .14
 SHAPES["both_"] = SHAPES["ball"]
 SHAPES["strap_"] = HANDS["strap"]
 
 
+def _looks():
+    import os
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import folk_looks
+    return folk_looks
+
+
+OWN = dict(shrug="one sleeves hm drop small big", nod="twice tilt slow once quick body", laugh="back hand silent knee belly clap low", sad="hang hug eyes fists away", think="chin behind temple lips skull folded",
+           stretch="high side back tips yawn roll", scratch="nose ear nape skull", cheer="jump fists quiet pump spin clap arms", clap="front high slow big hands", facepalm="palm both bridge hands_up sky",
+           wave="small raise both flap salute high royal", point="palm chin both jab sweep arm", bow="curtsy palms stiff deep heart flourish", shake="slow body finger hand", sing="heart sway tap opera", dance="arms sway nodding bounce stomp jig")
+SAYS = ("rest open low chop lifted pinch heart wide huge ball count finger away hip yes side lean pat up both_ present").split()
+
+
+def folk(who):
+    """Whoever is described in art/folk_looks.py: their own walk, stance and fidgets are written down there, the rest is
+    dealt out so that no two neighbours in the list get the same card."""
+    L = _looks()
+    m, i = L.FOLK[who]["moves"], L.ORDER.index(who)
+    quick, big = m["tempo"] < .95, m.get("bounce", 0) + m.get("roll", 0) * .4 > 1.0
+    r = random.Random(who)
+    walk = {k: v for k, v in m.items() if k in ("speed", "frames", "swing", "lift", "sway", "bob", "bounce", "stoop", "roll", "width", "toes", "arms", "bent", "hand", "nod", "duty", "push", "twist", "carry", "hop", "tip", "limp", "tiltw")}
+    walk.setdefault("frames", max(18, round(31 - walk["speed"] * 5.5 + (m["tempo"] - 1) * 4)))
+    walk.setdefault("swing", 12 + walk["speed"] * 9)
+    walk.setdefault("toes", r.choice((3, 7, 11, 15)))
+    if walk.get("carry", "swing") != "swing":
+        walk["swing"] = 0
+    talk = []
+    for k in range(3):
+        first = r.sample(SAYS, 4 + quick)
+        talk.append(" ".join(first))
+    own = {}
+    for k, (g, kinds) in enumerate(OWN.items()):
+        kinds = kinds.split()
+        own[g] = kinds[(i * (1 + k % 3) + k + (i // len(kinds))) % len(kinds)]
+    if L.FOLK[who]["b"] in ("lad", "tall", "man", "bear", "round", "elder") and own["bow"] == "curtsy":
+        own["bow"] = "stiff"
+    post = W(Chest=(m.get("post", 0) * .6 - 2, 0, 0), Spine=(m.get("post", 0) * .5, 0, 0), Head=(-m.get("post", 0) * .7 + 1, r.choice((-2, 0, 2)), 0))
+    return W(post=post, legs=m["legs"], stand=m["stand"], tempo=m["tempo"], left=i % 5 == 2, sit=m["sit"], life=(1.3 if big else .95, 1.0 + (m["tempo"] - 1) * .8, 1.25 if big else .85), walk=W(**walk),
+             run=W(frames=max(12, round(walk["frames"] * .66)), stride=1.75 + walk["speed"] * .65, swing=20 + walk["speed"] * 12, high=.65 + .2 * quick + .12 * big, lean=r.choice((0, 3, 6)), roll=1 + .6 * big),
+             talk=tuple(talk), own=W(**own), fid=m["fid"])
+
+
 def of(who):
+    if who not in MANNERS and who in _looks().FOLK:
+        MANNERS[who] = folk(who)
     return MANNERS.get(who, MANNERS["sym"])
 
 

@@ -62,9 +62,9 @@ const LEAVES := {
 }
 # from, full, fading, gone on the year line (0..4, autumn first; past 4 wraps), patch seed, patch size
 const FLOWERS := {
-	"daisy": [Vector4(2.25, 2.6, 3.7, 4.15), 1.0, 0.50], "poppy": [Vector4(2.8, 3.1, 3.6, 3.9), 2.0, 0.42],
-	"bell": [Vector4(2.1, 2.35, 2.9, 3.2), 3.0, 0.46], "butter": [Vector4(2.2, 2.5, 3.5, 3.9), 4.0, 0.50],
-	"aster": [Vector4(3.6, 3.9, 4.45, 4.8), 5.0, 0.52], "snowdrop": [Vector4(1.5, 1.75, 2.05, 2.3), 6.0, 0.48],
+	"daisy": [Vector4(2.25, 2.6, 3.7, 4.15), 1.0, 0.60], "poppy": [Vector4(2.8, 3.1, 3.6, 3.9), 2.0, 0.50],
+	"bell": [Vector4(2.1, 2.35, 2.9, 3.2), 3.0, 0.56], "butter": [Vector4(2.2, 2.5, 3.5, 3.9), 4.0, 0.58],
+	"aster": [Vector4(3.6, 3.9, 4.45, 4.8), 5.0, 0.64], "snowdrop": [Vector4(1.5, 1.75, 2.05, 2.3), 6.0, 0.56],
 }
 
 
@@ -143,7 +143,7 @@ func _inked(id: String, params: Dictionary) -> void:
 func _people() -> void:
 	var line := _shader("outline_actor", {})
 	_save(line, "outline_actor")
-	var hair_line := _shader("outline_actor", {"width": 1.5, "keep": 0.5})
+	var hair_line := _shader("outline_actor", {"width": 1.5, "keep": 0.5, "is_hair": true})
 	_save(hair_line, "outline_hair")
 	var noise := load("res://assets/textures/noise.png")
 	var parts := {
@@ -155,6 +155,8 @@ func _people() -> void:
 		"eye": ["cloth", {"gloss": 0.35, "gloss_size": 0.9, "rim": 0.0, "occlusion": 0.0}],
 		"metal": ["cloth", {"gloss": 0.9, "gloss_size": 0.82, "edge_tint": Color("ffa040"), "rim": 0.8}],
 		"hair": ["hair", {"noise": noise, "edge_tint": Color("d98a80"), "occlusion": 0.5}],
+		"hair_core": ["hair", {"noise": noise, "edge_tint": Color("d98a80"), "occlusion": 0.6, "shine_amount": 0.0, "strands": 0.4}],
+		"strand": ["strand", {"edge_tint": Color("d98a80"), "occlusion": 0.6, "softness": 0.07, "edge_width": 0.10}],
 		"trim_sun": ["trim", {"motif": _tex("motif_sun"), "thread": Color("eca62f"), "edge_tint": Color("ffb58c")}],
 		"trim_leaf": ["trim", {"motif": _tex("motif_leaf"), "thread": Color("e6cf86"), "edge_tint": Color("d99a70")}],
 		"trim_plain": ["trim", {"motif": _tex("motif_stitch"), "thread": Color("b58a4e"), "gloss": 0.0, "edge_tint": Color("ffb58c")}],
@@ -163,7 +165,7 @@ func _people() -> void:
 	}
 	for id: String in parts:
 		var m := _shader(parts[id][0], parts[id][1])
-		if not id.begins_with("trim"):
+		if not id.begins_with("trim") and not id in ["hair_core", "strand"]:
 			m.next_pass = load("res://materials/%s.tres" % ("outline_hair" if id == "hair" else "outline_actor"))
 		_save(m, id)
 	_save(_shader("cloth", {"rim": 0.0, "occlusion": 0.0}), "brow")
@@ -185,6 +187,7 @@ func _people() -> void:
 			_save(face, "face_" + who)
 	var elun := {"fade_from": 0.45, "fade_to": -0.35, "line": 1.35, "bend": 0.028, "water": 0.3, "floors": 1.0}
 	var elun_gold := elun.merged({"cool": Color("ffdf9a"), "warm": Color("ffeec4")})
+	_save(_shader("invi_strand", {}), "invi_strand")
 	for f: Array in [["invi", {}], ["invi_face", {"is_face": true, "line_sheet": _tex("faces/vima_line"), "mask_sheet": _tex("faces/vima_mask")}], ["invi_brow", {"stroke": 1.0, "bend": 0.0}], ["invi_hair", {"hair": 1.0}], ["invi_mirror", {"fade_from": -8.0, "fade_to": -9.0, "line": 1.9, "bend": 0.012, "cool": Color("ffd98a"), "warm": Color("fff0c0"), "water": 0.0}], ["invi_glass", {"fade_from": -8.0, "fade_to": -9.0, "line": 0.6, "bend": 0.012, "warm": Color("fff0c0"), "water": 0.0, "sheen": 1.0}], ["invi_stone", elun], ["invi_gold", elun_gold]]:
 		var params := {"noise": noise}
 		params.merge(f[1])

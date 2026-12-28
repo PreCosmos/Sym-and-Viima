@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline_face.tres" id="1_kp2ta"]
+[ext_resource type="Shader" path="res://shaders/face.gdshader" id="2_8mpc0"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/garrick_iris.png" id="3_gpbd7"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/garrick_line.png" id="4_v4pjt"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/garrick_mask.png" id="5_nd3f0"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/garrick_shade.png" id="6_7qrdm"]
+
+[resource]
+resource_name = "face_garrick"
+render_priority = 0
+next_pass = ExtResource("1_kp2ta")
+shader = ExtResource("2_8mpc0")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(1, 0.6117647, 0.5019608, 1)
+shader_parameter/edge_width = 0.03
+shader_parameter/softness = 0.012
+shader_parameter/turn = 0.42
+shader_parameter/occlusion = null
+shader_parameter/rim = 0.22
+shader_parameter/flatten_light = null
+shader_parameter/line_sheet = ExtResource("4_v4pjt")
+shader_parameter/mask_sheet = ExtResource("5_nd3f0")
+shader_parameter/iris_tex = ExtResource("3_gpbd7")
+shader_parameter/shade_map = ExtResource("6_7qrdm")
+shader_parameter/eye_at = Vector3(0.0492, -0.0275, 0.0486)
+shader_parameter/mouth_at = Vector3(0, -0.0815, 0.0205)
+shader_parameter/iris_size = null
+shader_parameter/iris_mid = null

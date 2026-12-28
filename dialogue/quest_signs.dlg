@@ -1,0 +1,124 @@
+# Good Evening, in Hands (Rhea, Bram, Fenn, Marit). Every line of Rhea's is signed.
+
+
+=== quest signs 1 ===
+when: never
+Rhea (happy, sign): I'm going out to supper. At the inn. On *purpose*.
+Sym (think): You've been there a hundred times.
+Rhea (flat, sign): I've *eaten* there a hundred times.
+Rhea (sly, sign): Do you know how they talk to me? Like this.
+She does Bram. She does him with her whole face, very big and very slow, like a man calling to a cow on the other side of a river. You can practically hear it.
+Sym (laugh): He means well!
+Rhea (sign): They all mean well. I can see right down to where they mean it. I'd just like somebody to *say* something to me. It needn't be clever.
+- I'll come along and tell you what they say.
+    Rhea (sly, sign): You leave out all the best bits. And then you go red, so I know where they were.
+- I could teach them.
+    Rhea (awe, sign): Teach *them?* Have you seen Fenn's elbows?
+Rhea (focus, sign): Three of them. One sentence each. Bram gets "Good evening". Fenn gets "You have post". And Marit gets "Have you heard?"
+Sym (think): Rhea. "Have you *heard?*"
+Rhea (happy, sign): She's been asking me that over the fence for years. I'd like to see her do it properly for once.
+She makes you do all three of them until they're right. She keeps moving your thumb.
+Rhea (stern, sign): *Out*. If it's out, it's "Good evening". If it's in, it's "Good potato".
+
+
+=== quest signs 2 ===
+when: never
+Bram (worry): With my *hands?* But they're the best thing I've got! What if I say something dreadful?
+Sym (happy): It's only "Good evening". Look. This arm's the hill. And this hand's the sun, and it's going down behind it.
+[act sym sign 3s]
+Bram (glad_tears): It goes *down*. Oh, that's lovely. It's like when you put the lid on at the end of the day.
+He tries it. He's crying so much that he can't see his arm.
+Bram (tears): Is it still going down?
+Sym (soft): It's been down for a while, Bram. You can stop.
+- Your thumb's gone in.
+    Bram (worry): It's holding the ladle. It always does. It doesn't know that there isn't one.
+- That was nearly perfect.
+    Bram (joy): *Was* it? Wait, I'll do it for the leeks!
+Sym (sly): What you've said now is "Good potato".
+Bram (think): Well, that's *true* as well.
+[wait 0.8]
+Bram (sad): I've always shouted at her, you know. I thought, if it doesn't get there, there isn't enough of it. I'd never do that with salt.
+Sym (soft): She knows how you meant it.
+Bram (soft): She could have had it *seasoned*.
+He gets it right in the end, twice. He's still at it when you go. He's working his way along the table, and saying good evening to every one of the chairs.
+By the sixth chair the thumb's gone in again. You haven't got the heart to say so.
+
+
+=== quest signs 3 ===
+when: never
+Fenn (bright): Can't stop! Post! Well, there isn't any! But if there *was!*
+Sym (stern): Fenn. Stand still for a minute.
+Fenn (worry): What, *still* still?
+Sym (focus): I'm teaching you to say something to Rhea. "You." That's just pointing. "Have." And then "post". You press a stamp into your hand. See?
+[act sym sign 3s]
+Fenn (focus): You! Have! Hang on. Have! What came after have?
+He does it running on the spot. You've never seen anybody sign with his knees before. Then the elbows join in.
+Sym (flat): Now you've said, "You have a goose."
+Fenn (shock, jump): *WHERE?*
+[wait 0.8]
+- There isn't a goose. It was only your elbows.
+    Fenn (worry): That's what they *want* you to think.
+- (look behind you, just in case)
+    There's nobody there. There's a small white feather on the path. You put your foot on it.
+Fenn (calm): Right. Elbows in. You. Have. *Post.*
+Sym (happy): That's it!
+Fenn (think): Only, what if there isn't any for her? She hardly ever gets one. I'd be standing there, and I'd know it, and I couldn't *say* it.
+[wait 0.8]
+Fenn (bright): I could *write* her one! Then it'd be true! I've never done one. What do people put?
+Sym (soft): Whatever it is that you want to say.
+Fenn (focus): "Dear Rhea." That's good. That's a good start. "Dear Rhea. You have post."
+He's gone before you can answer. He waves from the corner. At least, you think it's a wave. It might be a goose.
+
+
+=== quest signs 4 ===
+when: never
+Marit (bright): Sym, good, hold that end, have you heard, no, you can't have, it's only just come out of the wash, but it isn't mine to tell, so I'll just say *Thursday*, what is it?
+Sym (happy): I'm supposed to teach you a sign. For Rhea. It's "Have you heard?"
+[wait 1.2]
+It's the first time that you've ever heard the sheets drip.
+Marit (worry): Have you... oh. *Oh.* I say that to her every single week. Over the fence. With pegs in my mouth.
+Marit (sad, facepalm): What must she *think* of me?
+Sym (soft): She thinks that it's very funny.
+Marit (worry): That's worse.
+Sym (happy): In signs you don't ask if somebody's *heard*. You say "Have you *seen?*" You start here, at the eyes. And then it opens.
+[act sym sign 3s]
+She watches you once. Then she wipes her hands on her apron, and does it. She doesn't get a finger wrong. They've been wringing things out for thirty years.
+Sym (awe): That was *perfect!*
+Marit (sly): I haven't only got a mouth. What's "but you didn't get it from me"?
+- (show her)
+    She's got it at once. She does it with one eyebrow. That isn't in the sign. It ought to be.
+- One thing at a time.
+    Marit (stern): I've got years to catch up on, Sym. There's a *christening* that she doesn't know about.
+Marit (think): And "Fenn"? And "goose"? No, don't tell me, I've seen him do that one.
+She starts again from the beginning, with both hands, faster and faster, and she's laughing. The sheet slides off the line behind her, right into the mud.
+You wait for her to notice. You've never known Marit not notice a sheet.
+
+
+=== quest signs 5 ===
+when: never
+Sym (happy): The village is ready.
+[wait 0.8]
+Sym (worry): More or less.
+Rhea (sly, sign): How much less?
+Sym: Well. This is Bram.
+[act sym sign 3s]
+You do the hill, and the sun, and the thumb.
+Rhea (awe, sign): "Good *potato*"?
+Sym (sly): And this is Fenn. You've got to imagine the knees.
+Rhea (shock, sign): I've got a *GOOSE?*
+And then she laughs. She laughs out loud. She doesn't know how loud that is, and nobody's ever told her. Two pigeons leave the roof.
+- I could go back and put it right.
+    Rhea (stern, sign): Don't you *dare*.
+- Marit's really good, though.
+    Rhea (happy, sign): I know. She's been at the fence since noon. I know about the *christening*.
+[wait 0.8]
+Rhea (soft, sign): Do you know what people say to me most, at supper? "Never mind." They're all laughing, and I ask what it was. "Never mind. I'll tell you later."
+[wait 1.2]
+Rhea (soft, sign): I've got a whole house full of later.
+[wait 1.2]
+Sym (soft): Bram practised on the chairs. All of them.
+Her hands start to say something, and don't.
+Then she gets her good shawl out. At the door she stops in front of the window pane, and tries something out.
+It's the hill, and the sun going down. She's tucked her thumb in.
+Sym (laugh): But that's *wrong!*
+Rhea (happy, sign): That's how one says it *here*.

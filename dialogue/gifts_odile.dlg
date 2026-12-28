@@ -1,0 +1,22 @@
+=== gift odile love ===
+when: always
+Odile (soft): Now, that's going on the good shelf.
+[wait 0.6]
+Odile (stern): Don't stand there looking pleased. Sit down. You've brought something, so you're a guest, and guests eat.
+
+
+=== gift odile like ===
+when: always
+Odile (happy): Very good. Useful *and* unannounced. I wish that my deliveries were like that.
+
+
+=== gift odile other ===
+when: always
+Odile (think): I don't know what we'll do with it. But there's room. There's always room.
+
+
+=== gift odile turnip ===
+when: always
+Odile (calm): I've put up tinkers, tax collectors, and a man with a bear. Nobody's ever been turned away from this house.
+[wait 0.6]
+Odile (flat): It can sleep in the shed.

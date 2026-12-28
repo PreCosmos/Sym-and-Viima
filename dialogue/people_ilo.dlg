@@ -349,3 +349,77 @@ Sym (awe): ...
 Ilo (calm): You say it to the morning. And then you see what it does.
 [flag answer_ilo]
 [fact Ilo: "good morning" isn't a report. It's a request.]
+
+
+# --- about the neighbours
+
+=== Three Days of Being Good ===
+when: autumn, from 5
+Ilo (worry): Something terrible's going on. Tobin's been good. For *three days*.
+Sym (think): Isn't that nice?
+Ilo (stern): He carried Agda's basket. He said "please" to a *gate*. I've had to double the guard.
+Sym (sly): And who's the guard?
+Ilo (tired): Me. Twice.
+A piece of paper falls out of Ilo's notebook. It isn't in Ilo's handwriting.
+Sym (soft): "Today I'm at the mill at four, and then at the pond. So that you needn't run so much. T."
+[wait 0.8]
+Ilo (cross): You see? He's trying to *tire me out*.
+
+
+=== The Museum Has Got a Dragon ===
+when: spring, from 36
+Ilo (happy): I've hired Pim. The Museum of Evidence needs a guard, and he's got his own teeth.
+Sym (happy): That's a good idea! Is he any good?
+Ilo (sad): He's *really* good. Nobody's got in since Monday.
+Sym (think): Nobody at all?
+Ilo (worry): He won't let me in either. He says that that's just what a thief would say.
+- Bring him a knight.
+    Ilo (think): Doro makes them out of gingerbread. That'd be a *bribe*.
+    [wait 0.6]
+    Ilo (sly): I'll need two. In case he's honest.
+- Have you tried asking him politely?
+    Ilo (flat): I said "please", and he said "Rrraaah, thank you". He's got better manners than I have. It's *hopeless*.
+
+
+=== One Long, and Count to Nine ===
+when: hearts 2, from 5
+Ilo (focus): Lunet's mum has got a lighthouse. A whole one. It goes one long, and then you count to nine, and then it's one long again.
+Sym (happy): So that the ships know where they are.
+Ilo (calm): No. So that they know where *she* is. Then they can work out the rest.
+[wait 0.6]
+Ilo (soft): Lunet's writing her a letter, and I was allowed to put something at the bottom. I said, could she please leave it on a bit longer, in the mornings.
+Sym (soft): I think that it's on all the time, Ilo. That's what it's for.
+Ilo: I know.
+[wait 1.0]
+Ilo (soft): But now she knows who else it's for.
+Ilo counts to nine, very quietly. Then Ilo asks you if you've got any string.
+
+
+=== I Snored Too Well ===
+when: quest case
+Ilo (cross): I snored too well.
+Sym (think): For your mum? On the step?
+Ilo: I'd *practised!* I did a long one, and then a whistle, and then a sort of a pig.
+Ilo (tired): And then she came in with a lamp, and felt my forehead, and got Maya.
+Sym (laugh): At three in the morning?
+Ilo (flat): I had to have syrup. Maya looked at me the whole time. Maya *knew*.
+[wait 0.6]
+Ilo (soft): Then Mum sat on the bed instead, till it was light. It's a much better place. You can see more.
+Ilo (sly): I might do the pig again on Friday.
+
+
+=== In the Paper as Nine ===
+when: flag ilo_saved, from 14
+Ilo (joy): I'm in the *newspaper!* Corvin put me in! It says, "The investigator Ilo, nine."
+Sym (think): But you're eight.
+Ilo (sly): Not in *print*.
+[wait 0.6]
+Ilo (focus): I'm allowed to look in holes when I'm nine. And it says so *here*. In black. Fourteen people have bought it.
+Sym (worry): There's always a correction the week after.
+Ilo (happy): Exactly! So I've got a *week*.
+- I'll have to tell your mum.
+    Ilo (stern): You can't. It's the freedom of the *press*.
+- Only small holes.
+    Ilo (think): How small?
+    You show Ilo with your hands. Ilo looks through them at you, and writes something down.
+    Ilo (happy): That's one done.

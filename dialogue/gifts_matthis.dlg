@@ -1,0 +1,30 @@
+# What Matthis says about presents. Not much, and he means it.
+
+
+=== gift matthis love ===
+when: always
+Matthis (awe): Oh.
+[wait 1.2]
+Matthis (soft): It's like when it clears up.
+
+
+=== gift matthis like ===
+when: always
+Matthis (happy): Thank you.
+[wait 1.0]
+You've already turned round when there's some more of it.
+Matthis (shy): Very much.
+
+
+=== gift matthis other ===
+when: always
+Matthis (think): Is that for me?
+Sym (happy): Yes.
+[wait 0.8]
+Matthis (worry): I'll need until tomorrow to say something about that.
+
+
+=== gift matthis turnip ===
+when: always
+Matthis looks at the turnip, and then up at the sky, for help.
+Matthis (soft): Overcast.

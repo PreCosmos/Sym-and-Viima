@@ -26,6 +26,7 @@ def hair_maya(s):
     silver = lambda a: .55 if abs(abs(a) - 34) < 9 else H.rnd.uniform(-.10, .10)
     swept(H, aim(180, -14), at, n=25, lift=.020, tint=silver)
     bun(H, at + dn(k, 0, .030, -.006), .050 * k, (0, 1, -.25), strands=5)
+    bangs(H, "swept", .82)
     m0 = len(s.hair.v)
     a, b = at + dn(k, -.075, .040, .030), at + dn(k, .080, .030, -.034)
     s.hair.tube([a, a.lerp(b, .5), b], [.0052, .0044, .0026], "#8a5a34", 8, 10, "leather", ws={"Head": 1})
@@ -47,7 +48,7 @@ def wear_maya(s):
         if robe.v[r[0]].z < .4:
             trim(s.body, robe, r, .026, "#c98f5a", f.sw, "trim_wave", repeat=.070)
     vest = f.coat(lambda p, n: mix(sage, "#769270", smooth(nk.z, w, p.z)), deep, lambda z: lerp(.034, .060, smooth(w + .08, nk.z - .02, z)), w + .004, under=sh)
-    sh.emit(s.body, "#f6ecd6", s.near, soft_n=2, back=False)
+    sh.emit(s.body, "#f6ecd6", s.b.tucked(s.near, vest.bvh()), soft_n=2, back=False)
     f.cuffs(sh, 1.0, "#e9dcbf")
     f.tails(w + .020, .215, 24, .262, lambda p, n: mix("#769270", "#5f8064", smooth(w, .25, p.z)), deep, over=(robe,))
     f.belt(w + .004, "#49604f", high=.066, fat=.0085, buckle=None, mat="cloth")
@@ -58,6 +59,7 @@ def wear_maya(s):
     f.pouch(-16, "#8d5f3c")
     f.shawl(["#7c5272", "#8a5c7c", "#8a5c7c", "#7c5272", "#7c5272", "#c99a6a", "#7c5272"], wide=.235, drop=.185, point=.55, edge="#d8b27a")
     boots(s, .235, "#8a6246", "#4a362e", "#ad8560", straps=False)
+    f.trousers(.235, "#4c4038", room=.0, grow=.01, up=s.b.J["knee_L"].z + .100)     # stockings, for when the skirt swings
     f.hide(arms=1.0)
 
 
@@ -158,7 +160,8 @@ def hair_thea(s):
     braid(H, path, .0125 * k, .0125 * k, 26)
     for m in (1, -1):
         H.lock([hd.out(aim(m * 60, 26), .018), hd.out(aim(m * 70, 4), .024), hd.o + dn(k, m * .118, -.036, -.070), hd.o + dn(k, m * .108, -.044, -.098)], .008, .006, n=20, root=.5, taper=2.2, twist=30 * m)
-    glasses(s, .0355)
+    bangs(H, "swept", .62, -1)
+    glasses(s, .0415)
 
 
 def wear_thea(s):
@@ -176,6 +179,7 @@ def wear_thea(s):
     ink, sky = "#3d4a7c", "#5f74ad"
     f.shawl([ink, ink, sky, ink, ink, "#e6c98a", ink, sky, ink, ink], wide=.232, drop=.190, point=.70, edge="#e6c98a", frames=36)
     boots(s, .155 * f.k + .02, "#6d4a42", "#3d2c28", "#8d655a", straps=False)
+    f.trousers(.155 * f.k + .02, "#4a3436", room=.0, grow=.01, up=s.b.J["knee_L"].z + .100)     # stockings, for when the skirt swings
     f.hide(arms=1.0)
 
 
@@ -198,7 +202,7 @@ def hair_doro(s):
         pts.append((hd.out(d, L), hd.o + d * .02 * k))
     curls(H, pts, .030)
     # a folded cloth keeps it out of the dough
-    n0 = [hd.out(aim(a, lerp(38, -8, smooth(20, 118, abs(a)))), .024 + .034 * smooth(26, 80, abs(a))) for a in range(-176, 181, 11)]
+    n0 = [hd.out(aim(a, lerp(38, -8, smooth(20, 118, abs(a)))), .030 + .036 * smooth(26, 80, abs(a))) for a in range(-176, 181, 11)]
     strap(s.hair, n0, .0185 * k, .0035, "#e8893c", lambda p: {"Head": 1}, lambda p: (p - hd.o).normalized(), "wool", 80)
 
 
@@ -367,6 +371,7 @@ def wear_rhea(s):
     a, b, c, d, e = "#3f7f74", "#f3e6c8", "#d9643c", "#dba43c", "#6a4a86"
     f.shawl([a, a, b, c, c, b, a, a, d, a, e, e, b, e, a, a, d, c], wide=.236, drop=.195, point=.85, edge=b, frames=36, bend=.7)
     boots(s, s.b.J["knee_L"].z - .150, "#7d5540", "#40302a", "#a57a5c", straps=False)
+    f.trousers(s.b.J["knee_L"].z - .150, "#4a4a52", room=.0, grow=.01, up=s.b.J["knee_L"].z + .100)     # stockings, for when the skirt swings
     f.hide(arms=1.0)
 
 
@@ -375,6 +380,7 @@ def hair_sava(s):
     hd, k = s.h, s.h.k
     H = Hair(s.hair, hd, s.sp["hair"], s.sp["hair_tip"], 105, whorl=(0, 80))
     H.cap(3)
+    bangs(H, "curtain", .72)
     o, r = hd.o, H.rnd
     for n, x in (("HairB", 0), ("HairL", .09), ("HairR", -.09)):
         s.chains[n] = ("Head", [o + dn(k, x, .110, -.03), o + dn(k, x * 1.15, .150, -.24), o + dn(k, x * 1.2, .170, -.50), o + dn(k, x * 1.1, .200, -.78), o + dn(k, x, .240, -1.02)])
@@ -425,13 +431,23 @@ def hair_nim(s):
     r = H.rnd
     for i in range(34):                           # hair that has never heard of gravity
         a = 360 * i / 34 + r.uniform(-6, 6)
-        front = abs((a + 180) % 360 - 180) < 60
+        front = abs((a + 180) % 360 - 180) < 42
         el = r.uniform(4, 22) if front else r.uniform(-34, 6)
         pts = H.flow(a, el, .024, steps=4, arc=r.uniform(-.2, .2))
         d, o, e = (pts[-1] - pts[-2]).normalized(), aim(a, 0), pts[-1]
-        q = .5 if front else 1.0
-        pts += [e + (d * .030 + o * .020) * k * q, e + (d * .040 + o * .056 + Z * .012) * k * q, e + (d * .022 + o * .086 + Z * .044) * k * q, e + (o * .080 + Z * .074) * k * q]
-        H.lock(pts, r.uniform(.013, .019), .010, n=26, root=.45, taper=2.2, twist=r.uniform(-40, 40))
+        if front:
+            continue
+        pts += [e + (d * .026 + o * .010) * k, e + (d * .044 + o * .034) * k, e + (d * .046 + o * .062 + Z * .012) * k]
+        H.lock(pts, r.uniform(.016, .020), .009, n=26, root=.45, taper=1.9, twist=r.uniform(-24, 24))
+    bangs(H, "spiky", .92)
+    for i in range(14):
+        pts = H.flow(360 * i / 14 + r.uniform(-9, 9), r.uniform(26, 44), .032, steps=4, arc=r.uniform(-.2, .2))
+        d, o = (pts[-1] - pts[-2]).normalized(), aim(360 * i / 14, 0)
+        pts += [pts[-1] + (d * .020 + o * .014) * k, pts[-1] + (d * .026 + o * .034 + Z * .014) * k]
+        H.lock(pts, r.uniform(.012, .015), .008, n=20, root=.42, taper=1.9, twist=r.uniform(-24, 24))
+    w = hd.out(H.whorl, .012)
+    for dx, dy, h in ((-.040, .004, .070), (.034, .014, .062)):      # two that are listening
+        H.lock([w, w + dn(k, dx * .3, dy, h * .6), w + dn(k, dx, dy, h), w + dn(k, dx * 2.0, dy * 1.6, h * .80)], .0085, .006, n=16, root=.7, taper=1.9)
 
 
 def J_(s, under):
@@ -477,8 +493,9 @@ def hair_oru(s):
         for a, el, L in ((66, -8, .026), (78, -12, .024), (57, 4, .028)):
             pts = H.flow(m * a, el, .014, steps=4)
             H.lock(pts + [pts[-1] + Vector((m * .001, .003, -L)) * k], .015, .007, n=16, root=.5, taper=2.8)
-        for j, (x, z, dz, w) in enumerate(((.005, -.0660, -.010, .0078), (.009, -.0690, -.017, .0082), (.013, -.0650, -.004, .0070))):      # a moustache with manners
+        for j, (x, z, dz, w) in enumerate(((.005, -.0660, -.008, .0048), (.008, -.0685, -.013, .0050), (.011, -.0650, -.004, .0042))):      # a moustache with manners
             H.lock([hd.at(m * x, z, .006), hd.at(m * (x + .020), z - .002 + dz * .2, .013), hd.at(m * (x + .040), z + dz, .010), hd.at(m * (x + .052), z + dz + .006, .009)], w, .006, n=14, root=.8, taper=2.0)
+    bangs(H, "swept", .50)
     for i in range(7):
         x = lerp(-.016, .016, i / 6)
         p = hd.at(x, -.1035, .003)
@@ -563,7 +580,8 @@ def wear_bel(s):
     f.belt(w + .010, "#7a4f8c", high=.074, fat=.0080, buckle=None, mat="cloth")
     f.belt(w + .010, "#e6b545", high=.012, fat=.0115, buckle="#f2c14e", mat="metal")
     boots(s, .175, "#e8c9b8", "#8f6a78", "#f6dfd0", straps=False)
-    f.hide(arms=.21, legs=.40)
+    f.trousers(.175, "#a07f92", room=.0, grow=.01, up=s.b.J["knee_L"].z + .100)     # stockings, for when the skirt swings
+    f.hide(arms=.21)
 
 
 def hair_hask(s):

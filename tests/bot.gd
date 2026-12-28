@@ -129,12 +129,13 @@ func play(from: int, to: int) -> void:
 		_check_the_memory()
 		await _live()
 		print("DAY %2d %-32s %4d coins %3.0f strength  %2d in the garden  %d friends  hearts %s  open %s  %.1f s" % [d, Calendar.title(d), Game.money, Game.strength, Game.garden.values().filter(func(g: Dictionary) -> bool: return g.crop != "").size(),
-			Game.friends.size(), " ".join(People.VILLAGERS.map(func(w: String) -> String: return str(Game.heart_level(w)))), world.story._open().map(func(b: Dictionary) -> String: return b.id), (Time.get_ticks_msec() - t) / 1000.0])
+			Game.friends.size(), "".join(People.EVERYBODY.map(func(w: String) -> String: return str(Game.heart_level(w)))) + ", %d favours" % Quests.done().size(), world.story._open().map(func(b: Dictionary) -> String: return b.id), (Time.get_ticks_msec() - t) / 1000.0])
 		if d == Calendar.LAST_DAY:
 			break
 		await _to_bed()
 		if not await until(func() -> bool: return Game.day == d + 1 and world.awake and not world.telling, "the next morning", 400.0):
 			return
+	print("QUESTS %d of %d done, unfinished: %s" % [Quests.done().size(), Quests.ALL.size(), Quests.ALL.keys().filter(func(q: String) -> bool: return not Quests.is_done(q))])
 	print("YEAR done in %.0f s, %d complaints, %d conversations heard, %d of %d story beats, stats %s" % [(Time.get_ticks_msec() - began) / 1000.0, complaints, Game.heard.size(),
 		Story.BEATS.filter(func(b: Dictionary) -> bool: return Game.flag("beat_" + b.id)).size(), Story.BEATS.size(), Game.stats])
 
@@ -151,7 +152,7 @@ func _check_the_memory() -> void:
 
 func _live() -> void:
 	await ready_()
-	for what: Callable in [_look_at_every_page, _garden, _story, _people, _gather, _build, _animals, _errands, _story, _knacks]:
+	for what: Callable in [_look_at_every_page, _garden, _story, _people, _quests, _gather, _build, _animals, _errands, _story, _knacks]:
 		step = what.get_method()
 		await what.call()
 	if Game.clock < 18.6:
@@ -255,6 +256,7 @@ func _tend(t: Vector2i) -> void:
 			if spot.get("words", "") != "Harvest":
 				complain("ripe %s, but offered: %s" % [g.crop, spot.get("words", "nothing")])
 				return
+			_make_room()
 			var n: int = Game.stats.get("harvested", 0)
 			spot.do.call()
 			await _work()
@@ -301,6 +303,7 @@ func _a_seed() -> String:
 			Game.earn(200)                                   # help
 		await _press("kass", Items.called(_seed_of(crop)), "coins", 4)
 	if Game.count(_seed_of(crop)) == 0:
+		_make_room()
 		Game.give(_seed_of(crop), 4)                         # help
 	return _seed_of(crop)
 
@@ -314,6 +317,7 @@ func _seed_of(crop: String) -> String:
 
 ## Opens a counter and presses the button that belongs to a certain thing.
 func _press(who: String, thing: String, button: String, times := 1) -> bool:
+	_make_room(thing)
 	world.screens.trade(who)
 	await get_tree().process_frame
 	var ok := false
@@ -348,7 +352,7 @@ func _look_at_every_page() -> void:
 	if Game.day % 7 != 1:
 		return
 	for what: Callable in [world.screens.satchel, world.screens.songbook, world.screens.board, world.screens.crate, world.screens.bench, world.screens.brew, world.screens.menu, world.screens.settings, world.screens.keys,
-			world.screens.songbook.bind("her"), world.screens.songbook.bind("people"), world.screens.songbook.bind("wild"), world.screens.songbook.bind("song"), world.screens.songbook.bind("pictures")]:
+			world.screens.songbook.bind("her"), world.screens.songbook.bind("people"), world.screens.songbook.bind("wild"), world.screens.songbook.bind("song"), world.screens.songbook.bind("quests"), world.screens.songbook.bind("pictures")]:
 		what.call()
 		await get_tree().process_frame
 		await get_tree().process_frame
@@ -367,7 +371,7 @@ func _look_at_every_page() -> void:
 # --- other people --------------------------------------------------------------------------------------------------
 
 func _people() -> void:
-	for who: String in People.VILLAGERS:
+	for who: String in People.EVERYBODY:
 		for k in 3:
 			await ready_()
 			var v: Villager = world.villagers[who]
@@ -385,10 +389,55 @@ func _people() -> void:
 		for who: String in LOVES:
 			var v: Villager = world.villagers[who]
 			if Game.can_gift(who) and not v.inside and not v.busy:
+				_make_room()
 				Game.give(LOVES[who])                              # help
 				await go(v.actor.global_position + Vector3(0.3, 0, 1.2), v.actor.global_position)
 				await world.give_to(who, LOVES[who])
 				await ready_()
+
+
+## Does whatever anybody has asked for, step by step, until nothing more can be done today.
+func _quests() -> void:
+	for _i in 60:
+		var did := false
+		for id: String in Quests.running():
+			await ready_()
+			var s := Quests.next(id)
+			if (s.get("ask", "") as String).begins_with("clock"):
+				Game.clock = maxf(Game.clock, float(s.ask.get_slice(" ", 1)) + 0.05)
+			for k: String in Quests.needs(s):
+				if Game.count(k) < int(Quests.needs(s)[k]):
+					_make_room()
+					Game.give(k, int(Quests.needs(s)[k]) - Game.count(k))      # help
+			if not Quests.is_ready(id):
+				continue
+			var n := Quests.stage(id)
+			if s.at == "spot":
+				world.favours.refresh()
+				var p := Quests.place(id)
+				await go(p + Vector3(0, 0, 0.7), p)
+				var spot: Dictionary = world.helper.find_spot("")
+				if spot.get("words", "") != s.words:
+					complain("quest %s %d: wants '%s', but offered: %s at %s" % [id, n, s.words, spot.get("words", "nothing"), p.round()])
+					continue
+				spot.do.call()
+			else:
+				var who := Quests.who(s)
+				var v: Villager = world.villagers[who]
+				if v.inside or v.busy:
+					Game.clock = clampf(Game.clock, 9.6, 14.0 if Game.is_wet() else 18.4)           # help: when it rains they go home at three, and Pim is in bed by seven
+					if not await until(func() -> bool: return not v.inside and not v.busy, "%s to come out for quest %s" % [who, id], 30.0):
+						continue
+				await go(v.actor.global_position + Vector3(0.3, 0, 1.2), v.actor.global_position)
+				if Quests.waiting_for(who) != id:                    # the same person may want something else first
+					await world.talk_to(who)
+					did = true
+					continue
+				await world.talk_to(who)
+			await until(func() -> bool: return Quests.stage(id) != n or Quests.is_done(id), "quest %s to go on from step %d" % [id, n], 90.0)
+			did = true
+		if not did:
+			return
 
 
 func _errands() -> void:
@@ -396,6 +445,7 @@ func _errands() -> void:
 		if Errands.ALL[id].from + 2 != Game.day:
 			continue
 		for k: String in Errands.ALL[id].needs:
+			_make_room()
 			Game.give(k, Errands.ALL[id].needs[k])               # help
 		world.screens.board()
 		await get_tree().process_frame
@@ -456,6 +506,15 @@ func _build() -> void:
 		return
 
 
+## Somebody who gets this many presents has to put some of them somewhere.
+func _make_room(keep := "") -> void:
+	var full := Game.bag.filter(func(p: Variant) -> bool: return p == null).is_empty()
+	for i in range(Game.POCKETS - 1, 9, -1):
+		if full and Items.called(Game.bag[i].id) != keep and Items.kind(Game.bag[i].id) in ["crop", "forage", "material", "food", "gift"]:
+			Game.take(Game.bag[i].id, int(Game.bag[i].n))
+			return
+
+
 func _set_up(id: String, pieces: Dictionary, c: Vector3) -> bool:
 	var list := []
 	for p: String in pieces:
@@ -469,6 +528,7 @@ func _set_up(id: String, pieces: Dictionary, c: Vector3) -> bool:
 		spots.append(q)
 	for i in list.size():
 		await ready_()
+		_make_room()
 		Game.give(list[i], 1, true)                          # help
 		var room: float = Items.ALL[list[i]].room
 		await go(spots[i] + Vector3(0, 0, 0.9 + room), spots[i])
@@ -504,6 +564,7 @@ func _animals() -> void:
 		await _work()
 		await ready_()
 		var likes: Array = Neighbours.ALL[id].likes
+		_make_room()
 		Game.give(likes[0])                                  # help
 		if Game.friends[id].fed != Game.day and not w.asleep:
 			await world.helper.feed_animal(id, likes[0])
@@ -520,6 +581,7 @@ func _knacks() -> void:
 		await go(Vector3(52, 0, 25) if k in ["rustle", "dig", "rill", "hum"] else Vector3(30, 0, 14), Vector3(52, 0, 23))
 		Game.knack = k
 		if k == "cache":
+			_make_room()
 			Game.give("pear")
 		world.helper.use_knack()
 		await _work()

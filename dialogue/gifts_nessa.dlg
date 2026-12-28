@@ -1,0 +1,30 @@
+# What Nessa says when Sym gives her something.
+
+
+=== gift nessa love ===
+when: always
+Nessa (joy): For *me?* Not for us?
+Sym (soft): For Nessa.
+[wait 0.5]
+Nessa (stern): Say it again. Louder. He's behind the hay.
+
+
+=== gift nessa like ===
+when: always
+Nessa (happy): Good. I can use that. Thanks.
+She's put it in her pocket and run off before you've closed your hand. She comes back.
+Nessa (soft): I mean it. *Thanks.*
+
+
+=== gift nessa other ===
+when: always
+Nessa (think): How far can you throw it?
+Sym (worry): I haven't tried.
+Nessa (bright): I'll let you know.
+
+
+=== gift nessa turnip ===
+when: always
+Nessa (flat): We've got nine hundred of those.
+[wait 0.6]
+Nessa (calm): Nine hundred and one.

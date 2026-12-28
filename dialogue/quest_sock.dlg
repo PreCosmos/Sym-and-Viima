@@ -1,0 +1,120 @@
+# One Sock. Marit has had it for nine years, and it belongs to somebody.
+
+
+=== quest sock 1 ===
+when: never
+Marit (cross): Forty-three people, eighty-six feet, and every week I get eighty-seven socks, and I count again, and it's *still* eighty-seven, and that's been going on for nine years!
+She slaps something down on the table. It's a sock. It's grey, with a green heel, and it's been darned by somebody who was in a hurry and then again by somebody who wasn't.
+Sym (think): Nine *years?*
+Marit (calm): It was in with the rest one Monday, and nobody's ever asked for it. I've washed it four hundred and sixty times. I've grown *fond* of it. And that's no good, it isn't mine.
+- Couldn't you throw it away?
+    Marit (shock): Throw it *away?* And next day somebody's standing there with one cold foot?
+- Whose do you think it is?
+    Marit (tired): I've looked at everybody's ankles for nine years, Sym. People have started to talk. To *me*. About *me*.
+[wait 0.6]
+Marit (soft): There's one lying in a drawer somewhere, all on its own, just like this one. And neither of them knows that the other one's just down the road.
+[wait 0.8]
+Marit (stern): So now it's going in the paper. You go to Corvin, and he's to put it on the front, big, and with a description, and he's *not* to make anything up.
+She gives you the sock to take along. She folds it first. She looks after it for as long as she can see it.
+
+
+=== quest sock 2 ===
+when: never
+Corvin (awe): A *sock?*
+Sym (worry): I know that it isn't very much. If there's no room for it...
+Corvin (joy): No room? Sym, on Tuesday I led with "GATE SHUT"! And then on Wednesday it was *open*, and I had to print a correction!
+He holds the sock up to the light. He's already got the pencil in his mouth.
+Corvin (focus): "ONE STEP FROM THE TRUTH." No. "SOLE SURVIVOR." No. "HEEL OF MYSTERY..."
+Sym (stern): Marit says that you're not to make anything up.
+Corvin (sad): She always says that.
+- "Found: one sock. Grey."
+    Corvin (think): It's got something. It's bare. It's *brutal*.
+- "Has anybody got a cold foot?"
+    Corvin (awe): Straight to the reader's *ankles*. Have you ever thought of going into newspapers?
+[wait 0.6]
+Corvin prints it. It says, "FOUND: ONE SOCK. Grey, green heel, of good character. Owner please call on Marit."
+By lunchtime there's a queue at the upturned boat that goes back as far as the pump.
+Corvin (joy): *Eleven people!* Eleven! That's the biggest response that this paper's ever had!
+Sym (bright): And whose is it?
+Corvin (flat): Nobody's. Not one of them's missing a sock. Bram wanted to tell it that he was sorry. Osk brought it a *friend*.
+Corvin (worry): I'll have to print a correction. "Sock still single." Ask Wren, Sym. Eleven answers and no result, that isn't news. That's *arithmetic*.
+
+
+=== quest sock 3 ===
+when: never
+Wren (bright): Oh, that's a *lovely* one! Don't tell me! I'll get the chalk!
+She draws a sock on the blackboard. Then she draws forty-three people with two feet each. It takes a while. She gives Garrick a small cloud.
+Wren (focus): Now. Eighty-six feet. Eighty-seven socks. So somebody's got one sock too few, and hasn't said so. Why wouldn't one say so, Sym?
+- Because one hasn't noticed.
+    Wren (happy): Wrong! But that's interesting! One can not notice for a week. I once did it for a fortnight, with a glove. Not for *nine years*.
+- Because one's embarrassed.
+    Wren (think): Better. No, *different*. What would be embarrassing about it?
+[wait 0.6]
+Wren (focus): Look. It turned up nine years ago. But all of these were here before that, and with them it always came out even. So off they go.
+She wipes them off, very politely, one at a time. In the end there's nobody up there at all.
+Wren (calm): So it's somebody that Marit's never counted. Who came here nine years ago. Who only had a very few socks with them, or they wouldn't have noticed.
+Wren (calm): I mean, *would* have noticed. No. Sorry. And who takes care that nobody ever sees their ankles.
+Sym (think): Somebody who always wears boots.
+Wren (soft): There's just the one question that I can't work out. If one *knows* where it is, and it's only down the road, why doesn't one go and get it?
+[wait 1.0]
+She's drawn one more little man, right at the edge of the blackboard. Without thinking about it, she's given him a hat.
+Sym (awe): Oh.
+Wren (joy, clap): Now it comes out even! Doesn't it? I love it when it... Sym? Why are you looking so *sad?*
+
+
+=== quest sock 4 ===
+when: never
+Kass (joy): Sym! My favourite customer! Laces? Polish? Something for the...
+You put the sock on the counter.
+[wait 1.2]
+Kass (calm): Never seen it before in my life.
+Sym (soft): Kass. Would you take off your boot?
+Kass (shock): Here? In front of the *hats?*
+[wait 0.8]
+He looks to the left. He looks to the right. Then he bends down, and undoes the left one, and pulls it off.
+Grey. With a green heel. It's got so many holes in it that it's really more of a drawing of a sock.
+Sym (soft): You've known the whole time.
+Kass (worry): I gave it to her to wash in the first week. I was leaving on the Friday. And on the Friday there was only one. I said to myself, one can't set out with *one sock*. That's not serious.
+Kass (soft): So I waited for it to turn up. And then I heard that it *had* turned up.
+[wait 1.0]
+- Why didn't you go and get it?
+    Kass (sad): Because then I'd have had both of them.
+- And you've been wearing the other one ever since?
+    Kass (calm): One's got to know where it is. You see, as long as I've got one here, and one there... it's not as if I'd *unpacked*. I'm just not quite packed.
+[wait 1.2]
+Kass (worry): Does it have to be in the *newspaper*, that they've been found?
+Sym (soft): Marit counts every week. She thinks that there's somebody going about with a cold foot.
+[wait 1.0]
+Kass looks at his foot. He wiggles the toes. Then he pulls off the sock, and folds it up, as well as one can fold up a thing like that, and puts it on top of the other one.
+Kass (soft): She's got a right to know that it comes out even. Take them to her. Both of them.
+Kass (sad): Tell her that I... that there's no hurry about bringing them *back*.
+
+
+=== quest sock 5 ===
+when: never
+You put the two socks on the table, side by side. Grey, grey. Green, green.
+[wait 1.0]
+Marit doesn't say anything. She's got her hand in front of her mouth. You start to get worried.
+Marit (glad_tears): There you *are*.
+She strokes them flat. She puts them heel to heel. She rolls them up in each other, the way one does, with that little tuck at the end, and she holds it in her hand like an egg.
+[wait 0.8]
+Marit (soft): Nine years. Look at that. Eighty-eight.
+Sym (soft): Aren't you going to ask whose they are?
+Marit (calm): I've been washing that man's shirts since he came. I've just never *counted* him. He's always leaving tomorrow. I'm a goose.
+Sym (awe): You *knew?*
+Marit (soft): Not till you came in with that face. I'd only ever thought about who'd lost it. I'd never thought about who might be *leaving* it here.
+[wait 1.0]
+- He says that there's no hurry about bringing them back.
+    Marit (tears): No. He would say that.
+- What happens now?
+    Marit (think): Now he's got a pair of socks. And a man with a pair of socks has got no excuse.
+[wait 1.4]
+She looks at the little ball in her hand. It's the tidiest thing that you've ever seen. It's nine years' work. Anybody would be proud of it.
+And then she takes it apart again.
+[wait 1.0]
+One sock she darns. It takes ten minutes, and she doesn't say one word the whole time, and it's better afterwards than it ever was. She presses it into your hand.
+Marit (calm): You give him that. And you tell him I'm terribly sorry, I've compared them, and it isn't the same green.
+[wait 1.0]
+Sym (glad_tears): And the other one?
+Marit puts it back in the basket. On top, where she can see it.
+Marit (stern): That one I'm still looking for. These things take *years*.

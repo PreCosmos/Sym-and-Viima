@@ -1,0 +1,103 @@
+# Five Minutes. Edda has been waiting for a long time for somebody to ask her something.
+
+
+=== quest clocks 1 ===
+when: never
+Edda (calm): Sym. I'd like you to ask me a question.
+Sym (happy): Of course. Which one?
+Edda: I can't tell you that. Then it would be mine.
+[wait 0.6]
+Edda (soft): I've been waiting for somebody to ask it for twenty-six years. I'm in no hurry. But I was dusting this morning, and I thought, I'm sixty-one, one *could* give them a hint.
+- Is it about Fabian?
+    Edda (calm): No. Everybody asks that one.
+- How old's the oldest clock?
+    Edda (think): That's a good question. It isn't the one.
+- Can I have the hint?
+    Edda (happy): You see, you're already much further than Corvin.
+She takes her pocket clock off its chain, and puts it in your hand. It's as warm and as round as a bun.
+Edda (focus): Take this to the sundial in the square. When the sun's out, or he won't say anything. Look at the one, and then look at the other.
+Sym (think): And then?
+Edda (calm): And then you'll have a face like somebody with a question.
+[wait 0.6]
+Edda (soft): And don't shake it. Everybody always wants to shake them.
+
+
+=== quest clocks 2 ===
+when: never
+The sundial's in the sun. You hold Edda's clock next to it. They're both very sure of themselves.
+Sym (think): That's funny.
+They don't agree. The sundial's ahead. It isn't much. Five minutes.
+Sym (soft): One of you two is wrong. I don't mean it unkindly.
+- (believe the sun)
+    You have to admit that it's been doing this for longer.
+- (believe Edda)
+    You look up at the sun, quite sternly. It doesn't correct itself. Your eyes water for a bit.
+- (shake it)
+    You shake the clock, only a little. It goes on ticking, but in a hurt sort of way. You apologise to it.
+From here you can see the clock up in the tailor's gable. You compare. It says exactly the same as the one in your hand.
+[wait 0.6]
+You run to the inn, and put your nose against the window. The kitchen clock. The same. The post office. The same. You ask three people the time, and one of them's Kass.
+[wait 0.6]
+Sym (awe): They're *all* five minutes slow. All of them. The whole village!
+The sundial doesn't say anything. It looks like somebody who's been right for years, and hasn't been invited anywhere because of it.
+Sym (think): Somebody must have noticed. Somebody who gets up by one. *Doro*.
+
+
+=== quest clocks 3 ===
+when: never
+Sym (focus): Doro. What time do you get up?
+Doro (tired): Three. When the clock goes. I don't know if you can call it "up".
+Sym (worry): It's five minutes slow. When it says three, it's five past.
+[wait 1.0]
+Doro (shock): I've been *lying in?*
+Sym: Only for...
+Doro (awe): Five minutes. Every day. For *years*. Sym, I've had... that's... that's nearly a whole night's sleep a month! I'd never have... where *was* I?
+- Didn't you ever notice?
+    Doro (think): No. I always thought that I was just quick.
+- Do you feel better, now that you know?
+    Doro (think): I feel *terrible*. I've been telling everybody that I never sleep!
+[wait 0.6]
+Doro (soft): There's always just a little bit left over, in the mornings. I've never understood it. I've got my shoes on, and the oven's hot, and there's nothing to do yet.
+Doro (soft): So I go and stand by Ilo's bed. You wouldn't believe the *noise* that child makes, asleep. Like a very small saw.
+[wait 1.0]
+Doro (worry): Don't let anybody mend it.
+She turns the clock round, as if to hide it from you. There's a note stuck to the back. It's in very small, very even handwriting.
+Doro (think): "If you have got as far as Doro, come and ask me. And bring a lump of copper. The clock in the gable needs a new tooth. E."
+[wait 0.6]
+Doro (awe): How long's *that* been there?
+Sym (soft): I think it's been there for twenty-six years.
+
+
+=== quest clocks 4 ===
+when: never
+Edda (calm): You've got the face.
+Sym (focus): Why are all the clocks in the village five minutes slow?
+[wait 0.8]
+Edda (peace): That's the one. Thank you. You asked it very nicely.
+She takes the copper out of your hand, and holds it up to the light, and begins to file a tooth.
+Edda (calm): Fabian's mother's my sister. She'd come to bring me the boy, and she was going back on the evening coach. Six o'clock.
+Edda (calm): I don't like it when people are late, so I'd set my clock a little bit fast.
+Edda: At six I said, "You'll have to go." She went out, and I went into the kitchen, and put some water on. So that there'd be something to do.
+[wait 0.8]
+Edda (soft): And then I heard the coach leave. It was six o'clock. It had only just turned six.
+Sym (soft): She'd been standing out there...
+Edda (calm): For five minutes. By herself, by the lamp. And I'd been standing in here, by the kettle. It isn't far. I've measured it.
+[wait 1.2]
+Edda (calm): She comes twice a year. She's got very stout. It isn't a sad story, Sym. It was only five minutes.
+Edda (soft): I just thought that nobody needed to do that again.
+Sym (awe): So you went round, and you...
+Edda (sly): I offered everybody a free cleaning.
+- And nobody's ever late?
+    Edda (happy): Everybody is. All by exactly the same amount. It works very well.
+- And the sundial?
+    Edda (worry): I can't get at the sun. I've tried. Why do you think I go and stand next to it every day at noon? If anybody looks, I ask them how their mother is.
+- Do you want me to tell them?
+    [wait 0.6]
+    Edda (think): What would you do with five minutes, if you knew that you had them?
+    Sym (think): Hurry up, probably. Get something finished.
+    Edda (calm): You see.
+The tooth fits. She blows on it, and puts it into the big wheel, and somewhere above you the clock in the gable takes a breath and goes on.
+Sym (worry): I ought to go. I've kept you such a long time. What time is it?
+Edda looks at the clock. Then she looks at you.
+[wait 1.0]
+Edda (soft): There's a little bit left.

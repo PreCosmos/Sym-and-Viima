@@ -1,0 +1,341 @@
+# Tamsin, seventeen, writer of songs. Dramatic, dry, and always looking for a rhyme in the middle of a sentence.
+
+
+=== Forty Songs and Not One Ending ===
+when: until 12
+Tamsin (focus): Don't speak. I've nearly got it. "The night was dark, the road was long, and nobody had..."
+Sym (happy): Good morning, Tamsin.
+Tamsin (cross): "Nobody had *good morning Tamsin*." Thank you. That'll break hearts.
+Sym (worry): Sorry. What's it about?
+Tamsin (think): A woman who dies of longing. In an inn. It's *not* our inn. Ours hasn't got the draughts for it.
+
+
+=== Dramatically, or Actually ===
+when: autumn, from 3
+Tamsin (stern): I'm leaving, Sym. For ever.
+Sym (worry): Dramatically, or actually?
+[wait 0.6]
+Tamsin (think): What time is it?
+Sym: Nearly supper.
+Tamsin (flat): Dramatically.
+- Shall I carry your suitcase?
+    Tamsin (bright): Yes. Once down the lane and back, and look stricken. If anybody asks, you begged.
+- What's for supper?
+    Tamsin (sad): Dumplings.
+    [wait 0.6]
+    Tamsin (stern): One can't go into exile on *dumplings*, Sym. One would just roll.
+
+
+=== A Song for a Cow ===
+when: autumn, from 6
+Tamsin (happy): I've got a commission! A real one! Berit wants a song for the milking.
+Sym (awe): That's wonderful!
+Tamsin (flat): I asked her what it should be about. She said, "Milking."
+Tamsin: I asked her what *feeling*. She said, "Steady."
+- Will you do it?
+    Tamsin (sly): It's got four verses, and they all go, "And the other one." The cow gave an extra litre. I've had worse reviews.
+- What rhymes with "udder"?
+    Tamsin (joy): "Shudder"! "Rudder"! Why did nobody *tell* me? A cow's got everything! It's *tablecloths* that are the desert!
+
+
+=== Thirteen Goodbyes to Ilo ===
+when: day 13-15
+Tamsin (calm): I wrote a lament for Ilo. That morning. I had to do something, and I'm no use up a tree.
+Sym (soft): And now?
+Tamsin: Now Ilo's back, and has *found* it. And has got notes.
+[wait 0.5]
+Tamsin (flat): "Verse two. I was not pale. Verse three. It was a well, not a grave, see drawing. Verse five is good. Please may I have it for the museum."
+Tamsin (soft): I've never been so pleased to have a song ruined.
+
+
+=== Nobody Sings Tonight ===
+when: day 14, urgent
+Tamsin (soft): Mum says that there's no singing at the Lantern Supper. Not until all of them are hanging.
+Sym (soft): It's always been like that.
+Tamsin (think): I used to think that it was a waste. All those people, and it's dark, and everybody's nearly crying already. It's the best audience of the year.
+[wait 0.6]
+Tamsin (soft): And then last year I listened to it. Nobody singing. It's got three parts.
+
+
+=== The Ballad of Rook's Left Boot ===
+when: winter
+Tamsin (bright): I've written a tragedy. "The Sweep Who Fell."
+Sym (worry): Did Rook *fall?*
+Tamsin (cross): No! He heard the first verse, and he spat over his shoulder three times, and he walked round me backwards. Now he won't come down when I'm in the lane.
+[wait 0.6]
+Tamsin (think): So I've changed it. Now it's only his boot that falls. It's much sadder. It had so much ahead of it.
+
+
+=== Snow Rhymes with Everything ===
+when: winter, snow
+Tamsin (pout): Snow. "Go", "slow", "long ago", "nobody will ever know". It's too *easy*. It's like fishing in a bucket.
+Sym (think): "Potato."
+[wait 0.8]
+Tamsin (awe): "Beneath the snow..."
+Sym (happy): "...a lone potato."
+Tamsin (shock): Stop. Stop it. I'm *moved*.
+
+
+=== Encore, with Ladle ===
+when: day 21-23
+Tamsin (facepalm): Did you see my father? At the Long Table?
+Sym (happy): When you sang? He cried.
+Tamsin (cross): He cried in the first line! There's nothing sad *in* the first line! It says, "It was a Tuesday"!
+Sym (laugh): And then he banged on the pot.
+Tamsin: With the big ladle. For an encore. I'd only sung the one. So I had to do it again, and he cried at the Tuesday *again*.
+[wait 0.6]
+Tamsin (soft): When I'm famous, I'll have to have him sit somewhere. At the back. Where I can hear him.
+
+
+=== An Admirer ===
+when: winter, from 23
+Tamsin (awe): I've got an admirer. I've had a *letter*. It's anonymous.
+She holds it out to you. The writing leans to the left, like somebody trying very hard to write with the wrong hand.
+Sym (think): "Your song was like a warm pie on a cold hill. Do not ever stop. A STRANGER."
+Sym (worry): Tamsin... there's gravy on it.
+[wait 0.8]
+Tamsin (soft): Yes.
+Tamsin (stern): It's from a stranger, Sym. I'm keeping it under my pillow, and it's from a *stranger*.
+
+
+=== Duet with a Frog ===
+when: spring, evening
+Tamsin (cross): There's a frog under the window. It only knows one note, and it's a quarter off, and it *won't stop*.
+Sym (think): Have you tried singing a bit lower?
+Tamsin (shock): Me? *I* should...
+From the ditch comes one note. It's patient, and very sure of itself.
+- (side with the frog)
+    Sym (worry): It does sound as if it had practised.
+    [wait 0.6]
+    Tamsin (focus): Hmmm. Hmm. Oh, blast it.
+    Tamsin (flat): It was right.
+- (side with Tamsin)
+    Sym (stern): Frog, she's an artist.
+    The frog stops. You all listen to that for a moment.
+    Tamsin (worry): ...It was better with him, wasn't it?
+
+
+=== Try It Lower ===
+when: day 37-39
+Tamsin (soft): I've been singing under Maya's window. Only quietly. In case it helps.
+Sym (soft): I think it does.
+Tamsin: Yesterday the window opened. This much. And I thought, now I'll get a thank you, or a tear. And this voice comes out, like paper, and it asks, "Whom's it for?"
+Sym (happy): That's Maya.
+Tamsin (soft): I said, "For you." And then nothing for a bit. And then, "Is it? Then why's it so loud?"
+[wait 0.6]
+Tamsin (awe): I've been singing since I was four, and nobody's ever *asked* me that.
+
+
+=== Nothing Good Rhymes with Blossom ===
+when: day 40-42
+Tamsin (flat): "Possum." That's it. That's all there is. It's Blossom Night, the whole village is in love, the air's full of petals, and all I've got is a *possum*.
+- Then sing about a possum.
+    Tamsin (think): "Underneath the silver blossom..."
+    Sym (happy): "...sat a solitary possum."
+    [wait 0.6]
+    Tamsin (sad): Is he waiting for somebody?
+    Sym (worry): I don't know. You made him up.
+    Tamsin (cross): Now I'll have to write him a *wife*.
+- Use "petal".
+    Tamsin (happy): "Kettle"! "Nettle"! "Settle"! Oh, that's a whole marriage!
+
+
+=== The Mumbling Part ===
+when: spring, from 30
+Tamsin (think): What do you sing, when you're digging?
+Sym (shy): I don't sing.
+Tamsin (sly): You do. I've heard you over the wall. It goes "hm hm hm, *sorry*, hm hm."
+Sym (worry): That's when I hit a worm.
+Tamsin (happy): It's the best bit! It comes in every time just before you'd expect it! I've stolen it for a chorus.
+
+
+=== Too Hot to Be Tragic ===
+when: summer
+Tamsin (tired): I can't do it. I sat down to write something about despair, and it came out about a plum.
+Sym (happy): Is it good?
+Tamsin (sad): It's *cheerful*, Sym. It's got a "tra la" in it. If anybody asks, it was the sun, and I'm not well.
+
+
+=== Eleven on One Street ===
+when: summer, from 45
+Tamsin (awe): There was a guest from the city last night. He says that they've got cafés there, with a stage in the corner. And on one street alone there are *eleven* people who write songs.
+Sym (happy): You'd have somebody to talk to.
+Tamsin (think): That's what I thought. So I asked him what they write about.
+[wait 0.6]
+Tamsin (flat): He said, "Mostly about where they come from."
+
+
+=== As Far as the Third Lamp ===
+when: summer, evening
+Tamsin (calm): I've measured something. If you go out of our door, and you turn right, and you just keep walking.
+Tamsin: You can hear Mum as far as the forge. You can hear Dad blowing his nose as far as the well.
+Sym (soft): And then?
+Tamsin (soft): And then it's only the smell. Onions and thyme. That goes as far as the third lamp.
+[wait 0.6]
+Sym (soft): And after the third lamp?
+Tamsin (calm): I don't know. I've always been hungry by then.
+
+
+=== Thunder Has No Sense of Timing ===
+when: day 50-52
+Tamsin (cross): I'd got them, Sym. Nineteen people in the front room, all wet, all quiet. I'd got to the line where she opens the letter.
+Sym (worry): And then it thundered?
+Tamsin (flat): *Before* the line. So everybody screamed at the *envelope*.
+
+
+=== If You Need a Verse ===
+when: day 54-56
+Tamsin (think): You've got a fourth-verse face.
+Sym (tired): What's in the fourth verse?
+Tamsin: First verse, somebody's alone. Second verse, somebody turns up. Third verse, it's lovely. And in the fourth one, they've got to *do* something.
+[wait 0.6]
+Sym (worry): And does it work out?
+Tamsin (soft): I never know. I've got forty of them, and I always get stuck there.
+Tamsin (stern): So you go and do it, and then come and tell me how one does it.
+
+
+# --- people
+
+=== A Review, with Corrections ===
+when: autumn, from 8
+Tamsin (cross): Corvin's put me in the paper. "LOCAL GIRL SINGS FOR HOURS."
+Sym (happy): That's nice, isn't it?
+Tamsin: And the week after that, "CORRECTION: IT WAS TWENTY MINUTES. IT ONLY SEEMED LONGER."
+[wait 0.6]
+Sym (laugh): Oh no.
+Tamsin (sly): So I've written a song about *him*. It's got eleven mistakes in it. He's been following me since Tuesday with a pencil.
+
+
+=== The Voice behind the Wall ===
+when: winter, no quest stage
+Tamsin (soft): When I practise at the music house, I stop sometimes, in the middle. And then it goes on.
+Sym (think): What does?
+Tamsin: My song. Upstairs, behind the wall. Somebody's humming the next line. It's so beautiful that I got gooseflesh on my *teeth*.
+Sym (worry): Did you go up and look?
+Tamsin (calm): It was only Linnea. She was brushing her hat stand. She said that she hadn't heard a thing.
+[wait 0.6]
+Tamsin (sly): So now I stop a lot. In the good places.
+
+
+=== Fabian Has Dressed a Song ===
+when: spring, until 38
+Tamsin (happy): Fabian's made me a costume, for the sad ones. It's got *sleeves*, Sym. You lift one arm, and it's already the second verse.
+Sym (happy): Will you wear it tonight?
+Tamsin (flat): I tried. I reached for the butter, and I put out four candles, and Garrick said that he'd been expecting it.
+
+
+# --- friendship
+
+=== The Bite ===
+when: hearts 1
+Tamsin (sly): Do you know what my very first memory is? You. You were minding me, and you said that I couldn't have the bun.
+Sym (think): I remember. You bit me.
+Tamsin (happy): And you *apologised*.
+Sym (worry): I thought that I must have been standing in the way.
+[wait 0.6]
+Tamsin (soft): I've thought ever since that everybody's like that. It's been a terrible disappointment.
+
+
+=== Fourteen Pairs ===
+when: hearts 2
+Tamsin (calm): Do you want to see something? It's my suitcase. For when I go.
+She pulls it open. It's full to the top. It's full of socks.
+Sym (think): That's... a lot of socks.
+Tamsin (flat): I haven't put in a single one.
+[wait 0.8]
+Tamsin: I take them out. I put in my songs, and my good scarf. And a week later there's a new pair on top. Fourteen pairs, Sym. She's never said one word. She asks me how hungry I am, and she knits.
+Sym (soft): What do you want her to say?
+[wait 0.8]
+Tamsin (pout): I don't know. But it isn't "socks".
+She folds them up again, though. She does it very neatly, two by two.
+
+
+=== If You Ask Me, It Doesn't Count ===
+when: hearts 3
+Tamsin (stern): Ask me to stay.
+Sym (worry): Stay!
+Tamsin (flat): No. If I've told you to, it doesn't count.
+[wait 0.6]
+Sym (think): Then... what if I just happen to say it?
+Tamsin: Then I'd know that you only just happened to say it because of now.
+- What if your parents asked?
+    Tamsin (shock): I'd be *furious!* They can't just ask me to stay! I'm an artist!
+    [wait 0.8]
+    Tamsin (soft): They could say it once. I'd go red, and I'd slam the door. It wouldn't take long.
+- Would you stay, if somebody did?
+    Tamsin (calm): No.
+    [wait 0.8]
+    Tamsin (soft): But I'd have it with me. I'd have it in the suitcase. It wouldn't be all *feet*.
+
+
+=== The Bit That Goes Up ===
+when: hearts 4
+Tamsin (worry): I've got to tell you something, and you mustn't be cross. I've stolen a tune.
+Sym (soft): From whom?
+Tamsin: I didn't know that I had. I've put it in eleven songs. I thought that it was mine. It goes along quite low, and then there's a bit that goes up, just where you don't expect it.
+She hums it. It's only very short.
+[wait 1.4]
+You know how it goes on. You haven't thought of it for seven years. It goes on with the squeak of the gate.
+Tamsin (soft): I sang it outside last night. And your father came past, with a plank. And he just stopped walking.
+[wait 0.8]
+Tamsin (soft): She used to hum it when she was weeding. Didn't she? I was always sitting on your wall. I was ten.
+Sym (tears): I'd lost the bit that goes up. I had all the rest of it.
+[wait 1.0]
+Tamsin (tears): Do you want it back?
+Sym (glad_tears): No. Leave it in. Leave it in all eleven.
+[wait 0.6]
+Tamsin (soft): He asked if I could do that one again tomorrow. Well. He said, "Hm." But it went up at the end.
+
+
+# --- after the quests
+
+=== They Bang on the Table ===
+when: quest rhyme
+Tamsin (happy): I've sung it. The tablecloth one. All the way to the end.
+Sym (bright): And the last line?
+Tamsin (soft): I didn't get to sing it. I got as far as the tablecloth, and I took a breath, and the whole room shouted it. With their mouths full.
+[wait 0.6]
+Tamsin (laugh): And *Mum* came out of the kitchen, and wanted to know who was giving orders in her inn.
+
+
+=== The Forty-First ===
+when: quest rhyme, from 20
+Tamsin (focus): I go about with my ears open now. Do you know what people say all day? It's marvellous. None of it rhymes.
+She's got a list. It's written on the back of a menu.
+Sym (happy): "Mind, that's hot." "Is that my hat or yours?" "I'd have come sooner, but there was a goose."
+Tamsin (awe): "I'd have come sooner, but there was a goose." That's *Fenn*. He didn't even notice. It's the saddest line I've ever heard, and he was eating a *carrot*.
+
+
+# --- any day
+
+=== Tamsin small 1 ===
+when: always
+Tamsin (focus): Quick. A word that rhymes with "Sym".
+Sym (think): "Brim"? "Swim"? "Grim"?
+Tamsin (sly): "Dim". Thank you, that's all I needed.
+
+
+=== Tamsin small 2 ===
+when: always
+Tamsin (sad): I'm suffering.
+Sym (worry): What from?
+Tamsin (calm): I haven't decided. You can choose.
+- Longing.
+    Tamsin (pout): I had longing on Monday.
+- An empty stomach.
+    Tamsin (shock): How do you *do* that? You're wasted on turnips.
+- The neighbours.
+    Tamsin (happy): Oh, that's *good*. That's got a chorus in it.
+
+
+=== Tamsin small 3 ===
+when: always
+From the inn, a voice like a trumpet wants to know how hungry everybody is.
+Tamsin (facepalm): I've never seen that woman before in my life.
+[wait 0.6]
+Tamsin (bright): MEDIUM, MUM!
+
+
+=== Tamsin small 4 ===
+when: always
+Tamsin (happy): You walk in three-four time, did you know that? One, two, *sorry*. One, two, *sorry*.

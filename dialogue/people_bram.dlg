@@ -1,0 +1,320 @@
+# Bram, cook at the Second Supper. Cries at everything and carries on talking right through it. Describes feelings as dishes.
+
+
+=== It's the Onions ===
+when: until 12
+Bram (glad_tears): Sym! Look at you! Come here! Don't mind me, it's the onions.
+Sym (think): Bram, there aren't any onions here.
+Bram (tears): No. They're down in the cellar.
+[wait 0.6]
+Bram (glad_tears): But I know that they're *there*.
+
+
+=== What Sort of Soup Are You ===
+when: autumn, from 3
+Sym (happy): How are you, Bram?
+Bram (peace): Like a dumpling that's just been told it can float.
+Sym (laugh): That sounds good.
+Bram (focus): And you... hold still. You're a broth. Very clear. One sees right down to the bottom, and there's something lying there, and one doesn't like to ask.
+- It's a turnip.
+    Bram (soft): Oh, my boy. It so often is.
+- It'll come up when it's ready.
+    Bram (glad_tears): *That's* what I tell people about dumplings!
+- What are you when you're sad?
+    Bram (think): Gravy with nothing to go on.
+
+
+=== I Can't Cut It ===
+when: autumn, from 5
+Bram's standing in front of a pie, with a knife. He's been standing there for some time. The knife's shaking.
+Bram (tears): Look at the edge. Look how it's *closed*. It's never been anything but whole.
+Sym (soft): It's a pie, Bram. It wants to be eaten.
+Bram (sad): Does it? Did it say so?
+[wait 0.6]
+- (cut it quickly, before anybody can feel anything)
+    Bram makes a noise like a kettle. Then the smell comes out.
+    Bram (glad_tears): Oh. Oh, it was *lovely* inside. One never knows that, from the edge.
+- (say a few words first)
+    Sym (soft): You were very round. Nobody could've asked for more.
+    Bram (tears): That's what I want on *mine*.
+- (hold the knife with him)
+    It takes both of you. It's how people cut the cake at a wedding. Bram has noticed that as well, and now there's no stopping him.
+
+
+=== No Salt Needed ===
+when: day 13-15
+Bram (calm): On the morning when Ilo was gone, I made a soup. I didn't know what else to do with my hands.
+Bram: Eleven litres. I didn't need to salt it.
+Sym (soft): Oh, Bram.
+Bram (tears): And then somebody came running up the lane and shouted, "Found!" And I didn't need to salt the *second* pot, either.
+[wait 0.6]
+Bram (glad_tears): I took a bowl of that one over to Doro. She was so happy that she'd baked eighteen loaves without noticing. We swapped. We couldn't say a word. It was like two weathers meeting.
+
+
+=== The Peel in One Piece ===
+when: autumn, morning
+Bram (focus): Sh. Don't breathe.
+He's peeling an apple. The peel's as long as his arm, and it's still all in one piece. It goes round once more. It holds.
+[wait 0.8]
+Bram (glad_tears): THERE! From the top to the bottom! You were *there*, Sym! We'll tell people about this!
+Sym (happy): What do we do with it now?
+Bram (soft): You throw it over your shoulder, and it falls in the letter of the one you're going to marry.
+He throws it. It falls down behind the cupboard.
+- Shall I fetch it out?
+    Bram (peace): Leave it. Thirty years I've thrown them, and they all go down there. It's a round gap. I've always taken that for an O.
+- What if it's the wrong letter?
+    Bram (stern): Then the *apple's* got it wrong.
+
+
+=== Dumplings Are Optimists ===
+when: winter
+Bram (peace): In winter you want dumplings. A dumpling's an optimist.
+Sym (think): Why?
+Bram: You throw it into boiling water. It goes straight down. You think, that's the end of him. And a bit later, up he comes, twice the size, and turns over on his back.
+[wait 0.6]
+Bram (tears): I can't tell you how often I've needed to see that.
+
+
+=== The Cook on the Step ===
+when: winter, snow
+Bram (tears): I made a snowman. Outside the kitchen window. With a little spoon in his hand.
+Sym (happy): That's lovely. Why are you crying?
+Bram: He looked cold.
+Sym (worry): Bram. What did you do?
+[wait 0.8]
+Bram (glad_tears): I brought him some soup.
+- Did he like it?
+    Bram (tears): He went very quiet. And then he went very *small*.
+- What sort of soup?
+    Bram (soft): Carrot. I thought, he's got the nose for it.
+
+
+=== What Everybody Put In ===
+when: day 21-23
+Bram (soft): Doro says that nobody's allowed to ask who brought what for the big soup. I didn't ask. But I *know*, Sym. I had one spoonful, and there they all were.
+Bram: Carrots cut into tiny squares, all the same: that's Edda. A whole cabbage, not cut at all: Petra. A pinch of something from very far away, out of a paper that says "from very far away".
+Sym (laugh): Kass.
+Bram (tears): And at the back, quite shy, a bit of leek that somebody had tied in a bow. That was Matthis. I had to go behind the tree.
+[wait 0.5]
+Sym (worry): And the turnip?
+Bram (soft): I'd know your handwriting anywhere.
+
+
+=== Supper for a Cough ===
+when: winter, day 19-21
+Bram (stern): Say "ah".
+Sym: That's what *I* say to people.
+Bram (focus): Yes, and then you give them something bitter. Say "ah".
+He puts a spoon in. It's chicken, and thyme, and something that goes down like a warm cat.
+Bram (glad_tears): There. Maya mends them, and I persuade them that it was worth it.
+
+
+=== Eleven in One Pod ===
+when: spring, from 30
+Bram (awe): Look. Eleven. Eleven peas in *one* pod.
+Sym (think): Is that a lot?
+Bram (tears): Eight's normal. Nine's a good year. And here somebody's moved up, and moved up, and moved up.
+[wait 0.6]
+Sym (soft): You can't cook them now, can you?
+Bram (glad_tears): I've put them in a little bowl. On the windowsill, with a view.
+
+
+=== More Pepper ===
+when: day 38-40
+Bram (glad_tears): Maya wrote back! I sent up a broth, and the bowl came home, and there was a note in it!
+Sym (happy): What does it say?
+He holds it out. It's wet right through, but you'd know the writing anywhere. There are two words on it.
+Sym: "More pepper."
+Bram (joy): That's a *complaint!* Oh, my boy! Anybody who's really ill says that it was lovely!
+
+
+=== Two Yolks ===
+when: spring, morning
+Bram (awe): I broke an egg this morning, and there were two in it.
+Sym (happy): That's lucky.
+Bram (tears): They'd been in there together the whole time! In the *dark!* And neither of them had said anything!
+[wait 0.6]
+Sym (think): So what did you make?
+Bram (stern): A very *big* fried egg. I wasn't going to be the one to come between them.
+
+
+=== Three Handkerchiefs ===
+when: day 41-42
+Bram (focus): Three handkerchiefs. One for the lanterns, one for the music, and one for when Fabian sees what I'm wearing.
+Sym (think): And for the dancing?
+Bram (glad_tears): For the dancing I've got Odile's shoulder. She has a dress for it. It's shrunk on the left.
+
+
+=== Cold ===
+when: summer
+Bram (sad): She said it at breakfast. Quite calmly. "Cold soup."
+Sym (worry): People do eat it, in summer.
+Bram: People do all kinds of things. A cold soup, Sym, is a soup that somebody was too late for.
+- What if it's *meant* to be cold?
+    Bram (shock): On *purpose?*
+    [wait 0.6]
+    Bram (think): Like a... like a swim.
+    Bram (glad_tears): A soup you can swim in. Oh, that's different. Why didn't she *say* so?
+- What if you gave it another name?
+    Bram (think): A drink. With a spoon. For people who've forgotten how hot they were.
+    Bram (happy): I could do that. I could look a cucumber in the eye and do that.
+
+
+=== Don't Call It a Salad ===
+when: summer, from 46
+Bram (soft): Smell that. No, not the red part. The green, where it was holding on.
+You smell it. It's a tomato. It smells of a whole afternoon.
+Bram: I cut it, and I put a bit of salt on it, and that's all. I don't do anything else.
+Sym (happy): So it's a sal...
+- A tomato, then.
+    Bram (glad_tears): Yes. Thank you. That's all it ever wanted to be.
+- A *sad* salad?
+    Bram has to go and stand in the pantry for a moment. When he comes out, he's written it on the menu, and it costs two coins more.
+
+
+=== Waving Someone Off ===
+when: summer, morning
+Bram (tears): There he goes.
+Down the lane there's a man with a rucksack. Bram's waving a tea towel. The man turns round, sees him, and waves back.
+Sym (soft): Was he here for long?
+Bram: One night. He had the potato cakes.
+The man's stopped. He's put down his rucksack. He's coming back.
+[wait 0.8]
+Sym (think): I think that he thinks something's happened.
+Bram (glad_tears): They nearly always come back. That's how we sell so many second breakfasts.
+
+
+=== Thunder and Pancakes ===
+when: day 50-52
+Bram (happy): Do you know what you do when there's thunder? Pancakes. You pour one at the flash, and you turn it at the bang.
+Sym (awe): Does that work?
+Bram (calm): If the storm's three miles off, they're perfect. At one mile they're pale. When it was right over the roof I threw four of them at the ceiling, and Rook caught three.
+
+
+=== Something for Your Pocket ===
+when: day 54-56
+Bram (soft): I don't want to ask you anything.
+Sym (soft): Thank you, Bram.
+Bram (tears): I've only noticed that you've got something on your mind, like a pot with the lid on. And I thought that a pot like that can boil over, if one hasn't got a...
+[wait 0.6]
+Bram (glad_tears): It's a cheese pasty. It's still warm. It hasn't got anything to do with anything.
+[rest 10]
+
+
+# --- people
+
+=== The Treaty of the Crust ===
+when: autumn, day 6-14
+Bram (soft): I'd never say anything against Doro's bread.
+Sym: No.
+Bram: It's a *proud* bread. It's got a crust like a front door. You have to dip it in, to let it know that it's among friends.
+Sym (worry): She says that you drown it.
+Bram (shock): I *bathe* it!
+
+
+=== Aldo Told Me a Joke ===
+when: winter, from 17
+Bram (tears): Aldo's told me a joke.
+Sym (worry): Was it that bad?
+Bram: There's a man who goes to the baker, and he says, "I'd like a loaf that isn't fresh." And the baker says, "I'm afraid the polite ones are all we've got."
+[wait 0.8]
+Sym (think): And?
+Bram (tears): But then he *never got his loaf*, Sym! He just goes home!
+
+
+# --- friendship
+
+=== The Ring in the Pie ===
+when: hearts 1
+Sym (bright): How did you ask Odile to marry you?
+Bram (glad_tears): With a pie. I'd baked the ring into it. In the middle, so that she'd come to it slowly.
+Sym (happy): That's beautiful. What did she say?
+Bram (soft): She said, "That was good. Is there any more?"
+[wait 1.0]
+Sym (shock): She *ate* it?
+Bram (calm): She's always been a quick eater. We got married four days later than we'd planned.
+
+
+=== Between Two Spoonfuls ===
+when: hearts 2
+Bram (calm): People think that it's sad, when I cry. Your Maya examined me once. My chest, and my eyes, with a little lamp.
+Sym (think): And what was it?
+Bram (happy): "Nothing's wrong with it," said Maya. "It's only that yours hasn't got a lid."
+[wait 0.6]
+Bram (soft): My father had one. A big, heavy one. At his own wedding he said, "Pleasant." My mother told me that. She said, "Bram, if it comes up, let it come up. It's only soup."
+
+
+=== Four Rows of Holes ===
+when: hearts 3
+You've offered to fetch the salt. It isn't on the shelf with the pepper. It isn't on the shelf below that, either.
+Bram (soft): Lower.
+It's on a little board of its own, about as high as your hip. Bram's a very tall man. He has to go down on one knee for it, forty times a day.
+Sym (think): Wouldn't it be easier to put it higher up?
+Bram (calm): That's my mother's salt.
+[wait 0.8]
+There are holes in the wall above it. Two up here, where the board used to be. Two a hand lower. Two a hand lower than that.
+Bram (soft): She got smaller, you see. At the end she couldn't reach, and she didn't like to say. So I moved it. At night. She'd say, "Good heavens, Bram, I'm still as tall as I ever was."
+[wait 1.2]
+Sym (soft): How long has it been there now?
+Bram (tears): Eleven years. It's fine. It's good for the knees.
+
+
+=== Supper for Two ===
+when: hearts 4
+There's a very small pot on the table. Bram's sitting in front of it. He isn't crying. You've never seen that before, and you sit down at once.
+Bram (calm): I wanted to practise.
+Sym (soft): Practise what?
+Bram: Cooking for two. For when Tamsin goes. She'll go, Sym. She ought to. She's got a voice like a window being opened.
+[wait 0.8]
+Bram (calm): So I took the little pot. I took two carrots, and two potatoes. I did it all properly. And then I tasted it, and it was right, and I got the plates down.
+[wait 0.8]
+Bram (soft): I'd got three plates down.
+[wait 0.6]
+Bram: I put one back. And I stood there. And then I thought, no, but there's got to be one over, that's the rule of the house. So I got it down again.
+[wait 1.0]
+Bram (glad_tears): And that's three! It'll *always* be three, Sym! I needn't practise at all!
+There it is. You've never been so glad to see anybody cry.
+
+
+# --- after the quests
+
+=== Mother's, on Wednesdays ===
+when: quest soup
+Bram (happy): I make it every Wednesday now. My mother's.
+Sym (happy): And who gives it to you?
+Bram (glad_tears): They take turns! Odile does it like an order. Tamsin does it with a bow. Last week I had Col. He put it down in front of me, and he said, "Soup. 1200 hours." I could hardly *hold the spoon*.
+
+
+=== Good Potato ===
+when: quest signs
+[act bram hands]
+Bram's hands are moving. His tongue's between his teeth. It takes quite some time.
+Sym (think): You've just wished me a good potato.
+Bram (worry): I said "evening"!
+Sym (soft): It's the thumb. If the thumb's inside, it's a potato.
+[wait 0.6]
+Bram (glad_tears): I've been wishing Rhea a good potato since *Monday*. And she always says it *back!*
+
+
+# --- any day
+
+=== Bram small 1 ===
+when: always
+Bram (tears): Don't look at me. It's a very good carrot.
+
+
+=== Bram small 2 ===
+when: always
+Bram (peace): Today I'm a rice pudding. Nothing special. But warm all the way through.
+
+
+=== Bram small 3 ===
+when: always
+Bram (focus): Taste this. What does it need?
+Sym (think): Nothing.
+Bram (glad_tears): *Nothing*. He says that it needs nothing. Odile! He says that it needs *nothing!*
+
+
+=== Bram small 4 ===
+when: always
+Bram (soft): You came the short way today. I can hear it from your breath. Sit, sit. The soup won't run away. I've asked it.

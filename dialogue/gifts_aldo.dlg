@@ -1,0 +1,28 @@
+# What Aldo says when Sym gives him something.
+
+
+=== gift aldo love ===
+when: always
+Aldo (glad_tears): For *me?* Oh, Sym. I'm speechless.
+[wait 1.0]
+From somewhere behind the hedge you hear Berit say, "Write down the date."
+
+
+=== gift aldo like ===
+when: always
+Aldo (joy): You shouldn't have! But you have, so I'll have it, and now I've had it! Ha!
+[wait 0.5]
+Aldo (soft): Thank you. Really.
+
+
+=== gift aldo other ===
+when: always
+Aldo (think, scratch): Now, there's a joke in that somewhere. Leave it with me.
+He turns it over to see if it's on the back.
+
+
+=== gift aldo turnip ===
+when: always
+Aldo (awe): A turnip. In front of *me*. Just like that.
+[wait 0.8]
+Aldo (peace): No. It's too easy. A man's got to have standards.

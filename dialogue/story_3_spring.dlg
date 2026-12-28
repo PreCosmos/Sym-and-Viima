@@ -478,8 +478,8 @@ Maya (soft): I don't know yet. I've only had it for one night longer than you ha
 [wait 0.6]
 Maya (soft): We could not know together, if you like.
 [fade out 0.4]
-[place maya 98.3,3.0,60]
-[place sym 98.575,3.158,240]
+[place maya 98.264,2.979,60]
+[place sym 98.611,3.178,240]
 [pose maya embrace]
 [pose sym embrace]
 [feel sym peace]

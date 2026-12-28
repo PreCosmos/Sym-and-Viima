@@ -1,0 +1,27 @@
+# What Tobin says when he's given something.
+
+
+=== gift tobin love ===
+when: always
+Tobin (awe): Do you know what one could *do* with that?
+[wait 0.5]
+Tobin (sly): No. You don't. And you never gave it to me, and I was never here.
+
+
+=== gift tobin like ===
+when: always
+Tobin (happy): Thanks! What's wrong with it?
+Sym: Nothing.
+Tobin (think): You're learning.
+
+
+=== gift tobin other ===
+when: always
+Tobin (think): Is it a clue?
+Sym: It's a present.
+Tobin (calm): That's what I'd say, too.
+
+
+=== gift tobin turnip ===
+when: always
+Tobin (happy): I know *exactly* whose hat that's going under.

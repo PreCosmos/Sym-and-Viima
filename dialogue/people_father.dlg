@@ -366,3 +366,80 @@ Father (soft): Still is.
 You don't say anything. He picks up the chisel again. He looks at it for some time, as if he'd forgotten what end it was that did the cutting.
 [flag answer_father]
 [fact Father didn't say anything. He showed me the place where her ring used to be cold.]
+
+
+# --- about the neighbours
+
+=== What Aldo Said on Monday ===
+when: winter, from 16
+Father (think): Aldo told me a joke. Monday.
+Sym (bright): Tell me!
+Father (calm): What do you call it, when you're making a bowl and the bottom falls out?
+Sym: I don't know.
+Father (flat): A turn for the worse.
+[wait 0.8]
+Sym (laugh): Oh, *no*. Did you laugh?
+Father (worry): Didn't get it. Said "Hm". He stood there. He's got a very hopeful face.
+Father: Thursday I'm at the lathe. The bottom falls out.
+[wait 1.0]
+Father (happy): Turn. For the *worse*.
+Sym (soft): You went over there, didn't you?
+Father (calm): Two fields. In the snow. Told him that I'd got it now.
+[wait 0.6]
+Father (soft): Had to sit down on a bucket, he was so pleased.
+
+
+=== A Bowl for Rough Weather ===
+when: summer
+Your father's holding a bowl by the rim, and tilting it. He's put a marble in it.
+Father: That's for the captain. Sunniva. Wants one that won't slide off the table.
+Sym (think): Why would it slide off the table?
+Father: Asked her that.
+Sym: And?
+Father (calm): "That's what they all say. On the first day."
+[wait 0.6]
+He's made it wide at the bottom, and heavy, with a ridge to put your thumb against. He sets it down, and gives the workbench a good hard kick. The bowl doesn't move.
+Father (happy): Hm.
+Sym (soft): You know that she lives in a *field*, Dad.
+Father (calm): She'll sleep better.
+
+
+=== He Dropped It on Purpose ===
+when: hearts 2, from 6
+Father (calm): Made Osk a bowl.
+Sym (happy): Does he like it?
+Father: Wouldn't take it. Put his hands behind his back. Somebody told him once that he breaks things. When he was small.
+Sym (sad): He never breaks anything. He carries it all as if it were asleep.
+Father: So I dropped it.
+Sym (shock): The *bowl?*
+Father (calm): Off the bench. Then off the roof. Then I gave it to him.
+[wait 1.0]
+Father (soft): He carried it home in both hands. All the way up the lane, about this fast. I thought, well. That's that.
+Father (soft): And this morning I hear something go *tock*, up by the mill. And then again. *Tock*.
+[wait 0.8]
+Father (happy): And somebody laughing.
+
+
+=== An Hour, about the Pencil ===
+when: quest plank
+Father (calm): Hollis was here. Sat on the bench.
+Sym (happy): How long?
+Father: Hour.
+Sym (bright): What did you talk about?
+Father (think): His pencil's gone again.
+[wait 0.6]
+Sym (sly): And did you tell him where it was?
+Father (flat): He'd only have gone home.
+
+
+=== Somebody Had To ===
+when: from 4
+Father (calm): Wim came by. Had a look at the lathe. Says that he invented it.
+Sym (laugh): He says that about spoons as well. What did you say?
+Father: Said thank you.
+[wait 1.0]
+- You know that he didn't invent it.
+    Father (calm): Somebody did. Nobody'll have thanked him, either.
+- And what did he say?
+    Father (soft): Nothing. First time ever. Shook my hand. Then he went home and forgot his stick.
+    The stick's leaning by the door. There's a new rubber foot on it already.

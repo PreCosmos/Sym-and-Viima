@@ -1,0 +1,299 @@
+# Lunet, nine, flyer of kites. Very serious. Knows the wind personally, and doesn't approve of everything it does.
+
+
+=== Hold This ===
+when: until 12
+Lunet (stern, offer): Hold this.
+You hold it. It's a string. It goes up over the roof, and you can't see what's on the other end.
+Sym (think): What is it?
+Lunet (focus): I don't know yet. I found it like that.
+[wait 0.8]
+Something at the other end pulls. It's quite polite about it.
+Lunet (calm): I've got to go to school. If it says anything, write it down.
+
+
+=== It Doesn't Wipe Its Feet ===
+when: autumn
+Lunet (cross): The wind's been in our kitchen again.
+Sym (worry): What did it do?
+Lunet (stern): It came in without knocking, it read Papa's newspaper, it threw it on the floor, and then it slammed the door. *And* there were leaves everywhere.
+Sym (think): That's very rude.
+Lunet (calm): It hasn't got a mother. You can tell. But you have to say it to it *once*, and then you have to be nice.
+
+
+=== Where It Goes on Thursdays ===
+when: autumn, from 4
+Lunet (focus): I'm finding out where the wind goes. I've tied a label on it.
+Sym (think): How do you tie a label on the wind?
+Lunet (stern): On a *leaf*, Sym. It says, "Please return to Lunet, The Mill." I've sent forty.
+Sym: And has one come back?
+Lunet (calm): One. Tobin brought it. It had "NO" on it, in Tobin's writing.
+- Perhaps the wind can't read.
+    Lunet (think): It can. It turned over three pages of my sums, and stopped at the one that was wrong.
+- Perhaps it isn't there yet.
+    Lunet (nod): That's what I think. It'll be the *sea*. They'll all get there on the same day, and Mum will have to sort them.
+- Send forty more.
+    Lunet (soft): You can write some, if you like. Your writing's worse, so it'll look like more people.
+
+
+=== I Had a Word with It ===
+when: day 12-13
+Lunet is standing in the middle of the grass with her arms folded. She's talking to nobody, and she's very angry with them.
+Lunet (cross): ...and the *hats*, and Rhea's washing, and Thea's *tree!* You're thousands of years old! You ought to know better!
+[wait 0.8]
+Sym (soft): What does it say?
+Lunet (stern): Nothing. It's pretending to be a breeze.
+[wait 0.6]
+Lunet (sad): Ilo was outside in that. Ilo's *eight*. I told it that it's allowed to be loud, but it's got to look where it's going.
+A very small puff of wind lifts one end of her scarf, and puts it down again.
+Lunet (calm): All right. But you're not coming to supper.
+
+
+=== The Umbrella Experiment ===
+when: autumn, rain
+Lunet (focus): If I jump off that wall with one umbrella, I'm in the air for one second. So with *sixty* umbrellas I'd be in the air for a minute.
+Sym (worry): Who's got sixty umbrellas?
+Lunet (sad): Nobody. I've asked. Papa's got two, and Kass has got one that he sells a lot.
+- Start with a lower wall.
+    Lunet (think): I started with the doorstep. I was in the air for so short a time that I was already down.
+- What would you do up there, for a minute?
+    Lunet (calm): Wave. And see if you can see the coast. And then I'd have forty seconds left for *enjoying* it.
+
+
+=== The Wind Has Got Its White Coat On ===
+when: winter, snow
+Lunet (awe, point): You can *see* it! Look! It's got the snow on, and it's forgotten that you can see where it is!
+The snow turns once around the mill, thinks about it, and turns back.
+Lunet (sly): Now it's noticed.
+Sym (soft): What's it doing?
+Lunet (happy): It's looking behind the shed. It always does that. It lost something there *ages* ago.
+
+
+=== Plans for the Winter, One to Nine ===
+when: winter
+Lunet (stern): I've got nine plans for the winter. One: a slide from the mill to the school, so that I'm not late. Two: a slide from the school to the mill.
+Sym (think): One of them would have to go uphill.
+Lunet (calm): That's plan three.
+Sym (laugh): And plan nine?
+Lunet (focus): Lie down. It's a big programme.
+
+
+=== One Chair for the Wind ===
+when: day 21-23
+Lunet (calm): There's always an empty place at the Long Table. For whoever's late. I think that it's for the wind.
+Sym (soft): Do you?
+Lunet (nod): It's *always* late, and then it comes in all at once and blows out the candles.
+- What would it eat?
+    Lunet (think): Soup. It blows on it anyway.
+- I think it might be for somebody else.
+    Lunet (calm): It can be for two. They could share. The wind doesn't take up any room if you ask it nicely.
+
+
+=== The View from Osk ===
+when: winter, from 17
+Lunet is sitting on top of the woodpile, and she's writing something in a very small book.
+Lunet (focus): I'm measuring how far you can see. From the ground: the inn. From the bench: the bakery roof. From Osk: *the lake*.
+Sym (laugh): From Osk?
+Lunet (calm): From his shoulders. He stands very still. But he breathes, so sometimes I've got the lake and sometimes I haven't.
+[wait 0.6]
+Lunet (soft): He asked if I could see what I was looking for. I said, not from here. So he stood on his *toes*.
+
+
+=== It Has Been Abroad ===
+when: spring
+Lunet (joy): It's back! Smell! It's been somewhere *warm!*
+You smell the wind. It does smell of something. It might be somebody's oranges. It might be Bram.
+Sym (happy): Where has it been all winter?
+Lunet (stern): It won't say. It just comes in and moves everything about, as if it had never been away. I said, "Do you know what *time* it is?"
+[wait 0.6]
+Lunet (soft): But I'd left the window open.
+
+
+=== A Gap to Whistle Through ===
+when: spring, until 40
+Lunet (happy): My tooth came out. Look. There's a draught.
+She breathes in. It whistles. She breathes out, and that whistles as well.
+Sym (laugh): You've got a wind of your own.
+Lunet (awe): That's what *I* thought. It's only little. I'm going to bring it up properly.
+
+
+=== How to Fly a Miller's Hand ===
+when: spring, from 31
+Lunet (stern): I've worked out how big a kite has to be to lift Osk. It's as big as the school.
+Sym (worry): Does Osk know about it?
+Lunet (calm): He said, "I'd be heavy for it." He didn't say *no*.
+- What does Osk want up there?
+    Lunet (soft): To know what it's like when nothing can break underneath you.
+    [wait 0.6]
+    Lunet (calm): He didn't say it like that. He said, "Is it soft?"
+- You'd need two hundred people on the string.
+    Lunet (focus): Forty-six. And Petra. I've got a list. You're next to the goat.
+- Start with somebody lighter.
+    Lunet (flat): I asked Fenn. He said yes, but he wouldn't stand still for long enough to be *tied on*.
+
+
+=== Petals per Minute ===
+when: day 41-42
+Lunet (focus): Sh. I'm counting. A hundred and four, a hundred and five... it's doing a hundred and twenty petals a minute.
+Sym (happy): The tree?
+Lunet (stern): The *wind*. It's helping. It's only got one good thing to wear, and that's other people's.
+[wait 0.6]
+Lunet (think): It's going to dance tonight, and it'll tread on everybody. Linnea says that you just have to say "ouch" in time to the music.
+
+
+=== Closed for the Holidays ===
+when: summer, until 47
+Lunet (tired): There isn't any wind. It's gone on holiday. I'm the only one still working.
+She's standing in the middle of the grass, blowing at a kite. The kite lies there and thinks about something else.
+- (blow as well)
+    You both blow. You blow until you see small stars. The kite's tail lifts by about a finger.
+    Lunet (joy, cheer): *It flew!* Write it down! Write down "two people"!
+- Give it a rest. Kites like a holiday too.
+    Lunet (think): It's been lying down since *Monday*.
+    [wait 0.6]
+    She lies down next to it. She puts one arm round it, in case.
+
+
+=== Mum Is Smaller Than Last Year ===
+when: day 48-50
+Lunet (joy, jump): Mum's here! For three whole days! She's *shrunk!*
+Sym (laugh): I think you've grown.
+Lunet (stern): I can't have grown that much, or I'd have noticed. I'm there all the time.
+Sym (think): Who's looking after the lighthouse?
+Lunet (calm): Nobody. That's why it's midsummer. It hardly gets dark. It's the only night of the year that's so short you can leave it by itself.
+
+
+=== It's a Matter of Take-Off ===
+when: summer, from 51
+Lunet (focus): The geese *can* fly. I've read about it. They've just forgotten where the beginning is.
+Sym (worry): What have you done?
+Lunet (calm): I ran in front of them with my arms out. I ran all the way across the field. They watched me.
+Sym: And then?
+Lunet (flat): Margaret clapped.
+[wait 0.6]
+Lunet (think): Nico says that she was only stretching. But she did it *twice*.
+
+
+=== The Wind Is Packing ===
+when: day 54-56
+Lunet (soft): It's packing. Can you hear it? It's going through all the trees to see what it can take with it.
+Sym (tired): Can't you tell it to stay?
+Lunet (stern): You can't hold on to the wind, Sym. It goes bad. It's just *air*, then.
+[wait 0.8]
+Lunet (calm): You've got to leave something up. A kite, or washing. So that it's got something to do when it comes back.
+Sym (soft): And if it doesn't come back?
+She looks at you as though you'd asked what happens if it's never Tuesday again.
+Lunet (soft): Then the washing's still dry.
+
+
+# --- friendship
+
+=== You Can Be Second in Command ===
+when: hearts 1
+Lunet (stern): You hold things very well. I've been watching. You don't let go, and you don't ask when you can stop.
+Sym (happy): Thank you.
+Lunet (calm): So you can be second in command.
+Sym: Of what?
+Lunet (think): Everything. It isn't decided yet. Osk's in charge of heavy things, and Papa's in charge of what goes wrong.
+- What do I have to do?
+    Lunet (flat): *Hold this.*
+    You ought to have seen that coming.
+- Who was second before me?
+    Lunet (calm): A hat stand. But it had to go home.
+
+
+=== The Light Goes Round ===
+when: hearts 2
+Lunet (focus): I know how Mum's light goes. It's one long, and then you count to nine, and then it's one long again. Every lighthouse has got its own. So that they know who's talking.
+Sym (soft): Who does?
+Lunet (calm): The ships. If they'd all got the same one, you'd come home to the wrong house.
+[wait 0.6]
+She holds the lamp up to the window. She puts her hat over it, and takes it off again.
+Lunet (soft): At bedtime I do it as well. One long. And then I count to nine.
+Sym (soft): Can she see it from there?
+Lunet (stern): Of *course* not. It's four days away.
+[wait 0.8]
+Lunet (calm): I'm only so that you don't have to do it by yourself.
+
+
+=== Which Way Is West ===
+when: hearts 3
+Lunet (soft): When the wind's from the west, it's been at Mum's in the morning.
+Sym (soft): Do you ask it how she is?
+Lunet (cross): Every time! It *never* says! It just goes on and on about *sails*.
+[wait 0.8]
+She wets one finger, and holds it up. She turns round until her nose is pointing exactly at the wind.
+Lunet (calm): It's gone past her, though. It's touched her hat. You've only got to stand so that it gets you as well.
+[wait 1.0]
+You stand next to her, and turn your face the same way. It's cold. It smells of nothing in particular.
+Sym (soft): Was that it?
+Lunet (soft): That was the *hat*. Wait. The rest of her's coming.
+
+
+=== A Jar of Kitchen ===
+when: hearts 4
+There are two jam jars on the table. One of them's got a label on it. "SEA. DO NOT OPEN."
+Sym (think): It's empty.
+Lunet (stern): It's *full*. Mum held it out of the window, up at the top, and put the lid on. That's what it's like where she is.
+[wait 0.6]
+Sym (soft): Have you ever opened it?
+Lunet (worry): Then I'd have it for *one* breath. And after that I'd have a jar.
+You put it down again, much more carefully than you picked it up.
+Sym (soft): And what's the other one for?
+Lunet (focus): That's for her. It's our kitchen. But it's got to be the right *moment*. Papa's making toast. Hold this.
+You hold the jar. She holds the lid. There's a smell of toast. It's nearly the right moment. It's nearly...
+Behind the door, something falls down.
+Somebody says, quite contentedly, "I knew it."
+Lunet (joy): *NOW!*
+[wait 0.6]
+The lid's on. She holds the jar up to the light. There's nothing in it at all, only a little steam on the glass.
+Lunet (soft): There. That's us.
+
+
+# --- after the kite
+
+=== It Is Still Up ===
+when: quest kite
+Lunet (calm, point): It's still up there. It's been up all night. I looked, at two o'clock.
+Sym (think): Why weren't you asleep at two o'clock?
+Lunet (stern): Somebody's got to be on duty. Mum does it *every* night.
+[wait 0.6]
+Lunet (happy): Osk's got the second half. He sits on the step, and he says good night to it. He thinks that I can't hear.
+
+
+=== The Answer from the Coast ===
+when: quest kite, from 16
+Lunet (joy, jump): She's *answered!* Look! Fenn ran!
+It's a sheet of paper. In the middle there's one word, in very big letters. It says "SEEN".
+Sym (awe): She saw it?
+Lunet (think): She couldn't have. I've worked it out. There are two mountains in the way, and the world's round.
+[wait 0.8]
+Lunet (calm): So I asked Papa, and he said that she'd have *known*. I said, that isn't the same.
+Lunet (soft): And he said no. It's harder.
+
+
+# --- any day
+
+=== Lunet small 1 ===
+when: always
+Lunet (stern, offer): Hold this.
+It's a stone. You hold it for a while.
+Lunet (calm): Thank you. That was just to see if you still can.
+
+
+=== Lunet small 2 ===
+when: always
+Lunet (focus): It's coming from the left today. It's got something on its conscience.
+
+
+=== Lunet small 3 ===
+when: always
+Sym: What are you doing?
+Lunet (calm): Waiting.
+Sym: What for?
+Lunet (think): It hasn't said.
+
+
+=== Lunet small 4 ===
+when: always
+Lunet (stern): Your hair's wrong. The wind did that. I'll have a word with it.

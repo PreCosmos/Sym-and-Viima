@@ -1,0 +1,349 @@
+# Edda, clockmaker. In no hurry whatsoever, and takes every word exactly as it was said.
+
+
+=== Twenty to Nine and Also Noon ===
+when: until 8
+Sym (happy): Good morning, Edda. What time is it?
+Edda (calm): Which one would you like? I've got twenty to nine, a quarter past four, and noon.
+Sym (think): Which one's right?
+Edda (think): They're all right. They just aren't right *now*.
+[wait 0.6]
+Edda (soft): That one over there's been waiting for ten past six since yesterday evening. It's going to be so pleased.
+
+
+# --- autumn
+
+=== The Drawer of Minutes ===
+when: autumn
+Sym (happy): Edda, have you got a minute?
+Edda (calm): Yes.
+She pulls out a drawer. It's full of minute hands.
+Edda: Long, or short?
+Sym (shy): No, I only meant... have you got a second?
+Edda (calm): Next drawer down.
+
+
+=== They Both Cheat ===
+when: autumn, from 4
+Edda (focus): I'm playing draughts with Wim this afternoon. I'm just getting ready.
+She's putting two extra pieces up her sleeve.
+Sym (shock): Edda! That's *cheating!*
+Edda (calm): Yes. He moves mine when I sneeze.
+Sym (think): Then why do you sneeze?
+Edda (soft): He's eighty-four, and he's got to lean right across the table. It's the only exercise he takes.
+- So who wins?
+    Edda (think): We've never finished a game. In the end there are always more pieces than there were at the start.
+- Does he know that you know?
+    Edda (calm): He says that he invented it. Knowing.
+- That's the nicest cheating I've ever heard of.
+    Edda (stern): I also want to *win*, Sym.
+
+
+=== The Night Nothing Struck ===
+when: day 13
+Edda (tired): I'm setting them all going again. It takes a while.
+Sym (think): Had they stopped?
+Edda (calm): I'd stopped them. All forty-one, when Ilo was gone. Everybody was out there calling, and then standing still to listen. You can't have a cuckoo going off in the middle of that.
+[wait 0.6]
+Edda: One of them wouldn't stop. The big cuckoo. So I sat down, and held on to it. Until noon.
+Sym (soft): And at noon?
+Edda (soft): At noon somebody ran past the window and shouted. And I let go.
+[wait 0.8]
+Edda (happy): He did all twelve of them. In my *hand*.
+
+
+=== Not a Long Lantern ===
+when: day 14
+Edda (calm): This is my lantern for tonight. It burns for five minutes.
+Sym (worry): That's not very long.
+Edda (think): It's exactly long enough. Somebody once had to stand about for that long in the dark, and I was indoors.
+[wait 0.8]
+Sym (soft): Do you want it to burn for longer?
+Edda (calm): No. I'd only like it to be light, this time.
+
+
+# --- winter
+
+=== Cold Pendulums Hurry ===
+when: winter, snow
+Edda (calm): They're all running fast again. It's the cold. A pendulum gets shorter in the cold, and what's short is in a hurry.
+Sym (happy): Like Fenn.
+Edda (think): Fenn's a metre eighty.
+[wait 0.6]
+Edda (soft): But he did run past here this morning with his ears all blue. I called him in and stood him by the stove. After ten minutes he was going at quite a normal speed.
+
+
+=== The Cuckoo Hands in His Notice ===
+when: winter, evening
+There's a clock on the table with its little door shut. Something behind it goes "cuck".
+Edda (calm): He doesn't want to do the second half any more.
+Sym (worry): Is he broken?
+Edda: No. I've been all the way through him. He's in perfect order. He comes out, he looks round, he says "cuck", and he goes back in.
+Sym (think): Maybe he'd like to be asked a question, for once. Instead of always just telling people.
+[wait 0.6]
+Edda bends down to the little door.
+Edda (soft): What time do *you* think it is?
+[wait 1.4]
+Nothing. And then, very quietly, "oo".
+
+
+=== How Long a Soup Takes ===
+when: day 21-23
+Edda (focus): I've got the figures for the Long Table. From the first spoon to the last one, four hours and ten minutes.
+Sym (shock): Never! That was an hour! At the most!
+Edda (calm): That's what I've written down here. "Four hours and ten minutes. According to everybody, one."
+She turns the book round. She's got every Long Table in there, for thirty years. Four hours. Three and a half. Four and a quarter. And next to it, every time, "One".
+Sym (think): And which one do you go by?
+Edda (think): I'm a clockmaker. I go by the clock.
+[wait 0.6]
+Edda (sly): But I've *underlined* the other one.
+
+
+=== He Talks to a Dummy ===
+when: winter, from 17
+Edda (calm): I worry about my nephew. He talks to a dummy.
+Sym (happy): You talk to clocks.
+Edda (flat): They *answer*.
+[wait 0.6]
+There's a bang, a ting, and a small gong. Edda nods at each of them in turn.
+Sym (think): Augustin gives him answers, too. He says so.
+Edda (soft): Yes. I've listened at the door. He's quite sensible, that Augustin.
+Edda (sly): I put a cup out for him now, at tea. It'd be rude to have four chairs and only talk to three of them.
+
+
+# --- spring
+
+=== Which Spring ===
+when: spring
+Sym (joy): It's spring, Edda!
+Edda (worry): Which one?
+Sym (think): What do you mean, which one? *The* spring!
+Edda: The mainspring or the balance spring?
+[wait 0.6]
+Sym (laugh): The one with the *birds*.
+Edda looks up. She looks out of the window for the first time today, and possibly this week.
+Edda (peace): Oh. *That* one. That one's running beautifully.
+
+
+=== The Observer Regrets ===
+when: spring, rain
+There's a piece of newspaper on Edda's wall, in a very good frame.
+Sym (think): "Clockmaker Runs Out of Time."
+Edda (calm): I'd told Corvin that I'd run out of *thyme*. For the soup. He was very quick with his pencil.
+Sym (laugh): Oh no!
+Edda: Eleven people came to say goodbye to me. Bram brought a pie. Marit had already done my good sheets.
+[wait 0.6]
+Edda (soft): The correction's hanging next to it. "The Observer regrets that Edda is well."
+
+
+=== A Whole Minute ===
+when: day 36-39
+Edda (calm, offer): You're doing Maya's rounds. Then you'll need this. It's got a second hand. It's for counting pulses.
+Sym (tired): I count for a quarter of a minute, and then I multiply by four. It's quicker.
+Edda (think): It's quicker, yes.
+[wait 0.8]
+Edda (calm): Maya came to me for that watch when I was still young enough to argue. I said the same thing. Four times fifteen's sixty, I said.
+Edda (soft): Maya said, "They lie there and nobody's touched them all day. And you want me to let go after fifteen?"
+[wait 1.0]
+You put the watch in your pocket. It's quite small, for something that weighs so much.
+
+
+=== Dancing with Whoever Is Late ===
+when: day 40-42
+Sym (happy): Do you dance on Blossom Night, Edda?
+Edda (calm): Always. But not to the music. The music gets carried away.
+Sym (laugh): What do you dance to, then?
+Edda: A hundred and eight to the minute. It's what they mean to play.
+- Then who do you dance with?
+    Edda (think): With the ones who are behind. I just go a bit slower, until they've caught up. Your father's very restful.
+- Will you dance one with me?
+    Edda (focus): Which foot do you start with?
+    Sym (worry): The... wrong one, usually.
+    Edda (happy): Then I'll start with the wrong one too, and nobody will be able to tell.
+- What if everybody's behind?
+    [wait 0.6]
+    Edda (peace): Then nobody is, dear.
+
+
+# --- summer
+
+=== The Longest Day Is the Same Length ===
+when: summer
+Sym (happy): The days are so long now!
+Edda (calm): Twenty-four hours.
+Sym: Yes, but it *feels*...
+Edda (think): I had one in here for repair, once, that felt longer. It was a Sunday. I took it apart and there was only an aunt in it.
+[wait 0.8]
+Sym (worry): Was that a joke?
+Edda (sly): It was four seconds long. I timed it.
+
+
+=== An Appointment with a Mayfly ===
+when: summer, from 45
+Edda (soft): Sh. I've got a visitor.
+There's a mayfly on the big hand of the kitchen clock. It's going round with it, quite slowly.
+Edda: It's got one day. It got on at ten past.
+Sym (sad): Only one? That's so *short*.
+Edda (think): I thought so, too. So I sat down and watched. It's been up in the air, it's had a look at the window, and it was in love at about half past two.
+[wait 0.6]
+Edda (calm): I had a very similar day on Tuesday, and I didn't get nearly as much done.
+
+
+=== A Watch That Stops at Midnight ===
+when: summer, evening
+Edda (calm): Kass has brought me his watch again. It stops at midnight. Every night, on the dot.
+Sym (think): Can't you mend it?
+Edda: I could. It's a hair that's got in. It'd take me as long as it takes to say so.
+[wait 0.6]
+Edda (soft): I told him, "Kass, this watch never gets as far as tomorrow." And he went quite pale, and he asked me what I'd charge to leave it like that.
+Sym (soft): What did you say?
+Edda (calm): I said that I'd keep an eye on it. He brings it in every spring. I wipe the glass.
+
+
+=== Four Times to the Gable ===
+when: day 54-56
+Edda (calm): You've looked up at my gable four times since you got here.
+Sym (worry): I'm afraid that I'm going to run out of time.
+Edda (think): One can't. It isn't like flour.
+- What if I'm too late?
+    Edda (calm): Too late for what?
+    [wait 0.8]
+    You can't tell her. She waits for a bit, and then she nods, as if that had been an answer.
+    Edda (soft): Then I'd set off when you're ready, and not before. The ones who set off too early get there without themselves.
+- How do you make a day longer?
+    Edda (focus): By not looking at the clock.
+    Sym (worry): You're a *clockmaker*.
+    Edda (calm): Yes. So I know what's in them. It's wheels, dear. There isn't any time in there. I've looked.
+- (don't look up a fifth time)
+    You look at your shoes. You look at Edda. She's got very calm hands.
+    Edda (happy): There. That was a whole minute. And you didn't need any of my equipment.
+
+
+# --- friendship
+
+=== Hold This and Don't Breathe ===
+when: hearts 1
+Edda (focus): Hold this. And don't breathe.
+It's a spring. It's thinner than a hair, and it's lying on your palm and trembling.
+- (don't breathe)
+    You don't breathe. Your ears begin to hum. She's looking for a screwdriver. She's looking for it very thoroughly.
+    Edda (calm): You can breathe *out*, of course. I only meant in its direction.
+- Why's it trembling?
+    Edda (soft): That's you. That's your heart. It goes all the way down to the hand.
+    [wait 0.6]
+    Edda (think): Seventy-two. No, eighty. You must have just thought of something nice.
+- What happens if I drop it?
+    Edda (calm): Then we'll be on our knees until Thursday. I've got a cushion for it. I've got *two* cushions.
+
+
+=== The Boy under the Bench ===
+when: hearts 2
+There's a small cushion under Edda's workbench. It's bald in the middle.
+Sym (think): Is that for the cat?
+Edda (calm): I haven't got a cat. That's Fabian's.
+[wait 0.6]
+Edda (soft): He was nine. I'd never had anything that size in the shop. He got under there on the first day, and he said that he'd stay until somebody came for him. So I passed him down his supper.
+Sym (soft): And how did you get him to come out?
+Edda (think): I didn't. I dropped things. A cog here and there. I said, "Oh dear, my eyes." And he passed them up to me.
+Edda (sly): By the winter he was sewing little waistcoats for the pendulum weights. So that they wouldn't be cold.
+[wait 0.8]
+Edda (calm): They didn't keep time at all with them on. I left them on until the spring.
+
+
+=== Eleven Hairpins ===
+when: hearts 3
+Edda puts a small tin on the bench. Something rattles in it.
+Edda (calm): Your mother used to bring me your kitchen clock. Twice a year. It had always stopped.
+Sym (think): It's never stopped since.
+Edda: No. There was never anything the matter with it. She'd put a hairpin in the works.
+[wait 0.8]
+Sym (shock): On *purpose?*
+Edda (soft): I'd say, "This will take an hour." And she'd say, "What a nuisance," and she'd sit down there in that chair, and put her feet up on the coal box. And I'd shut the shop.
+Edda: We didn't talk much. She'd got soil on her shoes. Sometimes she slept.
+[wait 1.0]
+She opens the tin. They're all in there. They're quite ordinary hairpins. One of them's a bit bent.
+Edda (calm): I ought to have given them back to her. I'm usually very correct about spare parts.
+[wait 1.2]
+Sym (tears): Can I... would an hour be all right?
+Edda has already turned the sign round on the door.
+Edda (soft): What a nuisance.
+
+
+=== The Order in Which One Winds ===
+when: hearts 4
+Edda (calm): I'm going to show you how one winds them up. All forty-one. And in what order.
+Sym (worry): Why me? Are you ill?
+Edda (think): No. I'm literal. If I were ill, I'd say, "I'm ill." I'd just like there to be two people who know it.
+It takes a long time. The gable first, he's vain. Then the ones by the window. The cuckoo you have to ask. She lets you do every other one.
+[wait 0.6]
+The last one's on the lowest shelf, right down by the floor, under the bench. It hasn't got any hands. It hasn't got any numbers. It only ticks.
+Sym (think): What does this one tell you?
+Edda (calm): Nothing at all.
+[wait 0.8]
+Edda (soft): He couldn't get to sleep, that first winter. It was too quiet for him, or too dark. So I built something that says "yes" all night.
+[wait 1.0]
+Sym (soft): But he's thirty-five now. He sleeps upstairs.
+Edda (calm): He does.
+She gives you the key. It's warm from her hand.
+Edda (soft): That one you mustn't ever forget. The others are only for the time.
+
+
+# --- after the clocks
+
+=== What They Did with It Today ===
+when: quest clocks
+Edda (sly): Sit down. I've been keeping a list. What people have done with it today.
+She takes a small piece of paper out of her watch case, and holds it right up to her eyes.
+Edda (focus): "Doro. Sat on a sack. Garrick. Did Lunet's plait again, because it had come out nicely the first time."
+Edda (focus): "Col. Stood in front of the post office. Went away. Came back. Stood there some more."
+Edda (focus): "Hollis. Looked for a pencil." Well. It can't always work.
+Sym (soft): What did you do with yours?
+[wait 0.6]
+Edda (calm): I wrote the list.
+
+
+=== Nobody Has Said a Word ===
+when: quest clocks, from 15
+Edda (calm): You haven't told anybody.
+Sym (soft): No.
+Edda (think): I can tell. Ottoline still closes the library on time.
+- It's very hard. I nearly told Ilo.
+    Edda (worry): Ilo came by yesterday with a *ruler*, and measured my shadow.
+    [wait 0.6]
+    Edda (soft): I shall have a word with the sun.
+- I sometimes stop by the clock now, and wait.
+    Edda (soft): What for?
+    Sym (shy): Just until it's used up.
+    [wait 1.0]
+    Edda (happy): You're the first person who's ever noticed one of them while it was still going on.
+- Do you never want anybody to know?
+    Edda (think): If they know that they've got it, they'll only do something useful with it.
+
+
+# --- any day
+
+=== Edda small 1 ===
+when: always
+Sym (happy): How's it going, Edda?
+Edda (calm): Clockwise.
+
+
+=== Edda small 2 ===
+when: always
+Edda (calm): You're just in time.
+Sym (worry): What for?
+Edda (soft): Nothing. I only like to say it to people.
+
+
+=== Edda small 3 ===
+when: always
+Something strikes eleven. Something else strikes four.
+Edda (peace): Let them finish, dear. They've been looking forward to it.
+
+
+=== Edda small 4 ===
+when: always
+Edda (focus): Tick.
+[wait 1.2]
+Sym (think): ...Tock?
+Edda (happy): Thank you. That one's being repaired. I didn't want there to be a gap.

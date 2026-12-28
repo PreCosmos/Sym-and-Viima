@@ -1,0 +1,25 @@
+=== gift col love ===
+when: always
+Col (calm): Report. Received: one present. Condition: good.
+[wait 0.8]
+Col (soft): Condition of the recipient: also good.
+
+
+=== gift col like ===
+when: always
+Col (calm): Supplies. Much obliged.
+He looks up at the roof, and puts it in his inside pocket, and does up the button.
+
+
+=== gift col other ===
+when: always
+Col (think): What's it do?
+Sym: I'm not sure.
+Col (stern): Good. Then the crow won't know either.
+
+
+=== gift col turnip ===
+when: always
+Col (focus): Ammunition.
+[wait 0.6]
+Col (flat): No. There are rules, even in war.

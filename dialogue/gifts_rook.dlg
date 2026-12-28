@@ -1,0 +1,27 @@
+# What Rook says when he's given something.
+
+
+=== gift rook love ===
+when: always
+Rook (awe): Do you know what that *means*, if somebody gives you one of those? Without being asked? On a day like *today?*
+Sym (worry): No. What does it mean?
+[wait 0.6]
+Rook (glad_tears): I'll have to look it up. Something good.
+
+
+=== gift rook like ===
+when: always
+Rook (happy): That's a lucky one, that. I'll put it in my hat. Then it's got a view as well.
+
+
+=== gift rook other ===
+when: always
+Rook turns round once, spits over his left shoulder, and takes it.
+Rook (bright): There. Now it's lovely.
+
+
+=== gift rook turnip ===
+when: always
+Rook (worry): Is it Friday?
+Sym (think): No?
+Rook (calm): Then I'll take it. But I'm leaving it *outside*.

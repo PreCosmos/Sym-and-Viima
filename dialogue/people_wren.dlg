@@ -1,0 +1,312 @@
+# Wren, teacher. Delighted by a wrong answer if it's an interesting one. Corrects herself, and the weather. Counts things when she's nervous.
+
+
+=== It's Considering It ===
+when: until 12
+Wren (happy): Good morning, Sym! It's going to rain. No. That's not correct.
+She looks up, and holds out her hand, like somebody marking an exercise.
+Wren (think): It's *considering* it.
+Sym (happy): How's school?
+Wren (joy): Marvellous! I asked them what seven times eight is, and I got four answers, and not one of them was a number!
+
+
+=== Seven Times Eight ===
+when: autumn, from 2
+Wren (happy): Seven times eight. Nessa said, "Who wants to know?" Ilo said, "It was fifty-six yesterday, I'll check." Tobin said that it wasn't him.
+Sym (laugh): And Lunet?
+Wren (awe): Lunet thought about it for a long time, and then she said, "Of *what?*"
+[wait 0.6]
+Wren (soft): And do you know, I've been teaching that for fifteen years, and I'd never asked.
+- Fifty-six turnips.
+    Wren (worry): Oh, you poor boy. *Again?*
+- Fifty-six stars.
+    Wren (joy): Now I want to know what they look like! You see? You see what that *does?*
+- It's fifty-six, Wren.
+    Wren (sad): Yes. It's correct. One can't have everything.
+
+
+=== What Is a Lake? ===
+when: autumn, from 4
+Wren (bright): I've got an essay here, and I need a second opinion. "What Is a Lake?" By Ilo.
+Sym (think): "A lake is a hole that has been given something to do."
+[wait 0.6]
+Wren (soft): I've put a tick beside it. And then I put another tick beside the tick.
+Sym: There's something else at the bottom. "For more about lakes, ask Sym, he is always there, and he will not say why."
+Wren (sly): I didn't correct that. It hasn't got any mistakes in it.
+
+
+=== Late, Not Absent ===
+when: day 13-15
+Wren (calm): I called the register, that morning. Nessa, here. Lunet, here. Tobin, "not guilty". And then Ilo.
+[wait 0.6]
+Wren (soft): Ilo always says, "Present, and watching." Nobody said it.
+Sym (soft): No.
+Wren: There's a column for that. "Absent." I'd got the pen in my hand. There are forty-one floorboards in that classroom, Sym. I counted them. I counted them the other way round, too.
+[wait 0.6]
+Wren (stern): I wrote "late". I don't care what the district says. I wrote "*late*", and I was right.
+
+
+=== The Conker Economy ===
+when: autumn, morning
+Wren (tired): I thought that I'd teach them adding up with conkers. That was on Monday.
+Sym (happy): That's a good idea.
+Wren: By Tuesday, Tobin had founded a bank. By Wednesday there was a *run* on it. Ilo's investigating. Nessa's bought the wood shed.
+Sym (worry): And Lunet?
+Wren (happy): Lunet's planted hers. She says that everybody else is going to look very silly in forty years.
+- I'd like to open an account.
+    Wren (sly): You've got one. You owe Tobin three conkers. He says that it's for "worry".
+- I'd put mine with Lunet.
+    Wren (soft): So did I. I went out with a watering can last night. There are five of them now.
+
+
+=== Yours, Tobin's Mother ===
+when: winter
+Wren (focus): Would you look at this, as a healer? I've had a note. "Dear Miss Wren. Tobin is dead. He will be back on Thursday. Yours, Tobin's mother."
+Sym (think): It's very sudden.
+Wren: There's more. "P.S. It is not catching. P.P.S. He was very good at sums."
+- I'd want to examine him.
+    Wren (sly): I did. He was up in the apple tree. I told him that I was sorry for his loss, and that heaven's got a spelling test on Wednesdays.
+- There are three mistakes in it.
+    Wren (glad_tears): Only *three*. He's been *practising*.
+
+
+=== The Lesson Cancelled Itself ===
+when: winter, snow
+Wren (stern): I said, "Nobody's going outside until everybody's finished their page."
+Sym (happy): And then it started snowing?
+Wren: In great big flakes. Four noses against the window. And I said it again. "*Nobody* is going outside."
+There's snow in her hair. There's snow down the back of her collar. One of her gloves has a snowball frozen to it.
+[wait 0.6]
+Wren (happy): I had to go out and *check*.
+
+
+=== Attendance: One Bear ===
+when: winter, from 23
+Wren (think): I asked them to bring something in, to talk about winter. Nessa brought an icicle. She made a speech, and by the end of it she was holding a wet hand.
+Sym (laugh): That's quite a good talk about winter.
+Wren (happy): That's what I said! Ilo brought a drawing of a bear, asleep. I said, "Tell us about him." And Ilo whispered, "Sh."
+[wait 0.6]
+Wren (soft): So we sat there for ten minutes, the five of us, and let him sleep. It's in the register.
+
+
+=== In Alphabetical Order ===
+when: day 21-23
+Wren (worry): I offered to do the seating, for the Long Table. Alphabetically. It seemed fair.
+Sym (think): What went wrong?
+Wren: Kass came next to Lunet, and he sold her a kite. Then she sold it to him *back*. Then there was Petra, and then Pim, and then Rook. Pim asked Petra if she was a knight.
+Sym (worry): What did she say?
+Wren (awe): She thought about it, and then she said, "Off duty." I don't think that Pim's blinked since.
+
+
+=== Something in the Inkwell ===
+when: spring, until 38
+Wren (calm): There's a tadpole in the inkwell.
+Sym (worry): Is it all right?
+Wren: It's doing better than Tobin. It's been across the whole of the history of the kingdom, and it left a line under all the important parts.
+[wait 0.5]
+Wren (think): No. That isn't correct. Under one important part, and somebody's *hat size*.
+
+
+=== They Examined Me ===
+when: spring, from 31
+Wren (shock): They've set *me* an exam. They said that it was only fair.
+Sym (happy): Was it difficult?
+Wren (focus): "Question one. What is under Nessa's desk? Question two. Who really ate the chalk? Question three. Are you happy? Give reasons."
+[wait 0.6]
+Sym (soft): How did you do?
+Wren (soft): I got the first two wrong.
+
+
+=== Get Well, in Four Hands ===
+when: day 37-39
+Wren (calm): They've written Maya a letter. All four of them, on one sheet. Would you take it up with you?
+Sym (soft): "Dear Maya. We hope you are better. If not, please say what it is, we have a jar." That's Ilo.
+Sym (happy): "I have told the wind to go round your house on tiptoe." Lunet.
+Wren (worry): Nessa's put, "Get up." I said that that was a bit short.
+Sym (soft): No. That one's good. That one I'll read out loud.
+[wait 0.6]
+And at the very bottom, in the smallest writing you've ever seen from him, it says, "I didn't do it. Tobin." There's a pot of honey with it.
+
+
+=== Two Hundred and Six ===
+when: day 41-42
+Wren (worry): Two hundred and six petals on the front step. Two hundred and seven.
+Sym (think): Are you nervous, Wren?
+Wren (stern): Certainly not. I'm to give the signal for the music, and I know exactly when, and it's only that everybody'll be *looking*. Two hundred and eight.
+- You stand in front of a class every day.
+    Wren (shy): That's different. They're not going to *dance* at me.
+- I'll count with you.
+    Wren (soft): Two hundred and nine.
+    Sym (soft): Two hundred and ten.
+    [wait 0.6]
+    Wren (happy): Thank you. That's a good round one. I'll stop there.
+
+
+=== Nobody Comes in Summer ===
+when: summer
+Wren (calm): It's the holidays. There's no school. I put a sign on the door.
+- So you've got time to read at last.
+    Wren (sly): That's what the *book* thought.
+- And did anybody read the sign?
+    Wren (happy): Ilo did. Ilo corrected it.
+Wren: On the first morning I'd just opened my book. And there they were, all four of them. I said, "It's the holidays." And Nessa said, "We know. We've come to *not* have school."
+[wait 0.5]
+Wren (sly): So now we don't have school from eight until twelve. Yesterday we did not have fractions.
+
+
+=== Form Eleven B ===
+when: summer, from 44
+Wren (cross): The district's sent me a form. "Number of pupils." Four. "Number of coat hooks." Twenty. "Please explain the difference."
+Sym (worry): What did you write?
+Wren (focus): I wrote, "Sixteen."
+Sym (laugh): That's very good.
+[wait 0.6]
+Wren (think): Then I crossed it out. Then I wrote it again. It took me four forms. They do send plenty of forms.
+
+
+=== Counting the Thunder ===
+when: day 50-52
+Wren (bright): You count from the flash to the bang, and then you divide by three. That's how many miles away it is. No. *Five*. No, I was right, three, if it's the other sort of mile.
+Sym (think): And how far away was it?
+Wren (calm): Lunet said that it wasn't far away at all. It was *here*, and it was us who were in the way.
+[wait 0.6]
+Wren (worry): I got as far as "one". Then I was under the desk. It's quite roomy. They'd left me a biscuit there.
+
+
+=== Last Page of the Exercise Book ===
+when: day 54-56
+Wren (soft): You always wrote very small on the last page. To make it last. Do you remember?
+Sym (tired): I didn't like it when they were full.
+Wren (happy): You asked me once what happens to the story, if the book stops before the end.
+Sym (worry): What did you say?
+Wren (think): I said, "I'll look it up." And I did. And there wasn't anything.
+[wait 0.6]
+Wren (bright): So I gave you a new book. It's not an answer. But it had forty pages.
+
+
+# --- people
+
+=== Overdue, Four Biscuits ===
+when: autumn, clock 16
+Wren (worry): I owe the library four biscuits.
+Sym (think): What for?
+Wren: I corrected a book. In pencil! Very lightly! It said that swallows spend the winter at the bottom of ponds!
+Sym (laugh): And Ottoline saw it?
+Wren (soft): She *smelled* the pencil. She came over, and she whispered, "I agree with every word, and that will be four biscuits."
+
+
+=== Col's Reports ===
+when: winter, morning
+Wren (calm): I once asked Col to let me know if anything needed mending. That was nine years ago. I get a report every morning.
+She shows you today's. It's written in chalk, on a slate, and nobody on earth could read it.
+Sym (think): What does it say?
+Wren (soft): I haven't the faintest idea. He *says* them out loud as well. "Gutter: loyal. Third step: wavering. Crow: present." I wouldn't start the day without it.
+
+
+=== Lunet's Wind Report ===
+when: spring, morning
+Wren (happy): Lunet was late today. She gave me the reason in writing. "The wind was going the other way, and I didn't like to be rude."
+Sym (happy): Did you let that count?
+Wren (bright): I gave her a tick for the comma.
+
+
+# --- friendship
+
+=== Interesting ===
+when: hearts 1
+Wren (sly): You were the only pupil I ever had who apologised to the sums.
+Sym (shy): I'd taken something away from them.
+Wren (joy): That's what you *said!* "Nine take away four." And you wouldn't do it. You wanted to know if the nine had been *asked!*
+[wait 0.6]
+Wren (soft): I gave you a two for arithmetic. I'm sorry about that. It ought to have been in another subject. I just didn't have a name for it.
+
+
+=== Eighteen, Nineteen, Twenty ===
+when: hearts 2
+She's got a cloth in her hand, and a tin of polish. Even here, even now. She doesn't seem to notice.
+Sym (soft): Do you polish them every day? All twenty?
+Wren (calm): It would be silly to do four. People would see which ones.
+[wait 0.6]
+Wren (think): There used to be eighteen here. Children, I mean. Before my time. They hung three coats on one hook, and fought about it.
+Wren (bright): A hook's an optimistic sort of thing, Sym. It's a question mark that somebody's nailed to the wall.
+
+
+=== The Letter from the District ===
+when: hearts 3
+Wren (calm): Thirty-two. Thirty-three. Thirty-four.
+Sym (worry): What are you counting?
+Wren: Words. It's quite a short letter. "In view of the number of pupils, the question arises." That's nine of them.
+[wait 0.8]
+Sym (worry): Are they going to *close* it?
+Wren (calm): They're going to look at it again next year. They look at it again every year. I always write back. I tell them what the four of them said that week.
+Sym (soft): And then?
+Wren (think): Last time, somebody had written something in pencil at the bottom. Very small, under the stamp. "What did Lunet say about the moon?"
+[wait 0.8]
+Wren (soft): So there's one, at least. There's one in that building who's hung their coat up.
+
+
+=== The Chalk ===
+when: hearts 4
+Wren (calm): There's something that I've wanted to ask you. For seven years. You came to school on the Monday.
+[wait 0.8]
+You know which Monday.
+Wren: Nobody had thought that you would. You'd buttoned up your coat wrong.
+Wren: And I'd been awake all night, and I'd thought of all the things that one could say, and I'd got them in the right order. Eleven of them.
+[wait 0.6]
+Wren (soft): And then you stood there. And all that I could think of was, "Would you sort the chalk, please? By length."
+Sym (soft): I remember.
+Wren (worry): It took you the whole day. You never looked up. I've thought about it so often. That I should have said one of the others.
+[wait 1.2]
+Sym (soft): There were a hundred and twelve pieces. The longest one was blue.
+[wait 0.6]
+Sym (glad_tears): It was the only thing that day that had an order to it, Wren. I was so *grateful* for that chalk.
+[wait 1.0]
+Wren (tears): I'd broken it up. That morning, before you came in. There were only twenty.
+
+
+# --- after the quests
+
+=== The Fifth Hook ===
+when: quest hooks
+Wren (joy): Five! I've got *five!* There's a hat on number five!
+Sym (happy): How's he doing?
+Wren: He says that he isn't a pupil. He says he's an inspector. He sits at the back, and he inspects, and when we do letters he inspects very *closely*.
+[wait 0.6]
+Wren (soft): Yesterday I wrote "bee" on the board. And there was a noise from the back, like a very old gate. He'd *got* it. And he said, "Two of those at the end? Extravagant."
+
+
+=== Wim's Homework ===
+when: quest hooks, from 20
+Wren (laugh): Wim's handed in his homework. He was supposed to write one line.
+Sym (think): "I INVENTID THIS."
+Wren (soft): He asked me if there was a mistake in it.
+Sym: What did you say?
+Wren (happy): I said, "Yes, and it's an *interesting* one." So he patted my hand, and he told me that it's the new spelling, and that I'd get used to it.
+
+
+# --- any day
+
+=== Wren small 1 ===
+when: always
+Wren (bright): Lovely weather. No. *Adequate* weather. Lovely *light*.
+
+
+=== Wren small 2 ===
+when: always
+Wren (happy): Tell me something that's wrong.
+- Fish are only wet on the outside.
+    Wren (joy): Oh, that's *good*. That's going to take me all evening.
+- The moon's a hole.
+    Wren (think): What into? No. Don't tell me. I'd like to lie awake.
+- I'm perfectly fine.
+    Wren (soft): That's a very common mistake. Come and sit down, and we'll go through it together.
+
+
+=== Wren small 3 ===
+when: always
+Wren (focus): Sixteen, seventeen... Hello, Sym. I'm not nervous. There are just a lot of cobblestones.
+
+
+=== Wren small 4 ===
+when: always
+Wren (soft): Your collar's crooked. Leave it. It looks as if it were thinking.

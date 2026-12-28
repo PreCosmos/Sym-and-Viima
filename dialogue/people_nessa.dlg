@@ -1,0 +1,338 @@
+# Nessa, the older twin by nine minutes. Blunt and fast. Says "I" very clearly.
+
+
+=== Which One Am I ===
+when: until 12
+Nessa (stern): Which one am I?
+- "Nessa."
+    Nessa (think): You didn't even have to look.
+    Sym (happy): You've got plaits.
+- "The older one."
+    Nessa (joy): *Yes!* By nine minutes! You can come in!
+- "The loud one."
+    Nessa (stern): I'M NOT LOUD!
+    [wait 0.4]
+    Two fields away, a cow lies down.
+Nessa (flat): Mr Garrick gets it wrong every time. Plaits and all.
+[wait 0.5]
+Nessa (sly): He called Nico "Nessa" for a whole afternoon. Nico said yes to everything. I'd promised to paint a windmill.
+
+
+=== NESSANICO ===
+when: autumn
+Nessa (cross): Do you know what we get for our birthday? *A* cake. One. Doro writes NESSANICO on it, all the way across.
+Sym (think): And then you cut it in half?
+Nessa (stern): He got NICO. With the cherry. I got NESSA, and a crack.
+Sym (worry): That's more letters, though.
+[wait 0.6]
+Nessa (think): Five to four.
+Nessa (joy): *Five to four!* Can I tell him that you said so?
+
+
+=== Six Buckets ===
+when: autumn, from 3
+Nessa (focus): Six buckets, pump to trough. My record's two minutes ten. You can hold the watch.
+Sym (worry): I haven't got a watch.
+Nessa (stern): Then *count*. And don't do it like Dad. He says "one cow, two cow", and then he stops to say hello to them.
+- (count properly)
+    You count properly. She goes past like weather.
+    Sym (awe): Two minutes and four seconds!
+    Nessa (joy, cheer): I KNEW it! I knew it was the boots!
+- (carry the other three)
+    You run. There's a goose, and a corner, and then there's a good deal of water.
+    Nessa (laugh): That's not a record. That's a *flood*.
+    Nessa (happy): Again tomorrow?
+- (count a bit slowly)
+    Sym (calm): One minute and fifty-eight.
+    Nessa (flat): You counted slowly.
+    [wait 0.6]
+    Nessa (soft): I'm writing it down anyway. In pencil.
+
+
+=== To the Beeches and Back ===
+when: day 12-13
+Nessa's asleep, standing up, with her forehead against the barn.
+Sym (soft): Nessa?
+Nessa (tired): Four minutes. To the beeches and back. I did it eleven times. I shouted "Ilo" at every tree, in case.
+Sym (soft): I heard you. We could all hear you.
+Nessa (tired, nod): Nico did the hedges. He looks *under* things. I'd only have run past.
+[wait 0.6]
+Nessa (stern): Don't tell him that I said that. It was dark. I was tired.
+
+
+=== For Something That Isn't Here Yet ===
+when: day 13-14
+Nessa (think): You've got to hang it up for somebody who isn't there. Does it have to be a somebody?
+Sym (soft): I don't think that anybody checks.
+Nessa (calm): Mine's for the sea.
+[wait 0.6]
+Sym: You've never seen it.
+Nessa (flat): So? It isn't here. I looked.
+
+
+=== The Good Ship Woodpile ===
+when: winter, snow
+There's a ship in the yard. It's made of snow, and it's got a broom for a mast, and Nessa's standing in the front.
+Nessa (stern): Halt! Who goes there? Say something nautical!
+- "Ahoy?"
+    Nessa (flat): Everybody says "ahoy".
+    [wait 0.4]
+    Nessa (calm): All right. But wipe your feet.
+- "Permission to come aboard, Captain."
+    Nessa (awe): Say it again.
+    Sym (stern): Permission to come aboard, *Captain*.
+    [wait 0.6]
+    Nessa (shy): Granted.
+- "Your ship's got a hen in it."
+    Nessa (calm): She's the cook.
+[wait 0.4]
+You sail for about a quarter of an hour. On the left there's an island with a goat on it. It's blue. You don't discuss it.
+
+
+=== Opposite Ends ===
+when: day 21-23
+Nessa (cross): I sat at the *other end* of the Long Table. On purpose. Forty people between us.
+Sym (happy): And how was it?
+Nessa (flat): I asked for the salt. And from right down the other end somebody asks for the salt. At the *same time*. In the same *voice*.
+[wait 0.6]
+Sym (laugh): Who got it?
+Nessa (stern): There were two. Odile had put one at each end. She *knew*.
+
+
+=== Left Over from Nine ===
+when: winter, from 17
+Sym (think): Why isn't Nico at school with you?
+Nessa (cross): Because he's finished. He did all Miss Wren's sums by last spring. In his *head*. Next to a goose.
+Sym (soft): And that annoys you.
+Nessa (stern): I'm *older!* I had a start!
+[wait 0.6]
+Nessa (think): He's put the answers in my book, very small, in pencil. In case I get stuck. I rub them out.
+Nessa (flat): After I've looked.
+
+
+=== That Flag ===
+when: winter, no quest nine
+Nessa (think): There's a flag on the upturned boat. Blue and white. It means "I require a pilot".
+Sym: How do you know that?
+Nessa (shy): I know all of them. There's a book. I've had it out of the library since the harvest. I owe Ottoline nineteen biscuits.
+[wait 0.6]
+Sym (think): Have you told the captain that you know what it means?
+Nessa (worry): She's *busy*. She's standing on a roof looking at a field.
+
+
+=== A Finger ===
+when: spring, until 40
+There are pencil marks on the barn door, one over the other, in pairs. Nessa's glaring at the top one.
+Nessa (cross): He's taller.
+Sym (think): By how much?
+Nessa: A *finger*. Fourteen years I've been taller. He didn't even do anything! He was *lying down* the whole winter!
+- "It's only a finger."
+    Nessa (stern): It's *my* finger.
+- "Stand up straight."
+    She does. She holds her breath as well.
+    Sym (happy): Half a finger.
+    Nessa (focus): Mark it. Mark it *quickly*.
+- (measure yourself)
+    You used to be marked here as well. There you are, down by the hinge, with a date. You had a tooth out.
+    Nessa (calm): You were tiny. You got over it.
+
+
+=== The Puddle Regatta ===
+when: spring, rain
+Nessa (bright): You're just in time! Walnut shells! From the gate to the drain! What's yours called?
+- "The Reluctant Turnip."
+    Nessa (laugh): It's *sinking!*
+    Sym (soft): It never really wanted to go.
+- "The Unsinkable."
+    It goes down at once, with all hands, before it's got past the pump.
+    Nessa (calm, bow): She was a good ship.
+- "The Nessa."
+    She doesn't say anything. She puts yours down in the current herself, and gives it the good side.
+    [wait 0.6]
+    Nessa (joy, cheer): I WON! I came in *first!* And third!
+Nico's shell comes in last, going backwards. There's a ladybird in it. He says that it wasn't a race, it was a ferry.
+
+
+=== Carrying Messages for Maya ===
+when: day 36-39
+Nessa (focus): I've got a cough at the mill, a thumb at the joiner's, and Mr Col says that it's nothing, so that's urgent.
+Sym (awe): You've been to *everybody?*
+Nessa (flat): You were walking. You can't do a round *walking*. How's Maya?
+Sym (tired): Maya says to say thank you.
+Nessa (shy): Oh.
+[wait 0.5]
+Nessa (stern): I'm only doing it because it's far.
+
+
+=== They Match So Nicely ===
+when: day 41-42
+Nessa (cross): Linnea wants me to dance with Nico. At the front. Because we *match*.
+Sym (think): And what does Nico say?
+Nessa (sly): He says that he's got a bad foot.
+Sym (worry): Has he?
+Nessa (happy): He hasn't. He said it so that I needn't. He'll have to limp all evening now.
+[wait 0.6]
+Nessa (soft): I'll bring him a bun.
+
+
+=== Where the Brook Is Going ===
+when: summer
+Nessa's lying on her stomach by the brook. She's letting go of leaves, and counting.
+Nessa (think): Four days, on foot. But water doesn't stop at night. So two and a half.
+Sym (soft): What are you sending?
+Nessa (calm): Nothing. Leaves. I just want something there to have been *here*.
+- (let go of a leaf as well)
+    Yours goes round in a circle, twice, and then it goes after hers.
+    Nessa (focus): Four hundred and twelve. That one's a bit of a worrier.
+- "And if one of them gets stuck?"
+    Nessa (stern): I've been down as far as the lake with a stick. *Nobody* gets stuck.
+
+
+=== Fenn Had a Letter in Each Hand ===
+when: summer, until 53
+Nessa (joy): I've beaten Fenn! From the post office to our gate! By a whole *hedge!*
+Sym (awe): Nobody beats Fenn!
+Nessa (happy): He did have to stop at the corner.
+Sym (think): Why?
+Nessa (calm): Margaret.
+[wait 0.6]
+Sym (flat): Did you know that Margaret was at the corner?
+Nessa (sly): I *asked* her to be.
+
+
+=== Things That Are Both of Ours ===
+when: summer, from 45
+Nessa (stern): I've made a list. "Both of ours": the room. The birthday. The boots, when mine are wet. The nose.
+Sym (soft): And what's only yours?
+Nessa (flat): The plaits.
+[wait 0.8]
+Nessa (think): And I can whistle with two fingers. He can't. He's got to use a goose.
+
+
+=== She Only Says It to the Cows ===
+when: summer, evening
+Nessa (think): Do you know how you can tell if Mum's pleased with you?
+Sym: How?
+Nessa: You go and stand on the other side of a cow. And then she tells the cow.
+[wait 0.6]
+Nessa (soft): "That girl of mine did the whole fence, Hilda." Like that. You've got to keep your feet still.
+Sym (soft): I think that she can see your boots, Nessa.
+[wait 0.8]
+Nessa (awe): *Oh.*
+
+
+=== Swimming in It ===
+when: day 54-56
+Nessa (calm): You look like I do before I jump off the big stone.
+Sym (tired): What do you do, then?
+Nessa (flat): I don't count to three. If you count to three, you've got until three to think of something.
+[wait 0.6]
+Sym (soft): So what do you count to?
+Nessa (bright, jump): *One.*
+
+
+# --- friendship
+
+=== Not Just Anybody's Word ===
+when: hearts 1
+Nessa (think): You never say "you two".
+Sym (think): Don't I?
+Nessa (shake): You say "hello, Nessa". And then you say "hello, Nico". It takes twice as long.
+[wait 0.6]
+Nessa (flat): That's all. Carry on.
+
+
+=== Two of Everything ===
+when: hearts 2
+There's a sack under the hay. Nessa's just pushing it back in with her foot.
+Nessa (stern): It's my sea bag. It's only for *practice*. I can pack it in forty seconds.
+Sym (happy): What have you got in it?
+Nessa (focus): Rope. Knife. Two apples. Two blankets, two spoons...
+[wait 0.8]
+She stops. She takes out the second spoon, and has a look at it, as if it had climbed in by itself.
+Nessa (worry): I always pack two.
+Sym (soft): In case you lose one?
+Nessa (soft): Yes. That's why.
+
+
+=== Who'd Do the Baskets ===
+when: hearts 3
+Nessa (think): If I went. I'm not saying when. Who'd do the baskets?
+Sym (soft): Is that what's worrying you?
+Nessa (cross): *And* the gate. *And* the far trough. Mum'd do it. She'd just do mine as well as hers, and she wouldn't say anything. She'd be cross with a bucket.
+[wait 0.8]
+Sym (soft): Have you asked her?
+Nessa (sad): I said, "What if I went to the sea?" And she said, "Take a jersey."
+[wait 1.0]
+Nessa (worry): It was *hers*, Sym. She'd got it ready. It was already on the stairs.
+
+
+=== At the Foot of the Ladder ===
+when: hearts 4
+Nessa (flat): I'll tell you something. If you laugh, I'll push you in the trough.
+Sym (soft): I won't laugh.
+Nessa (think): I've never slept in a room by myself. So I thought that I'd better practise, before I go. I took a blanket up to the hayloft. On my own. I pulled up the ladder and everything.
+Sym: And how was it?
+Nessa (sad): *Quiet*. You don't know what that's like. There's always been somebody breathing. I lasted until eleven.
+[wait 0.8]
+Nessa (soft): So I let down the ladder, and climbed down in the dark. And I trod on him.
+Sym (worry): On Nico?
+Nessa (soft): He was sitting at the bottom. In his boots. He'd been there since nine.
+[wait 1.0]
+Nessa (stern): He said that he'd come out to look at a goose.
+
+
+# --- afterwards
+
+=== Crew ===
+when: quest nine
+Nessa (joy): I've scrubbed the deck! All of it! It's a *roof*, so you've got to hold on!
+Sym (happy): And what did the captain say?
+Nessa (stern): "That will do." She says that she's only ever said that to three people.
+[wait 0.6]
+Nessa (soft): She calls me by my surname. We've got the same surname, Nico and me. But when she shouts it, only *I* come.
+
+
+=== It Isn't Even Cold ===
+when: quest needles
+Nessa's wearing the scarf. She's wearing it over her work clothes, tied like a sailor's, with a bit of hay in it.
+Sym (happy): Is it warm enough?
+Nessa (flat): It itches. It's too long. One end's wider than the other. There's a bit of feather knitted into the middle, and it *pricks*.
+Sym (soft): You could take it off.
+[wait 0.8]
+Nessa (stern): Why would I do *that?*
+
+
+=== I Learnt It from a Goose ===
+when: quest geese
+Nessa (calm): Fenn asked me how one gets past Margaret. I told him. You've got to run.
+Sym (worry): But Nico says that you should stand still.
+Nessa (flat): I know. He stands still, and she likes him. I run, and she *respects* me.
+[wait 0.6]
+Nessa (sly): She's got quicker, too. We're both in training.
+
+
+# --- any day
+
+=== Nessa small 1 ===
+when: always
+Nessa (bright): Race you to the gate!
+She's already there.
+Nessa (calm): You did better than last time.
+
+
+=== Nessa small 2 ===
+when: always
+Nessa (stern): If you're looking for "the twins", there's nobody here.
+
+
+=== Nessa small 3 ===
+when: always
+Nessa (focus): Feel that. No, *there*. That's muscle. That's from the left bucket.
+
+
+=== Nessa small 4 ===
+when: always
+Nessa (think): The wind's in the south-west.
+Sym: Is that good?
+Nessa (soft): It's come past ships.

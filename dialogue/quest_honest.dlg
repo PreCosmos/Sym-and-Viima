@@ -1,0 +1,101 @@
+# An Honest Sale (Kass, Odile). He came for a week, nine years ago. This is why it
+# was a week, and not one night.
+
+
+=== quest honest 1 ===
+when: never
+Kass (worry): Sym. It's a professional matter. Somebody's *buying* things from me.
+Sym (think): Isn't that what you want?
+Kass (worry): Not like *that!* It's Odile, from the inn. Every month. She looks at a thing for one second, and she says, "I'll take it."
+Sym (happy): Then she must like them.
+Kass (stern): Nobody likes a teapot with two spouts, Sym! It pours at you *and* at your guest!
+Kass (focus): She's got a map of an island that's sunk. She's got one opera glass. I told her that the barometer was broken. I was *honest!* And she said, "Then I'll take two."
+- Maybe you're just very good at it.
+    Kass (soft): That's what I said to myself. And then I said it again at three in the morning, and it didn't sound the same.
+- Maybe she's sorry for you.
+    Kass (shock): For *me?* I'm a success! Look at this *hat!*
+- Maybe she can't add up.
+    Kass (flat): She knows how many peas there are in a pound. By *name*.
+Kass (think): That's just it. Nobody's ever swindled Odile. And I've been doing it for nine years.
+[wait 0.8]
+Kass (worry): So what I'd like to know is, which of us is it?
+Sym (soft): Shall I ask her?
+Kass (stern): But don't say that it's from me! Say that it's... say it's for *professional reasons*.
+He puts his hat straight. Then he puts it straight again.
+
+
+=== quest honest 2 ===
+when: never
+Odile (bright): Sym. How hungry?
+Sym (worry): I'm not really...
+Odile (calm): *Small*, then. Sit down. Elbows.
+There's a bowl in front of you. You didn't see her fetch it.
+Sym (think): I've got a question. For professional reasons. Why do you buy something from Kass every month?
+Odile (flat): Professional. Did he put his hat straight when he said that?
+Sym (worry): Twice.
+Odile (calm, shrug): It's because I've got no sense, and I can't resist a bargain.
+She says that with six plates on one arm, while she adds up the bill for table two and moves a candle away from somebody's sleeve.
+- I don't believe that.
+    Odile (happy): Good. Then there's nothing wrong with your head. Eat.
+- Are you being kind to him?
+    Odile (stern): Certainly not. I beat him down by a third. Every time. You've got to leave a man his trade.
+[wait 0.6]
+Odile (soft): When you turn up somewhere and you haven't got anybody, you don't ask if you can stay. You ask what it costs. And then you pay for one night. And then for one more.
+[wait 1.0]
+She looks at the door. It's only for a moment. Then somebody wants salt, and she's already got it in her hand.
+Odile (calm): I've got dumplings on. If he wants to know, there's a shelf by the window. You can see it best from the outside.
+Odile (stern): And wipe your feet.
+Sym (think): But I'm going *out*.
+Odile (flat): You'll be coming in again.
+
+
+=== quest honest 3 ===
+when: never
+You put your nose against the window. Then you wipe the window with your sleeve, and put it there again.
+It's a long shelf. It's the kind that had another one put on the end, some time ago, and then another one after that.
+Sym (awe): She's got *all* of it.
+The teapot's there, with a flower in each spout. There's the sunk island, in a frame. One barometer says "STORM", and the other one says "FAIR". They seem to get on.
+There isn't any dust on anything. And in front of every single thing there's a small white card.
+Sym (focus): "October. Says that he's off tomorrow." "November. Off tomorrow." "December. Off tomorrow. Had the stew twice."
+- (count them)
+    You get to a hundred, and then your breath's in the way. All of them say "tomorrow".
+- (look for the best one)
+    "April. Nearly went. Got as far as the bridge. Bought a second eggcup off him, to be on the safe side."
+The first one's right over on the left. It's a tin spoon. It's got a hole in it. The card has gone yellow, and there's more on that one than on the others.
+Sym (soft): "Came in out of the rain. Asked what supper costs, and put his purse away again. Said he wasn't hungry."
+Sym (soft): "So I asked him what he'd got on the wagon."
+[wait 1.8]
+And over on the right, at the very end, there's an empty place. It's been dusted. The card's already there. It says next month.
+Sym (soft): He'll have to sit down for that.
+
+
+=== quest honest 4 ===
+when: never
+Sym (soft): Sit down, Kass.
+Kass (worry): I'm standing very well, thank you.
+Sym (stern): *Kass.*
+He sits down on the step of the wagon, and holds on to his hat.
+Kass (worry): She sells them on. In the city. She's made a fortune. No, don't tell me. How *big* a fortune?
+Sym (soft): They're on a shelf. All of them. She dusts them.
+Kass (think): Even the barometer?
+Sym: Both. And there's a card on every one of them. "Says that he's off tomorrow." More than a hundred times.
+[wait 1.0]
+Sym (soft): The first one's a tin spoon.
+[wait 1.6]
+Kass (soft): It was raining. I had four coins, and supper was six. So I said that I wasn't hungry.
+Kass (soft): And she said, "*How* hungry?"
+[wait 1.0]
+Kass (glad_tears): She gave me seven for that spoon. It had a *hole* in it! I thought, that woman's a fool. I thought, I'll stay until the end of the week.
+- So it was never you who swindled her.
+    Kass (awe): Nine years! And I never felt a *thing!* Sym, that's the most beautiful piece of work that I've ever seen.
+- She's kept a place free. For next month.
+    Kass (awe): Has she? How *wide?*
+He wipes his face with the hat. Then he jumps up, and starts going through the shelves.
+Kass (stern): It can't be just *anything* now. It's a collection. It's got to be completely useless. No. No, that works. That *nearly* works.
+Kass (joy): Ha! A key! There's no lock to it! Nobody's ever known what it's for!
+Sym (happy): And what are you going to ask for it?
+Kass (think): What does supper cost these days?
+Sym (think): Nine, I think.
+Kass (happy): Then I'll ask for nine. And she'll beat me down to six.
+[wait 0.8]
+Kass (soft): And then she'll give me two helpings.

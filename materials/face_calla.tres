@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline_face.tres" id="1_j6fs7"]
+[ext_resource type="Shader" path="res://shaders/face.gdshader" id="2_jlqve"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/calla_iris.png" id="3_u534j"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/calla_line.png" id="4_j3ylu"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/calla_mask.png" id="5_kqn2t"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/calla_shade.png" id="6_mw50s"]
+
+[resource]
+resource_name = "face_calla"
+render_priority = 0
+next_pass = ExtResource("1_j6fs7")
+shader = ExtResource("2_jlqve")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(1, 0.6117647, 0.5019608, 1)
+shader_parameter/edge_width = 0.03
+shader_parameter/softness = 0.012
+shader_parameter/turn = 0.42
+shader_parameter/occlusion = null
+shader_parameter/rim = 0.22
+shader_parameter/flatten_light = null
+shader_parameter/line_sheet = ExtResource("4_j3ylu")
+shader_parameter/mask_sheet = ExtResource("5_kqn2t")
+shader_parameter/iris_tex = ExtResource("3_u534j")
+shader_parameter/shade_map = ExtResource("6_mw50s")
+shader_parameter/eye_at = Vector3(0.0492, -0.0275, 0.052)
+shader_parameter/mouth_at = Vector3(0, -0.0815, 0.0205)
+shader_parameter/iris_size = null
+shader_parameter/iris_mid = null

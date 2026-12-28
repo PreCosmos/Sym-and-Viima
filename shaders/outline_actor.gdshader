@@ -26,7 +26,13 @@ vec2 so_far(vec3 p) {
 	return vec2(step(0.0, k), smoothstep(0.17, 0.0, k));
 }
 
+uniform bool is_hair = false;                          // the tips move, and the line goes along
+instance uniform vec3 toss : instance_index(9) = vec3(0.0);
+
 void vertex() {
+	if (is_hair) {
+		VERTEX += toss * UV.y * UV.y;
+	}
 	float d = max(0.05, -(MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).z);
 	float px = 2.0 / (abs(PROJECTION_MATRIX[1][1]) * 1080.0);
 	float thin = mix(1.0, 0.30, smoothstep(5.0, 40.0, d)) * mix(0.62, 1.0, smoothstep(0.4, 2.2, d));

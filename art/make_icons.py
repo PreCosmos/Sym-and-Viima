@@ -40,6 +40,8 @@ def sticker(im):
 
 # Behind each face: a colour of their own.
 TONE = {"sym": "#cfe6d8", "vima": "#ffe6a6", "maya": "#dccff0", "father": "#f3cfae", "ilo": "#ffd98f", "thea": "#f2c3c0", "doro": "#ffdcae", "kass": "#bcd3f2", "petra": "#e9b7a4", "rhea": "#cdb9ea", "sava": "#d6def5", "nim": "#d8f0ea",
+        **{n: c for ns, c in (("odile bram tamsin wren col", "#f3cbb8"), ("fenn agda garrick lunet osk", "#cfe0f3"), ("anselm linnea ottoline corvin", "#d9d0f0"), ("fabian edda calla idris rook", "#c9e8e2"),
+                              ("berit aldo nessa nico wim", "#fbe0a4"), ("juno matthis hollis saskia pim", "#d6e8bf"), ("mirren tobin oona", "#ffe3a8"), ("joss marit sunniva", "#c6dff0")) for n in ns.split()},
         "pear": "#f2dcae", "button": "#e9d3b4", "tax": "#f6c79a", "soon": "#dfe9b8", "uncle": "#cfd6da", "maybe": "#f9c9a2", "who": "#c9c2e6", "rumor": "#b9dfe3", "admiral": "#cfe3f7", "drama": "#c9e6a8", "hurry": "#cfe3b4", "committee": "#ffe39a"}
 
 

@@ -1,0 +1,129 @@
+# Nothing Has Happened: Corvin, Joss, Marit, Ilo, Corvin.
+
+
+=== quest news 1 ===
+when: never
+Corvin (shock): Sym! Has anything happened? To you? Today? *Anything?*
+Sym (think): I had an egg.
+Corvin (focus): How was it?
+Sym (worry): All right.
+He writes that down. He looks at it. He crosses it out, and you both feel a bit sorry for the egg.
+Corvin (tired): The Observer comes out tomorrow. That's the front page.
+It's very white. At the top it says "THE LETH OBSERVER", and at the bottom it says "PLEASE TURN OVER".
+Corvin (sad): I need three pieces of news. In the city I'd have had three before breakfast. I had to turn murders *away*.
+- You could write about the weather.
+    Corvin (tired): I've written about the weather. The weather's asked me to stop.
+- You could make something up.
+    Corvin (shock): Sym! This is a *newspaper!*
+    [wait 0.5]
+    Corvin (worry): I did think about it. I got as far as "LARGE FISH".
+- Isn't it good, if nothing's happened?
+    Corvin (stern): For *people*, perhaps.
+Sym (bright): Speaking of fish. What about Joss? He's out there every day. Something must have happened in twenty years.
+Corvin (joy): An *eyewitness!* Go and see him! Down at the lake, or in that boat of his! And then two more! Ask them who, and what, and when, and never mind about why!
+
+
+=== quest news 2 ===
+when: never
+Sym (soft): Joss? Corvin needs some news for the paper. Have you caught anything?
+Joss (happy): No!
+He says it the way that other people say, "It's a girl."
+Sym (focus): Nothing at all?
+Joss (peace): Not a thing. It'll be twenty years now. I had a feeling about it, this morning. I got up, and I thought, today's going to be another one.
+- Could you describe it?
+    Joss (think): What, the fish?
+    Sym (worry): The... not catching it.
+    Joss (hands): It was about *so* big.
+    He holds his hands apart. There's nothing in between them. He looks at it with real affection.
+- Was there ever a close call?
+    Joss (worry): Once. Nine years ago. Something pulled.
+    [wait 0.8]
+    Joss (soft): Awful. I didn't sleep for a week. It was a boot, thank heaven.
+Sym (think): And what shall I write?
+Joss (calm): Write that it's going very well. Write that I'd like to thank my sister, and the lake.
+[wait 0.6]
+Sym (focus): "Nothing. Twentieth year." It's a bit short.
+Joss (soft): You ought to see it when there's a mist.
+[wait 0.6]
+Joss (bright): If it's got to be something with people in it, then ask Marit. She'll have something. She had something this morning, before I'd got my other sock on.
+
+
+=== quest news 3 ===
+when: never
+Marit (bright): News? I've got no end of news, but I can't tell you that one, and that one's not dry yet, and that one's about somebody who's standing right behind you, no, don't turn round, *now* you can.
+Sym (worry): It's only got to be something that's allowed in the paper.
+Marit (think): Something clean, then. Wait. The gloves! Do you know about the gloves?
+Sym: What gloves?
+Marit (bright): On the school fence! A pair of gloves, red ones, grown-up, nobody's name in them, just hanging there, and a bit of paper with "For whoever's cold".
+Sym (soft): That's nice. And who took them?
+Marit (awe): Well, that's just *it!* Nobody! I go by on the Tuesday, and there are *two* pairs! On the Wednesday there's a hat! And yesterday somebody had hung up a *vest!*
+[wait 0.6]
+Sym (laugh): So nobody's cold?
+Marit (happy): Everybody thinks that somebody else might be! I've washed every one of those things, I know exactly whose they are, all of them, and wild horses couldn't drag it out of me.
+- Not even a hint?
+    Marit (sly): One of them smells of flour. And one of them smells of iron filings, and got very cross with me when I looked at it. That's all I'm saying.
+- What'll happen to it all?
+    Marit (soft): Col takes it in when it's wet, and hangs it out again when it's dry, and thinks that nobody sees him. He *irons* the vest.
+Sym (focus): "Gloves left on fence. Now more gloves." That's two!
+Marit (calm): And for the third one, you want somebody who writes things down, love. I only hang them up. Ask Ilo. Ilo's always got a case on.
+
+
+=== quest news 4 ===
+when: never
+Ilo (stern): Have you got an appointment?
+Sym (soft): No. It's about the newspaper. Corvin needs to know if anything's happened, and I thought that somebody who investigates things...
+Ilo (focus): When?
+Sym (think): Today?
+Ilo opens the notebook. Ilo licks a finger, and turns over a great many pages.
+Ilo (focus): I can give you yesterday. Today isn't finished. Yesterday at supper time there were forty-four.
+Sym (worry): Forty-four what?
+Ilo (flat): *People.*
+[wait 0.8]
+Ilo (calm): I count them. Every day, when the lamps go on. I start at the mill and I finish at the boat. You can see most of them through the window, and the others you can smell.
+Sym (awe): *Every* day? Why?
+Ilo (stern): Somebody's got to. If there's one missing, you've got to know it *straight away*. Or you'd be looking too late.
+[wait 1.0]
+- And was anybody missing?
+    Ilo (happy): No. They were all there. I did it twice, because Idris was in the wrong house.
+- Do you count yourself?
+    Ilo (think): I do me first. Then I don't have to remember.
+Sym (soft): Ilo, can I put that in the paper?
+Ilo (worry): But it's not *news*. It's the same as always.
+[wait 0.6]
+Ilo tears the page out anyway, very carefully, along the edge.
+Ilo (stern): Forty-four, and one goat. And tell him that it's got to be *spelt* right. It's evidence.
+
+
+=== quest news 5 ===
+when: never
+Corvin (focus): Well? Quick! Who, what, when?
+Sym (focus): Joss hasn't caught anything. It's the twentieth year. And there are gloves on the school fence, and nobody takes them, they only get more.
+Corvin (worry): And?
+Sym (soft): And Ilo's counted everybody. They're all there.
+[wait 1.0]
+He holds out his hand for the page. He reads it standing up. Then he sits down on a bundle of paper, and reads it again.
+Corvin (think): Forty-four.
+Corvin (stern): That can't be right. I've got my delivery list here. I do forty-three. I'll have to print a correction.
+He goes through them on his fingers. The mill, the tower, the inn. He counts out loud, and he does it twice.
+Corvin (worry): Forty-three! Somebody's been counted who isn't... who have I left out?
+Sym (soft): Corvin.
+Corvin: Yes?
+Sym (soft): No. *Corvin*.
+[wait 1.6]
+Corvin (shock): Oh.
+[wait 1.0]
+He takes his glasses off. He hasn't got any glasses. He rubs his eyes anyway, and leaves ink all round them.
+Corvin (soft): Do you know what the front page was, in the city? It was always somebody who *wasn't there* any more. I had a frame made up for it. With a gap for the name.
+- What are you going to print?
+    He doesn't answer. He's already standing at the case.
+- (hand him the biggest letters)
+    You hold out the big ones, the wooden ones. They've been lying in the drawer since he came. He's never had anything to use them for.
+He sets it without a word. It takes a long time, because he hasn't got enough E's, and has to carve one. Then he pulls the lever, and holds up the sheet, and it's still wet.
+Sym (awe): "EVERYBODY HERE."
+Under it, quite small, are all of the names. All the way down to the bottom of the page. The goat's there too.
+[wait 1.0]
+Sym (soft): That's the best thing you've ever printed.
+Corvin (glad_tears): It'll need a correction. I've put myself in twice.
+[wait 0.8]
+He looks at it for a while, with the pencil in his hand.
+Corvin (soft): I'll do it next week.

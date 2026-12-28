@@ -371,3 +371,68 @@ Kass (think): What are you looking at?
 Sym (soft): Nothing. Thank you. That was a very good answer.
 [flag answer_kass]
 [fact Kass: a travelling man hasn't got a chair. (He sat down in his.)]
+
+
+# --- about the neighbours
+
+=== Returned Goods ===
+when: autumn, from 5
+Kass (cross): I sold Aldo a joke. A good one! Hardly used! And now he's brought it *back*.
+Sym (think): What was wrong with it?
+Kass (worry): Nobody laughed. He'd told it to the cows. He'd told it to a *fence*. And then he told it to me, and he stood there, and waited. You know how he waits.
+Sym (sly): And what did you do?
+Kass (sad): I laughed. What would you have done? It was like sending a dog away.
+[wait 0.6]
+Kass (flat): Now he comes on Tuesdays as well.
+
+
+=== A Strong Tide ===
+when: summer, from 44
+Kass (worry): I've been *inspected*. By the captain. She walked round the wagon twice, with her hands behind her back, and she knocked on it.
+Sym (happy): What did she say?
+Kass: "Seaworthy." And then she looked me in the eye. "What's keeping you in port?"
+Sym (sly): And what did you say?
+Kass (think): I couldn't very well say the wheel. She'd just *knocked* on the wheel. So I said, "The tide."
+[wait 0.8]
+Kass (soft): And she turned round, and she looked across at the forge. She took her time about it.
+Kass (shy): "Strong tide," she said.
+
+
+=== In Ink ===
+when: hearts 2, from 8
+Kass (think): I went to the post office. I said to Agda, "If there should ever be anything for me, just keep it here. I haven't got an address. I'm a travelling man."
+Sym (think): What did she say?
+Kass (worry): Nothing. She got out the book. The big one, where everybody's in it. And she turned it round for me.
+[wait 0.8]
+Kass (soft): "Kass. The wagon, opposite the forge." It was in between the joiner's and the lamp. As if it had always been there.
+Sym (soft): When did she write that?
+Kass (soft): I asked her. She said, "The second week."
+[wait 1.0]
+Kass (worry): In *ink*, Sym. I told her that it's rather hasty, ink. And she looked at me over her glasses, and she said, "Is it?"
+
+
+=== The New Shelf ===
+when: quest honest
+Kass (awe): I sold Odile the key. She looked at it for one second. "What does it open?" "Nothing!" I said. "I'll take it."
+Sym (happy): So it's on the shelf.
+Kass (worry): I went and looked. Through the window. Sym, she's had a new one put up. Underneath. There's nothing on it yet.
+Sym (think): A new shelf? How long is it?
+Kass (think): I paced it out on the lane. One thing a month. And allowing a bit extra for lamps.
+[wait 1.0]
+Kass (soft): Twenty years.
+[wait 0.8]
+Kass (happy): It's *appallingly* bad business! I've got nothing like that much rubbish! I'm going to have to buy some in!
+
+
+=== Trader Leaves Tomorrow ===
+when: from 7
+Kass (happy): Have you seen the paper? I'm on the front page! "TRADER LEAVES TOMORROW."
+Sym (think): He had that last week.
+Kass (calm): Last week it was at the bottom. And then there's always the correction. "Contrary to our report, the trader has not left."
+Sym (laugh): Every week?
+Kass (soft): He's got both of them set up in type. He says that he never takes them apart any more, it isn't worth it.
+- Doesn't that bother you?
+    Kass (think): I cut them out. Not the first one. I've got a whole tin full of corrections.
+- What if you really do leave one day?
+    [wait 0.8]
+    Kass (worry): I asked him that. He said, "Then I'd have to print it *wrong*." I didn't like the sound of that at all.

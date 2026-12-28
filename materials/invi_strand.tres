@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/invi_strand.gdshader" id="1_177pm"]
+
+[resource]
+resource_name = "invi_strand"
+render_priority = 0
+shader = ExtResource("1_177pm")
+shader_parameter/warm = null
+shader_parameter/cool = null
+shader_parameter/strength = null

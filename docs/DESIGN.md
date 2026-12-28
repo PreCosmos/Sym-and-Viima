@@ -122,7 +122,7 @@ season is one number, a global shader parameter from 0 to 4, so the whole valley
 together: leaves, grass, light, snow, and the reflection in the lake.
 
 Every model is built by a script in `art/blender/`. The people start from a human base mesh, then
-get a sculpted head, simulated clothes, hair made of locks, and about fifty movements.
+get a sculpted head, simulated clothes, hair made of single strands, and about fifty movements.
 Faces are drawn, not modelled: eyes, brows and mouths are pictures that change with the mood.
 
 The village lies east of the lake. The sun rises behind it and sets behind the forest.

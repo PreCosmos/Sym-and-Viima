@@ -313,3 +313,63 @@ Sym (shock): I never said that it was a *her*.
 Thea (sly): No.
 [flag answer_thea]
 [fact Thea: "That's the only place where I do." Hers are mostly green.]
+
+
+# --- about the neighbours
+
+=== Two Rests Instead of Four ===
+when: winter
+Thea (happy): Agda brought me a letter this morning. She didn't tell me what was in it. She never does.
+Sym (think): She always knows, though. She weighs them.
+Thea (sly): And I knew before she'd got the gate open. It's a long hill. With bad news she stops four times on the way up. Today it was only two.
+Sym (awe): So you hear *her*, and she weighs the *letter*.
+Thea (calm): Between us we've got no need to open them at all.
+[wait 0.6]
+Thea (soft): She read it to me anyway. My niece has had a boy. We were both extremely surprised.
+
+
+=== Eyelids, That Was Him ===
+when: summer
+Thea (sly): I've had a gentleman here. Wim, from the farm. He calls me "young lady".
+Sym (laugh): What did he want?
+Thea (calm): To sit in the shade, and to tell me what he's invented. Today it was eyelids.
+Thea: I said, "Wim, I haven't had any use for mine in forty-one years." And he thought about it for a bit.
+[wait 0.8]
+Thea (happy): And he said, "Then you're owed the money back." And he gave me a button.
+She's sewn it on. It's right at the top, where one can't miss it.
+
+
+=== How Far Everything Is ===
+when: hearts 2, from 6
+Thea (calm): Calla comes by sometimes, when it's dark. She tells me what's up there. And how far.
+Sym (think): In numbers?
+Thea (happy): In numbers! Everybody else says, "Oh, Thea, it's so beautiful." And then they feel dreadful, and pat my hand. She says, "That one's four hundred years away."
+Sym (soft): She means the light. It's been on its way for that long.
+Thea (soft): So I asked her if it's still there. And do you know, she couldn't tell me. She only sees what it was like when it set out.
+[wait 1.0]
+Thea (sly): I said, "Sit down, dear. That's just how I look at everybody."
+
+
+=== The Giant's Whisper ===
+when: quest ending
+Thea (happy): Ottoline was here. With a book, and for her biscuit. We've done chapter one.
+Sym (bright): Does she read well?
+Thea (awe): She does all the voices, Sym. In a *whisper*. There's a giant in it. I had to hold on to my chair.
+Sym (laugh): So it's going well?
+Thea (calm): She takes one biscuit, and she eats it very slowly. And then she says, "Three thousand six hundred and ninety-one."
+[wait 0.6]
+Thea (soft): I've started making them smaller. I don't want her to get through them too fast.
+
+
+=== Somebody Sings, When the Wind's Right ===
+when: evening, from 6
+Thea (soft): Sit down, and be quiet. The wind's from the mill. Sometimes one gets something.
+You sit down. There's the wind. There's a gate. And then, very thin and very far away, there's somebody singing.
+Sym (awe): Is that Linnea? She says that nobody's ever heard her.
+Thea (sly): She says that to me as well.
+- You've got to tell her how good she is!
+    Thea (calm): If you tell a bird that you're listening, it starts to think about its feet.
+- (listen)
+    [wait 1.6]
+    It goes up, and it stays up there for a while, just to look round. Then somebody shuts a window.
+Thea (soft): I clap, of course. One has to. I do it with my gloves on.

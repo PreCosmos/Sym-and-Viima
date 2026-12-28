@@ -11,3 +11,4 @@ shader_parameter/ink = null
 shader_parameter/keep = 0.5
 shader_parameter/use_normal = null
 shader_parameter/dark = null
+shader_parameter/is_hair = true

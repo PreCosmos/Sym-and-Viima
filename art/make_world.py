@@ -58,6 +58,23 @@ BUILDINGS = {
 }
 # Put in when everything else already stands, so that no tree in the valley has to move: x, z, yaw, room.
 LATER = {"hidden_spring": (-16.3, -51.9, -90, 2.3)}
+# Upper Lane and Lower Green came later still: only what stands in their way makes room.
+LANES = {
+    "upper_lane": [(83.5, -9), (74, -12.6), (64, -13.6), (56, -15.8), (52.6, -22), (53.6, -30), (60, -35.4), (72, -37.2), (86, -37.6), (96, -36.4)],
+    "lower_green": [(91, 30.5), (88, 36.6), (80, 40.6), (70, 41.8), (60, 40.6), (54.5, 40.4)],
+}
+HAMLET = {
+    "inn": (71, -21.4, 0, [(-5.6, 7.2, -2.9, 6.6)]), "school": (59.6, -21.8, 0, [(-4.3, 5.5, -2.7, 5.6)]),
+    "post_house": (65.0, -7.4, 180, [(-3.9, 4.7, -2.5, 4.4)]), "library": (54.6, -8.8, 180, [(-5.5, 5.1, -2.7, 4.4)]),
+    "tailor": (62.4, -29.0, 180, [(-4.4, 4.8, -2.6, 4.5)]), "music": (75.4, -30.2, 180, [(-4.9, 6.2, -2.6, 5.0)]),
+    "tower": (57.4, -41.6, 0, [(-4.4, 4.6, -2.8, 4.6)]), "mill": (70.6, -44.2, 0, [(-5.2, 4.4, -3.0, 5.4)]),
+    "farm": (82.6, 48.0, 180, [(-6.3, 6.2, -3.0, 5.0)]), "pottery": (70.2, 48.4, 180, [(-4.2, 5.7, -2.5, 4.8)]),
+    "hull": (58.6, 47.4, 180, [(-5.2, 7.2, -2.6, 5.0)]), "joinery": (78.2, 33.6, 0, [(-4.8, 6.9, -2.6, 5.0)]),
+    "apiary": (65.4, 33.8, 0, [(-6.1, 5.7, -2.6, 5.2)]),
+}
+HAMLET_LAMPS = [(77.4, -10.2, 200), (66.6, -15.6, 20), (55.0, -18.6, 90), (57.6, -35.6, 150), (67.6, -35.6, 200), (81.2, -36.0, 180), (86.6, 34.4, 60), (74.6, 43.2, 0), (64.2, 43.0, 0), (72.4, 39.6, 180)]
+HAMLET_SIGNS = [(80.4, -9.2, 180), (89.6, 34.2, -60)]
+PEARS_MOVED = {(67, 33.5): (72.2, 28.0), (62.5, 36.5): (61.8, 27.4)}
 # Cherry trees: round the square, and two by two along the road to the lake.
 CHERRIES = [(88.6, -1.6), (89.0, -9.5), (78.3, -11.5), (79.0, 24.4), (92.4, -5.2), (87.4, -15.0), (78.2, -19.6), (92.6, -23.6), (64.2, 14.8), (50.6, 8.4), (42.5, 10.0), (41.8, 17.8),
             (33.5, 11.4), (33.2, 19.6), (24.6, 13.2), (23.4, 22.2), (14.6, 14.4), (13.2, 22.8), (4.6, 14.2), (2.2, 22.0), (-6.4, 19.8)]
@@ -122,7 +139,7 @@ def to_line(x, z, line):
 
 def to_yard(x, z, name):
     """Distance to the bare ground round a building, negative inside."""
-    bx, bz, yaw, rects = BUILDINGS[name]
+    bx, bz, yaw, rects = {**BUILDINGS, **HAMLET}[name]
     a = math.radians(yaw)
     u = (x - bx) * math.cos(a) - (z - bz) * math.sin(a)
     v = (x - bx) * math.sin(a) + (z - bz) * math.cos(a)
@@ -154,6 +171,7 @@ def blur(a, r):
 
 
 LINES = {k: catmull(v) for k, v in PATHS.items()}
+NEW_LINES = {k: catmull(v) for k, v in LANES.items()}
 BROOK = catmull(STREAM, .6)
 
 
@@ -195,7 +213,7 @@ def build_height():
     return x, z, blur(h, 1), d, pd, bd
 
 
-def build_ground(h):
+def build_ground(h, everybody=False):
     """Four samples a metre: what covers the soil."""
     n = 2
     x, z = np.meshgrid(X0 + np.arange((NX - 1) * n) * CELL / n, Z0 + np.arange((NZ - 1) * n) * CELL / n)
@@ -204,9 +222,9 @@ def build_ground(h):
     gz, gx = np.gradient(H, CELL / n)
     slope = np.hypot(gx, gz)
     fray = .55 * fbm(x, z, 2.2, 40, 3)
-    pd = np.min([to_line(x, z, l)[0] for l in LINES.values()], 0)
+    pd = np.min([to_line(x, z, l)[0] for l in [*LINES.values(), *(NEW_LINES.values() if everybody else ())]], 0)
     square = np.hypot((x - 82) / 1.12, z - 8)
-    yard = np.min([to_yard(x, z, n) for n in BUILDINGS], 0)
+    yard = np.min([to_yard(x, z, n) for n in [*BUILDINGS, *(HAMLET if everybody else ())]], 0)
     path = np.maximum(smooth(1.45, .75, pd + fray), smooth(7.4, 6.4, square + fray))
     path = np.maximum(path, np.maximum(.8 * smooth(1.5, .2, yard + fray), smooth(.15, -.15, yard)))
     bd = to_line(x, z, BROOK)[0]
@@ -215,7 +233,7 @@ def build_ground(h):
     grass *= 1 - .55 * wood
     for cx, cz, _, room in LATER.values():
         grass *= smooth(room * .50, room * .85, np.hypot(x - cx + .5, z - cz) + fray * .5)
-    bloom = smooth(.02, .42, fbm(x, z, 13, 50, 3)) * (1 - wood) * grass
+    bloom = smooth(-.14, .30, fbm(x, z, 13, 50, 3)) * (1 - wood) * grass
     return x, z, np.stack([path, grass, wood, bloom], -1), slope
 
 
@@ -234,6 +252,20 @@ def hollow(x, z, h, cx, cz, yaw, level):
     u, v = (x - cx) * math.cos(a) - (z - cz) * math.sin(a), (x - cx) * math.sin(a) + (z - cz) * math.cos(a)
     q = np.hypot(u, v - np.clip(v, -.75, .75))
     return np.minimum(h, level - .26 + 1.1 * np.maximum(0, q - .70))
+
+
+def settle(x, z, h):
+    """Level ground for thirteen houses, and two lanes to walk there."""
+    sums, weights, most = 0, 1e-9, 0
+    for n in HAMLET:
+        q = to_yard(x, z, n)
+        w = smooth(6.0, .2, q)
+        level = float(np.mean(h[q < 0]))
+        sums, weights, most = sums + w * level, weights + w, np.maximum(most, w)
+    out = h * (1 - most) + sums / weights * most
+    pd = np.min([to_line(x, z, l)[0] for l in NEW_LINES.values()], 0)
+    out = out + (blur(out, 9) - .04 - out) * smooth(4.5, 1.0, pd) * (1 - .85 * most)
+    return out, pd
 
 
 def scatter(h, density, gap, tries, seed, ok):
@@ -260,9 +292,7 @@ def main():
     level = {n: float(h[int(round((b[1] - Z0) / CELL)), int(round((b[0] - X0) / CELL))]) for n, b in LATER.items()}
     for n, (cx, cz, yaw, _) in LATER.items():
         h = hollow(x, z, h, cx, cz, yaw, level[n])
-    h.astype("<f4").tofile(os.path.join(OUT, "height.bin"))
     gx, gz, ground, slope = build_ground(h)
-    Image.fromarray((np.clip(ground, 0, 1) * 255).astype("uint8"), "RGBA").save(os.path.join(OUT, "ground.png"))
 
     def at(a, px, pz, cell=CELL):
         u, v = (px - X0) / cell, (pz - Z0) / cell
@@ -348,7 +378,23 @@ def main():
         for k in ("bush", "rock", "fern", "stump", "log"):
             props[k] = [p for p in props[k] if math.hypot(p[0] - px, p[2] - pz) > 1.3]
         props["cherry"].append([px, round(at(h, px, pz), 3), pz, round(i * 2.4 % 6.283, 2), round(.94 + .09 * (i * 5 % 4), 2)])
-    built = {n: [round(b[0], 2), round(at(h, b[0], b[1]), 3), round(b[1], 2), b[2]] for n, b in BUILDINGS.items()}
+    # Now the new lanes.
+    h, lanes = settle(x, z, h)
+    h.astype("<f4").tofile(os.path.join(OUT, "height.bin"))
+    ground = build_ground(h, True)[2]
+    Image.fromarray((np.clip(ground, 0, 1) * 255).astype("uint8"), "RGBA").save(os.path.join(OUT, "ground.png"))
+    for p in props["pear"]:
+        p[0], p[2] = PEARS_MOVED.get((p[0], p[2]), (p[0], p[2]))
+    trees = ("oak", "maple", "birch", "pine", "willow", "cherry")
+    posts = [(a, b) for a, b, _ in HAMLET_LAMPS + HAMLET_SIGNS]
+    for k in props:
+        far = 1.9 if k in trees else .7
+        props[k] = [p for p in props[k] if k in ("pear", "lily", "reed") or at(lanes, p[0], p[2]) > (2.5 if k in trees else 1.6)
+                    and min(float(to_yard(p[0], p[2], n)) for n in HAMLET) > far and min(math.hypot(p[0] - a, p[2] - b) for a, b in posts) > far]
+        for p in props[k]:
+            if k != "lily":
+                p[1] = round(at(h, p[0], p[2]), 3)
+    built = {n: [round(b[0], 2), round(at(h, b[0], b[1]), 3), round(b[1], 2), b[2]] for n, b in {**BUILDINGS, **HAMLET}.items()}
     built["seed_corner"] = [46.5, round(at(h, 46.5, 25.5), 3), 25.5, 0]      # two old walls round Game.SEED_TILE
     # A bridge rests on its two ends.
     bx, bz, yaw, _ = BUILDINGS["bridge"]
@@ -358,8 +404,8 @@ def main():
         built[n] = [cx, round(level[n], 3), cz, yaw]
         for k in props:
             props[k] = [p for p in props[k] if math.hypot(p[0] - cx, p[2] - cz) > room + (.9 if k in ("oak", "maple", "pine", "birch") else 0)]
-    things = {"lamp_post": [[a, round(at(h, a, b), 3), b, y] for a, b, y in LAMPS], "signpost": [[a, round(at(h, a, b), 3), b, y] for a, b, y in SIGNPOSTS], "fence": fences(lambda a, b: at(h, a, b))}
-    data = {"x0": X0, "z0": Z0, "cell": CELL, "nx": NX, "nz": NZ, "paths": {k: [[round(float(c), 2) for c in p] for p in l[::3]] + [[round(float(c), 2) for c in l[-1]]] for k, l in LINES.items()},
+    things = {"lamp_post": [[a, round(at(h, a, b), 3), b, y] for a, b, y in LAMPS + HAMLET_LAMPS], "signpost": [[a, round(at(h, a, b), 3), b, y] for a, b, y in SIGNPOSTS + HAMLET_SIGNS], "fence": fences(lambda a, b: at(h, a, b))}
+    data = {"x0": X0, "z0": Z0, "cell": CELL, "nx": NX, "nz": NZ, "paths": {k: [[round(float(c), 2) for c in p] for p in l[::3]] + [[round(float(c), 2) for c in l[-1]]] for k, l in {**LINES, **NEW_LINES}.items()},
             "stream": [[round(float(c), 3) for c in p] for p in BROOK], "buildings": built, "things": things, "garden": GARDEN, "props": props}
     with open(os.path.join(OUT, "world.json"), "w", newline="\n") as f:
         json.dump(data, f, separators=(",", ":"))
@@ -418,7 +464,7 @@ def preview(path, h, d, ground, props):
                 dr.ellipse([u - r * s, v - r * s, u + r * s, v + r * s], fill=col[k], outline="#2a2a2a" if r > 3 else None)
     p = lambda a, b: ((a - X0) / CELL * n, (b - Z0) / CELL * n)
     dr.line([p(a, b) for a, b, _ in BROOK], fill="#5fb6d0", width=9)
-    for name, (bx, bz, yaw, rects) in BUILDINGS.items():
+    for name, (bx, bz, yaw, rects) in {**BUILDINGS, **HAMLET}.items():
         a = math.radians(yaw)
         for l, r, b, f in rects:
             q = [p(bx + u * math.cos(a) + v * math.sin(a), bz - u * math.sin(a) + v * math.cos(a)) for u, v in ((l, b), (r, b), (r, f), (l, f))]

@@ -1,0 +1,142 @@
+# Thirty-One Years Overdue: Ottoline, Petra, Aldo, Hollis, Ottoline.
+
+
+=== quest overdue 1 ===
+when: never
+Ottoline (soft): Sym. Come here. Not so loudly.
+You hadn't said anything. You stop thinking so hard.
+Ottoline (calm): What do you see on this shelf?
+Sym (focus): Books. "How to Begin." "How to Carry On." And then there's a gap.
+Ottoline (soft): "How to Finish Things. Volume One." It's been out for thirty-one years.
+[wait 0.6]
+Sym (shock): Thirty-one *years*?
+Ottoline (calm): I didn't want to make a fuss.
+She pulls out a drawer. It takes her no time at all to find the card. It's the very first one in there.
+Sym (awe): It says... Petra? *Petra's* got it?
+- How many biscuits is that?
+    Ottoline (calm): One thousand six hundred and twelve. I worked it out during a wet spring.
+- Why haven't you ever asked her?
+    Ottoline (soft): She's got an anvil. And one doesn't like to interrupt. She might be on the last page.
+- I'm sure she's got a good reason.
+    Ottoline (soft): I'm sure that she's got a good *hammer*.
+Ottoline (calm): I do the great inventory this year. Everything in this house is where it belongs, except for that. Go and ask her, would you? Quietly.
+Ottoline (soft): You needn't bring it back by force. I'd only like to know how it's getting on.
+
+
+=== quest overdue 2 ===
+when: never
+Sym (worry): Petra. It's about a book.
+Petra (flat): No.
+Sym: You borrowed it when you were little. It's called "How to Finish Things".
+[wait 1.0]
+The hammer stops in the air. It stays there for a bit. You've seen Petra pick up red-hot iron with less respect.
+Petra (worry): Does she know?
+Sym (soft): She's known for thirty-one years.
+Petra (shock): She said "Good morning" to me. On *Tuesday*.
+Sym (think): I think that she meant it.
+[wait 0.6]
+Petra (calm): I wasn't tall enough for the desk. Had a hinge I couldn't get done. My first. Went wrong every time, right at the end.
+Petra: Read up to page nine. Shut the book. Went and did the hinge.
+Sym (think): What's on page nine?
+Petra (flat): Haven't got time.
+- And the hinge?
+    She points with her chin. It's on the door of the forge. You've gone in and out through that door all your life, and it's never made a sound.
+- And you never read the rest?
+    Petra (think): Didn't need to. Hinge was done.
+Sym (bright): So where is it now?
+Petra: Lent it. To Aldo.
+Sym (worry): You lent out a *library book*?
+[wait 0.6]
+Petra (soft): He looked like somebody with a hinge.
+
+
+=== quest overdue 3 ===
+when: never
+Aldo (happy): A book from Petra? Oh, I remember! It was quite a heavy one! But I took it *lightly!*
+He waits. He's got such an open, hopeful face.
+- (laugh)
+    Aldo (joy): You see? It's not me! It's the *audience!*
+- (don't laugh)
+    [wait 1.2]
+    Aldo (soft): It's all right. Some of them are slow-ripening.
+Sym (soft): Did you finish it?
+Aldo (laugh): "How to Finish Things"? No! I couldn't put it down, and then I got to page nine, and I put it down!
+Sym (think): Page *nine*?
+[wait 0.6]
+Aldo (soft): I had a sentence, you see. I'd been working on it since the spring. I'd go up to Berit in the yard, and I'd say, "Berit, would you..." And she'd look at me.
+Aldo (shy): And then I'd say, "...pass me that bucket."
+[wait 0.6]
+Sym (laugh): How often?
+Aldo (happy): We had *such* a lot of buckets.
+Aldo (soft): And then I read page nine. I laid it down on the wall, and I walked straight over there. And I said the whole thing. Right up to the question mark.
+[wait 0.8]
+Sym (soft): What did she say?
+Aldo (glad_tears): She said, "I've been holding this bucket since *April*, Aldo."
+Sym (soft): And the book?
+Aldo (bright): Gave it to Hollis! For a joke! He'd made three chairs, with three legs each. I said to him, "Here, this'll give you a leg up!"
+[wait 1.4]
+Aldo (worry): He didn't laugh either. He asked me if he could keep it for a bit.
+
+
+=== quest overdue 4 ===
+when: never
+Hollis (worry): The book. Yes. I've got it. I was going to bring it back when I'd finished.
+[wait 0.5]
+Hollis (think): Have you seen my pencil?
+Sym (soft): Behind your ear.
+It's on the workbench. There isn't a speck of dust on it. Everything round about it has got half a drawer lying on top, or one leg missing.
+Sym (think): How far have you got?
+Hollis (shy): Page nine.
+Sym (awe): What *is* it with page nine?
+He opens it for you. He doesn't have to look for the place. There's only one sentence on the whole page, right in the middle.
+Sym (focus): "Now shut this book, and go and do it."
+[wait 1.2]
+Hollis (worry): So I shut it. One's got to be fair. And I went off to do it, and then there was something that had to be done first. And one can't very well start on page ten if one hasn't done page *nine*.
+Sym (soft): No. That'd be cheating.
+Hollis (nod): I open it every morning. In case it says something different.
+[wait 0.8]
+He looks over at something in the corner, under a sheet. He looks away again.
+- Shall I take the book back?
+    Hollis (worry): You could. It's hers. It's only...
+    He's still holding it. You don't think he knows that.
+- What was it that you wanted to finish?
+    Hollis (soft): There's one thing that I'd like to do properly. The others are more so as not to be rude to the wood.
+Hollis (soft): Tell Ottoline that I'm sorry. Tell her that I'm nearly there.
+Sym (think): On page nine.
+Hollis (calm): It's a very long page.
+
+
+=== quest overdue 5 ===
+when: never
+Sym (soft): Hollis has it. He's on page nine.
+[wait 0.8]
+Ottoline (soft): Yes. They all are.
+Sym (worry): You *know* what's on page nine?
+Ottoline (calm): I know what's on page ten, too. Nothing. After page nine they were never cut open. It's thirty years old, and it's never been read to the end by anybody.
+[wait 0.6]
+Sym (think): And volume two?
+Ottoline (sly): There isn't one. I write to the author every spring. He says that he's nearly finished.
+You try to laugh quietly. It comes out of your nose.
+Sym (soft): Petra finished a hinge. And Aldo finished a sentence. He'd been stuck in it since April.
+Ottoline goes very still.
+Ottoline (awe): It *works*?
+Sym (soft): I think it's the best book in the house.
+[wait 1.0]
+Ottoline (soft): Come round to this side of the desk. Nobody's ever allowed round here. Give me your hand.
+She puts your finger on the wood. There's something there. You can't see it, but you can feel it. Five letters, crooked, and very deep.
+Sym (focus): P, E, T...
+Ottoline (soft): She couldn't see over the top. She had soot on her nose, and she pushed so hard that it went right through the card.
+Ottoline (soft): It was my first day. It was the first book that I ever lent to anybody.
+[wait 1.0]
+Ottoline (soft): I said, "Bring it back when you've finished." And she said, "And if I don't?" And I hadn't been a librarian for ten minutes. I didn't know what one says.
+- What did you say?
+    Ottoline (soft): I said, "Then you'll just have to keep it for as long as it takes."
+- (say nothing, and leave your finger where it is)
+    [wait 1.0]
+    Ottoline (soft): So I told her that it would take as long as it takes.
+[wait 1.0]
+She takes the old card, and crosses out "Petra", with a ruler. Underneath it she writes "Hollis". And in the column where the date goes, she writes, in beautiful small letters, "When it's done."
+Ottoline (calm): There. Now it isn't overdue.
+[wait 0.8]
+Sym (think): And the one thousand six hundred and twelve biscuits?
+Ottoline (soft): Those I'd like.

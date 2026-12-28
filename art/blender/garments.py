@@ -142,12 +142,14 @@ class Fit:
         q.x = sd * max(q.x * sd, .0035 * smooth(s.b.crotch, s.b.crotch - .03, p.z))
         return q
 
-    def trousers(s, low, col, col2=None, room=.016, grow=.075, soft=2):
-        """Tucked in at height `low` (the top of the boots)."""
+    def trousers(s, low, col, col2=None, room=.016, grow=.075, soft=2, up=9.0):
+        """Tucked in at height `low` (the top of the boots). up: nothing above this, because a skirt hides it."""
         w = s.waist
         tr = s.W.cut({THIGH, CALF, WAIST}, lambda p, n: s.own_side(p, p + n * (.010 + room * smooth(low - .02, low + .10, p.z) * smooth(w, w - .12, p.z))), keep=lambda p: low - .05 < p.z < w + .012, relax=3)
         tr = s.W.drape(tr, lambda p: max(smooth(w - .05, w - .01, p.z), smooth(low + .03, low, p.z)), frames=26, stiff=12, bend=.8, grow=grow)
+        whole, tr.f = tr.f, [f for f in tr.f if min(tr.v[i].z for i in f) < up]
         tr.emit(s.mb, lambda p, n: mix(col, col2 or shade(col, .82), smooth(low + .22, low, p.z)), s.near, soft_n=soft, back=False)
+        tr.f = whole
         s.worn.append(tr)
         return tr
 
@@ -222,7 +224,7 @@ class Fit:
         ve.relax(.3)
         if under:
             cover = ve.bvh()
-            under.limit(s.b.tree, lambda p: off * .56 if cover.find_nearest(p)[3] < .020 and (sleeve or abs(p.x) < s.sx) else None)
+            under.limit(s.b.tree, lambda p: off * (.56 if sleeve else lerp(.56, .26, smooth(.55, .80, abs(p.x) / s.sx))) if cover.find_nearest(p)[3] < .020 and (sleeve or abs(p.x) < s.sx) else None)
         near = s.near
         if not sleeve:                                    # a waistcoat stays where the ribs are, whatever the arms do
             ve.part, near = ["trunk"] * len(ve.v), lambda p: s.b.weight_on("trunk", p)
@@ -459,7 +461,7 @@ class Fit:
 # ======================================================================= hair
 def hairline(a):
     a = abs((a + 180) % 360 - 180)
-    return lerp(46, -4, smooth(38, 84, a)) if a < 84 else lerp(-4, -46, smooth(84, 130, a))
+    return lerp(37, -4, smooth(38, 84, a)) if a < 84 else lerp(-4, -46, smooth(84, 130, a))
 
 
 def follow(s, name):
@@ -488,10 +490,36 @@ def follow(s, name):
     return w
 
 
-def swept(H, to, end, n=24, span=(-122, 122), lift=.024, w=.021, skip=None, layers=2, tint=None, rise=0.0, start=2):
-    """All hair combed from the hairline towards one point."""
+BANGS = {        # for each lock: where it starts, the middle, the tip (x, z), half its width
+    "swept": [((-.050, 66), (-.066, .076), (-.094, .004), .0165), ((-.030, 68), (-.034, .082), (-.070, .022), .0170), ((-.012, 70), (.000, .086), (-.036, .030), .0160), ((.010, 70), (.036, .084), (.014, .026), .0165), ((.030, 68), (.066, .078), (.062, .014), .0170), ((.050, 64), (.092, .066), (.104, -.014), .0160)],
+    "straight": [((x * .8, 66), (x, .074), (x * 1.04, .010 - abs(x) * .22), .0160) for x in (-.094, -.070, -.046, -.022, .002, .026, .050, .074, .096)],
+    "parted": [((m * .006, 72), (m * x, .080 - x * .1), (m * (x + .030), .034 - x * .60), .0165) for m in (1, -1) for x in (.022, .048, .074)],
+    "wispy": [((-.040, 66), (-.044, .072), (-.062, .012), .0090), ((-.014, 68), (-.018, .076), (-.026, .016), .0085), ((.012, 68), (.010, .076), (.000, .008), .0090), ((.036, 66), (.044, .072), (.052, .012), .0090), ((.070, 62), (.084, .060), (.100, -.020), .0100), ((-.070, 62), (-.084, .060), (-.100, -.020), .0100)],
+    "spiky": [((x * .7, 68), (x * .9, .082), (x * 1.12 + d, .012 + h), .0150) for x, d, h in ((-.090, -.010, -.020), (-.062, .010, .000), (-.036, -.012, .008), (-.008, .012, .002), (.020, -.008, .012), (.048, .012, -.002), (.076, .004, -.014))],
+    "curtain": [((m * .008, 72), (m * (.030 + .030 * i), .078 - .008 * i), (m * (.076 + .020 * i), .010 - .034 * i), .0170) for m in (1, -1) for i in range(3)],
+}
+
+
+def bangs(H, kind, long=1.0, m=1, wild=.004):
+    """A fringe. Half of what makes a drawn face young, and all of what makes it somebody's."""
+    hd, r = H.h, H.rnd
+    j = lambda: r.uniform(-wild, wild)
+    for (x0, el), (mx, mz), (tx, tz), w in BANGS[kind]:
+        x0, mx, tx = x0 * m, mx * m, tx * m
+        tz = .060 + (tz - .060) * long
+        pts = [hd.out(aim(x0 * 420, el), .010), hd.at(mx, mz, .034), hd.at((mx + tx) / 2 + (tx - mx) * .16 + j(), (mz + tz) / 2, .033), hd.at(tx + j(), tz + j(), .018)]
+        H.lock(pts, w, .010, n=20, root=.45, taper=2.3, twist=r.uniform(-14, 14))
+
+
+def swept(H, to, end, n=24, span=(-122, 122), lift=.024, w=.021, skip=None, layers=2, tint=None, rise=0.0, start=2, back=(122, 238), via=None):
+    """All hair combed from the hairline towards one point. via: the way round the back for hair from the other side of the face."""
     hd, r = H.h, H.rnd
     to = Vector(to).normalized()
+
+    def comb(d0, t, a):
+        if via is None or not -180 < a < -8:
+            return slerp(d0, to, t)
+        return slerp(d0, via, t * 2) if t < .5 else slerp(via, to, t * 2 - 1)
     for lay in range(layers):
         m = n - lay * 3
         for i in range(m):
@@ -502,12 +530,12 @@ def swept(H, to, end, n=24, span=(-122, 122), lift=.024, w=.021, skip=None, laye
             pts = []
             for j in range(6):
                 t = j / 5
-                d = slerp(d0, to, t * .93)
+                d = comb(d0, t * .93, a)
                 pts.append(hd.out(d, lerp(.002 if lay == 0 else .006, lift + lay * .006, math.sin(min(1, t * 1.3) * math.pi / 2)) + rise * math.sin(t * math.pi)))
             pts.append(end + Vector((r.uniform(-.008, .008), r.uniform(-.004, .004), r.uniform(-.008, .008))) * H.k)
             H.lock(pts, w * r.uniform(.88, 1.12), .010, n=26, root=.16 if lay == 0 else .5, taper=9, twist=r.uniform(-10, 10), tone=tint(a) if tint else None)
     for i in range(11):                          # the nape goes up
-        a = lerp(122, 238, i / 10)
+        a = lerp(*back, i / 10)
         d0 = aim(a, -43)
         pts = [hd.out(slerp(d0, to, j / 5 * .9), lerp(.004, lift * .8, j / 5)) for j in range(6)] + [end]
         H.lock(pts, w * .9, .009, n=18, root=.5, taper=9, tone=tint(a) if tint else None)
@@ -518,7 +546,7 @@ def bun(H, c, r, axis, turns=1.25, strands=5, w=.46):
     u = axis.orthogonal().normalized()
     v = axis.cross(u)
     n0 = len(H.mb.v)
-    H.mb.ball(c, (r * .84,) * 3, shade(H.col, .80), 18, 12, mat="hair", w={"Head": 1})
+    H.mb.ball(c, (r * .84,) * 3, shade(H.col, .80), 18, 12, mat="hair_core" if H.fine else "hair", w={"Head": 1})
     for i in range(n0, len(H.mb.v)):
         H.mb.n[i] = (H.mb.v[i] - c).normalized()
         H.mb.uv[i] = (.3, .2)
@@ -574,9 +602,10 @@ def braid(H, pts, r0, r1, n, w=None, tie=None):
         q = p + up * R * .55 * g
         ax = (d + up * -.75 * g).normalized()
         n0 = len(H.mb.v)
-        L = (path[-1] - path[0]).length / n * 1.9 + R * .5
+        L = max((path[-1] - path[0]).length / n, sum((b - a).length for a, b in zip(path, path[1:])) / len(path[1:]) if (path[-1] - path[0]).length < .05 * k else 0) * 1.9 + R * .5
         ws = w(p) if w else {"Head": 1}
-        H.mb.tube([q - ax * L * .5, q, q + ax * L * .5], [(R * .40, R * .32), (R, R * .80), (R * .40, R * .32)], mix(H.col, H.tip, .15 + .35 * (i % 2) + .3 * t), 10, 7, "hair", up=nor, ws=ws)
+        H.mb.tube([q - ax * L * .5, q, q + ax * L * .5], [(R * .40, R * .32), (R, R * .80), (R * .40, R * .32)], mix(H.col, H.tip, .15 + .35 * (i % 2) + .3 * t), 10, 7, "hair_core" if H.fine else "hair", up=nor, ws=ws)
+        H.tuft(q - ax * L * .56, q + ax * L * .56, up, nor, R * 1.04, R * .86, ws, n0 + (len(H.mb.v) - n0) // 2, .10 if i % 2 else -.04)
         for v in range(n0, len(H.mb.v)):
             e = H.mb.v[v] - q
             H.mb.n[v] = (e - ax * e.dot(ax) + nor * R * .5).normalized()
@@ -648,8 +677,9 @@ def glasses(s, r=.034, col="#c9a24a"):
     hd, k, mb = s.h, s.h.k, s.body
     cs = []
     for m in (1, -1):
-        p = hd.at(m * .046, -.020, .0)
-        c = Vector((m * .046 * k + hd.o.x, hd.at(0, -.03, .0).y - .010, p.z))
+        ex, ez = s.sp["eye"][:2]
+        p = hd.at(m * ex, ez, .0)
+        c = Vector((m * (ex + .001) * k + hd.o.x, hd.at(0, -.03, .0).y - .010, p.z))
         gold(mb, c, r * k, .0017, (m * -.10, -1, .06), {"Head": 1}, col)
         cs.append(c)
         a = c + Vector((m * r * k, .004, .006))

@@ -1,0 +1,24 @@
+# What Lunet says when she's given something. It's equipment.
+
+
+=== gift lunet love ===
+when: always
+Lunet (awe): I needed that. For plan four.
+Sym (happy): What's plan four?
+Lunet (stern): I couldn't tell you before. You'd have thought that I was *asking*.
+
+
+=== gift lunet like ===
+when: always
+Lunet (calm, nod): Good. That's useful. You can hold it until I need it.
+
+
+=== gift lunet other ===
+when: always
+Lunet throws it up in the air, and watches it come down.
+Lunet (think): It's not a flyer. But it tried.
+
+
+=== gift lunet turnip ===
+when: always
+Lunet (stern): That's so that things *don't* fly.

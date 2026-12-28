@@ -1,0 +1,26 @@
+# What Ottoline says when Sym gives her something.
+
+
+=== gift ottoline love ===
+when: always
+Ottoline says nothing at all. She opens the big ledger, and she writes it down, with the date.
+Ottoline (soft): There's a column for what I'm owed, and there's a column for *this*. I've had to rule more lines.
+
+
+=== gift ottoline like ===
+when: always
+Ottoline (calm): How kind. I'll put it on the desk, and people will ask me about it, and I shall be mysterious.
+
+
+=== gift ottoline other ===
+when: always
+Ottoline (think): Now, where does one file you?
+[wait 0.8]
+Ottoline (soft): Under S. It's from Sym.
+
+
+=== gift ottoline turnip ===
+when: always
+Ottoline (calm): I've read about these.
+[wait 0.6]
+Ottoline (soft): It didn't end well.

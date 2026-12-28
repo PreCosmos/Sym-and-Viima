@@ -1,0 +1,123 @@
+# A Coat for Nobody. Fabian has made the best thing he ever made, and it fits nobody he can think of.
+
+
+=== quest coat 1 ===
+when: never
+Fabian (worry): Come in, shut your eyes, open them, and *say* something.
+It's a coat. It's the blue that the sky goes ten minutes after you ought to have gone home. It hangs there as if it were just about to turn round.
+[wait 0.8]
+Sym (awe): Oh, Fabian.
+Fabian (glad_tears): I know. I did it in one night. I didn't measure, I didn't draw it, I only *cut*. And it's the best thing I've ever made in my life.
+Sym (happy): Who's it for?
+Fabian (sad, sad): That's just *it*. Nobody! It's got to be somebody, a sleeve doesn't come from nowhere! But I've been through the whole book, and there's no such person.
+- Have you tried it on Augustin?
+    Fabian (flat): He's swimming in it. He was very brave.
+- Could you make it smaller? Or bigger?
+    Fabian (shock): Could you make a *Tuesday* smaller? It's finished! It's the rest of us that's wrong!
+- What's this in the pocket?
+    Fabian (calm, wave): Oh, that's only my card. I put one into every coat. It's for whoever wears it. One must never read it beforehand, it's bad luck, and also it's private.
+Fabian (think): Somebody tall. Somebody with a bit of a *back*. What about Osk, at the mill?
+Sym (worry): He's afraid of breaking things.
+Fabian (stern): Then he'll be careful with it. Go on. And if he sneezes, get in between.
+
+
+=== quest coat 2 ===
+when: never
+Sym (happy): Osk? Could you try something on for me?
+Osk looks at the coat. He looks at his hands. He goes away and washes them. He comes back, looks at them, and goes away and washes them again.
+Osk (worry): It's too good.
+Sym (soft): It's only a coat.
+Osk (soft): It isn't, though.
+He puts it on the way you'd lift a bird out of a chimney. Then he stands there. He doesn't move at all.
+[wait 1.0]
+Sym (worry): Osk? You can breathe.
+Osk (worry): Can't. Buttons.
+The sleeves come to an end a long way before Osk does. He looks down at his wrists. They seem to be as surprised as he is.
+Osk (calm): Short.
+Sym (sad): Yes. What a shame. You look nice.
+[wait 0.6]
+Osk (think): Feels like there's somebody in it already.
+A moth lands on the collar. Osk apologises to it, and to the coat, and to you, and takes one arm out at a time.
+Osk (soft): Try Bram. At the inn. He's got ordinary arms.
+
+
+=== quest coat 3 ===
+when: never
+Bram (joy, clap): For *me?* No? Never mind! Let me just wipe my hands! Oh, look at it. It's like the skin on a good custard.
+He gets one arm in, and then the other. There's a small sound. It's the coat, asking you for help.
+Bram (sad): It won't meet in the middle, will it?
+Sym (worry): Not without a run-up.
+Bram (soft, reach): What have we got here? There's a card in the pocket.
+Sym (shock): I don't think you're supposed to...
+[wait 0.6]
+Bram reads it. His chin starts to go.
+Bram (tears): "To whoever is wearing this. You look just right. Somebody's looking forward to you."
+[wait 1.0]
+Bram (glad_tears): In every coat? He puts one in *every coat?* I've had mine for six years, I thought that it was the laundry ticket! I've never had my glasses on!
+Sym (worry): Bram, the lapel...
+Bram (glad_tears, sad): I know! I'm crying on it! I'm so sorry! It's the nicest thing I've ever ruined!
+- (dab at the lapel with his apron)
+    The apron has got gravy on it. You both look at the lapel. You agree not to mention the gravy.
+- It'll dry.
+    Bram (tears): That's what I say about the washing-up!
+Bram (soft): I'll tell you something, as a cook. You only get a thing like that right if you've had the taste of it in your mouth for *years*. He knows who that's for. He just doesn't know that he knows.
+Bram (think): Ask his aunt. She lives with him. And she measures everything.
+
+
+=== quest coat 4 ===
+when: never
+Edda (calm): Put it on the bench. Under the lamp. No, don't tell me anything. I like to hear it from the coat.
+She puts a clockmaker's glass in her eye. She goes over it slowly, from the collar to the hem, as if it were ticking.
+Edda (focus): Left shoulder, a finger lower than the right. That's somebody who carries shears on that side.
+Edda (focus): The right cuff's a bit wider. That's for a pincushion. The inside pocket's exactly as deep as a tin of chalk.
+[wait 0.6]
+Edda (calm): And that's gravy.
+Sym (shy): That's Bram.
+Edda (soft): And here, at the back of the neck. He's cut it a little bit high. That's for somebody who's always looking down at other people's hems, and gets cold there.
+[wait 1.0]
+Sym (awe): Edda. That's *Fabian*.
+Edda (calm): Yes. I've had those measurements since he was nine. I let his sleeves down myself.
+- Why haven't you told him?
+    Edda (calm): I told him once that he had ink on his nose. He said that I was biased.
+- He's looked through the whole book!
+    Edda (flat): He isn't in the book. I've looked. There's a page with his name on it, and it says, "See Augustin."
+Edda (soft): He'll have seen it in the mirror, while he was working. Out of the corner of his eye. And he'll have thought, *who's that? That one could do with a coat.*
+[wait 0.8]
+Edda (calm, offer): Take it back to him, and tell him to put it on. From you he'll have to take it. You're a customer.
+
+
+=== quest coat 5 ===
+when: never
+Fabian (worry): Well? Who is it? Don't spare me. Is it somebody from *abroad?*
+Sym (soft): Put it on, Fabian.
+[wait 0.8]
+Fabian (laugh, wave): Very funny. No, who is it?
+Sym: Put it on.
+Fabian (stern): I'm the *tailor*, Sym. I don't go in the coat. I stand next to it, with my head on one side. That's the whole...
+- (hold the coat open for him)
+    You hold it by the shoulders, as he's done for you, and for everybody. He looks at it. Nobody's ever been on that side of it.
+- Augustin says you're a coward.
+    [wait 0.8]
+    Fabian (shock): Augustin! In front of a *customer!*
+- Then try it for me. So that I can see how it falls.
+    Fabian (flat): That's a tailor's trick. I taught you that trick.
+    Sym (soft): Yes.
+One arm. The other arm. He gives a little shrug, to settle it, the way he tells everybody to.
+[wait 1.4]
+He doesn't say anything. You've known him all your life, and you hadn't known that it was possible.
+Fabian (worry): It's a coincidence. It's a very common... I'm sure that there are lots of people with a...
+He's put his hand into the pocket. He isn't looking for anything. It's only where a hand goes.
+[wait 1.0]
+He takes out the card. He knows what's on it. He's written three hundred and four of them.
+[act fabian sad]
+He reads it anyway.
+[wait 1.6]
+Fabian (soft): I always wondered if anybody ever *read* those.
+[wait 0.8]
+Fabian (glad_tears): They're rather good, aren't they?
+Somebody has stopped behind you. It's Edda. She's holding a watch in her hand, as if she'd known to the minute.
+"Does it fit?" she says.
+Fabian (tears): It's got *gravy* on it!
+"But does it fit?"
+[wait 1.0]
+Fabian (glad_tears): Yes, Auntie. It fits.

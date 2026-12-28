@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFilter
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "textures", "faces")
 os.makedirs(OUT, exist_ok=True)
 C = 512            # pixels per cell
-SS = 3             # supersampling
+SS = int(os.environ.get("SS", 3))       # supersampling
 N = C * SS
 EYES = ["open", "half", "closed", "happy", "wide", "soft", "stern", "tears"]
 MOUTHS = ["smile", "talk", "open", "oh", "flat", "sad", "grin", "pout"]
@@ -113,9 +113,9 @@ def iris(col, deep=None, glow=None, seed=1):
     c += (np.clip(glow * 1.18 + .06, 0, 1) - c) * (cres * .80)[..., None]
     ring = np.clip((r - .80) / .16, 0, 1) ** 1.3
     c += (deep * .62 - c) * (ring * .92)[..., None]
-    pr = np.hypot(U / .36, (V - .02) / .44)
+    pr = np.hypot(U / .33, (V - .06) / .35)
     pupil = np.clip((1.12 - pr) / .22, 0, 1)
-    c += (deep * .34 - c) * pupil[..., None]
+    c += (deep * .46 - c) * pupil[..., None]
     halo = np.exp(-((pr - 1.28) / .17) ** 2) * .34
     c += (base * 1.1 - c) * halo[..., None]
     a = np.clip((1.0 - r) / .035, 0, 1)
@@ -139,9 +139,14 @@ class Style:
     skin = "#c9826a"
     flick = 3
     bags = 0
+    smile = (.46, .13)                       # half width, and how far the corners go up
 
     def __init__(self, **k):
         self.__dict__.update(k)
+        self.lift, self.open = .30 + self.lift * .80, .20 + self.open * .80      # drawn eyes are taller than real ones
+        self.width, self.lash = self.width * 1.05, .22 + self.lash * .95
+        self.crease *= .75
+        self.lower *= .75
 
 
 def eye_cell(s, kind):
@@ -234,7 +239,8 @@ def mouth_cell(s, kind):
             L.put(poly(np.concatenate([top, (top * [.95, 1] - [0, show_teeth])[::-1]]), .001) * m, teeth)
         line(np.concatenate([top[::1], bottom]), [.024, .030, .024, .020, .026, .024])
     if kind == "smile":
-        line(bez([-.50, .10], [-.26, -.10], [.26, -.10], [.50, .10]), [.004, .034, .046, .034, .004])
+        w, up = s.smile
+        line(bez([-w, .02 + up], [-w * .52, -.12], [w * .52, -.12], [w, .02 + up]), [.010, .036, .046, .036, .010])
         line(bez([-.15, -.24], [-.05, -.28], [.05, -.28], [.15, -.24]), [.002, .020, .002], lip, .7)
     elif kind == "flat":
         line(bez([-.36, .00], [-.12, -.03], [.12, -.03], [.36, .00]), [.004, .034, .040, .034, .004])
@@ -258,8 +264,8 @@ def mouth_cell(s, kind):
 
 
 STYLES = {
-    "sym": (Style(lift=.47, open=.44, width=.62, outer=.12, lash=.74, wing=.35, crease=.9, lower=.7, flick=2, ink="#2c1f22", warm="#8c5240", skin="#bf7d62"),
-            dict(col="#6f9a4a", deep="#26401f", glow="#d3dd7a")),
+    "sym": (Style(lift=.50, open=.40, width=.63, outer=-.01, inner=-.05, lash=.72, wing=.22, crease=.9, lower=.6, flick=1, smile=(.60, .22), ink="#2c1f22", warm="#8c5240", skin="#bf7d62"),
+            dict(col="#79a650", deep="#33562a", glow="#e2ec8e")),
     "vima": (Style(lift=.58, open=.52, width=.66, outer=.17, lash=1.0, wing=.95, ink="#231a2c", warm="#8f4a52", skin="#c98a76"),
              dict(col="#e39b2a", deep="#6a2c18", glow="#ffe489")),
     "maya": (Style(lift=.43, open=.37, width=.62, outer=.13, lash=.85, wing=.5, crease=1.2, lower=.8, bags=1, flick=2, ink="#2b2630", warm="#8a5a50", skin="#bd8468"),
@@ -343,6 +349,9 @@ def preview(name, path):
     out = out * (1 - l[..., 3:]) + l[..., :3] * l[..., 3:]
     Image.fromarray((np.clip(out, 0, 1) * 255).astype("uint8")).resize((1200, 1200), Image.LANCZOS).save(path)
 
+
+import folk_looks                                   # the people of Upper Lane and Lower Green
+STYLES.update(folk_looks.styles(Style))
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("preview=")]

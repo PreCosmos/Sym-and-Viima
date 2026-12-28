@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/strand.gdshader" id="1_2li1o"]
+
+[resource]
+resource_name = "strand"
+render_priority = 0
+shader = ExtResource("1_2li1o")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(0.8509804, 0.5411765, 0.5019608, 1)
+shader_parameter/edge_width = 0.1
+shader_parameter/softness = 0.07
+shader_parameter/turn = null
+shader_parameter/occlusion = 0.6
+shader_parameter/rim = null
+shader_parameter/flatten_light = null
+shader_parameter/shine = null
+shader_parameter/shine_amount = null
+shader_parameter/glow = null
+shader_parameter/breeze = null
+shader_parameter/copy = null
+shader_parameter/slim = null
+shader_parameter/spread = null

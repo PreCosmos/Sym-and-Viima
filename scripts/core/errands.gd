@@ -63,6 +63,6 @@ static func finish(id: String) -> void:
 	Game.earn(e.pay)
 	Game.like(e.who, e.heart)
 	for k: String in e.get("gift", {}):
-		Game.give(k, e.gift[k])
+		Game.present(k, e.gift[k])
 	Game.errands[id] = "done"
 	Game.count_up("errands", 1)

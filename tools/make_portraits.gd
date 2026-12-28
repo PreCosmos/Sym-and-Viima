@@ -9,6 +9,10 @@ const SIZE := 768
 const PEOPLE := {"sym": ["bright", 0.50, 0.075, 0.42], "vima": ["bright", 0.50, 0.05, -0.36], "maya": ["soft", 0.48, 0.06, -0.40], "father": ["calm", 0.54, 0.03, 0.40], "ilo": ["joy", 0.47, 0.055, -0.38],
 	"thea": ["sly", 0.52, 0.08, 0.40], "doro": ["happy", 0.60, 0.08, -0.36], "kass": ["sly", 0.68, 0.09, 0.44], "petra": ["stern", 0.48, 0.06, -0.38], "rhea": ["happy", 0.50, 0.05, 0.36],
 	"sava": ["calm", 0.50, 0.05, -0.34], "nim": ["laugh", 0.52, 0.06, 0.36]}
+## Upper Lane and Lower Green: only the mood, the rest is the same for all.
+const FOLK := {"odile": "happy", "bram": "glad_tears", "tamsin": "sly", "wren": "bright", "col": "flat", "fenn": "joy", "agda": "soft", "garrick": "flat", "lunet": "bright", "osk": "shy", "anselm": "soft", "linnea": "joy",
+	"ottoline": "calm", "corvin": "focus", "fabian": "sly", "edda": "calm", "calla": "peace", "idris": "bright", "rook": "wink", "berit": "calm", "aldo": "joy", "nessa": "sly", "nico": "soft", "wim": "happy", "juno": "laugh",
+	"matthis": "shy", "hollis": "think", "saskia": "happy", "pim": "joy", "mirren": "soft", "tobin": "sly", "oona": "bright", "joss": "peace", "marit": "happy", "sunniva": "stern"}
 ## how far away the camera stands, what they do, and how far aside it moves for a long nose
 const ANIMALS := {"pear": [0.62, "idle"], "button": [1.1, "idle"], "tax": [1.25, "idle"], "soon": [0.9, "idle"], "uncle": [0.8, "idle"], "maybe": [0.75, "idle"], "who": [1.0, "idle"], "rumor": [0.7, "idle", 0.08],
 	"admiral": [1.0, "idle"], "drama": [1.32, "idle"], "hurry": [1.12, "idle", 0.11], "bee": [1.0, "idle"], "bees": [1.0, "idle"]}
@@ -29,7 +33,7 @@ func _run() -> void:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://art/.cache/portraits/" + d))
 	RenderingServer.global_shader_parameter_set("season", 2.6)
 	var jobs := []
-	for id: String in PEOPLE:
+	for id: String in PEOPLE.keys() + Folk.ORDER:
 		if only.is_empty() or id in only:
 			jobs.append(["people", id, await _booth("people", id)])
 	for id: String in ANIMALS:
@@ -37,6 +41,12 @@ func _run() -> void:
 			jobs.append(["animals", id, await _booth("animals", id)])
 	for i in 50:
 		await get_tree().process_frame
+		if i == 38:                          # some stand with their weight on one leg: the camera goes along
+			for j: Array in jobs:
+				if j[2].has_meta("sitter"):
+					var who: Actor = j[2].get_meta("sitter")
+					var eye: Camera3D = j[2].get_meta("eye")
+					eye.position.x += who.head().x - sin(who.rotation.y) * 0.02
 	await RenderingServer.frame_post_draw
 	for j: Array in jobs:
 		(j[2] as SubViewport).get_texture().get_image().save_png("res://art/.cache/portraits/%s/%s.png" % [j[0], "committee" if j[1] == "bee" else j[1]])
@@ -68,16 +78,18 @@ func _booth(kind: String, id: String) -> SubViewport:
 	if kind == "people":
 		var a := Actor.make(People.looks(id) if People.ALL.has(id) else id)
 		v.add_child(a)
-		var how: Array = PEOPLE[id]
+		var how: Array = PEOPLE.get(id, [FOLK.get(id, "calm"), 0.60, 0.075, 0.38 if hash(id) % 2 == 0 else -0.38])
 		a.rotation.y = how[3]
 		a.feel(how[0])
 		await get_tree().process_frame
 		var head := a.skeleton.get_bone_global_rest(a.skeleton.find_bone("Head")).origin * a.size
 		var at: Vector3 = Vector3(0, head.y + how[2], 0) + Vector3(sin(a.rotation.y), 0, cos(a.rotation.y)) * 0.03
 		cam.fov = 14.0
-		var away: float = how[1] * 0.5 / tan(deg_to_rad(7.0))
+		var away: float = maxf(how[1], 0.60) * (1.12 if id in ["father", "ilo", "nim", "thea", "sava"] else 1.0) * 0.5 / tan(deg_to_rad(7.0))
 		cam.look_at_from_position(at + Vector3(0.0, 0.02, away), at)
 		a.look_at_point(cam.position)
+		v.set_meta("sitter", a)
+		v.set_meta("eye", cam)
 	elif not FileAccess.file_exists("res://assets/models/animals/%s.json" % id):      # the bees: three of them
 		for i in 3:
 			var b: Node3D = (load("res://assets/models/animals/%s.glb" % id) as PackedScene).instantiate()

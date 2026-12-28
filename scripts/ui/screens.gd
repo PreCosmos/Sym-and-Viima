@@ -425,7 +425,7 @@ func _thanks(id: String) -> void:
 
 # --- the songbook ----------------------------------------------------------------------------
 
-const PAGES := [["today", "Today"], ["her", "Her"], ["people", "People"], ["wild", "Neighbours"], ["song", "The song"], ["pictures", "Pictures"]]
+const PAGES := [["today", "Today"], ["her", "Her"], ["quests", "Favours"], ["people", "People"], ["wild", "Neighbours"], ["song", "The song"], ["pictures", "Pictures"]]
 
 
 func songbook(page := "") -> void:
@@ -447,6 +447,7 @@ func songbook(page := "") -> void:
 	match _page:
 		"today": _page_today(v)
 		"her": _page_her(v)
+		"quests": _page_quests(v)
 		"people": _page_people(v)
 		"wild": _page_wild(v)
 		"song": _page_song(v)
@@ -467,6 +468,8 @@ func _page_today(v: VBoxContainer) -> void:
 	_para(list, "Sky: %s." % Calendar.SKY_WORDS[Game.sky()].to_lower(), 23, "italic", Look.INK_SOFT)
 	for g: String in world.story.goals():
 		_para(list, "·  " + g, 30, "hand")
+	if not Quests.running().is_empty():
+		_para(list, "·  %s asked for something. (See Favours.)" % Items.together(Quests.running().map(func(id: String) -> String: return People.called(Quests.ALL[id].who))), 27, "hand")
 	var ids := Errands.on_board(Game.day, Game.errands)
 	if not ids.is_empty():
 		_para(list, "On the board in the square", 26, "bold")
@@ -510,6 +513,47 @@ func _page_her(v: VBoxContainer) -> void:
 		right.add_child(h)
 
 
+## What people have asked for, how it goes on, and a button that lights the way.
+func _page_quests(v: VBoxContainer) -> void:
+	var all := Quests.running()
+	var done := Quests.done()
+	v.add_child(Look.words("Small things for other people. %d of %d done. There is no hurry." % [done.size(), Quests.ALL.size()], 23, "italic", Look.INK_SOFT))
+	var list := _scroll(v)
+	if all.is_empty():
+		_para(list, "Nobody has asked for anything%s. People have to know you a little first. Say good morning." % (" else" if not done.is_empty() else ""), 27, "hand")
+	for id: String in all:
+		var q: Dictionary = Quests.ALL[id]
+		var s := Quests.next(id)
+		var p := PanelContainer.new()
+		p.add_theme_stylebox_override("panel", Look.flat(Look.PAPER_DARK, 18, 12))
+		list.add_child(p)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 14)
+		p.add_child(row)
+		var path := "res://assets/icons/people/%s.png" % q.who
+		row.add_child(Look.picture(load(path) if ResourceLoader.exists(path) else null, 96))
+		var c := VBoxContainer.new()
+		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(c)
+		c.add_child(Look.words("%s  (%s)" % [q.title, People.called(q.who)], 27, "bold"))
+		_para(c, s.get("goal", ""), 25, "hand")
+		var needs := Quests.needs(s)
+		if not needs.is_empty():
+			c.add_child(_needs(needs))
+		var b := Button.new()
+		var led: bool = str(Game.flags.get("led_by", "")) == id
+		b.text = "Lighting the way" if led else "Show me the way"
+		b.disabled = led
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		b.pressed.connect(func() -> void:
+			Game.set_flag("led_by", id)
+			world.story.look_again()
+			songbook("quests"))
+		row.add_child(b)
+	if not done.is_empty():
+		_para(list, "Done: " + ", ".join(done.map(func(id: String) -> String: return Quests.ALL[id].title)), 22, "italic", Look.INK_SOFT)
+
+
 func _page_people(v: VBoxContainer) -> void:
 	var list := _scroll(v)
 	var g := GridContainer.new()
@@ -517,7 +561,7 @@ func _page_people(v: VBoxContainer) -> void:
 	g.add_theme_constant_override("h_separation", 16)
 	g.add_theme_constant_override("v_separation", 14)
 	list.add_child(g)
-	for id: String in People.VILLAGERS:
+	for id: String in People.EVERYBODY:
 		var met: bool = Game.talked.has(id) or id in ["father", "maya"]
 		var p := PanelContainer.new()
 		p.add_theme_stylebox_override("panel", Look.flat(Look.PAPER_DARK, 18, 12))
@@ -541,7 +585,7 @@ func _page_people(v: VBoxContainer) -> void:
 		for i in People.MOST_HEARTS:
 			hs.add_child(Look.picture(load("res://assets/icons/ui/heart%s.png" % ("" if i < Game.heart_level(id) else "_empty")), 26))
 		c.add_child(hs)
-		_para(c, who.about if met else "(You have not said good morning yet.)", 20, "italic", Look.INK_SOFT)
+		_para(c, who.about if met else "(You have not said good morning yet.%s)" % ("" if id in People.VILLAGERS else " " + Folk.WHERE.get(who.home, "")), 20, "italic", Look.INK_SOFT)
 		var known := []
 		for it: String in Items.ALL:
 			if Game.flag("taste_%s_%s" % [id, it]):

@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline_face.tres" id="1_djkih"]
+[ext_resource type="Shader" path="res://shaders/face.gdshader" id="2_2xu23"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/berit_iris.png" id="3_eykn1"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/berit_line.png" id="4_wx7wn"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/berit_mask.png" id="5_p60jq"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/berit_shade.png" id="6_y4vnv"]
+
+[resource]
+resource_name = "face_berit"
+render_priority = 0
+next_pass = ExtResource("1_djkih")
+shader = ExtResource("2_2xu23")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(1, 0.6117647, 0.5019608, 1)
+shader_parameter/edge_width = 0.03
+shader_parameter/softness = 0.012
+shader_parameter/turn = 0.42
+shader_parameter/occlusion = null
+shader_parameter/rim = 0.22
+shader_parameter/flatten_light = null
+shader_parameter/line_sheet = ExtResource("4_wx7wn")
+shader_parameter/mask_sheet = ExtResource("5_p60jq")
+shader_parameter/iris_tex = ExtResource("3_eykn1")
+shader_parameter/shade_map = ExtResource("6_y4vnv")
+shader_parameter/eye_at = Vector3(0.0492, -0.0275, 0.0505)
+shader_parameter/mouth_at = Vector3(0, -0.0815, 0.0205)
+shader_parameter/iris_size = null
+shader_parameter/iris_mid = null

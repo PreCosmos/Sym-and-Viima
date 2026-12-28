@@ -73,6 +73,7 @@ func has_nothing_to_say() -> void:
 
 ## Puts them where they belong right now, without walking. For mornings and loading.
 func be_there() -> void:
+	actor.asleep = false
 	line = People.now(id, Game.clock, Game.is_wet())
 	walker.halt()
 	busy = false
@@ -109,6 +110,7 @@ func _process(delta: float) -> void:
 			_set_out()
 	_look_about(delta)
 	_tell_news(delta)
+	actor.asleep = not busy and not world.telling and (inside and actor.presence < 0.01 or world.cam.global_position.distance_to(actor.global_position) > 62.0)
 
 
 func _set_out() -> void:

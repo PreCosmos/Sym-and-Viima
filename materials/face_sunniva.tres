@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline_face.tres" id="1_iax7d"]
+[ext_resource type="Shader" path="res://shaders/face.gdshader" id="2_b68jh"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/sunniva_iris.png" id="3_0bgdk"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/sunniva_line.png" id="4_tq5b5"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/sunniva_mask.png" id="5_i2qgb"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/sunniva_shade.png" id="6_bnbxc"]
+
+[resource]
+resource_name = "face_sunniva"
+render_priority = 0
+next_pass = ExtResource("1_iax7d")
+shader = ExtResource("2_b68jh")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(1, 0.6117647, 0.5019608, 1)
+shader_parameter/edge_width = 0.03
+shader_parameter/softness = 0.012
+shader_parameter/turn = 0.42
+shader_parameter/occlusion = null
+shader_parameter/rim = 0.22
+shader_parameter/flatten_light = null
+shader_parameter/line_sheet = ExtResource("4_tq5b5")
+shader_parameter/mask_sheet = ExtResource("5_i2qgb")
+shader_parameter/iris_tex = ExtResource("3_0bgdk")
+shader_parameter/shade_map = ExtResource("6_bnbxc")
+shader_parameter/eye_at = Vector3(0.0492, -0.0275, 0.0475)
+shader_parameter/mouth_at = Vector3(0, -0.0815, 0.0205)
+shader_parameter/iris_size = null
+shader_parameter/iris_mid = null

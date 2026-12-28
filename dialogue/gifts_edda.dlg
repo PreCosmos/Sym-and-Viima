@@ -1,0 +1,29 @@
+# What Edda says when she's given something.
+
+
+=== gift edda love ===
+when: always
+Edda (awe): For how long?
+Sym (think): For... how long what?
+Edda: May I keep it?
+Sym (soft): Always, Edda. It's a present.
+[wait 0.6]
+Edda (soft): That's a very precise answer. Thank you.
+
+
+=== gift edda like ===
+when: always
+Edda (happy): That's good. That's *very* good. I'll put it next to the clock that's always a bit sad at three.
+
+
+=== gift edda other ===
+when: always
+Edda turns it over twice, and holds it up to her ear.
+Edda (calm): It isn't ticking. Well, never mind. I've got plenty that do.
+
+
+=== gift edda turnip ===
+when: always
+Edda (think): It's round, and it's heavy, and it doesn't go.
+[wait 0.6]
+Edda (calm): I'll have a look at it. But I can't promise you anything.

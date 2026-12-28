@@ -20,7 +20,7 @@ func learn(anim: AnimationPlayer, clip: String) -> void:
 	for t in a.get_track_count():
 		var bone := str(a.track_get_path(t).get_concatenated_subnames())
 		var arm := false
-		for part: String in ["Shoulder", "UpperArm", "LowerArm", "Hand", "Fingers", "Tips", "Thumb"]:
+		for part: String in ["Shoulder", "UpperArm", "LowerArm", "Hand", "Index", "Middle", "Ring", "Pinky", "Thumb"]:
 			arm = arm or bone.begins_with(part)
 		if arm and a.track_get_type(t) == Animation.TYPE_ROTATION_3D and sk.find_bone(bone) >= 0:
 			_how[sk.find_bone(bone)] = a.rotation_track_interpolate(t, 0.0)

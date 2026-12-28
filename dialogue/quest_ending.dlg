@@ -1,0 +1,103 @@
+# The Wrong Ending (Thea, Ottoline, Wren). Nobody in here knows why it matters to
+# Thea, and nobody asks. The lamp in the window is all there is to say about it.
+
+
+=== quest ending 1 ===
+when: never
+Thea (cross): It's *wrong*.
+Sym (worry): I've only just come in.
+Thea: Not you. The ending. I woke up cross about it. I've been cross about it since I was seven.
+Sym (think): The ending of what?
+Thea (calm): Of my favourite story. There was once a woman who put a candle in her window every night, for somebody who was late.
+Sym (soft): And did he come?
+Thea (flat): She becomes *sensible*. She blows it out, and goes to bed, and marries a miller. "And she never thought of it again."
+[wait 0.6]
+Thea (stern): I ask you!
+- Maybe she was tired.
+    Thea (calm): Of course she was tired. One can be tired *and* have a candle.
+- Maybe he was a very nice miller.
+    Thea (flat): He had a very nice *mill*. That's all it says about him.
+- That's a terrible ending.
+    Thea (happy): There! And you're not even seven.
+Sym (bright): You could tell it differently. You do that with all the others.
+Thea (think): Not with that one. I get as far as the window, and then I've suddenly got to see to the kettle.
+Thea (calm): Ottoline's got the book. Go and read me the last page again. Word for word. Perhaps I was unfair to it.
+She's looking extremely innocent. You've only ever seen a face like that on Tobin.
+
+
+=== quest ending 2 ===
+when: never
+Ottoline (calm): "The Candle in the Window". Third shelf, right at the end. It leans.
+She says it so quietly that you only notice afterwards that you heard every word. She hasn't looked up. She's holding it out to you.
+Sym (happy): I only need the last page.
+Ottoline (soft): Everybody only needs the last page.
+You open it at the back. "And then, one evening," it says, right at the bottom. And then there's the cover.
+Sym (shock): It's been torn out!
+Ottoline (calm): By somebody with small fingers, and a temper. The library keeps records.
+She turns the card round for you. The ink's gone brown.
+Sym (focus): "Damaged by T., aged seven. Fine: one biscuit a week, until returned."
+[wait 0.8]
+Sym (awe): *T.*
+Ottoline (soft): I make it three thousand six hundred and ninety-two biscuits. I haven't pressed the matter. One likes to choose one's moment.
+- She never said a *word* about it!
+    Ottoline (sly): She asked me on Monday whether the book was keeping well.
+- That's a lot of biscuits.
+    Ottoline (think): I'm afraid that the early ones will have gone soft.
+Sym (sad): So nobody knows how it goes on.
+Ottoline (soft): No. They all come back and ask me. I've never lent it to anybody who didn't come back and ask me.
+Ottoline (calm): Wren had it last week. She's told her four to write a new last page. She's hoping that they'll get it wrong.
+Ottoline (flat): You may run, if you do it quietly.
+
+
+=== quest ending 3 ===
+when: never
+Wren (joy): The endings! I've got four! They're all wrong. They're *marvellous*. No, sit there, that chair's got a leg. All of them have. That one's got four.
+She spreads out four sheets of paper on her knees, and counts them, and counts them again.
+Wren (happy): Lunet. "The wind blew the candle out, because it has got no manners. So she shouted at it until it was sorry, and it went and blew him home."
+Sym (laugh): That sounds like the wind.
+Wren (bright): Nessa. "She got fed up. She took the candle and went and fetched him herself. He was in a ditch. He was really glad."
+Wren (happy): And Tobin. "He *did* come. He came every night, and knocked, and ran away. He didn't know how else you say good evening."
+Wren (soft): I told him that it was very moving. He said that it wasn't him.
+Sym (bright): And what did Ilo write?
+[wait 0.8]
+She turns the last sheet over, as if there might be some more of it on the back.
+Wren (soft): I said, "Couldn't you write a little more, Ilo?" And Ilo said that there wasn't any more yet.
+It's one line. It's in the very best handwriting.
+Sym (soft): "He hasn't come yet."
+[wait 1.4]
+- What mark did you give it?
+    Wren (soft): I've been holding the pencil since yesterday. I've put the date. The date's right.
+- Which of them is the best?
+    Wren (glad_tears): They've all got top marks. I'm a dreadful teacher. No. I'm not. I take that back.
+Wren (soft, offer): Take them to Thea. All four. And don't fold that one.
+
+
+=== quest ending 4 ===
+when: never
+Sym (sly): Somebody's torn out the last page, Thea.
+Thea (calm): No! Who'd do a thing like that?
+Sym: Somebody aged seven. It comes to three thousand six hundred and ninety-two biscuits.
+Thea (sly): Tell her that she can have one every Thursday. Here, with tea, and she's to bring a book. We'll be done when I'm a hundred and forty-nine.
+You read her the new ones. At Lunet's she nods. At Nessa's she slaps her knee. At Tobin's she says that the boy will go far, and probably through a hedge.
+Sym (soft): And this one's Ilo's. "He hasn't come yet."
+[wait 1.6]
+She holds out her hand for it. She can't read it. She holds it for a while all the same, the right way up.
+Thea (soft): Which one do you like best?
+- The wind that was sorry.
+    Thea (happy): So do I, when there's a draught.
+- The one with the ditch.
+    Thea (happy): So do I, when I'm cross.
+- The one who knocks and runs away.
+    Thea (happy): So do I, when I've slept well.
+- Ilo's.
+    Thea (soft): So do I. The rest of the time.
+Then she reaches for the tea tin, and feels about under the tea. It's a page. It's folded up very small, and it's gone the colour of toast.
+Thea (calm): Put that in the stove. The kettle's being slow.
+Sym (shock): Don't you want me to read it to you?
+Thea (flat): I know what's in it. I didn't tear it out because I'd *forgotten*.
+It burns very well. It's just enough for two cups.
+Thea (calm): Is it getting dark?
+Sym: Not for a while yet.
+Thea (soft): Put the lamp in the window anyway, when you go. And light it.
+Sym (think): But Thea, you can't even see if it's...
+Thea (soft): *I'm* not the one who's outside.

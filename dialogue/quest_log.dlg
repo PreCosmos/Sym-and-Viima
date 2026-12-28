@@ -1,0 +1,140 @@
+# The Captain's Log. A message in a bottle, sent from a very long way inland.
+
+
+=== quest log 1 ===
+when: never
+Sunniva (stern): Seaman. Shut the hatch. What I'm going to tell you now stays on board.
+You shut the door. A hen's still inside. The captain looks at it for a while, and decides that it can be trusted.
+Sunniva (focus): I'm going to send a message. To somebody I used to sail with. There's a proper way of doing that.
+Sym (think): By post?
+Sunniva (shock): In a *bottle*, lad!
+[wait 0.6]
+She's got the page ready. It's been torn out of the ship's log. You can see that it's been written over and over again, because the table's got the words in it.
+Sym (soft): What does it say?
+- I won't look.
+    Sunniva (calm): Good. It's official.
+    She folds it up. It takes her three goes. Her hands don't usually shake.
+- (read what's been pressed into the table)
+    You can only make out one word. It's "potato". You don't feel that you're any the wiser.
+Sunniva (calm): It isn't important. It's just that it's been a good many years. One wonders if the other ship's still afloat.
+[wait 0.8]
+Sunniva (stern): But I've got no bottle. What there is on this ship is Marit's vinegar, and you can't put a man's name in that. Go to that glass-blower.
+Sunniva (stern): Tell him it's got to float, and it's got to be *tight*, and it's got to look as if somebody had taken some trouble.
+Sunniva (flat): Don't tell him that last bit's from me.
+
+
+=== quest log 2 ===
+when: never
+Sym (happy): Good morning, Matthis. I need a bottle.
+Matthis looks at the floor. It's a clean floor. He's looked at it a lot.
+Matthis (shy): Might rain.
+Sym (calm): It's for a message. It's got to float a long way. Down the brook, and through the lake, and down the river, as far as the sea.
+[wait 0.8]
+Now he looks up.
+Matthis (awe): In *glass?*
+Sym (soft): So that it gets there dry.
+[wait 0.8]
+Matthis (think): So one writes it down. And one puts it in there. And then one doesn't have to be there when it's *read*.
+Sym (laugh): Yes. I think that that's the idea.
+[wait 1.0]
+Matthis (soft): That's... that's a very good idea.
+On the other side of the yard somebody drops a frog and laughs at herself. Matthis turns as red as the oven.
+Then he takes the long pipe and goes to work, and he's quite a different person. Nothing about him shakes.
+- (watch how he does it)
+    It starts as a drop. He breathes into it, very slowly, as if he were telling it something. It turns into a room.
+- Could you make it look as if somebody had taken some trouble?
+    Matthis (soft): I don't know how one does it *without*.
+[wait 0.8]
+It's green, like deep water. Right at the bottom there's one single air bubble.
+Matthis (worry): There's a mistake in it.
+Sym (soft): It looks as if somebody had breathed out in there.
+Matthis (shy): That's so that it isn't alone.
+He's appalled. He's said six sentences before lunch. He gives you the bottle, and tells the floor that it's bound to rain on Thursday.
+
+
+=== quest log 3 ===
+when: never
+The path by the brook. The captain's sealed the bottle herself, with wax, and stamped a potato into it.
+You crouch down. The bottle's heavier than you'd thought.
+if winter:
+    There's ice along both of the banks. But in the middle the brook's still running. It's never had time to freeze.
+else:
+    The brook's in a hurry, as usual. It's got no idea what's coming.
+Sym (soft): Excuse me. Could you take that with you? It's got to go to the sea. It isn't really on your way, but you'd be going past somebody who is.
+- (kiss it for luck)
+    It tastes of wax. You look round quickly. A wagtail pretends that it hasn't seen anything.
+- (salute)
+    You stand up very straight, with your hand to your hat. You feel silly for exactly one second. Then you don't.
+You let go.
+[wait 1.0]
+It goes under, and comes up, and turns round once, as if it wanted to look at you. Then the current's got it.
+You run along beside it, as far as the bend. It's going splendidly. It's got its nose up.
+[wait 0.8]
+Sym (joy): Off you go! Lake, river, *sea!*
+It disappears round the corner. You stand there for a bit longer, and think of all that water, and how small it was.
+[wait 1.0]
+From somewhere round the corner, not very far away, you hear a *clonk*.
+Then somebody says, "Ow!" And then a splash. And then, very cheerfully, "I've got it! I've *got* it!"
+
+
+=== quest log 4 ===
+when: never
+Fenn (joy, wave): Sym! Sym! You'll never... wait... hff...
+He's wet up to the knees. One of his shoes says "squelch". He's holding something up over his head like a trophy.
+Fenn (happy): Look! In the brook! It was *stuck!* Under the bridge, between the stones! I heard it, clonk, clonk, so I went straight in!
+It's green. There's a potato on the wax.
+[wait 1.0]
+Sym (sad): Oh, *Fenn*.
+Fenn (worry): What? What have I done?
+- It was supposed to go to the sea.
+    Fenn (shock): To the *sea?* It'd got forty yards! It was going round and round in circles with a *leaf!*
+- That was a secret.
+    Fenn (worry): But it's got the address on it! It's *post!* I can't just leave post in a *brook!*
+[wait 0.8]
+Fenn (focus): Look, it says so. You can see it through the glass. "To Lasse, the blue house, above the harbour."
+Fenn (focus): I know where that is. Well, I know the man who knows where that is. The carrier goes past there. It's four days.
+Sym (awe): It's... four *days?* That's all?
+Fenn (calm): Four and a half. If there's a goose.
+[wait 1.0]
+Sym (soft): She's been thinking about it for years. I don't believe that it ever crossed her mind that one can just... send it.
+Fenn (soft): They often don't. You wouldn't believe how many people tell me what they *would* write.
+[wait 0.6]
+He dries the bottle on his shirt, which is wetter than the bottle. He's very careful about it.
+Fenn (soft): Somebody's going to get that. I always think that that must be... well. You'd hear the gate. And then it'd be for *you*.
+[wait 0.8]
+Fenn (bright): Ask her if I may! I'll run it to the carrier! I'll run the whole *way!* It only wants a stamp!
+
+
+=== quest log 5 ===
+when: never
+Sym (worry): Captain. I've got to report something. The bottle's been picked up.
+Sunniva (awe): *Already?* By which ship?
+Sym (worry): By the postman.
+[wait 1.0]
+Sunniva (flat): How far did it get?
+Sym (soft): Forty yards. It met a leaf.
+[wait 1.2]
+The captain sits down. She looks at the bottle for a long time. It's still got a bit of waterweed on it.
+Sunniva (calm): Forty years at sea. I've brought home four ships in fog. And I've been sunk by a *leaf*.
+Sym (soft): Fenn says it's got an address on it. He says that then it's post. He'd run it to the carrier today. It's four days, Captain.
+[wait 1.0]
+[look sunniva away]
+Sunniva (soft): I know how far it is, lad. I've got a chart.
+[wait 1.0]
+- Then why the bottle?
+    Sunniva (calm): Because with a bottle you don't have to wait for an answer. If nothing comes, then it was the *sea*.
+- (don't say anything)
+    [wait 1.2]
+    Sunniva (soft): If you put a stamp on it, it arrives. And then he's got it. And if you don't hear anything, then you've *heard* something.
+[wait 1.2]
+Sunniva (soft): I brought him home. I'd promised that. I just never asked if I might know how he got *on*.
+She breaks the wax, and takes the page out, and unfolds it, and gives it to you. It says, "Lasse. Report position at once. Also whether you still can't look at a potato. S., Captain."
+[wait 1.0]
+Sym (tears): That's a very good letter.
+Sunniva (worry): It's not too soft?
+Sym (glad_tears): It's just right.
+[wait 0.8]
+There's a squelching outside the door. It's been going up and down there for quite some time. The captain puts her cap on, and does up all of her buttons.
+Sunniva (stern): Postman! Come aboard! And wipe your feet, that's the *ceiling!*
+[wait 0.8]
+And then she licks the stamp herself, and puts it on. It's perfectly straight. She keeps her thumb on it for a good deal longer than one has to.

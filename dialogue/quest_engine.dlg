@@ -1,0 +1,132 @@
+# What It Does. Wim has built a machine.
+
+
+=== quest engine 1 ===
+when: never
+Wim (joy, bow): There she is! Finished! What do you say?
+It's taller than he is. It's got a big wheel, a lot of small ones, a pedal, two funnels, and half a chair. There's a hook on the front, with nothing on it.
+Sym (awe): It's *magnificent*. What does it do?
+[wait 1.2]
+Wim (calm): Yes.
+Sym (think): Wim?
+Wim (think): You see this wheel? That drives that one. And that one drives this one here. And then it comes round to the front, and then it... it's for...
+[wait 1.0]
+Wim (worry): I had it this morning. I had it with my egg.
+- "Maybe it's in the plans?"
+    He shows you the plans. It's a very good drawing of the machine. There's a drawing of him, too, next to it. He looks delighted.
+- "Is it for making something?"
+    You look into the funnels. There's a wren in one of them. She'd rather that it wasn't.
+- "Does it have to be for something?"
+    Wim (stern): Boy, I'm eighty-four. I haven't got time for *art*.
+[wait 0.6]
+Wim (soft): It was something good. I know that much. I was so pleased when I thought of it that I had to sit down.
+Sym (soft): Edda understands wheels. Shall I ask her what it looks like?
+Wim (stern): Ask her. But don't say that I've forgotten. Say that I'm *testing* her.
+
+
+=== quest engine 2 ===
+when: never
+Sym (think): Edda, Wim's built a machine. He'd like to test you. What's it for?
+Edda (calm): He's forgotten.
+[wait 0.6]
+Sym (worry): I'm not allowed to say.
+Edda (calm, nod): You didn't. You blinked at eleven seconds past. Did you make a drawing?
+You've made a drawing. She puts on her glasses, and then she puts on the other ones as well. She follows the wheels with a very small screwdriver, without touching the paper.
+Edda (focus): Pedal. Weight. This one goes slowly, and this one goes slower still. It wants to go round. For about a morning, I should say.
+Sym (soft): And then?
+Edda (focus): Then this little arm falls down on whatever's hanging on that hook. What's hanging on the hook?
+Sym: Nothing.
+Edda (calm): That's what's missing, then. It wants to ring.
+- "So it's a clock!"
+    Edda (think): No. A clock knows what time it is. This just thinks that it's *time*.
+- "But what does it ring *for?*"
+    Edda (calm): I only do how. "What for" is upstairs, and I haven't got the key.
+[wait 0.6]
+Edda (think): There's a good deal of care in it. He's filed every tooth by hand. One doesn't do that for a thing that does nothing.
+Edda (calm): Petra makes a copper bell. And he'll want a lump of copper, the third wheel's worn. Tell him that I passed.
+
+
+=== quest engine 3 ===
+when: never
+Sym (happy): Edda says that it wants to go round, and it wants to ring. Here's some copper. And here's the bell.
+Wim (awe): She got *that* from a drawing?
+Sym: She says that she passed.
+Wim (cross): I'll have to make it harder next time.
+[wait 0.6]
+He works for an hour. You hold things. You hold a wheel, and a spring, and his beard, once, when it had got in. And then the bell's hanging on the hook.
+- (let him press the pedal)
+    You step back. He puts his foot on it, very carefully, like somebody getting into a bath.
+- "Shall we do it together?"
+    Wim (soft): I'll do the pedal. You do the hoping.
+[wait 0.8]
+It goes round. It really does. It ticks and it mutters, and the big wheel comes round like the moon.
+[wait 1.0]
+[sound bell]
+[wait 1.0]
+Wim (joy, cheer): SHE RINGS!
+[wait 0.8]
+Sym (joy): She rings! And what happens now?
+You both wait. The wren looks out of the funnel. She waits, too.
+[wait 1.4]
+Wim (sad): Nothing. It just rings.
+[wait 0.8]
+Wim (worry): I've built it so well, boy. And I don't know what I've *said* with it.
+Sym (think): Perhaps we're too old. I'm going to ask somebody who's nine.
+
+
+=== quest engine 4 ===
+when: never
+Lunet (stern): I'll need the facts. What did it do?
+Sym (focus): It went round for a long time. And then it rang.
+Lunet (think): And what did the *people* do?
+[wait 0.6]
+Sym (think): The people? Nothing. They... well. Berit put down her bucket. Aldo came out of the barn. The twins looked over the hay.
+Lunet (calm): All of them?
+Sym (soft): All of them. At the same time.
+Lunet looks at you, quite patiently, as you'd look at a kite that's still on the ground.
+Lunet (calm): Well, that's what it does, then.
+- "What, it makes people look up?"
+    Lunet (stern, nod): You can't look up on your own. You *forget*. You need something that does it for you.
+- "I don't understand."
+    Lunet (calm): You're very old. It isn't your fault.
+[wait 0.6]
+Lunet (think): When I'm out with the wind, I don't notice when it's supper. The wind never says anything, it's selfish. So Papa bangs on a pan.
+Lunet (soft): And then I look round, and there's the mill, and it's got a light in it.
+[wait 0.8]
+Lunet (calm): It's a pan. It's a pan for somebody who hasn't got anybody banging it.
+[wait 1.2]
+Sym (soft): Lunet, you've got to come and tell Wim that.
+Lunet (shake): I can't. I'm holding the *sky*. You tell him.
+
+
+=== quest engine 5 ===
+when: never
+Wim (worry): Well? What did the expert say?
+Sym (soft): She says that it's for coming in. When you're busy, and you don't notice how late it is. It rings, and you look up, and you go in.
+[wait 1.6]
+Wim doesn't say "that was me". He doesn't say anything. He puts one hand on the machine.
+Wim (soft): Griet had a bell. By the kitchen door.
+[wait 0.8]
+Wim (soft): She rang it when dinner was ready. And I was out here. And I always called back, "One minute!" I'd always nearly got it, you see. Whatever it was.
+[wait 1.0]
+Wim (sad): "One minute, Griet." She kept it warm for me. I don't know how many minutes that makes.
+[wait 1.4]
+- (put your hand next to his)
+    The copper's still warm from the file. Neither of you says anything. He moves over a bit, to make room.
+- "So you built somebody to ring for you."
+    Wim (soft, shake): No, boy. I built it so that I could do it *properly*, once.
+- "Did she mind?"
+    Wim (soft): She used to say, "He's inventing." She said it to the whole village. As if it were something that one could *eat*.
+[wait 1.0]
+He wipes his goggles. He puts his foot on the pedal, and it goes round. It ticks, and it mutters. He picks up his hammer, and starts knocking at something that doesn't need it.
+[wait 1.4]
+[sound bell]
+[wait 0.8]
+The hammer stops in mid-air.
+[wait 0.6]
+Wim (calm): Coming.
+[wait 1.0]
+And he puts it down, and goes. He doesn't finish the nail. He walks straight across the yard, eighty-four years old, as fast as he can.
+Berit's standing in the kitchen door with a plate in her hand. She hasn't called him yet. She looks at him, and at the plate, and at the place on the wall where there used to be a bell.
+[wait 1.0]
+"You're early, Dad," says Berit.

@@ -1,0 +1,376 @@
+# Matthis, blower of glass. One sentence at a time, mostly weather, mostly to the floor. The sentences grow.
+
+
+=== Dry, with a Chance of Sentences ===
+when: until 12
+Matthis (shy): It's dry.
+Sym (happy): Yes! Very dry.
+You both look at the floor. It's a good floor.
+[wait 1.4]
+Matthis (worry): Today.
+[wait 0.8]
+He goes back to his workbench. He's a little out of breath. Two in one morning, and one of them wasn't even planned.
+
+
+# --- autumn
+
+=== A General Forecast ===
+when: autumn, from 2
+Sym: Good morning, Matthis. How are you?
+Matthis (calm): Cloudy.
+Sym (think): And how's work?
+Matthis (think): Clearing up from the west.
+- And how's Juno?
+    [wait 1.2]
+    Matthis (shy): Sun.
+    It's pouring with the sort of rain that comes in sideways. He hasn't noticed. He's looking through the door, at the potter's wheel.
+- And me? How do I look?
+    He actually lifts his head, and looks at you. It takes about as long as threading a needle.
+    Matthis (soft): Brighter than last week.
+
+
+=== Sand That Was Very Upset ===
+when: autumn
+Sym (awe): What *is* glass, really?
+Matthis (think): Sand.
+[wait 1.0]
+Matthis (focus): That got very upset.
+[wait 1.2]
+You wait. With Matthis one has to wait, it's like with herons.
+Matthis (soft): And somebody stayed with it.
+
+
+=== A Bubble in the Seventh Pane ===
+when: day 13-14
+On the bench there are seven little panes for a lantern. Six of them are perfectly clear. He holds the seventh one up to the light, and sighs.
+Matthis (sad): There's a bubble in it.
+Sym (soft): It's tiny. How did that get in?
+[wait 1.2]
+Matthis (shy): I said something.
+Sym (think): While you were blowing? What did you say?
+He goes red, slowly, from the collar upwards. It's a short word, then. About two syllables.
+- You should put that one at the front.
+    Matthis (shock): She'd see it.
+    Sym (happy): *Who'd* see it?
+    [wait 0.8]
+    Matthis (worry): It might freeze tonight.
+- Nobody's going to notice.
+    Matthis (sad): No.
+    He doesn't sound as glad about it as he'd like to.
+
+
+=== Fenn Stayed for Two Hours ===
+when: autumn, from 6
+Matthis (calm): Fenn was here.
+Sym (happy): Did you get some post?
+Matthis: No.
+[wait 0.6]
+Matthis: Goose.
+There's a chair pushed up against the door, and on the chair there's a crate. Outside, something large walks past the window. It walks past it again, the other way.
+Sym (worry): How long was he here?
+Matthis (peace): Two hours. He talked.
+[wait 0.8]
+Matthis (soft): I've left the gate open. In case she comes tomorrow.
+
+
+# --- winter
+
+=== They're Better at It ===
+when: winter, snow
+Matthis is standing in the yard with a sheet of black glass. He's catching snow on it.
+Matthis (awe): Look. Quick.
+You look. It's got six arms, and there's a smaller star on the end of every one of them. Then it's a drop of water.
+Matthis (calm): I tried to make one. It took me three days.
+Sym (soft): Did it work?
+Matthis (think): It was very good. But it wouldn't *go*.
+
+
+=== What the Vase Was Told ===
+when: winter
+Matthis (worry): I've been practising. On the vase.
+Sym (happy): Practising what?
+Matthis (shy): "Would you like some soup?"
+[wait 0.6]
+Matthis (sad): She came in. She asked who I was talking to.
+Sym (soft): And what did you say?
+Matthis: The vase.
+[wait 1.0]
+Matthis (flat): She brought it some soup.
+There's a bowl standing in front of the vase. It's a frog. There's a spoon in it. She's tied a napkin round the vase's neck.
+
+
+=== Nine Salt Cellars ===
+when: day 22-23
+Matthis (soft): I sat next to her. At the Long Table.
+Sym (joy): Matthis! And did you say something?
+Matthis (happy): Yes. "Could you pass the salt?"
+Sym (happy): That's wonderful! And then?
+Matthis (think): She passed it. It went well. So I said it again.
+[wait 0.8]
+Sym (worry): How often?
+Matthis (worry): There were nine salt cellars on that table. In the end they were all standing in front of me.
+[wait 0.6]
+Matthis (peace): She said that I must be a very salty man.
+
+
+=== The Shortest Directions in the World ===
+when: winter, from 17
+Matthis (calm): Idris came by. He was lost.
+Sym (think): Did you tell him the way?
+Matthis: I pointed.
+[wait 0.8]
+Matthis (think): An hour later he came by again. I pointed again.
+Sym (worry): And the third time?
+Matthis (calm): He'd brought sandwiches.
+- Where did he want to go?
+    Matthis (think): He wanted a glass paperweight. From the glassblower's.
+    [wait 1.0]
+    Matthis (sad): I thought he meant a *different* one.
+- What sort of sandwiches?
+    Matthis (happy): Cheese.
+    That was by far the most certain thing he's ever said to you.
+
+
+# --- spring
+
+=== Four Kinds of Rain ===
+when: spring, rain
+Matthis (bright): There are four kinds.
+Sym (think): Of what?
+Matthis (happy): Rain. There's the one that knocks. There's the one that leans. There's the one that isn't there until you've gone out.
+He's talking. He's looking straight up, with his mouth a little open, and he's *talking*.
+Matthis (soft): And there's the one that comes when it's nearly over. With the sun in it. You can't see it at all, only on the glass.
+[wait 1.0]
+He hears himself. He stops as if he'd stepped on something.
+- Which one do you like best?
+    Matthis (shy): The one that leans. It keeps people in.
+    Next door, somebody's humming, out of tune, waiting for it to stop.
+- (say nothing, and go on listening)
+    You stand there with him. It's the first kind, and then for a while it's the second.
+
+
+=== The Pane That Rattled ===
+when: day 37-38
+Matthis (worry): Is Maya sleeping?
+Sym (tired): A bit. Better than yesterday. It's quieter in there.
+Matthis (calm): Yes.
+[wait 1.0]
+Sym (think): The window used to rattle. By the bed. All winter long.
+Matthis (shy): It needed new putty.
+Sym (awe): You did that? *When?* I was sitting right next to it!
+Matthis (calm): At about three.
+[wait 0.6]
+Matthis (soft): You'd got your head on the table. I put your blanket back.
+
+
+=== Letter to a Potter, Nineteenth Draft ===
+when: spring, no quest glass
+There's a piece of paper lying on the workbench. It says "Dear Juno, on Monday it was mild."
+Matthis (shy): It isn't finished.
+- Why don't you write that you like her?
+    He sits down on the floor. Not on a chair, there wasn't time.
+    Matthis (awe): Just like *that*?
+    Sym (worry): Are you all right?
+    Matthis (think): It's very hot down here for April.
+- Tell her what the weather's like when she's there.
+    [wait 1.4]
+    He picks up the pencil. He writes for a long time. It's six words.
+    Sym (soft): "On Monday it was mild. You laughed."
+    Matthis (worry): Is that too much?
+- Perhaps a bit less about Monday?
+    Matthis (stern): Monday's the best part.
+    [wait 0.6]
+    Matthis (soft): She borrowed my spoon.
+
+
+=== My Left One Got Shouted At ===
+when: spring, from 34, until 42
+Matthis (tired): Linnea's teaching me to dance.
+Sym (joy): How's it going?
+Matthis (think): She shouted at my left foot. She said that it was a coward. The right one got a biscuit.
+Sym (laugh): *You* got a biscuit.
+Matthis (stern): No. She was very clear about it.
+He shows you. He takes one step to the side, and one step back. His lips are moving. On three he shuts his eyes and opens his arms, very carefully, as if something might fall out of them.
+Matthis (worry): That's where the other person goes.
+
+
+# --- summer
+
+=== A Damp Cloth ===
+when: summer
+It's so hot that the birds are walking. Matthis is standing in front of the furnace. He's not moving at all.
+Sym (worry): Are you all right?
+Matthis (calm): Yes. I mustn't turn my head.
+Sym (think): Have you hurt your neck?
+There's a wet cloth on it. It's been folded twice. There are muddy fingerprints on it, five of them, very neat.
+Matthis (peace): She said, "You'll melt, you silly man." And she put it there. That was at nine o'clock.
+[wait 0.6]
+Sym (soft): It's four.
+Matthis (soft): It's still a bit cool on the left.
+
+
+=== Everybody's Windows ===
+when: day 51-53
+Matthis (happy): Twenty-three panes! The storm broke twenty-three, and I've been in *every* house!
+Sym (happy): You sound as if it'd been your birthday.
+Matthis (worry): It's terrible. It's really very terrible.
+[wait 0.6]
+Matthis (soft): I know what everybody sees now, when they're washing up. Agda's got the bridge. Garrick's got a hill, and he stands so that he can't see the nice half.
+Sym (think): And what have we got? In our kitchen?
+Matthis (calm): The road. And whoever's coming home on it.
+
+
+=== One Works in Time to It ===
+when: summer, evening
+Somebody's humming, on the other side of the wall. It's a tune that you know, but it's lost its way, and it's asking strangers.
+Matthis turns the pipe. He turns it exactly as fast as the tune's going.
+Sym (soft): She's nowhere near the right note.
+Matthis (soft): No.
+[wait 0.8]
+The humming stops. The glass on the end of the pipe sags to the left.
+Matthis (worry): She does that when she's thinking.
+You both hold your breath, and so does the vase. Then it starts again, in a different key.
+Matthis (peace): There.
+
+
+=== Local Man: Warm ===
+when: summer, from 44
+Matthis (worry): I'm in the paper.
+Sym (awe): Corvin interviewed you?
+Matthis (tired): For three hours.
+He hands you the *Leth Observer*. "LOCAL MAN: WARM", it says. Below that there's a very large drawing, so that the page is full.
+Sym (think): "Asked for his views on art, love and the future, the glassblower replied that it was close."
+Matthis (stern): I didn't mean the *weather*. I meant that he was *standing* very close.
+- You could ask for a correction.
+    Matthis (think): I did. It's on the back.
+    Sym (laugh): "The glassblower would like it known that he isn't."
+- It's a good drawing.
+    Matthis (shy): Juno's cut it out. I saw it. It's hanging over the wheel, and it's got clay on the nose.
+
+
+# --- friendship
+
+=== Easy to Be Quiet With ===
+when: hearts 1
+You've been sitting next to Matthis for a while. He's sorting bits of glass by colour. You're sorting them with him. Nobody's said anything since lunch.
+Matthis (soft): You're easy to be quiet with.
+Sym (happy): Thank you.
+[wait 1.4]
+Matthis (think): Kass isn't.
+[wait 1.0]
+Matthis (flat): He bought a vase from me once, and sold it back to me, and I still haven't said a word.
+
+
+=== Things for People ===
+when: hearts 2
+There's a curtain at the back of the workshop. Behind it there's a shelf, and it goes all the way up.
+Sym (awe): What are all these?
+Matthis (shy): They're for people.
+Sym (think): But they're still *here*.
+Matthis (worry): One would have to say something. When one gave it to them.
+He takes down a tall glass tube with lines on it. Next to the lines it says "Damp", "Wet", and right at the top, "Not As Bad As You Thought".
+Matthis (soft): A rain gauge. For Garrick.
+- I could give it to him, and you could stand behind me.
+    Matthis (think): How *far* behind?
+    You do it that evening. He stands behind a tree. Garrick says that it'll only get broken, and then he polishes it with his sleeve for an hour.
+- You could leave it on the step and run.
+    Matthis (awe): Is that *allowed*?
+    Next morning there's a small glass thing on eleven doorsteps. The *Leth Observer* suspects burglars, going backwards.
+
+
+=== Whatever You Say Goes into the Glass ===
+when: hearts 3
+Sym (soft): Have you always been so quiet?
+He turns the pipe for a while. You think that this was the answer.
+Matthis (calm): My father blew glass. I sat under his bench, and I asked questions. All day long. I was *dreadful*.
+Matthis (soft): He never told me to be quiet. He said, "Careful, Mattie. Whatever you say goes into the glass, and it's in there for good."
+[wait 0.8]
+Matthis (worry): He meant it nicely. He put a joke in every bottle. But I thought, then it had better be something *good*.
+[wait 1.0]
+Matthis (sad): And then I couldn't think of anything that was good enough. For twenty years.
+Sym (soft): What did you use to ask him?
+[wait 1.0]
+Matthis (think): Whether fish get thirsty.
+Sym (awe): *Do* they?
+Matthis (happy): That's what *he* said!
+
+
+=== Ready for Seven Years ===
+when: hearts 4
+Matthis (worry): I've got something for you. It's a sentence.
+He puts down the pipe. He puts down the tongs. He wipes his hands on his trousers, and stands up straight.
+Matthis (soft): I'm sorry about your mother.
+[wait 1.6]
+Matthis (sad): I had it ready. On the day. I walked behind you, all the way up. I said it over to myself the whole time, so that it'd come out right. And then you'd gone inside.
+Matthis: And the next day I thought, tomorrow. And then it was a month. And then it was too late, and I'd still got it.
+[wait 1.0]
+Matthis (tears): I've said that it's cloudy to you for seven years, Sym. That's what I meant.
+[wait 1.6]
+- It's still good.
+    Matthis (worry): It hasn't gone off?
+    Sym (glad_tears): No. You looked after it.
+- I always thought that you were very interested in clouds.
+    He laughs. You didn't know that he could. It's a short laugh, and rather high, and it surprises him more than you.
+    Matthis (glad_tears): I can't *stand* clouds.
+[wait 0.8]
+Then you sort some glass. The blue bits go with the blue bits. It's cloudy, and neither of you mentions it.
+
+
+# --- after quests
+
+=== What I'd Really Meant to Say ===
+when: quest frogs
+Matthis (shy): You asked me once if I'd noticed anything. About the frogs.
+Sym (happy): You said, "The clay".
+Matthis (sad): Yes. That was the end of the sentence.
+Sym (think): What was the beginning?
+[wait 1.4]
+Matthis (soft): "She laughs, every time, just before the eyes come. So I don't think that it's..."
+Sym (soft): "...the clay."
+[wait 0.8]
+Matthis (worry): She's built a *sieve*, Sym. It's enormous.
+
+
+=== Quite a Long One, for a Tuesday ===
+when: quest glass
+Matthis (happy): Yesterday we walked to the brook, and it rained, and she'd forgotten her shoes, so I carried them, and then we noticed that she'd had them *on*, and I was carrying somebody else's.
+[wait 1.0]
+He listens to what he's just said. He counts it on his fingers. He runs out of fingers.
+Matthis (awe): Was that *me*?
+- Whose shoes were they?
+    Matthis (think): We don't know. We've put them on the wall. Juno's made them a frog, so that they're not alone.
+- It was the longest sentence I've ever heard from you.
+    Matthis (shy): I had some left over.
+- How was the weather?
+    Matthis (think): I don't know.
+    [wait 0.6]
+    Matthis (awe): I didn't *look*.
+
+
+# --- any day
+
+=== Matthis small 1 ===
+when: always
+Matthis (calm): There's a wind.
+[wait 1.0]
+Sym (think): There isn't, today.
+Matthis (soft): No. But there is one.
+
+
+=== Matthis small 2 ===
+when: always
+Matthis (focus, hands): Hot.
+[wait 0.6]
+Matthis (worry): Not you. The glass.
+
+
+=== Matthis small 3 ===
+when: always
+He nods to you. You nod to him. He thinks it over, and nods again. It's been a good conversation.
+
+
+=== Matthis small 4 ===
+when: always
+Matthis (soft): Look through this.
+You look through a piece of green glass. The whole street's under water. Somebody waves to you from the bottom.
+Matthis (calm): I do that when it's all a bit loud.

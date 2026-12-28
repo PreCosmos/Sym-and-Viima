@@ -1,0 +1,107 @@
+# The Jar without a Label (Maya). It has stood at the back of the top shelf for
+# eleven years, and there's a reason why nobody has written anything on it.
+
+
+=== quest jar 1 ===
+when: never
+You and Maya are dusting the top shelf. That's to say, Maya's holding the ladder, and you're dusting.
+Sym (think): Maya? There's a jar at the back here, and it hasn't got a label.
+Maya (calm): Hasn't it?
+Sym (worry): You put labels on *everything*. It's brown. There's something at the bottom, and it's just moved. Or I have.
+Maya: And what do you think it is?
+- Something very old.
+    Maya (calm): You're getting warm.
+- Something dangerous.
+    Maya (think): Not any more. I think that it's calmed down.
+- (shake it, carefully)
+    It says "glop". It says it about a second too late.
+Sym (think): No, but what *is* it?
+Maya (calm): I've forgotten.
+[wait 0.8]
+You nearly come off the ladder. Maya can tell you who had which cough in which winter, and what they said when they'd stopped.
+Sym (shock): You've never forgotten what's in a jar. Not *once*.
+Maya (sly): Then it's high time, at my age.
+Maya (think): There'll be honey in it. Everything was honey in those days. Somebody who keeps bees might know.
+Sym (flat): You're doing it again. You're asking me something, and you aren't telling me what.
+Maya (calm): Mirren's usually with the hives.
+You climb down with the jar under your arm.
+Maya (soft): Both hands, Sym.
+
+
+=== quest jar 2 ===
+when: never
+Mirren (calm): Stay there a moment. I'm just telling them who it is.
+She bends down to the nearest hive, and says something, and listens.
+Mirren (happy, nod): They know. They say you've got your father's walk today.
+Sym (bright, offer): I've brought a jar. It's Maya's, and nobody knows what's in it. Is it from you?
+It takes both of you to get the lid off, and an apron.
+Mirren (think): Lime blossom. And a wet June. Yes, that's ours, from the old hive by the wall.
+She glances across at the hives, and says the next bit more quietly.
+Mirren (soft): My mother filled that one.
+Sym (happy): So it's honey!
+Mirren smells it again. Then something happens at one corner of her mouth, and she has to look at the lavender for a while.
+Sym (worry): What? What is it?
+Mirren (happy): The honey was ours. They'd like it known that they had nothing to do with the rest.
+Sym (think): What *rest*?
+- Is it poisonous?
+    Mirren (think): Only for the pan, I should think.
+- Is it medicine?
+    Mirren (soft): It was certainly hoping to be.
+Mirren (calm): You need a cook for that. Ask Bram. He'll cry, but he'll tell you.
+Sym (pout): You're smiling.
+Mirren (calm, shake): No. *They're* smiling. I'm only passing it on.
+
+
+=== quest jar 3 ===
+when: never
+Bram (joy): Sym! A jar! Is it for me? It doesn't matter, give it here, I only want to say hello to it.
+He puts his nose in. He stops talking. Then he feels behind him for a spoon.
+Sym (shock): Don't *eat* it! We don't know what it is!
+Bram (calm): That's what the spoon's for, lad.
+[wait 0.8]
+Bram (focus): Honey. Burnt. Burnt with real determination.
+Bram (think): Sage. About a bush. And that's flour. Somebody wanted it thicker. And that's... that's *toast*.
+Sym (think): Who'd put toast in a cough syrup?
+Bram (tears): Oh, Sym. Don't mind me, this is just my face. It's revolting. It's a dreadful thing. Go on, ask me something.
+Sym (worry): What's it *for*?
+Bram (tears): Somebody had heard that soup makes people better, and that medicine makes people better. And couldn't see why it should be two pots.
+- (try some)
+    It's like being hit by a hedge with jam on it. You've had it in your mouth before. You don't know where from.
+- (put the lid back on)
+    The lid doesn't want to go on. There's a thumbprint in the wax. You put your own thumb next to it. It's a good deal smaller than yours.
+Bram (soft): It was somebody little. The sage isn't chopped, look. It's torn. I'd say that they weren't allowed the knife.
+[wait 1.0]
+Sym (think): *I* wasn't allowed the knife. Not until I was twelve.
+Bram looks at you. You look at the jar.
+Sym (shock): Oh, *no*.
+Bram (glad_tears, nod): It wants a leek. That's all I'll say. Otherwise I wouldn't touch it.
+
+
+=== quest jar 4 ===
+when: never
+Sym (shy): I know what's in the jar.
+Maya (calm): And?
+Sym (shy): It's a syrup. And a soup. And some toast. It's *mine*.
+Maya (happy): Mm. It was your first week. I had a cold.
+Maya (calm): You'd told me in the morning that you weren't staying. And then you went in there, and shut the door, and after a while there was smoke.
+Sym (worry): You didn't *drink* it.
+Maya (flat): Three spoons a day, after meals. Those were my instructions.
+Sym (awe): Did it help?
+Maya: No. Before that I'd had a cold. After that I had a cold and a stomach ache.
+Sym (laugh): Then why did you *keep* it? For eleven years?
+[wait 1.0]
+Maya (soft): You weren't staying. But you'd made enough for the whole winter.
+[wait 1.4]
+You find that you need to look at the jar for a bit.
+Sym (soft): And why hasn't it got a label?
+Maya (calm): You said that you'd do that tomorrow.
+Maya puts a pen on the table. It's the good one.
+- (write "SYRUP, SORT OF")
+    Maya (happy): That's honest. I wish that they all were.
+- (write "DO NOT TAKE. IT WAS MEANT WELL")
+    Maya (think): I could do with a few more of those. There are some people I'd like to stick them on.
+- (write "SYM, FIRST WEEK")
+    Maya (soft): First week of what?
+    Sym (soft): I haven't decided yet.
+You climb up and put it back, right at the back, where nobody would ever find it unless they were dusting.
+And only then does it strike you. There was dust on everything up here. There wasn't any on that jar.

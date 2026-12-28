@@ -1,0 +1,93 @@
+# The Perfect Prank. The victim is Garrick, who is ready for anything except this.
+
+
+=== quest prank 1 ===
+when: never
+Tobin (sly): Can you keep a secret? Say no, and I'll know that you're honest.
+Sym (worry): ...No?
+Tobin (happy): Perfect. You're hired.
+He pulls a parcel out from behind the rain barrel. It's done up in brown paper, with a bow. It's warm.
+Tobin (focus): This is the big one. I've been planning it for five weeks. The victim's Garrick.
+Sym (stern): Tobin, he's had enough trouble with the roof.
+Tobin (calm): Exactly. He gets up every morning, and he stands in front of the mill, and he waits for something awful.
+Tobin (calm): He's ready for *anything*. Soot. Frogs. I put a frog in his hat in spring, and he said, "There it is," and went off *whistling*.
+- So what's in the parcel?
+    Tobin (sly): Something that he'll never, ever see coming.
+- I'm not doing anything nasty.
+    Tobin (stern): It's the worst thing that I could think of. For *him*. Nobody else would even notice.
+It smells of... you'd rather not say it out loud. It smells very good.
+Tobin (focus): Put it by the mill door, where he can't miss it. Then walk away. Don't run. Don't whistle. And if he asks, you were never born.
+Tobin (calm): There's a card, too. You can read it when you get there. It's extremely cruel.
+
+
+=== quest prank 2 ===
+when: never
+The yard in front of the mill. The sails go round. There's nobody about. You've never felt so much like a criminal.
+You put the parcel down by the door. Then you put it a bit more to the left. Then you straighten the bow.
+Sym (think): What does it say on the card?
+It says, in very careful capital letters, "NOTHING IS WRONG."
+[wait 0.8]
+You lift up one corner of the paper. You sniff at it. You look underneath.
+It's a loaf of bread. It's this morning's. There's butter with it, in a cabbage leaf.
+[wait 0.8]
+Sym (awe): There's nothing wrong with it.
+Sym (worry): Oh, *no*. The poor man.
+- (put in a pinch of salt, so that he's got something to hold on to)
+    You've got the salt in your fingers already. But a professional is counting on you. You put it back in your pocket, where it's going to be for weeks.
+- (write "Really." underneath)
+    You think about it. Then you write "Really." That makes it much worse.
+Inside the mill somebody sighs, contentedly, the way one sighs when one hears something fall down.
+You walk away. You don't run. After the corner you whistle, by mistake.
+
+
+=== quest prank 3 ===
+when: never
+Garrick is sitting on an upturned bucket, three yards away from the parcel. He's got a pitchfork across his knees.
+Sym (calm): Good morning, Garrick. How are you?
+Garrick (worry): I don't know, Sym. I've never *felt* like this before.
+Sym (think): What have you got there?
+Garrick (stern): Don't go near it! I've had it under observation since seven! I've poked it. I've listened to it. I put it out in the field and hid behind Aldo.
+Sym (worry): And?
+Garrick (shock): *Nothing!* I tried a corner. I thought, now it comes. Soap. Or a tooth.
+[wait 0.8]
+Garrick (awe): It was *delicious*, Sym. It was still *warm*.
+- That's awful.
+    Garrick (soft): Thank you. You're the first one who understands. Aldo just said, "Can I have some?"
+- Perhaps there's nothing wrong with it.
+    Garrick (worry): That's what it says on the *card!* That's exactly what somebody would write!
+[wait 0.6]
+Garrick (think): Every day, at seven, I say to Lunet, "Well, let's see what it's going to be today." And it's always something. A slate. A mouse. That's all right. One knows where one is.
+Garrick (soft): And today it was bread. I didn't have anything ready for that. I just stood there. I said "thank you" to the *step*.
+[wait 0.8]
+He looks at the parcel. He moves his bucket a bit closer to it. It's only a hand's width.
+Garrick (worry): There isn't very much left. It'd be a pity if somebody innocent got hold of it.
+[act garrick eat]
+Garrick (glad_tears): *Terrible*. Absolutely terrible. Tell whoever it was that I was up at five to be ready, and I wasn't *ready*.
+
+
+=== quest prank 4 ===
+when: never
+Tobin (focus): Report. Everything. Did he go red?
+Sym (happy): He sat in front of it for two hours with a pitchfork. He said "thank you" to the step.
+Tobin (joy): To the *STEP!*
+[act tobin cheer]
+Tobin (joy): Did he eat it?
+Sym (soft): All of it. He said that it was terrible. He cried a bit.
+Tobin (awe): That's the best one that I've ever done. He can't complain about it. He can't get his own back. He can't even be *cross*. It's *perfect*.
+[wait 0.8]
+- How did you come to think of it?
+    Tobin (calm): You've got to look at what somebody's braced for. And then you come round the other side.
+- That was a lovely thing to do, Tobin.
+    Tobin (cross): It was *merciless!*
+[wait 0.6]
+He pushes a stone about with his foot. He's stopped grinning.
+Tobin (calm): It was only the trial run, anyway.
+Sym (think): What for?
+[look tobin away]
+Tobin (flat): Nothing. I just wanted to see if it works. On somebody who gets up in the morning and stands there like that. As if it was going to be something awful.
+[wait 1.0]
+Behind him Mirren's come out of the house with her basket. She stops on the step, and stands there for a moment, before she goes on.
+[wait 1.0]
+Tobin (soft): Sym? What time does Doro take the first ones out? If somebody wanted to get one while it's still warm. And be back before six.
+Sym (soft): Half past four. Tell her that it's for a prank.
+Tobin (shy): It *is* for a prank.

@@ -1,0 +1,25 @@
+# What Sunniva says when she's given something.
+
+
+=== gift sunniva love ===
+when: always
+Sunniva (awe): Lad. I've been given a medal by an admiral. He read my name off a card.
+[wait 0.6]
+Sunniva (soft): This is going in the captain's cabin. Next to the bunk. Where one keeps what one saves first.
+
+
+=== gift sunniva like ===
+when: always
+Sunniva (happy): Taken aboard with thanks! Shipshape. You may salute.
+
+
+=== gift sunniva other ===
+when: always
+Sunniva (think): Is it ballast?
+Sym: It's a present.
+Sunniva (calm): Good ballast is one, lad.
+
+
+=== gift sunniva turnip ===
+when: always
+Sunniva (calm): We used to fire those, when we'd run out of cannonballs. The other side always surrendered. It wasn't the *damage*.

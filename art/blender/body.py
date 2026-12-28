@@ -13,6 +13,7 @@ NECK, CHEST, WAIST, THIGH, CALF, ANKLE = 6, 259, 258, 256, 257, 288
 DELTOID, UPPER, FORE, PALM = 260, 263, 262, 273
 THUMB = {359, 284, 285}                       # 359 is the ball of the thumb
 FINGERS = {272, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 286}
+DIGITS = {"Index": (278, 283, 282), "Middle": (277, 279, 272), "Ring": (280, 274, 275), "Pinky": (281, 286, 276)}     # knuckle to tip
 FEET = set(range(316, 323))
 HAND = {PALM} | THUMB | FINGERS
 ARM = {UPPER, FORE} | HAND
@@ -251,6 +252,15 @@ class Body:
             z = np.sort(u)
             J["thumb" + n] = V3(th[u > z[int(len(z) * .85)]].mean(0))
             J["thumbtip" + n] = V3(th[u < z[int(len(z) * .10)]].mean(0))
+            w = J["wrist" + n]
+            for f, (a, b, c) in DIGITS.items():               # the knuckle sits deeper than the web between the fingers
+                k, mid, far = (V3(s.ring(p, q, side)) for p, q in ((PALM, a), (a, b), (b, c)))
+                end = s.zone({c}, side)
+                end = end[np.argsort(end @ np.array(mid - far))[: max(4, len(end) // 5)]].mean(0)
+                J[f + n] = (k + (k - mid).normalized() * .011 * s.h, mid, far, V3(end) + (far - mid).normalized() * .002)
+            k, far, end = V3(s.ring(359, 285, side)), V3(s.ring(285, 284, side)), s.zone({284}, side)
+            end = end[np.argsort(end @ np.array(k - far))[: max(4, len(end) // 5)]].mean(0)
+            J["Thumb" + n] = (J["thumb" + n], k, far, V3(end))
             hip = s.zone({THIGH}, side)
             top = hip[hip[:, 2] > np.quantile(hip[:, 2], .85)].mean(0)
             kn = s.ring(THIGH, CALF, side)
@@ -296,9 +306,10 @@ class Body:
             bone("UpperArm" + n, J["shoulder" + n], J["elbow" + n], "Shoulder" + n)
             bone("LowerArm" + n, J["elbow" + n], J["wrist" + n], "UpperArm" + n)
             bone("Hand" + n, J["wrist" + n], J["knuckle" + n], "LowerArm" + n)
-            bone("Fingers" + n, J["knuckle" + n], J["midfinger" + n], "Hand" + n)
-            bone("Tips" + n, J["midfinger" + n], J["tip" + n], "Fingers" + n)
-            bone("Thumb" + n, J["thumb" + n], J["thumbtip" + n], "Hand" + n)
+            for f in (*DIGITS, "Thumb"):
+                for i in range(3):
+                    bone(f"{f}{i + 1}{n}", J[f + n][i], J[f + n][i + 1], f"{f}{i}{n}" if i else "Hand" + n)
+            arm["hand" + n] = [x for q in ("knuckle", "tip", "thumbtip") for x in J[q + n]]        # for anims.py: which way a hand looks
             # Where a held thing goes: the bone runs along its handle, from little finger to thumb.
             w = J["wrist" + n]
             f = (J["tip" + n] - w).normalized()
@@ -342,7 +353,7 @@ class Body:
         for vert in me.vertices:
             d = {names[g.group]: g.weight for g in vert.groups if g.weight > .01}
             t = sum(d.values()) or 1
-            s.w.append(s.own_leg(vert.co, {k: x / t for k, x in d.items()}) or {"Hips": 1})
+            s.w.append(s.own_leg(vert.co, s.own_finger(vert.index, {k: x / t for k, x in d.items()})) or {"Hips": 1})
         bpy.data.objects.remove(ob)
         # A lookup for clothes: nearest point on the body, blended weights.
         s.tree = BVHTree.FromPolygons([tuple(p) for p in s.v], s.faces)
@@ -378,11 +389,36 @@ class Body:
         side = s.only[-1] if s.only and s.only.startswith("leg") else None
         return top4(s.own_leg(p if not side else (1 if side == "L" else -1, 0, p[2]), {b: x / tot for b, x in out.items()}))
 
+    def tucked(s, near, cover):
+        """Weights for a shirt under a waistcoat: what is covered goes with the ribs, like the waistcoat, and the sleeve with the arm."""
+        def w(p):
+            k = smooth(.034, .018, cover.find_nearest(Vector(p))[3] or 0)
+            if k <= 0:
+                return near(p)
+            a, r = near(p), s.weight_on("trunk", p)
+            return top4({b: a.get(b, 0) * (1 - k) + r.get(b, 0) * k for b in {*a, *r}})
+        return w
+
     def weight_on(s, part, p):
         s.only = part
         out = s.weight_at(p)
         s.only = None
+        if part == "trunk":                      # below the armpit the ribs don't care what the arms do
+            z = s.J["shoulder_L"].z
+            k = 1 - smooth(z - .030 * s.h, z - .075 * s.h, p[2])
+            rest = {b: x * (k if b.startswith(("UpperArm", "LowerArm")) else 1) for b, x in out.items()}
+            if sum(rest.values()) > .05:
+                out = top4(rest)
         return out
+
+    def own_finger(s, i, d):
+        """Fingers lie close together, but none of them moves its neighbour."""
+        mine = [f for f, sets in DIGITS.items() if s.vsets[i] & set(sets)] + (["Thumb"] if s.vsets[i] & THUMB else [])
+        if not mine:
+            return d
+        out = {b: x for b, x in d.items() if b[:-3] not in (*DIGITS, "Thumb") or b[:-3] in mine}
+        t = sum(out.values())
+        return {b: x / t for b, x in out.items()} if t else d
 
     def own_leg(s, p, d):
         """What hangs on the left leg goes with the left leg, however close the right one is."""

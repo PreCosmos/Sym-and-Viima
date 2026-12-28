@@ -12,14 +12,14 @@ const HOURS := [
 	[0.0, "8ea4f5", 0.46, "323d68", "0b1434", "1b2a5c", "35457d", "5b6cab", "26315f", "1d2850", 0.55],
 	[4.6, "8ea4f5", 0.46, "343f6c", "0f1a40", "26376e", "4d5c98", "6f7db8", "2c3868", "24305c", 0.62],
 	[5.6, "f0a5a0", 0.62, "5c568e", "26427f", "7f7fb8", "f0a794", "ffb8a6", "5f5f9e", "4a5088", 0.80],
-	[6.3, "ffcf9f", 0.92, "7d76a8", "3f74bd", "9fbbdc", "ffd3a4", "ffe2c0", "8f8cc4", "7080b4", 0.85],
-	[7.6, "ffdfb0", 1.00, "8b85b8", "3b82d2", "86c0ea", "e6f0ea", "fff6e6", "a3b0dc", "7d9cc8", 0.62],
-	[10.0, "fff1d6", 1.04, "9390c4", "2f79d2", "6fb6ee", "c8e8f6", "fffdf6", "a9bde6", "6f97cb", 0.42],
-	[13.0, "fff6e4", 1.06, "9896ca", "2a72cd", "64b0ec", "bfe4f5", "ffffff", "abc0ea", "6a94cb", 0.38],
-	[16.0, "ffeac4", 1.04, "928bbf", "3179cc", "79b7e6", "d6e9ee", "fffaec", "aab4e0", "7597c6", 0.44],
-	[18.0, "ffd9a0", 1.00, "8d80b4", "4279c2", "a3bfdc", "ffdca6", "ffe9c4", "a294c8", "8390bd", 0.60],
-	[19.2, "ffa565", 0.88, "73669f", "425c9f", "b98fae", "ffae72", "ffc391", "81699f", "755f94", 0.78],
-	[20.0, "e08a90", 0.58, "4d4b82", "2c3f7d", "7d6ba4", "ee9184", "e59aa0", "554f88", "4a4680", 0.75],
+	[6.3, "ffd2ac", 0.94, "9488bf", "4a7cc8", "b4bfe4", "ffd0b4", "ffe2c0", "8f8cc4", "7080b4", 0.85],
+	[7.6, "ffe3bc", 1.02, "a098cb", "3b82d2", "86c0ea", "e6f0ea", "fff6e6", "a3b0dc", "7d9cc8", 0.62],
+	[10.0, "fff3dc", 1.05, "a7a2d4", "2f79d2", "6fb6ee", "c8e8f6", "fffdf6", "a9bde6", "6f97cb", 0.42],
+	[13.0, "fff7e8", 1.07, "aaa6d8", "2a72cd", "64b0ec", "bfe4f5", "ffffff", "abc0ea", "6a94cb", 0.38],
+	[16.0, "ffeccc", 1.05, "a59bd0", "3179cc", "79b7e6", "d6e9ee", "fffaec", "aab4e0", "7597c6", 0.44],
+	[18.0, "ffdcae", 1.01, "a091c8", "4c7ecb", "b4bee6", "ffd6b4", "ffe6cc", "b09ad2", "8390bd", 0.60],
+	[19.2, "ffb58a", 0.92, "8a78b8", "5566b4", "cb98c6", "ffb09a", "ffc8b0", "9a78b4", "8a6eaa", 0.78],
+	[20.0, "ec9cae", 0.62, "5f5a98", "35478c", "8f78b8", "f79ca4", "e59aa0", "554f88", "4a4680", 0.75],
 	[21.0, "90a2f2", 0.44, "343e6b", "152150", "33437f", "66699f", "7480b8", "323c70", "2a3464", 0.62],
 	[24.0, "8ea4f5", 0.46, "323d68", "0b1434", "1b2a5c", "35457d", "5b6cab", "26315f", "1d2850", 0.55],
 ]
@@ -88,10 +88,10 @@ func _ready() -> void:
 	_mirror_env = env.duplicate()
 	env.glow_enabled = true
 	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
-	env.glow_intensity = 0.55
+	env.glow_intensity = 0.70
 	env.glow_strength = 1.05
-	env.glow_bloom = 0.03
-	env.glow_hdr_threshold = 0.95
+	env.glow_bloom = 0.055
+	env.glow_hdr_threshold = 0.90
 	env.glow_hdr_scale = 1.6
 	for i in 7:
 		env.set_glow_level(i, [0.0, 0.4, 0.8, 1.0, 0.7, 0.4, 0.0][i])

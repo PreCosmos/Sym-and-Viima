@@ -1,0 +1,24 @@
+# What Mirren says when she's given something.
+
+
+=== gift mirren love ===
+when: always
+Mirren (glad_tears): Oh, Sym. Wait. I've got to go and tell them *first*.
+She does. You can hear your name in it, and then a hum that goes all the way down the row.
+
+
+=== gift mirren like ===
+when: always
+Mirren (happy): That's lovely. The bees will want to know who it's from. I'll say "a gentleman", and let them talk.
+
+
+=== gift mirren other ===
+when: always
+Mirren (think): How kind. I'll ask them what it is.
+[wait 0.6]
+Mirren (calm): They don't know either. They like it that you asked.
+
+
+=== gift mirren turnip ===
+when: always
+Mirren (calm): Thank you. I'm not going to mention this to them.

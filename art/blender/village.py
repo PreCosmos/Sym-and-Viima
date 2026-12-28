@@ -669,6 +669,10 @@ def sign(kind, r=random):
         elif kind == "bowl":
             flat([(-.15, .03), (-.12, -.06), (-.05, -.11), (.05, -.11), (.12, -.06), (.15, .03)], "#a8683c")
             flat([(-.16, .03), (.16, .03), (.16, .058), (-.16, .058)], "#d39a5e", .018)
+        else:
+            import quarters
+            for i, (poly, col) in enumerate(quarters.EMBLEMS[kind]):
+                flat(poly, col, .012 + .004 * i)
     return m
 
 
@@ -1611,6 +1615,9 @@ def square():
     s.mark("seat_a", (3.7, 3.4, .44), -42)
     s.mark("seat_b", (4.6, -2.6, .44), -118)
     s.mark("seat_c", (-4.3, -3.0, .44), 122)
+    from quarters import tub
+    for i, (x, y) in enumerate(((4.75, 2.45), (2.65, 4.35), (5.2, -1.4), (4.0, -3.8), (-5.0, -1.9), (-3.6, -4.1))):
+        s.put(tub((("red", "white"), ("gold", "blue"), ("white", "blue"))[i % 3], r), (x, y, 0), solid=(.34, .34, .5))
     s.finish()
 
 
@@ -1623,6 +1630,12 @@ def lamp_post():
     beam(s.m, (0, 0, 2.05), (0, -.34, 2.40), .05, .05, DARKOAK, r=r)
     s.put(lantern(.36), (0, -.46, 2.28))
     s.wall(0, 0, .12, .12, 2.5)
+    beam(s.m, (0, 0, 2.30), (0, .50, 2.30), .05, .05, DARKOAK, r=r)      # a basket of flowers on the other side
+    for a in (0, 120, 240):
+        s.m.tube([(math.cos(RAD(a)) * .16, .42 + math.sin(RAD(a)) * .16, 1.95), (0, .42, 2.27)], [.006, .006], "#4a4048", 4)
+    s.m.lathe([(.05, 1.78), (.15, 1.84), (.19, 1.96), (.16, 1.97)], "#c99a5a", 14, c=(0, .42, 0), mat="wood", cap1=False)
+    greens(s.m, (0, .42, 1.98), .22, 24, r, .15)
+    blossoms(s.m, (0, .42, 2.02), (.23, .23, .13), 24, ("red", "white", "blue"), r, .05)
     s.mark("light_0", (0, -.46, 2.06))
     s.finish(reach=.5)
 
@@ -2156,6 +2169,8 @@ ALL = {f.__name__: f for f in (home, bakery, forge, healer, cottage, weaver, wag
 
 
 def build_all(names=None):
-    for n in names or ALL:
+    import quarters
+    every = {**ALL, **quarters.ALL}
+    for n in names or every:
         reset()
-        ALL[n]()
+        every[n]()

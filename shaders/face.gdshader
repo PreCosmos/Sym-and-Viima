@@ -17,8 +17,8 @@ uniform sampler2D iris_tex : source_color, filter_linear_mipmap_anisotropic, rep
 uniform sampler2D shade_map : filter_linear_mipmap_anisotropic, repeat_disable, hint_default_white;
 uniform vec3 eye_at = vec3(0.0470, -0.0185, 0.0410);    // x, z, half size
 uniform vec3 mouth_at = vec3(0.0, -0.0830, 0.0220);
-uniform vec2 iris_size = vec2(0.52, 0.64);
-uniform vec2 iris_mid = vec2(0.5, 0.485);
+uniform vec2 iris_size = vec2(0.60, 0.735);
+uniform vec2 iris_mid = vec2(0.5, 0.480);
 instance uniform vec2 eyes : instance_index(3) = vec2(0.0);                 // the person's left eye, right eye
 instance uniform float mouth : instance_index(4) = 8.0;
 instance uniform vec2 gaze : instance_index(5) = vec2(0.0);                 // -1..1, + = to their left / up
@@ -76,9 +76,12 @@ void fragment() {
 	vec4 iris = texture(iris_tex, clamp(iuv, 0.0, 1.0)) * inside(iuv);
 	vec3 e = mix(white, iris.rgb * (1.0 - 0.45 * m.g), iris.a);
 	vec2 q = uv - mid + look * vec2(0.022, -0.016);
-	float big = smoothstep(1.07, 0.93, length((q - vec2(-0.100 * s, -0.125)) / vec2(0.058, 0.070)));
-	float low = smoothstep(1.10, 0.85, length((q - vec2(0.090 * s, 0.135)) / vec2(0.030, 0.026)));
-	e = mix(e, vec3(1.0), max(big, low * 0.85));
+	float big = smoothstep(1.06, 0.94, length((q - vec2(-0.110 * s, -0.140)) / vec2(0.078, 0.090)));
+	float low = smoothstep(1.10, 0.88, length((q - vec2(0.110 * s, 0.150)) / vec2(0.042, 0.036)));
+	float dot_ = smoothstep(1.15, 0.85, length((q - vec2(0.125 * s, -0.085)) / vec2(0.020, 0.022)));
+	float pool = iris.a * smoothstep(0.02, 0.26, q.y) * smoothstep(0.30, 0.05, abs(q.x));     // light gathers at the bottom of an eye
+	e += iris.rgb * pool * 0.45;
+	e = mix(e, vec3(1.0), max(big, max(low * 0.90, dot_ * 0.75)));
 	c = mix(c, e, m.r);
 	c = mix(c, ink.rgb, ink.a);
 	wet = max(m.r, ink.a);

@@ -1,0 +1,137 @@
+# Twenty Hooks. Wren, Wim, the plans, Wren, Wim.
+
+
+=== quest hooks 1 ===
+when: never
+Wren (focus): Seventeen, eighteen, nineteen, twenty. Yes. All there.
+Sym (think): Has anybody ever *stolen* one?
+Wren (worry): No. I just like to be sure. It's twenty hooks, and four coats. When they're all in class, it looks as if sixteen people had just gone home.
+[wait 0.6]
+Wren (think): Sym, may I ask you something? It's about Wim.
+Sym (worry): What's he invented?
+Wren: The window. He told me so on Monday, through it.
+Wren: He stops by the fence, nearly every day. "What are you doing in there?" And I say, "Fractions." And he says, "Ah. Those. Mine." But he doesn't go away.
+- Perhaps he's lonely.
+    Wren (think): I thought of that. But he doesn't look at the children. He looks at the *board*.
+- Perhaps he's inspecting you.
+    Wren (sly): That's what he says. I've passed twice.
+Wren (soft): Yesterday I'd written up a poem. He stood there for the whole lesson, in the drizzle, with his hat in his hands. And then he asked me if it was a good one.
+Sym (soft): But he could see it from there.
+Wren (calm): Yes. That's what I thought, too.
+[wait 0.8]
+Wren (bright): I've got sixteen hooks, and he's got a hat. Would you ask him if he'd like to come in? Just casually. As if it were nothing.
+
+
+=== quest hooks 2 ===
+when: never
+Wim (bright): School? I invented school. There was a lot of children lying about, and it was raining.
+Sym (happy): Wren wondered if you'd like to come in. To the lessons. There's a hook free.
+[wait 0.6]
+Wim (stern): No.
+That was very quick. He's usually got at least a story and a half in front of a "no".
+Wim (calm): No time. Look at all this. I've got something half finished here, and something else that's half *begun*.
+- It'd only be for an hour.
+    Wim (cross): An hour! Do you know what I can invent in an hour? The *hour!*
+- They'd love to hear about the wheelbarrow.
+    Wim (soft): Would they?
+    [wait 0.6]
+    Wim (stern): No, no. They'd want me to write something on that board.
+He's picked up a letter from the seed merchant. He holds it a long way off, and then quite close. He gives it to you.
+Wim (calm): Here. Read me that, would you? I've got my wrong eyes in.
+Sym (think): "Your beans will arrive on Friday."
+Wim (happy): Exactly what I thought.
+[wait 0.8]
+Wim (calm): I must get on. It's all in the plans. They're over there by the machine. A man who's got plans doesn't need to go to school.
+He goes off, quite briskly. He's still got the seed merchant's envelope in his hand. He folds it up small, and he looks back once.
+
+
+=== quest hooks 3 ===
+when: never
+Wim's plans hang on a nail by the machine. There must be a hundred of them, and they're beautiful. You only wanted to look at one.
+Here's the wheelbarrow, from the front and from the side. Next to it there's a very small Wim, looking proud. That's so you know who it was.
+Here's a list for the market. It's a cabbage, a candle, and a pair of trousers with an arrow at the knee.
+Here's a calendar. Friday's a fish. Sunday's a bell. The day the seeds go in is Berit, with her sleeves rolled up.
+[wait 0.8]
+Sym (think): There aren't any... there's no writing on them.
+You turn over one after the other. There isn't a number. There isn't a word. There isn't even a name.
+[wait 0.6]
+At the back, behind all of the others, where the rain can't get to it, there's a card. There's no picture on it that could have told him anything. There's only writing.
+Two different hands have written, "WIM IS THE BEST. FROM NESSA AND NICO."
+[wait 1.0]
+It's been hung up with great care, with four nails, one at each corner. It's upside down.
+- (turn it the right way up)
+    You've got your hand on the first nail. Then you think of him, coming back, and seeing that somebody has.
+    You take your hand away.
+- (leave it just as it is)
+    You put all the other plans back in front of it, in the right order. The cabbage goes before the trousers.
+Sym (soft): Eighty-four years. And he never let anybody notice.
+[wait 0.6]
+Sym (soft): I'm so sorry, Wim. I was only looking at the wheelbarrow.
+
+
+=== quest hooks 4 ===
+when: never
+Sym (soft): Wren? Have you got a moment? Not here by the window.
+You tell her. It doesn't take long. You tell her about the fish, and the bell. You leave the card till last.
+[wait 1.2]
+Wren doesn't count anything. She just stands there.
+Wren (soft): "Is it a good one?" He asked me if it was a good one. And I said, "See for yourself."
+Sym (soft): You didn't know.
+Wren (worry): I'm a *teacher*, Sym. I looked him in the face, and I thought, what a funny old man.
+[wait 0.8]
+- We could just tell him that we know.
+    Wren (think): No. No, that isn't correct. Then he'd have to be somebody who's been found out.
+- He mustn't be ashamed.
+    Wren (soft): No. He's kept that up for eighty-four years. That's more work than *learning* it.
+Wren (think): He's drawn a whole calendar. He's got a *grammar*, Sym. He puts himself in the corner so that you know who's speaking. I can't do that. My horses look like tables.
+[wait 0.6]
+Wren (awe): My horses look like *tables*. Nobody at this school can draw!
+Sym (happy): You need somebody.
+Wren (joy): I need somebody *terribly!* We'll swap! He shows us how to draw a thing so that it's true, and I show him... whatever there's time for.
+She's got a piece of card out already, and a pencil. She writes "Dear", and stops. She rubs it out.
+[wait 0.8]
+She draws. It takes her a long time, and her tongue's between her teeth. It's not at all a good drawing. You'd understand it anywhere.
+Wren (shy): Would you take that to him? It's an invitation. You needn't read it to him.
+
+
+=== quest hooks 5 ===
+when: never
+Sym (soft): I've got something for you, Wim. From the school.
+Wim (stern): Can't read it now. I've got my wrong eyes in.
+Sym (soft): I think that these ones will do.
+[wait 0.8]
+He takes it. He starts to hold it a long way off. Then he stops.
+There's a house with a bell on it. There's a sun, up where it is at nine. There's a row of hooks with four little coats. And on the fifth hook there's a hat.
+Down in the corner there's a horse, or possibly a table.
+[wait 1.2]
+Wim (soft): That's my hat.
+Sym (soft): Yes.
+Wim (think): That horse is a disgrace.
+Sym (soft): Nobody up there can draw one. They need you rather badly.
+[wait 1.0]
+Wim looks at you. His eyes are quite pale, and there's nothing wrong with them at all.
+Wim (calm): You've been at my plans.
+- I'm sorry. I only told Wren.
+    Wim (soft): Hm. If you'd told the goose, it'd be all over the village.
+- They're the best plans I've ever seen.
+    Wim (soft): They are, aren't they?
+[wait 0.6]
+Wim (think): There's a scratch here. Under the hat. Three bits.
+Sym (soft): That's a word. That's the only one. It says "Wim".
+[wait 1.2]
+Wim (awe): That's *me?*
+He goes over it with his thumb. It goes down and up, and down and up. Then there's a post. Then it goes up and down, and up and down.
+Wim (soft): Two valleys. A post. Two hills.
+[wait 0.8]
+Wim (soft): Well, I never. I'm a *view*.
+[wait 0.8]
+Wim (stern): Nine o'clock, is it? I could look in. Somebody's got to do something about that horse.
+He goes to hang the card up by the machine. You hear him move the other plans aside. It's quiet for a bit.
+Wim (think): Sym? This one from the twins. I'm *in* it. Two valleys, a post, two hills.
+You hear him turn it round.
+[wait 0.8]
+Wim (awe): And now I'm in it *again!*
+Sym (soft): It's the only name in the village that's the same both ways up.
+[wait 0.8]
+Wim (soft): Well. How's a man supposed to know, then?
+You tell him. You make it sound like something that anybody might ask. And then you hear four nails going in, one after the other.

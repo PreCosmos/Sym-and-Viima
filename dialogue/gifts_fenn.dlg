@@ -1,0 +1,26 @@
+# What Fenn says when he's given something. He isn't used to things that arrive.
+
+
+=== gift fenn love ===
+when: always
+Fenn (happy): Right! Who's it for?
+Sym (soft): You.
+[wait 0.8]
+Fenn (awe): Do I have to sign for it?
+
+
+=== gift fenn like ===
+when: always
+Fenn (joy, jump): For me? Oh, that's going on *top!* On top of the post! Next to the cushion!
+
+
+=== gift fenn other ===
+when: always
+Fenn (think): Thank you! And where does it go?
+Sym: Nowhere. It's arrived.
+Fenn (worry): I'll just take it round once. So that it gets some air.
+
+
+=== gift fenn turnip ===
+when: always
+Fenn (calm): I'm afraid that there's not enough postage on it.

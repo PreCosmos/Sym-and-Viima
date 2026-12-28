@@ -1,0 +1,302 @@
+# Oona, twenty, florist, with hay fever. Fierce about flowers, and stops dead in the middle of a sentence to wait for a sneeze.
+
+
+=== No, Gone ===
+when: until 12
+Oona (happy, wave): Sym! Good morning! Mind the asters, they're... aa...
+[wait 0.8]
+Oona (shock): Aa... *aa*...
+You hold your breath. So does the whole street.
+[wait 1.0]
+Oona (flat): No. Gone.
+Sym (think): Is that better, or worse?
+Oona (tired): It's in there *somewhere*, Sym. It's just waiting for me to say something important.
+
+
+# --- autumn
+
+=== One Doesn't Say Pretty ===
+when: autumn
+Sym (happy): Those are pretty.
+Oona (stern): *Pretty?* That's a dahlia. She's been working on that since April. You wouldn't go up to Petra's anvil and say "sweet".
+Sym (worry): What should I say?
+- "Well done."
+    Oona (happy): There. Look at her. She's standing up straighter already.
+- "Good morning, madam."
+    Oona (awe): You've done this before.
+    Sym (shy): I talk to leeks.
+- "I'm sorry."
+    Oona (soft): That's what most people get round to. She accepts.
+
+
+=== The Best Weather in the World ===
+when: autumn, rain
+Oona is standing in the pouring rain with her head back and her arms out.
+Sym (worry): You'll catch a cold!
+Oona (peace): I can *breathe*, Sym. It's all been washed out. For as long as it's raining, I'm a person with a nose.
+[act oona stretch]
+Sym (happy): And can you smell anything?
+[wait 0.6]
+Oona (flat): Wet dog.
+Oona (happy): It's *wonderful*.
+
+
+=== Three Kinds of Sorry ===
+when: autumn, from 5
+Oona (focus): Rook needs a bunch to say sorry. He's put a ladder through Calla's telescope. Nearly. What would you take?
+- Something big.
+    Oona (stern): Big means that you're hoping she won't ask what it's for.
+- Something small.
+    Oona (think): Small's good. Small says, "I know." But it has to be *very* well tied.
+- Something that he's picked himself.
+    Oona (soft): That's what I told him. He's been gone for two hours. Berit's just come by and asked who's been at her sugar beet.
+
+
+=== What Goes round a Lantern ===
+when: day 13-14
+Oona (focus): Straw flowers. They're the only ones that one can put round a lantern. They're dead already, so they're not nervous.
+She's made forty little wreaths. Not one of them is like any other.
+Sym (awe): Did you do all of those last night?
+Oona (tired): I was up anyway. After Ilo. One sits there and thinks that one ought to be *doing* something, and it turns out that one can do wreaths.
+[wait 0.6]
+Oona (soft): Ilo's is the one with the thistle. So that nobody mislays it again.
+
+
+# --- winter
+
+=== The Inside of a Bell ===
+when: winter, snow
+Oona (peace): Winter. Four months without a single sneeze. And nothing there to smell.
+Sym (soft): That's not fair.
+Oona (calm): There's one thing. There's snow.
+Sym (think): What does snow smell of?
+She shuts her eyes, and thinks about it very hard. She doesn't get many chances.
+Oona (soft): Like the inside of a bell. When it's just stopped.
+
+
+=== Everybody's Got My Nose ===
+when: day 19-21
+Half the village has a cough, and the other half has a handkerchief.
+Oona (happy): *Welcome!* Sit down! It's lovely here, isn't it? Don't rub your eyes. Breathe through your mouth. You get used to people saying "bless you" as if it were your name.
+Sym (laugh): You're enjoying this.
+Oona (sly): Corvin rang my bell at midnight and said, "Is it always like *this?*" I've waited twenty years for that.
+[wait 0.6]
+Oona (soft): I made him some tea. But I took my time.
+
+
+=== A Talk with the Bulbs ===
+when: winter, from 22
+Oona is on her knees in the snow, shouting at the ground.
+Oona (stern): You stay where you *are!* I know that it was warm yesterday! That was a *trick!*
+Sym (worry): Who's down there?
+Oona (cross): Snowdrops. They've got no patience. Every year they put their heads out and say, "Is it now?" and every year they get one on the nose.
+[wait 0.6]
+Oona (soft): I had one last year that came up on the coldest day of all. It was that high. It looked so *pleased* with itself.
+Sym (soft): What did you do?
+Oona (flat): I sat next to it with an umbrella. What does one do?
+
+
+=== Paper Peonies ===
+when: winter
+The stall's full of peonies. Pink ones, in the middle of winter. You touch one, and it rustles.
+Oona (shy): It's only paper. Corvin lets me have the old newspapers. People need to look at *something*.
+You look closer. On one of the petals it says, "NOTHING STOLEN".
+Sym (laugh): Mine's got yesterday's weather on it.
+Oona (happy): Yours is the wedding notice, on the inside. You've got to unfold them for the good bits.
+
+
+# --- spring
+
+=== It Has Begun ===
+when: spring, from 29
+Oona (stern): It's started. The hazel by the bridge went off at six this morning.
+Sym (worry): Is it bad?
+Oona (calm): I've got forty handkerchiefs, and a peg, and my will's at the post office. Tell them that I went... aa...
+[wait 0.8]
+Oona (worry): *Aa*...
+Everything on the stall trembles. It knows.
+[wait 0.8]
+[act oona shake]
+Oona (joy): *TSCHAA!*
+There are petals all over the lane. You pick one out of your eyebrow.
+Oona (happy): Oh, that was a *good* one. Happy spring, Sym.
+
+
+=== One Daisy, Every Friday ===
+when: spring, until 40
+Oona (sly): Matthis buys a daisy. Every Friday. One. He says that it's looking like rain, and he puts the coin down, and goes.
+Sym (soft): Who's it for?
+Oona (flat): Who's it *for*. He carries it all the way round the pottery, twice, and then he puts it in a bottle on his own window sill. There are fourteen bottles.
+Sym (think): Has Juno noticed?
+Oona (cross): Juno came by yesterday and said, "Matthis must be *so* fond of daisies."
+[wait 0.6]
+Oona (tired): I had to go and shout at a tulip.
+
+
+=== All from the Same Person ===
+when: day 37-39
+Oona (focus): Those are for Maya. A dozen bunches. That's from Thea, that's from the school, that one's from "A Wellwisher".
+Sym (think): There are five from "A Wellwisher".
+Oona (calm): He came in five times. With five different hats. He says that one bunch looks as if you're worried.
+[wait 0.6]
+Oona (soft): Tell Maya that they're all fresh. And tell Maya that they don't want an answer. That's the good thing about them.
+
+
+=== Blossom Night, through the Keyhole ===
+when: day 41-42
+Oona has got a scarf round her face, right up to her eyes. She looks like somebody who's about to rob the trees.
+Sym (worry): Are you coming to Blossom Night? With all that about?
+Oona (stern): I've gone every year of my life. I've *seen* it twice. The rest of the time my eyes were shut.
+- You could watch from the window.
+    Oona (cross): Would *you* watch your best friends get married from the *window?*
+- I'll hold your handkerchiefs.
+    Oona (happy): All forty? That's the nicest thing that anyone's ever offered me. You'll need both arms.
+
+
+# --- summer
+
+=== The Trouble with Sunflowers ===
+when: summer
+Oona (flat): Sunflowers. I've got nothing against them. They're big, they're yellow, they turn round when somebody more important comes in.
+Sym (laugh): You *have* got something against them.
+Oona (sly): Linnea asked for one that would suit her. I said, "Any of them." She was so pleased.
+[wait 0.6]
+Oona (soft): I've put a violet in with it, underneath. Those are the ones that go quiet when you look at them. I thought that they might get on.
+
+
+=== A Word about Weeds ===
+when: summer, until 53
+Sym (tired): Do you know anything against weeds?
+Oona (shock): *Weeds?* What have they done to you?
+Sym: They're standing where my beans should be.
+Oona (stern): "Weed" isn't a kind of flower, Sym. It's a kind of *opinion*.
+- But there are so many of them.
+    Oona (calm): That's called being good at it.
+- (apologise to a dandelion)
+    You crouch down and do it properly. When you look up, Oona's writing something on a card.
+    Oona (happy): "Ten per cent off. For life."
+
+
+=== Noon at the Flower Stall ===
+when: summer, sun
+Oona (tired): Don't lean on me. If one goes, we all go.
+Everything on the stall is hanging its head. So is Oona. She's got her feet in the bucket, between the lilies.
+Sym (worry): Shall I bring you some water?
+Oona (calm): I'm *in* the water. I've cut my stem at an angle, and I'm waiting for the evening.
+
+
+=== On the House ===
+when: day 54-56
+Oona (calm): Here. That's for you. Don't pay for it, or I'll be cross.
+It's a very small bunch. There's nothing in it that one could sell. She's picked out all the ones that only open for a day.
+Sym (soft): What's it for?
+Oona (think): I don't know. You've been walking past as if you were carrying something, and there was nothing there. I thought, then he might as well have something in his hands.
+[wait 0.8]
+Oona (stern): Don't look at me. I've got something in my eye. It's a *dahlia*.
+
+
+# --- friendship
+
+=== What I'd Tie You Up In ===
+when: hearts 1
+Oona (think): I do it with everybody. I can't help it. I look at people, and think what I'd put them in. Petra's a thistle in a good vase. Kass is sweet peas. No spine, lovely colours.
+Sym (shy): And me?
+Oona (focus): Turn round.
+[wait 0.8]
+- Please don't say turnip.
+    Oona (laugh): Turnips have got a *beautiful* flower. Nobody's ever let one live long enough.
+- Something tall?
+    Oona (sly): Something that would like to be shorter.
+Oona (soft): Forget-me-nots. With something wild in the middle. That bit's new. That wasn't there last year.
+
+
+=== Nineteen in a Row ===
+when: hearts 2
+Oona (happy): Nineteen! In a *row!* Osk counted them. That beats my old record!
+Sym (awe): How do you feel?
+Oona (peace): As if somebody had opened all the windows.
+[wait 0.6]
+Oona (calm): I was going to be something else, you know. Something sensible. With *stones*. I lasted three days. I kept bringing them water.
+Sym (soft): You'd really rather sneeze.
+Oona (stern): I'd rather sneeze at something that I love than breathe at something that I don't.
+
+
+=== The Ledger of Other People's Noses ===
+when: hearts 3
+Under the counter there's a thick green book. It says "SMELLS" on it.
+Oona (shy): I ask everybody. What they buy, and what it smells of. And then I write down what they say. In case it's ever useful.
+Sym (think): "Sweet William. Hollis: like my mother, when she was cross on a Sunday."
+Sym (laugh): "Lily of the valley. Garrick: like something that won't last."
+Oona (soft): Nobody ever says "sweet", or "fresh", like it says in the proper books. They always say a *person*.
+[wait 0.8]
+Oona (calm): What does lavender smell of, Sym? I haven't got you in it yet.
+[wait 1.2]
+Sym (soft): Like a drawer that you're not supposed to open. And you open it anyway. And you're not told off.
+She writes it down, word for word. Then she blots it, and leaves the rest of the page empty.
+
+
+=== A Handkerchief for the Wrong Reason ===
+when: hearts 4
+Oona (soft): Come over here. Away from the hives. I want to give you something back.
+It's a handkerchief. It's been washed and ironed so often that one can nearly see through it. There's an S in the corner.
+Oona (calm): The day we buried Gran. I'd done all the flowers. In the middle of winter.
+Oona (calm): Everything that was out on anybody's window sill. And I stood there, and I sneezed. For an *hour*. Right through the prayers.
+Oona (soft): Everybody thought that I was crying. They were all so kind about it. I was so *cross*. I thought, I'm not even here. I'm just a nose.
+[wait 1.0]
+Oona (sad): And then they'd all gone, and it got cold, and the sneezing stopped. And I started crying. And Joss went by, and said, "Bless you."
+[wait 1.0]
+Oona (glad_tears): You came back. You'd forgotten your hat. You had a look at me, and you didn't say "bless you". You just gave me that.
+Sym (tears): I hadn't forgotten my hat.
+[wait 1.4]
+Oona (soft): No. I worked that out later. It was on your *head*.
+
+
+# --- afterwards
+
+=== One Minute and Four Seconds ===
+when: quest sneeze
+Oona (happy): I've written it all down. "One minute and four seconds." It's nine pages long.
+Sym (soft): What does it say about roses?
+Oona (flat): Overrated.
+[wait 0.6]
+Oona (joy): But *onions!* Has anybody ever told you about onions? I went into Bram's kitchen with the last of the salve! We both stood there and cried! He's *such* a nice man!
+
+
+=== The Apron behind the Door ===
+when: quest sneeze, from 33
+Oona is putting together a bunch. It's a funny one. There's clover in it, and thyme, and bits of grass.
+Sym (think): Who's ordered that?
+Oona (shy): Nobody. It isn't for looking at. I'm trying to get it *right*. I've only got my notes.
+You smell it. It's warm, and green, and there's a bit of smoke in it.
+Sym (awe): It's like your kitchen. It's like your kitchen *used* to be.
+[wait 1.0]
+Oona (soft): More thyme?
+Sym (soft): A bit more thyme.
+Oona (glad_tears): She always had it in the left pocket.
+
+
+# --- any day
+
+=== Oona small 1 ===
+when: always
+Oona (happy): Good morning! You're just the person that I... aa...
+[wait 1.0]
+Oona (flat): Now I've lost the sneeze *and* the sentence.
+
+
+=== Oona small 2 ===
+when: always
+Oona (stern): Look at it. Don't touch it. Now say something nice to it. *Not to me.*
+
+
+=== Oona small 3 ===
+when: always
+Sym: Bless you.
+Oona (think): I haven't sneezed yet.
+Sym (calm): I know. For later.
+Oona (happy): You're so organised.
+
+
+=== Oona small 4 ===
+when: always, evening
+Oona (soft): Sh. They're closing. I always go round and say good night. The poppies pretend that they're asleep already.

@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline_face.tres" id="1_wf0qu"]
+[ext_resource type="Shader" path="res://shaders/face.gdshader" id="2_g4byt"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/nessa_iris.png" id="3_4la8r"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/nessa_line.png" id="4_726ji"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/nessa_mask.png" id="5_1kjvr"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/nessa_shade.png" id="6_nk72d"]
+
+[resource]
+resource_name = "face_nessa"
+render_priority = 0
+next_pass = ExtResource("1_wf0qu")
+shader = ExtResource("2_g4byt")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(1, 0.6117647, 0.5019608, 1)
+shader_parameter/edge_width = 0.03
+shader_parameter/softness = 0.012
+shader_parameter/turn = 0.42
+shader_parameter/occlusion = null
+shader_parameter/rim = 0.22
+shader_parameter/flatten_light = null
+shader_parameter/line_sheet = ExtResource("4_726ji")
+shader_parameter/mask_sheet = ExtResource("5_1kjvr")
+shader_parameter/iris_tex = ExtResource("3_4la8r")
+shader_parameter/shade_map = ExtResource("6_nk72d")
+shader_parameter/eye_at = Vector3(0.0492, -0.0275, 0.0539)
+shader_parameter/mouth_at = Vector3(0, -0.0815, 0.0205)
+shader_parameter/iris_size = null
+shader_parameter/iris_mid = null

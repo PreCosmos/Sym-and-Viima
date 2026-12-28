@@ -55,7 +55,7 @@ class Head:
         low = smooth(-.03, -.11, z)
         W *= s.wide * lerp(1.0, s.jaw, low)
         W *= lerp(1.0, s.crown, smooth(.015, .085, z))
-        W += .016 * s.full * math.exp(-((z + .066) / .030) ** 2) + .010 * s.square * math.exp(-((z + .088) / .020) ** 2) * (1 if z > -.118 else .5)
+        W += .0125 * s.full * math.exp(-((z + .062) / .044) ** 2) + .010 * s.square * math.exp(-((z + .088) / .020) ** 2) * (1 if z > -.118 else .5)
         W += .0055 * s.bones * math.exp(-((z + .034) / .016) ** 2) - .0060 * s.bones * math.exp(-((z + .070) / .018) ** 2)
         front = math.cos(phi) > 0
         nf = lerp(2.0, 2.45, smooth(.09, .0, z)) - .45 * low * (1 - .8 * s.square)
@@ -118,12 +118,12 @@ class Head:
         """Tapered brush stroke above one eye, on its own bone."""
         bone = {"Brow_L" if k > 0 else "Brow_R": 1}
         n = 18
-        path = catmull([(.0200, 0, .0240), (.0350, 0, .0275 + .001 * arch), (.0540, 0, .0285 + .0028 * arch), (.0200 + .0555 * length, 0, .0200)], n)
+        path = catmull([(.0225, 0, .0315), (.0370, 0, .0350 + .001 * arch), (.0540, 0, .0355 + .0028 * arch), (.0225 + .0520 * length, 0, .0280)], n)
         rows = []
         for i, p in enumerate(path):
             t = (path[min(i + 1, n)] - path[max(i - 1, 0)]).normalized()
             q = Vector((-t.z, 0, t.x))
-            w = sample([.0009, .0030, .0036, .0026, .0004], i / n) * thick
+            w = sample([.0008, .0024, .0028, .0020, .0004], i / n) * thick
             row = []
             for e in (-1, -.35, .35, 1):
                 r = p + q * e * w
@@ -191,8 +191,8 @@ def shade_map(head, hair, path, n=512):
             for c, d in enumerate(dirs):
                 if cast(p + d * .003, d, .30)[0] is not None:
                     out[j, i, c] = 0
-    k = np.exp(-np.linspace(-2, 2, 11) ** 2)
+    k = np.exp(-np.linspace(-2, 2, 23) ** 2)                # broad: one single hair throws no shadow
     k /= k.sum()
     for ax in (0, 1):
-        out = sum(np.roll(out, s_ - 5, ax) * w for s_, w in enumerate(k))
+        out = sum(np.roll(out, s_ - 11, ax) * w for s_, w in enumerate(k))
     write_png(path, (np.clip(out, 0, 1) * 255).astype(np.uint8))

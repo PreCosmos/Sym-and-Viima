@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline_face.tres" id="1_do044"]
+[ext_resource type="Shader" path="res://shaders/face.gdshader" id="2_vu808"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/linnea_iris.png" id="3_qata4"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/linnea_line.png" id="4_4ye0l"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/linnea_mask.png" id="5_hco2g"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/linnea_shade.png" id="6_78dhh"]
+
+[resource]
+resource_name = "face_linnea"
+render_priority = 0
+next_pass = ExtResource("1_do044")
+shader = ExtResource("2_vu808")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(1, 0.6117647, 0.5019608, 1)
+shader_parameter/edge_width = 0.03
+shader_parameter/softness = 0.012
+shader_parameter/turn = 0.42
+shader_parameter/occlusion = null
+shader_parameter/rim = 0.22
+shader_parameter/flatten_light = null
+shader_parameter/line_sheet = ExtResource("4_4ye0l")
+shader_parameter/mask_sheet = ExtResource("5_hco2g")
+shader_parameter/iris_tex = ExtResource("3_qata4")
+shader_parameter/shade_map = ExtResource("6_78dhh")
+shader_parameter/eye_at = Vector3(0.0492, -0.0275, 0.0535)
+shader_parameter/mouth_at = Vector3(0, -0.0815, 0.0205)
+shader_parameter/iris_size = null
+shader_parameter/iris_mid = null

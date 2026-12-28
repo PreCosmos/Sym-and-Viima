@@ -18,13 +18,13 @@ const MOODS := {
 	"shock": [4, 4, 11, 1.0, 0.2], "awe": [4, 4, 10, 0.8, 0.4], "worry": [0, 0, 13, 0.3, 0.9], "stern": [6, 6, 12, -0.6, -0.8],
 	"cross": [6, 6, 15, -0.7, -0.9], "pout": [1, 1, 15, -0.2, -0.3], "think": [1, 1, 12, 0.2, 0.2], "tired": [1, 1, 12, 0.0, 0.5],
 	"sleep": [2, 2, 12, 0.0, 0.1], "peace": [2, 2, 8, 0.2, 0.2], "laugh": [3, 3, 10, 0.6, 0.2], "sly": [1, 1, 14, 0.2, -0.3],
-	"flat": [1, 1, 12, -0.1, 0.0], "wink": [0, 3, 14, 0.4, 0.0], "focus": [6, 6, 12, -0.3, -0.3],
+	"flat": [1, 1, 12, -0.1, 0.0], "wink": [0, 3, 14, 0.4, 0.0], "focus": [0, 0, 12, -0.1, 0.15],
 	"shy": [5, 5, 15, 0.5, 0.75],
 }
 ## Who feels like this goes red.
 const BLUSHES := {"shy": 1.0, "pout": 0.45}
 ## How far each person's brows relax from the way they were drawn.
-const BROW_REST := {"vima": 0.95, "sym": 0.35}
+const BROW_REST := {"vima": 0.95, "sym": 0.55}
 const TALK := [9, 10, 9, 11, 9, 8, 10, 9]
 
 var who := "sym"
@@ -46,7 +46,8 @@ var carrying := "":
 			arms.learn(anim, v)
 			_fill_hands(v)
 		arms.keep = v != ""
-var springs: SpringBoneSimulator3D
+var springs: SpringBoneSimulator3D                 ## skirts
+var tresses: Tresses                               ## hair
 var rest_clip := "idle"
 var walk_pace := 1.45                   ## metres a second at which the walk clip fits the ground
 var run_pace := 4.1
@@ -158,6 +159,10 @@ func _ready() -> void:
 	_head = skeleton.find_bone("Head")
 	skeleton.skeleton_updated.connect(func() -> void: _head_now = skeleton.get_bone_global_pose(_head).origin)
 	_add_springs()
+	tresses = Tresses.new()
+	tresses.soft = manner.get("soft", 1.0)
+	skeleton.add_child(tresses)
+	tresses.set_up(skeleton, _meshes)
 	if is_invi:
 		_become_unseen()
 	_clock = randf() * 10.0
@@ -202,6 +207,18 @@ func act(clip: String, pace := 1.0, blend := 0.22) -> void:
 
 func stop() -> void:
 	_busy = ""
+
+
+## Somebody whom nobody can see doesn't need to breathe.
+var asleep := false:
+	set(on):
+		if on == asleep:
+			return
+		asleep = on
+		anim.active = not on
+		for m: SkeletonModifier3D in [seat, arms, life, gaze]:
+			m.active = not on
+		set_process(not on)
 
 
 func is_busy() -> bool:
@@ -361,6 +378,7 @@ func place_in(clip: String, bone: String) -> Transform3D:
 ## After jumping to another place, so that hair does not try to fly there.
 func settle() -> void:
 	life.settle()
+	tresses.settle()
 	if springs:
 		springs.reset()
 
@@ -403,6 +421,7 @@ func _process(delta: float) -> void:
 		if anim.get_playing_speed() != pace:
 			anim.play(clip, -1, pace)
 	life.clip = anim.current_animation
+	gaze.whole = 1.0 if life.clip.begins_with("idle") or life.clip.begins_with("talk") else 0.0
 	life.talking = talking
 	life.pace = speed / size
 	if gaze.leapt:                          # eyes that jump to something new blink on the way
@@ -489,13 +508,13 @@ func _show_face(alive: bool) -> void:
 		skeleton.set_bone_pose_rotation(b, rest.basis.get_rotation_quaternion() * Quaternion(rest.basis.inverse() * Vector3.BACK, -s * (_brow_now.y + BROW_REST.get(who, 0.3)) * 0.26))
 
 
-# --- hair and skirts --------------------------------------------------------
+# --- skirts --------------------------------------------------------
 
 func _add_springs() -> void:
 	var chains := {}
 	for b in skeleton.get_bone_count():
 		var n := skeleton.get_bone_name(b)
-		if (n.begins_with("Hair") or n.begins_with("Skirt")) and n.right(1).is_valid_int():
+		if n.begins_with("Skirt") and n.right(1).is_valid_int():
 			var stem := n.left(-1)
 			chains[stem] = maxi(chains.get(stem, 0), int(n.right(1)))
 	if chains.is_empty():
@@ -505,19 +524,18 @@ func _add_springs() -> void:
 	springs.setting_count = chains.size()
 	var i := 0
 	for stem: String in chains:
-		var skirt := stem.begins_with("Skirt")
 		springs.set_root_bone_name(i, stem + "1")
 		springs.set_end_bone_name(i, stem + str(chains[stem]))
 		springs.set_extend_end_bone(i, true)
-		springs.set_end_bone_length(i, 0.22 if skirt else 0.14)
-		springs.set_stiffness(i, 1.5 if skirt else 1.1)
-		springs.set_drag(i, 0.48 if skirt else 0.40)
-		springs.set_gravity(i, 0.35 if skirt else 0.25)
-		springs.set_radius(i, 0.035 if skirt else 0.022)
+		springs.set_end_bone_length(i, 0.22)
+		springs.set_stiffness(i, 3.4)              # firm enough that walking alone does not blow it back
+		springs.set_drag(i, 0.36)
+		springs.set_gravity(i, 0.35)
+		springs.set_radius(i, 0.035)
 		springs.set_enable_all_child_collisions(i, true)
 		i += 1
-	# What cloth and hair slide over: bone, radius, how much of the bone.
-	for c: Array in [["UpperLeg_L", 0.088, 1.0], ["UpperLeg_R", 0.088, 1.0], ["LowerLeg_L", 0.066, 1.0], ["LowerLeg_R", 0.066, 1.0],
+	# What cloth slides over: bone, radius, how much of the bone.
+	for c: Array in [["UpperLeg_L", 0.100, 1.0], ["UpperLeg_R", 0.100, 1.0], ["LowerLeg_L", 0.080, 1.0], ["LowerLeg_R", 0.080, 1.0],
 			["Spine", 0.105, 1.0], ["Chest", 0.112, 0.8], ["UpperArm_L", 0.045, 0.9], ["UpperArm_R", 0.045, 0.9]]:
 		var b := skeleton.find_bone(c[0])
 		if b < 0:
@@ -553,6 +571,8 @@ func _become_unseen() -> void:
 			m.material_override = load("res://materials/invi_brow.tres")
 		elif m.name == &"Hair":
 			m.material_override = load("res://materials/invi_hair.tres")
+		elif m.name == &"Strands":
+			m.material_override = load("res://materials/invi_strand.tres")
 	if _face:
 		_face.material_override = load("res://materials/invi_face.tres")
 	_motes = Motes.trail(size)
@@ -566,7 +586,7 @@ func become_seen() -> void:
 	is_invi = false
 	for m in _meshes:
 		m.material_override = null
-		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if m.name != &"Strands" else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		m.layers = Valley.LAYER_BODIES
 		m.visible = true
 	if _motes:
@@ -585,6 +605,8 @@ func come_true(from: Vector3, seconds := 1.4) -> void:
 	var glass: Array[ShaderMaterial] = []
 	var were := {}
 	for m in _meshes:
+		if m.name == &"Strands":
+			continue
 		var veil := (m.material_override as ShaderMaterial).duplicate() as ShaderMaterial
 		veil.next_pass = veil.next_pass.duplicate()
 		glass.append(veil.next_pass)
@@ -594,7 +616,7 @@ func come_true(from: Vector3, seconds := 1.4) -> void:
 		m.set_instance_shader_parameter("made", Vector4(from.x, from.y, from.z, 0.0))
 	become_seen()
 	for m in _meshes:
-		m.material_overlay = were[m]
+		m.material_overlay = were.get(m)
 	var t := create_tween()
 	t.tween_method(func(k: float) -> void:
 		for m in _meshes:

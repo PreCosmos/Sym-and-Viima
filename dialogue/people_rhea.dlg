@@ -319,3 +319,64 @@ Sym (worry): A... friend.
 Rhea (happy, sign): *There* he goes. Hands in the pockets.
 [flag answer_rhea]
 [fact Rhea: quiet isn't empty. It's like snow. It's all still there.]
+
+
+# --- about the neighbours
+
+=== Fined for Laughing ===
+when: autumn, from 4
+Rhea (happy, sign): I like Ottoline. Everybody complains that she whispers. She doesn't whisper with her *mouth*. I can read her from the other side of the square.
+Sym (happy): What do you two talk about?
+Rhea (sly, sign): You. All of you. She stands at her window, and I stand at my loom, and you walk up and down in between, and think that it's quiet.
+Sym (worry): What did she say about *me?*
+Rhea (happy, sign): I can't tell you. I laughed so much that she fined me two biscuits.
+
+
+=== A Rhyme for Two Hands ===
+when: summer, from 44
+Rhea (happy, sign): Tamsin was here. She wanted to know if signs can rhyme.
+Sym (think): *Can* they?
+Rhea (sly, sign): Of course. If two words have got the same hands, they rhyme. "Bread" rhymes with "moon". "Goat" rhymes with "regret".
+Sym (laugh): She'll have asked you about "tablecloth".
+Rhea lays both hands flat in the air, and strokes them outwards, as if she were smoothing something down.
+Rhea (calm, sign): "Tablecloth."
+Then she does the same thing again. Only lower, and slower, and with her head a little to one side.
+Rhea (soft, sign): "Tucked in for the night."
+[wait 0.8]
+Rhea (happy, sign): She kissed me on both cheeks, and ran out, and left her shoes here.
+
+
+=== What Matthis Said about the Weather ===
+when: hearts 2, from 8
+Rhea (sly, sign): Matthis talks to me, you know. Whole sentences.
+Sym (awe): *Matthis?*
+Rhea (sign): He's always looking at the floor. So I told him, look at your hands instead, they're nearer. He's got lovely hands. He's learnt "blue", and "careful", and "frog".
+Rhea (soft, sign): Yesterday he said a long one. It took him three goes. It was beautiful, Sym. And then I looked past him, and Juno was standing in the door.
+Sym (shock): Did she see it?
+Rhea (sign): She'd seen *all* of it. And she clapped, and asked him what it meant.
+Sym (worry): And what did he say?
+[wait 1.0]
+Rhea (soft, sign): "Weather."
+
+
+=== It's How One Says It Here ===
+when: quest signs
+Rhea (happy, sign): They all do it now. The whole inn. "Good potato." There was a tinker in on Friday, and he *learnt* it.
+Sym (worry): Shouldn't we tell somebody?
+Rhea (sly, sign): In fifty years nobody'll know that it was ever wrong. There'll be a *book*.
+[wait 0.6]
+Rhea (happy, sign): Bram told me the soup. All of it, from the onions on. It took a quarter of an hour, and I got a leek in the eye.
+Rhea (soft, sign): I didn't have to ask *once*.
+
+
+=== The Small One Afterwards ===
+when: quest crow
+Rhea (calm, sign): In the mornings I go and lean against the wall of the school. When the bell rings, it comes down through the stones. It's like being stroked by something very big.
+Sym (happy): Does Col know?
+Rhea (sign): He asked me what I was doing to his wall. I put his hand on it. He stood there until the wall had stopped.
+[wait 0.8]
+Rhea (soft, sign): Now there's one more. When he's done, and everybody's gone in. It's only a little one. You'll never have noticed it.
+- I always thought that he'd miscounted.
+    Rhea (sly, sign): That's what he tells people.
+- What does it feel like?
+    She thinks. Then she knocks on your shoulder, with one knuckle, the way you'd knock if you knew that somebody was in.

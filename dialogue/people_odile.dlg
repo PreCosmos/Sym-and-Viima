@@ -1,0 +1,331 @@
+# Odile, innkeeper of the Second Supper. Commands like a general, feeds like an army. Never asks "are you hungry", only "how hungry".
+
+
+=== Small, Medium, or Like Your Father ===
+when: until 12
+Odile (bright): Sym. How hungry?
+Sym: I only came to say good...
+Odile (stern): That wasn't the question.
+Sym (worry): A bit?
+Odile: A bit isn't a size. There's small, there's medium, and there's like your father.
+- Small.
+    Odile (flat): I'll pretend that I didn't hear that. Medium.
+- Medium.
+    Odile (happy, nod): There's a man who knows himself.
+- Like my father.
+    Odile (joy): BRAM! THE BIG LADLE!
+    From inside there's a crash, and then a sob of joy.
+
+
+=== The Census of Spoons ===
+when: autumn, from 2
+Odile (focus): Forty-one. There were forty yesterday.
+Sym (think): So nobody's stolen one.
+Odile (stern): It's worse than that. Somebody's *left* one.
+She holds it up. It's a perfectly nice spoon. She looks at it the way other people look at a footprint.
+Odile (think): Thirty years I've been in this trade. I've lost sixty forks, two ladles and a door. I've never been *given* anything.
+- Maybe it heard that there's always room.
+    [wait 0.6]
+    Odile (soft): Hm. Well, it can start on Thursday.
+- It could be a spy.
+    Odile (focus): Who for?
+    Sym (think): The forks.
+    [wait 0.6]
+    Odile (stern): That would explain a good deal.
+
+
+=== A Letter of Complaint ===
+when: autumn, from 4
+Odile (happy): I've had a letter of complaint. I'm going to have it framed.
+Sym (worry): What does he complain about?
+Odile (bright): The bed. He lay down for five minutes, and it was Wednesday. He's missed a christening, a cattle market and his own auction.
+Sym: That's terrible!
+Odile (sly): Read the end.
+At the bottom it says, "I have not slept so well since my mother's house, and I must insist that you warn people."
+
+
+=== Pudding, Technically ===
+when: day 13-15
+Odile (calm): Ilo came in and wanted to know whether being down a well counts as having missed breakfast.
+Sym (laugh): What did you say?
+Odile (stern): I said that it counts as having missed breakfast *twice*. Once for the breakfast, and once for the well.
+Odile: Three eggs. Then toast. Then what Ilo called "pudding, technically".
+[wait 0.6]
+Odile (soft): I'd put the plate on the stove as soon as I heard, you know. That morning. Before I'd got my shoes on. You can't look for a child with a warm plate. But somebody's got to keep it warm.
+
+
+=== The Lantern for the Road ===
+when: day 14, urgent
+Odile's got a lantern under one arm and a tablecloth under the other.
+Sym (soft): Is that one for tonight?
+Odile (calm): No. That one's for the corner of the lane, where it bends. I'll put it out after the others have gone in.
+Sym (think): Who's it for?
+Odile (stern): How should I know? They haven't *come* yet.
+
+
+=== Nine Pairs of Boots ===
+when: winter
+Odile (think): There's a pair of boots left over.
+There are nine pairs at the door. She's counted heads three times.
+Sym (worry): Somebody's gone home in their *socks?*
+Odile (calm): In the snow. Whistling. He thanked me for the directions.
+You look at each other.
+Sym: Idris.
+Odile: Idris. He asked me the way to the tower. I said, "Left out of the door, and then up." He said, "What sort of left?"
+
+
+=== Four Kinds of Crying ===
+when: winter, from 16
+A long, wet sniff comes from the kitchen. Odile holds up one finger, and listens.
+Odile (calm): Pastry.
+Sym (awe): You can *hear* what he's crying about?
+Odile: There are four kinds. Onions are only the left eye. Weddings have a hiccup in them. Pastry goes up at the end.
+Sym (think): And the fourth?
+[wait 0.6]
+Odile (soft): The fourth's when I've been away for two days, and I come round the corner by the post office.
+
+
+=== Table Four Has Views ===
+when: day 21-23
+Odile (stern): Eleven tables out into the snow, eleven tables back. I put Garrick at the front, so he could warn us, and Aldo at the back, so that somebody was enjoying it.
+Sym (happy): It was a lovely evening.
+Odile: It was a *campaign*. Table four's got a scratch, and table seven's got a turnip under it.
+- How strange.
+    Odile (sly): Wrapped in a napkin. Very neatly. By somebody with healing hands.
+- It looked cold.
+    Odile (soft): It's in the cellar now, with the others. It's settling in.
+
+
+=== Half Past Eleven, Snowing ===
+when: winter, snow, evening
+Odile's looking out at the lane. There's nothing in it but weather.
+Sym (soft): There won't be anybody coming tonight.
+Odile (calm): No.
+[wait 0.8]
+Odile (calm): Put another log on, will you, on your way past?
+
+
+=== Carpet, Enemy of the People ===
+when: spring, until 36
+Odile (stern): Good. Arms. Hold this end.
+It's a carpet. It weighs about as much as Bram.
+Odile (cross): That dust has had the whole winter to dig itself in. It knows every fold. We're going to surprise it.
+- (hold on with both hands)
+    She hits it once. You're lifted off the ground a little. When the cloud goes away you're a different colour, and Odile's saluting you.
+- (apologise to the carpet)
+    Sym (worry): I'm so sorry about this.
+    Odile (flat): Whose side are you on?
+    She hits it. A button comes out, two hairpins, and a small dried pea. The pea has been there since your christening.
+- (suddenly remember a patient)
+    Odile (sly): Give my regards to the patient. Tell him that he starts at this end tomorrow, at eight.
+
+
+=== One Pudding, One Spoon ===
+when: spring, from 30
+Odile (calm): Two guests in the blue room. Married on Saturday. Not speaking since Monday.
+Sym (worry): Oh no. What did you do?
+Odile: One pudding. One spoon.
+Sym (think): And that worked?
+Odile (stern): No! He said "after you", and she said "no, after *you*", and there it sat for an hour, going cold.
+[wait 0.6]
+Odile (sly): So I came back in, and I said that if nobody wanted it, I'd give it to the dog.
+Sym: You haven't got a dog.
+Odile (happy): That's exactly what they both said. At the same time.
+
+
+=== Who Feeds the One with the Basket ===
+when: day 37-39
+Odile (stern): Stop there. Where have you been?
+Sym (tired): Everywhere. Garrick's back, and Pim's elbow, and then up to Maya's again, and then...
+Odile: And what have you eaten?
+[wait 0.8]
+Sym (worry): I had a... there was a biscuit.
+Odile (stern): Whose?
+Sym (sad): Pim's.
+Odile (soft): Sit. No, not "in a minute". A minute's how it starts. You go round and look after everybody, and I'll look after you, and Bram'll cry, and that way each of us is doing what he's good at.
+[rest 20]
+
+
+=== The Second Verse ===
+when: day 41-42
+Odile (happy): He asks me every year. Blossom Night. He puts on the clean apron, and he bows, and he says, "Madam, if you're not spoken for."
+Sym (laugh): You've been married for ever!
+Odile (sly): I tell him that I'll have to think about it.
+Sym: For how long?
+Odile (calm): Until the second verse. He's never once been sure. You should see his face, Sym. It's the best thing about spring.
+
+
+=== Cold Soup, a Declaration of War ===
+when: summer
+Odile (cross): It's hot enough to poach an egg on the postman. So I said, "Bram, my love, how about a *cold* soup?"
+Sym (worry): And?
+Odile (flat): He's gone into the cellar. He says that he'd like to be alone with the turnovers.
+[wait 0.6]
+From below, very faintly, somebody says the word "cold". It has a hiccup in it.
+Odile (soft): Oh dear. That's the weddings one.
+
+
+=== The Man with the Notebook ===
+when: summer, from 45
+Odile (calm): There's been an inspector here. From the Guild of Innkeepers, in the city. With a notebook.
+Odile: He counted the plates. He said, "Madam, there's one too many. That's waste." He was going to write it down.
+Sym (cross): What did you say?
+Odile (sly): I said, "That one's yours. Sit down, it's getting cold."
+[wait 0.6]
+Odile (soft): He'd been on the road since February. He'd inspected ninety-one inns, and he'd paid for his supper in every one, and eaten it standing.
+Sym (soft): How many stars did we get?
+Odile: I don't know. He forgot his notebook. He comes back for it every couple of weeks.
+
+
+=== Nineteen Wet People ===
+when: day 50-52
+Odile (happy): Nineteen! The whole of Lower Green, and a pedlar, and two geese, all of them wet, and all of them in *my* front room!
+Sym (worry): Was there room for everybody?
+Odile: Rook sat under the table. He said that he prefers a roof he knows. Pim wouldn't come in until I'd said, "No knights here."
+Odile (soft): Nineteen people, and twenty plates. And then the thunder got so loud that nobody could talk, and nobody went upstairs, either.
+
+
+=== Eat First ===
+when: day 54-56
+Odile (calm): You've got a face like somebody who's about to do something big.
+Sym (tired): Is it that bad?
+Odile: I've sent people off to weddings, to wars, and to their mothers-in-law. They all come down the stairs with that face.
+[wait 0.6]
+Odile (stern): I'll tell you what I tell them. Eat first. And whatever it is, there's a plate here afterwards. I don't need to know how it went. I only need to know how hungry.
+- Medium.
+    Odile (happy): There. You see? There's still somebody in there who knows what he wants.
+- I'll tell you afterwards.
+    Odile (soft): Then I'll keep all three sizes warm.
+
+
+# --- people
+
+=== Kass Settles Up ===
+when: autumn, evening
+Odile (sly): Kass has just paid his bill. In full. He shook my hand. He thanked me for everything.
+Sym (think): Because he's leaving tomorrow.
+Odile (calm): Every evening for nine years. I say, "We'll miss you, Kass." I make him sandwiches for the road.
+Sym (laugh): And in the morning?
+Odile: In the morning he eats them for breakfast, and orders lunch.
+[wait 0.6]
+Odile (soft): I tried once to do it by the month. He looked so frightened that I dropped it.
+
+
+=== The Trouble with Doro's Bread ===
+when: winter, morning
+Odile (stern): I need you to be a neutral country.
+Sym (worry): I'm only a healer.
+Odile: Doro says that my Bram drowns her bread. Bram says that Doro's bread *asks* for it. They haven't spoken since breakfast.
+- Tell Doro that Bram said sorry.
+    Odile (sly): And tell Bram that Doro said sorry? Yes. That's what I did last time. It held for eleven years.
+- Give them both a soup with a loaf in it.
+    Odile (think): Too late. They've each sent the other one that. It's how it *started*.
+- I don't want to be a country.
+    Odile (happy): Nobody does, love. Take the bread knife out of the kitchen as you go, just to be on the safe side.
+
+
+# --- friendship
+
+=== The Rule of the House ===
+when: hearts 1
+Sym (think): Why's it always one plate more? Why not two?
+Odile (calm): Two, and you're guessing. One, and you're *expecting* somebody.
+[wait 0.6]
+Sym: And if somebody comes and sits down on it?
+Odile (stern): Then I lay another one, of course. Can't you count?
+
+
+=== Socks ===
+when: hearts 2
+Odile (calm): Tamsin's got a suitcase under her bed. She thinks that I don't know.
+Sym (worry): I don't... I couldn't say anything about...
+Odile (sly): You've gone red, so that's two of us who know.
+[wait 0.6]
+Odile (soft): I'm not going to say a word. I was twenty-two when I walked out of a door, and if anybody had said a word I'd have run.
+Sym (soft): So what do you do?
+Odile (calm): I put socks in. Every time I sweep up there. One pair.
+[wait 0.8]
+Odile (stern): If she goes, she goes. But she's not going with cold feet.
+
+
+=== The Bag under the Bed ===
+when: hearts 3
+Odile (calm): I had a bag too, when I came here. I kept it packed, under the bed. For two years. In case.
+Sym (soft): In case of what?
+Odile: In case it was a mistake. In case they noticed.
+[wait 0.6]
+Odile: I married Bram, and it was still under there. I never told him.
+Odile: Then one spring I thought, now, that's silly, and I pulled it out. And everything in it was clean. It smelled of lavender. It was all folded.
+Sym (think): After two years?
+[wait 1.0]
+Odile (soft): He'd been airing it. Every few months, when I was at the market. He folded it all up again, just as it was, and he put it back.
+Odile (soft): So that if I went, I'd have something nice to wear.
+[wait 1.0]
+Odile (stern): And if you ever tell him that I know, there'll be a flood, and I've just done the floor.
+
+
+=== The Night Nobody Came ===
+when: hearts 4
+Odile (calm): People say that it's been needed every night. The extra plate. That's nearly true.
+Sym (soft): Nearly?
+Odile: Our third winter. There was a wind like a saw. Nine o'clock, ten o'clock. I kept wiping the table round it.
+Odile: At eleven I sat down on the stairs, and I thought, well. That's that, then. Now it's only a plate.
+[wait 0.8]
+Odile (soft): I heard the back door go. And then nothing. And then there was a knock at the front.
+[wait 0.6]
+Odile: I opened it, and there was a man out there with snow up to his knees and a hat pulled down to here. He'd walked right round the house. He had his apron on.
+[wait 0.8]
+Odile (soft): He said, "Good evening, madam. I'm a stranger here. I saw your light."
+[wait 1.4]
+Sym (glad_tears): What did you say?
+Odile (glad_tears): I said, "How hungry?"
+
+
+# --- after the quests
+
+=== Reserved ===
+when: quest chair
+Odile (happy): Thea was here for supper. Thursday. She brought her own second cup, in her pocket, in case ours were the wrong sort.
+Sym (happy): Did you talk about it? The night in the snow?
+Odile (calm): I said, "I've heard that it was you." She said, "I've heard that the gravy's got better."
+[wait 0.6]
+Odile (laugh): So we've cleared that up.
+Odile (soft): I've made a little sign for her table. "Reserved." She ran her finger over it, and she said, "For how many?" I said that it doesn't say.
+
+
+=== They Look at You While You Eat ===
+when: quest frogs
+Odile (calm): It's the bowls. The guests have started to finish their soup.
+Sym (think): Didn't they before?
+Odile: They left a polite spoonful. Now there's a face at the bottom, and it wants to be dug out. Garrick had three helpings. He said that he was afraid of what it would think.
+[wait 0.6]
+Odile (soft): I say good night to them. When I've put them on the shelf. All twelve.
+Odile (stern): If I *don't*, they look.
+
+
+# --- any day
+
+=== Odile small 1 ===
+when: always
+Odile (bright): How hungry?
+Sym: Medium.
+Odile (happy): That's what I like. A clear report.
+
+
+=== Odile small 2 ===
+when: always
+Odile (stern): Wipe your feet, stand up straight, and take this to table two.
+Sym (worry): I don't work here.
+Odile (calm): Nobody's perfect.
+
+
+=== Odile small 3 ===
+when: always
+Odile (calm): Eleven for supper tonight.
+Sym: So you're laying twelve.
+Odile (wink): You could be running this place.
+
+
+=== Odile small 4 ===
+when: always
+Odile (soft): Sit down for a moment. Not because of anything. The chair's free, and you've got legs.

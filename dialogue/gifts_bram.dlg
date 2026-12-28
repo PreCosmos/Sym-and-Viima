@@ -1,0 +1,21 @@
+=== gift bram love ===
+when: always
+Bram (awe): Is that... for *me?*
+[wait 0.6]
+Bram (glad_tears): Give me a moment. No, don't go away. I just need to do this first, and then I'll say thank you.
+
+
+=== gift bram like ===
+when: always
+Bram (glad_tears): Oh, smell that! It's come all this way, and it still smells of where it was!
+
+
+=== gift bram other ===
+when: always
+Bram (tears): I don't know what it is. But you *carried* it here.
+
+
+=== gift bram turnip ===
+when: always
+Bram (soft): Come here, little one. They've all been laughing at you, haven't they?
+He dries it with his apron. You're not sure what's just happened, but you feel like a worse person than you were this morning.

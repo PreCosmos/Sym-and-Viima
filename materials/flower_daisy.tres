@@ -9,4 +9,4 @@ shader = ExtResource("1_s1b4r")
 shader_parameter/reach = null
 shader_parameter/weeks = Vector4(2.25, 2.6, 3.7, 4.15)
 shader_parameter/patch_seed = 1.0
-shader_parameter/patch_size = 0.5
+shader_parameter/patch_size = 0.6

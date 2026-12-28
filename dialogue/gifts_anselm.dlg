@@ -1,0 +1,27 @@
+# What Anselm says when Sym gives him something.
+
+
+=== gift anselm love ===
+when: always
+Anselm (awe): But my dear boy. Wait, I must polish my glasses. One doesn't receive a thing like this through *dust*.
+[wait 0.6]
+Anselm (glad_tears): How odd. They're perfectly clean, and it's still all blurred.
+
+
+=== gift anselm like ===
+when: always
+Anselm (happy, bow): How very kind. I'll show it to the children. They get so few visitors with good manners.
+
+
+=== gift anselm other ===
+when: always
+Anselm (think): How thoughtful. Now, does one blow into it, or does one pluck it?
+Sym (worry): Neither, I think.
+Anselm (calm): We shan't tell it that. Everything likes to be asked.
+
+
+=== gift anselm turnip ===
+when: always
+He knocks on it, twice, and puts his ear to it.
+[wait 1.0]
+Anselm (soft): No. Nobody in.

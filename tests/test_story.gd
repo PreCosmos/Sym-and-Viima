@@ -51,9 +51,12 @@ func _titles() -> void:
 	for b: Dictionary in Story.BEATS:                  # a missed scene is told behind a black curtain
 		ok(Playbook.find(b.tell).get("body", []).any(func(n: Dictionary) -> bool:
 			return n.t == "do" and (n.cmd == "fade" and String(n.rest).begins_with("in") or n.cmd == "play" and (String(n.rest).begins_with("meet ") or n.rest == "lakeside"))), "'%s' lifts the curtain by itself" % b.tell)
-	for who: String in People.VILLAGERS:
+	for who: String in People.EVERYBODY:
 		for how: String in ["love", "like", "other", "turnip"]:
 			ok(Playbook.has("gift %s %s" % [who, how]) or Playbook.has("gift %s %s 1" % [who, how]) and Playbook.has("gift %s %s 2" % [who, how]), "%s has something to say about a gift (%s)" % [who, how])
+	for id: String in Quests.ALL:
+		for n in Quests.ALL[id].steps.size():
+			ok(Playbook.has(Quests.title_of(id, n + 1)), "there is a conversation called '%s'" % Quests.title_of(id, n + 1))
 	for t: Dictionary in Playbook.from_file("lake_show"):
 		ok(Items.ALL.has(t.title.trim_prefix("show ")), "'%s' is about something that exists" % t.title)
 	for d in range(1, Calendar.LAST_DAY + 1):           # the sky must let the story happen, and the frog must know about it
@@ -129,9 +132,10 @@ func _condition(cond: String, talk: Dictionary, line: int) -> void:
 		match w[0]:
 			"has", "told": ok(Items.ALL.has(w[1]) or w[1] == "mirror", "%s: there is no '%s'" % [_at(talk, line), w[1]])
 			"friend": ok(Neighbours.ALL.has(w[1]), "%s: there is no wild '%s'" % [_at(talk, line), w[1]])
-			"hearts" when w.size() > 2: ok(w[1] in People.VILLAGERS, "%s: hearts for whom?" % _at(talk, line))
+			"hearts" when w.size() > 2: ok(w[1] in People.EVERYBODY, "%s: hearts for whom?" % _at(talk, line))
 			"heard": ok(Playbook.has(" ".join(w.slice(1))), "%s: '%s' does not exist" % [_at(talk, line), bit])
 			"flag": ok(_is_set_somewhere(w[1]) or w[1].begins_with("beat_") or w[1] in ["has_answers", "sown_first", "finished", "vima_seen"], "%s: nothing ever sets the flag '%s'" % [_at(talk, line), w[1]])
+			"quest": ok(Quests.ALL.has(w[1]) and (w.size() < 3 or w[2].is_valid_int()), "%s: no quest '%s'" % [_at(talk, line), w[1]])
 			"errand": ok(Errands.ALL.has(w[1]), "%s: no errand '%s'" % [_at(talk, line), w[1]])
 
 
@@ -197,7 +201,7 @@ func _direction(cmd: String, w: PackedStringArray, rest: String, here: String, m
 	ok(Stage.SEEN.has(cmd) or Stage.REMEMBERED.has(cmd), what + ": nobody knows this direction")
 	match cmd:
 		"give", "take", "shown": ok(Items.ALL.has(w[0]) or w[0] == "mirror", what + ": no such thing")
-		"hearts": ok(w[0] in People.VILLAGERS and w[1].is_valid_int(), what)
+		"hearts": ok(w[0] in People.EVERYBODY and w[1].is_valid_int(), what)
 		"coins", "rest", "hours", "clock", "wait": ok(w.size() == 1 and _numbers(w), what + ": wants a number")
 		"quiet": ok(_numbers(w), what)
 		"hour", "weather": ok(w[0] == "off" or (cmd == "hour" and w[0].is_valid_float() and (w.size() < 2 or w[1].trim_suffix("s").is_valid_float())) or Calendar.SKY_WORDS.has(w[0]) or w[0] == "moon", what)
@@ -275,7 +279,7 @@ func _everybody_has_something_to_say() -> void:
 		G.day = d
 		for hour: float in [9.0, 19.0]:
 			G.clock = hour
-			for who: String in People.VILLAGERS:
+			for who: String in People.EVERYBODY:
 				for i in 4:
 					var t := Playbook.pick("people_" + who, who, 2)
 					ok(not t.is_empty(), "day %d, %d o'clock: %s has nothing to say" % [d, hour, who])
@@ -300,7 +304,7 @@ func _tell_everything() -> void:
 		G.new_year(turn + 1)
 		G.day = 1 + turn * 11
 		if turn % 2 == 1:
-			for who: String in People.VILLAGERS:
+			for who: String in People.EVERYBODY:
 				G.like(who, 500)
 			for id: String in ["pear", "loaf", "apple", "tea"]:
 				G.give(id, 5)

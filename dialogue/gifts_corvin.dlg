@@ -1,0 +1,29 @@
+# What Corvin says when Sym gives him something.
+
+
+=== gift corvin love ===
+when: always
+Corvin (awe): "EDITOR SPEECHLESS."
+[wait 1.0]
+Corvin (soft): I was going to add something underneath. But that's the whole story.
+
+
+=== gift corvin like ===
+when: always
+Corvin (happy): For me? Is there an occasion?
+Sym: No.
+Corvin (bright): "GIFT GIVEN, NO REASON KNOWN." That's going on page one!
+
+
+=== gift corvin other ===
+when: always
+Corvin (focus): What is it, who made it, and what does it want?
+[wait 0.5]
+Corvin (happy): Never mind. "MYSTERY OBJECT IN EDITORIAL OFFICE." I'll get three weeks out of that.
+
+
+=== gift corvin turnip ===
+when: always
+Corvin (flat): "TURNIP."
+[wait 0.8]
+Corvin (think): No. It needs a verb.

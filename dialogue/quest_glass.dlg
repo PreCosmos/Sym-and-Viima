@@ -1,0 +1,125 @@
+# One Sentence. Matthis, and Juno.
+
+
+=== quest glass 1 ===
+when: never
+Matthis is standing in front of the workshop. He's been standing there for a while. There are two hollows in the ground.
+Matthis (worry): Sym.
+Sym (happy): Good morning, Matthis!
+Matthis (shy): I'd like to make something.
+[wait 1.0]
+Sym (happy): That's lovely! What is it?
+Matthis (think): Small.
+Sym: And who's it for?
+[wait 1.4]
+Matthis (calm): It's windy today.
+He's looking past you, while he's saying it. Behind you, Juno's trying to get a lump of clay off her elbow with the other elbow.
+- Is it for somebody that I know?
+    Matthis (worry): Everybody knows her.
+    [wait 0.8]
+    Matthis (shock): Them. *It*. There's a wind.
+- Yes. From the south-west, I'd say.
+    You both look at Juno. She's got a leaf in her hair.
+    Matthis (soft): Yes. That's where it's from.
+- (say nothing, and grin)
+    Matthis (sad): Is it so *obvious?*
+    Sym (soft): Only from the front.
+Matthis (focus): Ordinary glass won't do. It only lets the light through. I need some that *keeps* it a bit.
+Sym (think): There are crystals like that in the cave. They go on glowing, when you've put out the lamp.
+Matthis looks straight at you. It lasts for nearly two seconds.
+Matthis (awe): Could I have one?
+
+
+=== quest glass 2 ===
+when: never
+You put the crystal into his hand. He closes his fingers round it, and looks in through the gap, the way one looks at a beetle.
+Matthis (soft): It's still got this morning in it.
+He puts it in the furnace, with the sand. He waits. Then he takes the long pipe, and turns it, and he changes. He isn't shy at all now. He's as sure as water.
+[wait 1.0]
+Matthis (focus): Now I mustn't say anything.
+- (hold your breath)
+    You hold your breath. So does he, only that his goes into the glass.
+- You never do say anything.
+    His shoulders shake. There's a small curl in the glass now, just at the edge. He leaves it in. It'll make a good mouth.
+There's a green drop on the end of the pipe. It gets a back. It gets four feet, one after another, with the small tongs. It sits down.
+[wait 1.2]
+Sym (awe): It's a *frog*.
+Matthis (shy): One of hers. The one by the door, with the crooked knee. She thinks that he went wrong.
+[wait 0.8]
+It's evening when it's cool. He puts it into your hands. It weighs nothing, and there's light in its stomach.
+Matthis (worry): Could you give it to her?
+Sym (worry): *Me?* But you ought to...
+Matthis (tears): I've tried, Sym. I got as far as the bucket.
+[wait 0.6]
+Matthis (soft): Please don't say who it's from.
+He thinks about whether there was anything else. There was. You can see it going past behind his eyes, all of it, like a very long train of geese.
+Matthis (flat): That's all.
+
+
+=== quest glass 3 ===
+when: never
+Sym (shy): Juno? I'm supposed to give you something.
+Juno (happy): Put it on the... I've got my hands full of...
+[wait 1.0]
+She sees it. She takes her hands out of the clay. The pot on the wheel goes round twice more, by itself, and sits down.
+Juno (awe): *Oh*.
+Juno (soft): That's Gregory. That's my Gregory, from by the door. That's his *knee*.
+Sym (worry): I'm not allowed to say who it's from.
+- I found it.
+    Juno (happy): You're a dreadful liar, Sym. Your ears are moving.
+- It might've been the wind.
+    Juno (think): The wind. Yes. It would've had to be somebody who knows about wind.
+- (look at the ceiling)
+    You look at the ceiling. It's a very interesting ceiling. There are eleven holes in it.
+Juno (focus): Let's see. It's somebody who works with glass. It's somebody who's been past my door often enough to know about the knee.
+Sym (worry): Mm.
+Juno (think): There's no stamp on it. So he's shy. And it's still a bit warm, so he's from round here. I'll ask Matthis! He knows *all* the glassblowers!
+[wait 1.2]
+Sym (soft): How many are there?
+Juno (bright): Well, there's Matthis, and there's...
+[wait 2.0]
+It takes about as long as it takes to boil an egg. First her hands stop, and then her mouth. A bit of clay falls off her elbow. You both hear it land.
+Juno (awe): The *bucket*.
+Juno (awe): The blanket. The honey bread. *It might freeze tonight*.
+[wait 1.4]
+She holds the frog up against the light. There's a bubble in it, very small, where the heart would be.
+Juno (soft): That's breath. That's what it is, you know. When it's glass. Somebody's breathed that.
+[wait 1.0]
+Juno (glad_tears): Tell him that I don't know who it is. Tell him that I've got no idea. And that I'll be on the wall this evening, and there's room on the left.
+Juno (worry): And tell him that he needn't *say* anything! Or he won't come!
+
+
+=== quest glass 4 ===
+when: never
+Matthis is sitting on the workshop floor, with his back against the furnace. It isn't even lit.
+Matthis (worry): Did it break?
+Sym (soft): No.
+Matthis (worry): Did *she?*
+Sym (happy): She said "Oh".
+[wait 1.0]
+Matthis (soft): Slowly, please.
+- (say it slowly)
+    Sym (soft): "Oh".
+    He nods. He puts it away somewhere.
+- It was a long one. It went down at the end.
+    Matthis (awe): *Down?*
+    Sym (soft): Like when somebody sits down after a long walk.
+Sym (happy): She knew him by his knee. She said that it was Gregory.
+Matthis (glad_tears): It *is* Gregory.
+Sym (soft): And she said to tell you that she's got no idea who it's from. None at all. And that she'll be sitting on the wall this evening. And there's room on the left.
+[wait 1.6]
+Sym (soft): And you don't have to say anything.
+[wait 1.2]
+Matthis stands up. He takes off his apron. He puts it on again. He takes it off.
+Matthis (focus): I've got a sentence.
+Sym (awe): *The* sentence?
+Matthis (worry): I've been working on it for three years. It's very good. It's got "heart" in it, and "always". And it's got a comma.
+He goes out. You don't follow him. You only stand rather close to the window.
+She's sitting on the wall, right over on the right-hand side. He stops in front of her. He stands up straight, and takes a deep breath.
+[wait 2.0]
+"It's going to be nice tomorrow," says Matthis.
+[wait 1.6]
+You put your forehead against the glass.
+"Is it?" says Juno. She moves a little closer to the middle. "Good. What are we going to do?"
+[wait 1.8]
+You go home by the back way. It's going to be nice tomorrow. You can see it in the sky, all the way along, and you're whistling.

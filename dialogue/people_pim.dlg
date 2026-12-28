@@ -1,0 +1,369 @@
+# Pim, dragon. Five. Polite about it. Takes every word exactly as it was said.
+
+
+=== Halt, Who Goes, Please ===
+when: until 12
+Pim (stern): HALT!
+[wait 0.6]
+Pim (soft): Please.
+Sym (worry): I've halted.
+Pim (focus): I'm a dragon. You can't come past, only if you say what you are.
+- I'm a healer. Nearly.
+    Pim (think): Which bit's not done yet?
+    Sym (soft): I'm not sure. The top, I think.
+    Pim (happy): That's all right. Father does the top last as well.
+- I'm a knight.
+    Pim looks at your trousers. They've got a patch on them, and the patch has got soil on it.
+    Pim (soft): No, you're not. You're Sym.
+- I'm a dragon too.
+    Pim (awe): What *sort?*
+    Sym (think): A very small one. On the inside.
+    Pim (happy): Then you've got it on back to front.
+Pim (joy, bow): You may come past! ROAR! That was the gate.
+
+
+# --- autumn
+
+=== What Knights Taste Of ===
+when: autumn, from 2
+Sym (think): What do dragons eat, exactly?
+Pim (calm): Knights.
+Sym (worry): And if there aren't any?
+Pim (think): Porridge.
+[wait 0.6]
+Pim (stern): But only if there's a knight *in* it.
+Sym (happy): Who puts him in?
+Pim (soft): Mum. He's a raisin.
+
+
+=== Responsible ===
+when: autumn, from 5
+Pim (worry): Father says that you're very responsible.
+Sym (shy): That's nice of him.
+Pim (soft): Does it hurt?
+- No. It only itches sometimes.
+    Pim (stern): You mustn't scratch.
+- It's not an illness, Pim.
+    Pim (think): But Father said that you've been like it since you were small. And that he hopes that Tobin *gets* it.
+- Yes. In the shoulders.
+    Pim comes a little closer, and puts out one claw, and pats you on the knee. It's as far up as he can get.
+    Pim (calm): I'll guard you till it goes away.
+
+
+=== Only the Small Sort of Fire ===
+when: day 13-14
+Pim (awe): I can do fire. Do you want to see? It's for the Lantern Supper.
+He puts the lantern on the step. He takes a very deep breath, and he shuts his eyes tight.
+Pim (joy): ROOOAAAR!
+Behind him, Saskia leans out of the window with a long taper, lights the lantern, and is gone again.
+[wait 0.8]
+Pim opens one eye.
+Pim (soft): It works every *time*.
+
+
+=== The Inventory of the Hoard ===
+when: autumn
+Pim (focus): I'm guarding. That's the gate, that's a snail, that's the good stick, and that's Father's pencil.
+Sym (think): Pim. Your father's been looking for that pencil all morning.
+Pim (calm): Yes.
+Sym: And you know where it is.
+Pim (happy): Yes! It's here! I'm *guarding* it!
+Sym (soft): Have you told him?
+Pim (think): He asked Mum. He asked the table. He didn't ask the *dragon*.
+
+
+# --- winter
+
+=== Porridge, but Very Cross ===
+when: winter, snow
+Pim is standing in the yard. He isn't moving. He's looking at something just in front of his own nose.
+Pim (soft): Sym. Sym. Look.
+[wait 0.6]
+He breathes out. A small white cloud comes out of his mouth, hangs in the air, and drifts away over the fence.
+Pim (awe): *Smoke.*
+[wait 1.0]
+- (breathe out as well)
+    Your cloud's a bit bigger than his. He looks at it, and then he looks at you, and moves over to make room.
+    Pim (awe): There are *two* of us.
+- What did you have for breakfast?
+    Pim (soft): Porridge. But I was very cross with it.
+
+
+=== I Didn't Even Bite Him ===
+when: winter, from 16
+Pim (worry): A giant came. I jumped out and I went ROAR. And he said, "Sorry."
+Sym (think): Was that Osk?
+Pim (stern): I hadn't even *bitten* him. You can't say sorry *before*. So I didn't know what to do then.
+Sym (soft): And what did you do?
+Pim (soft): I held his hand. It's *enormous*. You can only hold one finger at a time.
+[wait 0.6]
+Pim (happy): He's coming again tomorrow to be frightened. He asked if two o'clock was all right.
+
+
+=== Under the Long Table ===
+when: day 22-23
+Pim (happy): I was under the Long Table. That's where the cave was. I know everybody's feet.
+Sym (laugh): And what are they like?
+Pim (focus): Doro's asleep. Only the feet. Berit's were working. Fabian's were sad, because of Col's socks.
+Pim (think): And Petra's boots and Kass's boots were *right* next to each other. All squashed.
+Sym (soft): Perhaps there wasn't any room.
+Pim (calm): There was lots of room. I was *in* it.
+
+
+=== Hibernating Is Quite Boring ===
+when: winter
+There's a heap of sacks and shavings in the yard. A green tail's sticking out of it.
+Sym (think): Pim? What are you doing in there?
+"I'm hibernating," says the heap. "Dragons do. All winter. You've got to come back in spring."
+[wait 1.4]
+The heap moves.
+Pim (worry): Is it spring?
+Sym (soft): Not yet.
+Pim (tired): Is it *lunch?*
+
+
+# --- spring
+
+=== My Cousin ===
+when: spring
+Pim (happy): This is my cousin. He's a dragon as well. He's only at the beginning.
+He opens his hand. There's a worm in it.
+- Good morning. I'm Sym.
+    You bow to the worm. The worm lifts one end. It might be the front.
+    Pim (joy): He *likes* you! He only does that with family!
+- Where are his wings?
+    Pim (stern): You mustn't ask him that.
+    [wait 0.4]
+    Pim (soft): He knows that they're late.
+- He looks like you.
+    Pim (awe): Round the tummy.
+
+
+=== X Marks the Pinecone ===
+when: spring, from 30
+Pim (joy): I've found *treasure!* I've got a map! It was under my stone, and there's an X on it!
+Sym (awe): Again? That's the fourth one this month!
+Pim (happy): There's a new one every Monday! And I dig, and there's always something there! A button, and a pinecone, and once a *whole* biscuit!
+On the wall behind him sits Tobin, whistling. He's got earth on his knees up to here. He sees you seeing it.
+Tobin shakes his head at you, very slowly, and puts one muddy finger to his lips.
+Sym (soft): I wonder who puts it there.
+Pim (stern): *Pirates*, Sym. Tobin explained it to me.
+
+
+=== One Roar, with a Lid ===
+when: day 37-38
+Pim (soft): I've got something for Maya. Because Maya's ill.
+It's a jar. There's nothing in it. The lid's been screwed on very tightly, and there's a piece of string round it as well.
+Pim (focus): It's a roar. A quiet one. I did it with my hand in front.
+Sym (soft): What's it for?
+Pim (calm): For at night. If there's something there. Then Maya can open it, and it'll go away.
+[wait 0.8]
+Pim (worry): But only *once*. Then it's empty, and I'll have to come and do another.
+You stand it next to Maya's bed, between the water and the lamp. It's still there in the morning. The lid's on. But somebody has loosened the string.
+
+
+=== How Long Is a While ===
+when: spring, from 33
+Pim (think): Mum said, "in a while". How long's that?
+Sym: It's a bit longer than "soon".
+Pim (focus): And Father said, "one of these days". *Which* one?
+- Usually the last one.
+    Pim (awe): Then he *knows!*
+    He runs off to tell Hollis that he's been found out.
+- It just means that he'd like to.
+    Pim (think): Then why doesn't he say, "I'd like to"?
+    [wait 0.8]
+    Sym (think): I don't know. I'll ask some grown-ups.
+    Pim (worry): Oh. I thought that you *were* one.
+- Thursday.
+    Pim (happy): Good! That's what I'll tell him!
+
+
+# --- summer
+
+=== The Hat Is Wearing a Dragon ===
+when: summer
+Pim (cross): Dragons don't wear hats.
+Sym (soft): The sun's very hot, Pim.
+Pim (stern): *Dragons* are very hot.
+On the fence there hangs a small straw hat. Saskia's sewn two felt ears on it.
+- What if the hat's wearing the dragon?
+    [wait 1.0]
+    He thinks that over from all sides.
+    Pim (think): Then it's *its* fault.
+    Pim (happy): All right!
+- (put the hat on the wooden dragon)
+    You put it on the big dragon in front of the house. It suits him.
+    Pim (stern): He's not *allowed* to have it. That's *mine!*
+    He's wearing it until supper.
+
+
+=== Dragon Attack, with Correction ===
+when: summer, from 44
+Pim (worry): I bit a knee.
+Sym (shock): Whose?
+Pim (soft): Corvin's. He was standing there and writing. I only wanted to see if he'd notice.
+There's a page from the *Leth Observer* on the fence. "DRAGON ATTACKS PRESS", it says. Below that, smaller: "Correction. It was more of a nibble."
+Sym (soft): Did you tell him that you were sorry?
+Pim (stern): I *did!* And he said, "Can you say that again for the paper?" So I bit the other one.
+
+
+=== Who Told the Sun It Could Stay Up ===
+when: summer, clock 17.5
+Pim (cross): I've got to go to bed at seven.
+Sym (soft): That's because dragons do.
+Pim (stern, point): *She* doesn't have to.
+He's pointing at the sun. It's standing over the forest, wide awake.
+- She's got to do the other side of the hill as well.
+    Pim (think): Does she get any supper?
+    Sym (soft): I don't think so.
+    Pim (soft): Oh. Then she can stay up.
+- She started earlier than you did.
+    Pim (awe): She *did*. She was already there at breakfast.
+- I'll have a word with her.
+    Pim (happy): You've got to be polite. She's *old*.
+[wait 0.4]
+He waves to it before he goes in. One has to be on good terms with one's colleagues.
+
+
+=== You Can Borrow It ===
+when: day 54-56
+Pim walks round you once. He looks up at you.
+Pim (think): Your roar's gone.
+Sym (tired): I don't think I ever had one.
+Pim (stern): Everybody's got one. Yours has only gone down. You've got to fetch it from your feet. Do it like me. ROAR!
+- Roar.
+    Pim (worry): That was a *sheep*.
+- ROAR!
+    Next door Matthis drops something. A flock of sparrows gets up off the roof. Your ears are ringing.
+    Pim (awe): That was your *feet!*
+- I can't today, Pim.
+    [wait 0.8]
+    Pim (soft): You can borrow mine. I don't need it at night. You only have to bring it back.
+
+
+# --- friendship
+
+=== The Truth about the Tail ===
+when: hearts 1
+Pim (soft): I'll tell you a secret. You've got to come down here for it.
+You come down there. He puts both hands round your ear. It's very damp.
+Pim (soft): The tail comes *off*.
+Sym (awe): No!
+Pim (focus): With buttons. For washing. Marit washes it on Mondays, and it hangs on the line all by itself.
+Sym (soft): And what are you, while it's drying?
+[wait 0.8]
+Pim (think): Draughty.
+
+
+=== Things a Dragon Isn't Scared Of ===
+when: hearts 2
+Pim (stern): I'm not scared of thunder. Or Margaret. Or the dark. Or spinach.
+Sym (happy): That's very brave.
+Pim (calm): Or the cupboard.
+Sym (think): What's in the cupboard?
+Pim (soft): Nothing. I told it that I'm not scared of it. Every evening I open it a bit and I tell it.
+- And what does the cupboard say?
+    Pim (happy): Nothing! It's *scared* of me!
+- Shall I tell it as well?
+    Pim (worry): You've got to knock first. It's had a hard day.
+- I'm a bit scared of Margaret.
+    Pim (calm): Everybody is. I only said that in case she was listening.
+
+
+=== Is He Still in There ===
+when: hearts 3
+Pim (think): What were you, when you were five?
+- A heron. I stood on one leg for a whole summer.
+    Pim (awe): Did you catch any fish?
+    Sym (soft): I caught a cold.
+- The king of the turnips.
+    Pim (awe): Did they do what you said?
+    Sym (soft): They stayed where they were. I was very strict about that.
+- I was mostly behind my mother.
+    Pim nods. He knows the place. It's a good one, it's got an apron.
+Pim (think): And where's he now?
+Sym (think): Who?
+Pim: The one who was five.
+[wait 1.0]
+Sym (soft): I don't know. I got bigger, and then he was... I never really looked.
+Pim comes over to you. He puts his ear against your stomach. He listens for a very long time.
+[wait 1.4]
+Pim (happy): He's still in there. He says he's hungry.
+
+
+=== Today I'm Pim ===
+when: hearts 4
+He's sitting on the step. The tail's hanging over the fence. He hasn't said halt.
+Sym (soft): Good morning, dragon.
+Pim (soft): He's asleep. I'm only Pim today.
+[wait 0.8]
+Sym (soft): Good morning, Pim. That's nice too.
+You sit down next to him. He looks straight ahead.
+Pim (think): The dragon isn't scared of anything. He can go to the pump by himself, and he can fall over, and he doesn't cry.
+Sym: He's very good at it.
+[wait 0.8]
+Pim (soft): Yes. But nobody ever carries him.
+[wait 1.6]
+- (pick him up)
+    He's heavier than you'd thought. He puts his face into your neck. You go once to the pump and back, and nobody roars.
+    Pim (peace): I can tell him about it when he wakes up.
+- I'd carry a dragon.
+    Pim (worry): Even with the *spikes?*
+    Sym (soft): One can go round them.
+    [wait 0.6]
+    He holds up both arms. You go round them.
+
+
+# --- after quests
+
+=== I've Turned It Over ===
+when: quest egg
+Pim (focus): You've got to turn it, or it gets a flat side. Petra does the mornings. I do after lunch.
+Sym (soft): And has anything happened?
+Pim (awe): Yes! It's *heavier!*
+Sym (think): How can you tell?
+Pim (calm): I used to be able to carry it for longer.
+- And how's yours, Pim? How are *you* getting on?
+    Pim (stern): *I've* hatched already.
+- What are you going to call it?
+    Pim (soft): I'm not going to call it. It's going to *tell* me.
+
+
+=== There's Bed Left Over ===
+when: quest eleven
+Pim (happy): I've got a big bed. I'm at the top, and then there's a lot of bed left. I've got to grow into that.
+Sym (soft): And what's in it until then?
+Pim (focus): Gravel.
+[wait 0.6]
+Sym (worry): *Gravel?*
+Pim (stern): It's a *hoard*, Sym. You've got to lie on it. Mum sweeps it out, and I bring it back in.
+Pim (soft): And at the side there's a bit left for Father. He only comes in to look. And then he's asleep, and I can't move him, and I have to guard him till breakfast.
+
+
+# --- any day
+
+=== Pim small 1 ===
+when: always
+Pim (happy, bow): Roar. Good morning. Roar.
+
+
+=== Pim small 2 ===
+when: always
+Pim (stern): You can only come past if you know the password.
+Sym (think): Please?
+Pim (awe): Who *told* you?
+
+
+=== Pim small 3 ===
+when: always
+Pim (soft): You've got to be quiet. I'm invisible.
+Sym (think): Where did that voice come from?
+Pim (joy): From *HERE!*
+
+
+=== Pim small 4 ===
+when: always
+Pim (focus): You've been eaten. Now you've got to say "ow".
+Sym (happy): Ow.
+Pim (calm): Thank you. You can go now.

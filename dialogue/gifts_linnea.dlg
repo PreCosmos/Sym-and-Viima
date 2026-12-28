@@ -1,0 +1,27 @@
+# What Linnea says when Sym gives her something.
+
+
+=== gift linnea love ===
+when: always
+Linnea (joy, jump): No! For *me*? That's the most wonderful thing anybody's ever given me! In my *life*!
+[wait 0.6]
+Linnea (soft): I say that every time. I know. But I went up on my toes just now, and I can't do that on purpose.
+
+
+=== gift linnea like ===
+when: always
+Linnea (happy, clap): Oh, how lovely! I'll show it to the Baron. He pretends that he doesn't care for things, but he holds them for days.
+
+
+=== gift linnea other ===
+when: always
+Linnea (think): Interesting! It's got a good weight. One could throw it from hand to hand, in the slow bit.
+Sym (worry): I don't think it's meant to be thrown.
+Linnea (sly): Neither was the Baron.
+
+
+=== gift linnea turnip ===
+when: always
+Linnea (calm): What a round little person. No waist, no neck, no knees.
+[wait 0.5]
+Linnea (stern): I've had pupils who started out with *less*.

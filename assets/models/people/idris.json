@@ -1,0 +1,16 @@
+{
+ "walk": 1.56,
+ "run": 4.536,
+ "sprint": 6.071,
+ "soft": 0.95,
+ "slow": 0.952,
+ "sway": 0.85,
+ "tempo": 0.94,
+ "fidgets": [
+  "fid1",
+  "fid2",
+  "fid3",
+  "fid4",
+  "fid5"
+ ]
+}

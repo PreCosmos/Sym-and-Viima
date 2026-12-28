@@ -1,0 +1,27 @@
+# What Osk says when he's given something. He holds it as if it were asleep.
+
+
+=== gift osk love ===
+when: always
+Osk (glad_tears): That's too good for me to hold.
+Sym (soft): You're holding it.
+[wait 0.8]
+Osk (awe): Yes.
+
+
+=== gift osk like ===
+when: always
+Osk (happy): Thank you. I'll sit down with that. Then it can't fall far.
+
+
+=== gift osk other ===
+when: always
+Osk (soft): Does it break?
+Sym: I don't think so.
+Osk (peace): Then we'll get on.
+
+
+=== gift osk turnip ===
+when: always
+Osk (calm): That's a strong one.
+He pats it. He puts it on the window sill, where it can see out.

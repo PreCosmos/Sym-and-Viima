@@ -182,7 +182,11 @@ func look_again() -> void:
 		_now = b
 		break
 	world.hud.goal = _now.get("goal", "")
-	if _now.is_empty() or Game.clock < _now.get("from", 0.0) - 1.0:
+	var led := str(Game.flags.get("led_by", ""))              # a side quest one has asked to be shown, while the story is waiting
+	if _now.is_empty() and Quests.ALL.has(led) and not Quests.next(led).is_empty():
+		world.hud.goal = Quests.next(led).get("goal", "")
+		world.point_to(Quests.place(led) if Quests.next(led).at == "spot" else _where({"at": Quests.next(led).at}))
+	elif _now.is_empty() or Game.clock < _now.get("from", 0.0) - 1.0:
 		world.point_to(null)
 	else:
 		world.point_to(_where(_now))
@@ -270,6 +274,7 @@ func waiting_for(who: String) -> Dictionary:
 
 func spots() -> Array:
 	var out := world.cave.spots()
+	out.append_array(world.favours.spots())
 	if Game.flag("met_vima"):
 		out.append([Land.on(World.LAKE_PLACE), 2.2, func() -> Dictionary:
 			return {"words": "Talk to the light" if Game.has_voice() else "Sit by the water", "do": by_the_water}])

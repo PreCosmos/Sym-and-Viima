@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline_face.tres" id="1_sidrb"]
+[ext_resource type="Shader" path="res://shaders/face.gdshader" id="2_f32q4"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/lunet_iris.png" id="3_c25ya"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/lunet_line.png" id="4_l3wgh"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/lunet_mask.png" id="5_o1pd4"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/lunet_shade.png" id="6_uj4vi"]
+
+[resource]
+resource_name = "face_lunet"
+render_priority = 0
+next_pass = ExtResource("1_sidrb")
+shader = ExtResource("2_f32q4")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(1, 0.6117647, 0.5019608, 1)
+shader_parameter/edge_width = 0.03
+shader_parameter/softness = 0.012
+shader_parameter/turn = 0.42
+shader_parameter/occlusion = null
+shader_parameter/rim = 0.22
+shader_parameter/flatten_light = null
+shader_parameter/line_sheet = ExtResource("4_l3wgh")
+shader_parameter/mask_sheet = ExtResource("5_o1pd4")
+shader_parameter/iris_tex = ExtResource("3_c25ya")
+shader_parameter/shade_map = ExtResource("6_uj4vi")
+shader_parameter/eye_at = Vector3(0.0492, -0.0275, 0.0557)
+shader_parameter/mouth_at = Vector3(0, -0.0815, 0.0205)
+shader_parameter/iris_size = null
+shader_parameter/iris_mid = null

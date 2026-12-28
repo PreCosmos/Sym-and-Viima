@@ -4,7 +4,7 @@ render_mode cull_disabled, ambient_light_disabled, specular_disabled, world_vert
 
 #include "valley.gdshaderinc"
 
-uniform float reach = 38.0;
+uniform float reach = 46.0;
 uniform vec4 weeks = vec4(1.6, 2.0, 2.9, 3.2);   // on the year line: from, full, fading, gone
 uniform float patch_seed = 0.0;
 uniform float patch_size : hint_range(0.0, 1.0) = 0.5;
@@ -27,7 +27,7 @@ void vertex() {
 	mine += dug.a * 0.22;
 	float grow = smoothstep(1.0 - patch_size, 1.0 - patch_size + 0.12, mine) * smoothstep(0.25, 0.6, g.a + dice * 0.25) * step(0.5, g.g) * year;
 	grow *= 1.0 - smoothstep(0.15, 0.6, max(dug.r, dug.b));
-	grow *= smoothstep(reach, reach * 0.8, distance(p, CAMERA_POSITION_WORLD.xz)) * step(dice, 0.72);
+	grow *= smoothstep(reach, reach * 0.8, distance(p, CAMERA_POSITION_WORLD.xz)) * step(dice, 0.86);
 	vec3 off = (VERTEX - root) * grow * mix(0.8, 1.25, dice);
 	vec2 away = p - player_pos.xz;
 	vec2 lean = wind.xy * wind.z * (0.06 + 0.42 * gust_at(p)) + vec2(sin(TIME * 2.1 + p.x * 3.0), cos(TIME * 1.7 + p.y * 3.0)) * 0.03;

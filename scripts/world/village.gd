@@ -16,6 +16,7 @@ var daylight: Daylight
 var _lamps: Array = []            # [light, how late this house lights up, brightness]
 var _fires: Array[OmniLight3D] = []
 var _last := -1.0
+var _sails: Node3D                 # says no three times before it turns
 
 
 ## Reads the places without building anything, for tests and planning.
@@ -113,6 +114,10 @@ func _place(model: String, id: String, at: Vector3, turn: float) -> void:
 			_lamps.append([_glow(here, LAMP, 6.5), late, 1.15])
 		elif m == "fire":
 			_fires.append(_glow(here, FIRE, 5.0))
+		elif m == "sails":
+			_sails = (load(DIR + "mill_sails.glb") as PackedScene).instantiate()
+			_sails.transform = Transform3D(frame.basis, here)
+			add_child(_sails)
 		elif m == "smoke":
 			var s := Puffs.smoke()
 			s.position = here
@@ -209,7 +214,9 @@ func _deck() -> void:
 		add_child(body)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _sails:
+		_sails.rotate_object_local(Vector3.BACK, delta * (0.42 + 0.14 * sin(Time.get_ticks_msec() * 0.0004)))
 	var on := daylight.lamps if daylight else 0.0
 	if absf(on - _last) > 0.004:
 		_last = on

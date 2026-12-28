@@ -336,3 +336,66 @@ Doro (soft): No. It never does. It smells of coming home, and then you bite into
 Doro (sly): That's how I make my living. They all come back the next day and try again.
 [flag answer_doro]
 [fact Doro: no. It never tastes as warm as it smells. That's how she makes a living.]
+
+
+# --- about the neighbours
+
+=== Rye, with Bram ===
+when: autumn, from 5
+Doro (tired): Bram was in here for his loaves. He cried on the rye.
+Sym (worry): Was something wrong with it?
+Doro (flat): He knocked on it, and he said that it sounded like his mother coming up the stairs. And then he stood over the whole tray. Eleven loaves, Sym. He *salted* them.
+Sym: What did you do with them?
+Doro (calm): I sold them. And today everybody wants the same again.
+[wait 0.6]
+She's written it on the board. "RYE. RYE WITH SEEDS. RYE WITH BRAM."
+
+
+=== Last Sack Ever ===
+when: winter, from 16
+Doro (peace): I've slept.
+Sym (shock): *You?* When?
+Doro (soft): Garrick brought the flour. He sat down there, and he told me about the winter. There won't be any more grain. The mill's going to freeze to the hill. This'll be the last sack ever.
+Sym (worry): And that let you *sleep?*
+Doro (happy): He's got such a comfortable voice! I only heard as far as the wolves.
+[wait 0.6]
+Doro (sly): I've ordered another sack for Thursday. I don't need it. I want to know how it goes with the wolves.
+
+
+=== Three Hours, Standing Up ===
+when: hearts 2, from 5
+Doro (soft): Osk's always so careful when he comes in. He stands there, and holds his own hands. Do you know that I gave him Ilo once?
+Sym (think): Gave him?
+Doro (calm): Ilo was three weeks old. I'd been by myself with it all for four nights, and the oven was calling. And there's this boy with the flour. So I said, "Hold this."
+Doro (worry): And I *forgot*. I turned the loaves, and I sat down on the sack, just for a second. And when I woke up it was light.
+Sym (shock): And Osk?
+[wait 1.0]
+Doro (glad_tears): He was still standing there. In the very same spot. He was as white as the wall. He hadn't even put his *cap* straight.
+Doro (soft): And he whispered, "Nothing's broken."
+[wait 1.2]
+Doro (soft): He gets the best roll. Every day. I tell him that it's yesterday's, or he wouldn't take it.
+
+
+=== He Takes Me Along ===
+when: quest gerald
+Doro (happy): Gerald's been asked to supper again. At the inn. Every Sunday now. Bram wrote him a *card*.
+Sym (laugh): And does he go?
+Doro (calm): He can't very well go by himself, can he? Somebody's got to carry him.
+[wait 0.6]
+Sym (soft): So you're going out to supper on Sundays.
+Doro (stern): *He* is. I'm only sitting next to him.
+Doro (soft): There were two plates. I had something hot, Sym. While it was *still* hot. I didn't know which end to start.
+
+
+=== Why the Geese Like Him ===
+when: spring
+Doro (think): Fenn's in and out of here in four seconds. He's paid before he's got the door open. And then he eats it running.
+Sym (happy): He eats everything running.
+Doro (calm): Yes. And it crumbles. All the way down the lane, right past the farm.
+[wait 0.8]
+Sym (awe): The *geese*.
+Doro (soft): He thinks that they hate him. He's the best thing that's ever happened to them.
+- Haven't you told him?
+    Doro (tired): I've tried. I got as far as "Fenn". He was at the bridge by then.
+- Don't tell him.
+    Doro (sly): I'd thought of trying it with a softer crust. But then they'd be so disappointed.

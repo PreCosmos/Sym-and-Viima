@@ -1,0 +1,336 @@
+# Tobin, twelve, suspect. Talks fast and denies things before anybody has noticed them.
+
+
+=== It Wasn't Me, What's Happened ===
+when: until 12
+Tobin (calm): It wasn't me.
+Sym (think): What wasn't?
+Tobin (worry): Hasn't it gone off yet?
+[wait 1.0]
+Somewhere behind the bakery there's a clang, and then a goose.
+Tobin (happy, bow): *Now* it wasn't me.
+
+
+# --- autumn
+
+=== Three Alibis, Hardly Used ===
+when: autumn, from 3
+Tobin (sly): I've got three alibis left over. Do you want one? You look like somebody who might need one, one day.
+Sym (worry): What for?
+Tobin (calm): That's what they all say. Pick.
+- The one with the sick aunt.
+    Tobin (stern): You haven't got an aunt. You'd have to get one *first*. It's always the amateurs who take the aunt.
+- The one where I was asleep.
+    Tobin (think): That's a classic. But you need crumbs on your pillow, so that it's got something wrong with it. Nobody believes a tidy one.
+- I'll just tell the truth.
+    Tobin (awe): That's so *sneaky*. Nobody would see it coming.
+
+
+=== Salt, Sugar, Salt ===
+when: autumn
+Tobin (sad): I had a brilliant one yesterday. I swapped Doro's salt and her sugar.
+Sym (shock): *Tobin!*
+Tobin (cross): And then she came in, and she said good evening to the broom. And she looked so tired. So I had to swap them back.
+Sym (soft): So nothing happened.
+Tobin (stern): *Nothing* happened! I was in there for an hour! I carried two sacks up from the cellar so that she wouldn't ask what I was doing!
+[wait 0.6]
+Tobin (flat): She said I was a good boy. It was the worst prank of my life.
+
+
+=== A Colleague with Feathers ===
+when: autumn, from 5
+Tobin (awe): Have you ever watched Col's crow work?
+Sym (think): *Work?*
+Tobin (focus): Yesterday it took one of his bootlaces. *One*. It waited until he'd done the bow. That's not stealing, that's *style*.
+Sym (laugh): Does it know you?
+Tobin (happy): We nod.
+
+
+=== All My Good Hiding Places ===
+when: day 12-13
+Tobin (flat): I've got none left.
+Sym (think): None of what?
+Tobin (calm): Hiding places. When Ilo was gone. Petra came with the lamp and said, "Where would *you* go?" So I told her.
+Tobin (calm): All of them. The one under the mill, and the one behind the school stove, and the really good one.
+[wait 0.8]
+Tobin (soft): It took me six years to find those.
+Sym (soft): That was very decent of you, Tobin.
+Tobin (cross): I've told Ilo that it was *extremely* inconvenient. And that a real detective doesn't get lost, a real detective gets *delayed*.
+[wait 0.5]
+Tobin (shy): Ilo wrote it down. So that's all right.
+
+
+# --- winter
+
+=== Standing to Attention ===
+when: winter, snow
+There's a snowman in front of the post office. It's got a broom over its shoulder, and it's looking at the door as if it would like to say something.
+Sym (laugh): Is that *Col?*
+Tobin (calm): I don't know what you mean. It's a general snowman.
+Sym: It's got his moustache.
+Tobin (sly): It got here at four o'clock. It hasn't gone in yet.
+[wait 0.8]
+Tobin (think): Agda came out and put a scarf round it. She didn't laugh or anything. I don't get old people.
+
+
+=== Four Kinds of Innocent ===
+when: winter
+Tobin (focus): I'm practising faces. You have to say which one you'd let go.
+[feel tobin awe]
+[wait 0.8]
+[feel tobin soft]
+[wait 0.8]
+[feel tobin worry]
+[wait 0.8]
+- The first one.
+    Tobin (flat): "What, a biscuit? *Me?*" That's for beginners. It only works on Aldo.
+- The second one.
+    Tobin (happy): "I was only helping." Yes! That's got me out of *school*.
+- The third one.
+    Tobin (think): That wasn't one. I'd just remembered that I'd left something on the stove.
+    [wait 0.6]
+    Tobin (shock): I've left something on the *stove!*
+
+
+=== A Dance for Nine Pairs of Trousers ===
+when: winter, from 17
+Tobin (happy): Marit's washing froze. All the trousers. They could stand up *by themselves*.
+Sym (worry): What have you done?
+Tobin (calm): Nothing. It's just that when people went to work, there was a dance in the square. Garrick's trousers had asked Odile's nightgown.
+Sym (laugh): What did Marit say?
+Tobin (worry): She said that the back row was out of step. And then she *fixed* it.
+[wait 0.6]
+Tobin (cross): You can't work with these people. They've all got a sense of humour.
+
+
+=== The Chair That Did Nothing ===
+when: day 22-23
+Tobin (calm): Did you notice anything about your chair? At the Long Table?
+Sym (worry): No?
+Tobin: Did you sit very carefully?
+Sym: ...Yes. You were *looking* at me.
+Tobin (happy): There wasn't anything wrong with it.
+[wait 0.6]
+Tobin (joy): There wasn't anything wrong with *any* of them! I only looked! Forty people sat on the edge the whole evening! Corvin ate his soup *standing!*
+
+
+# --- spring
+
+=== The Wooden Fish ===
+when: spring
+Tobin has something under his jumper. It's got a tail.
+Sym (think): What's that?
+Tobin (flat): A wooden fish. I carved it all winter. I was going to put it on Joss's hook, while he was having his lunch.
+Sym (laugh): That's a *wonderful* idea! What did he say?
+Tobin (calm): I didn't do it.
+Sym: Why not?
+[wait 0.8]
+[look tobin away]
+Tobin (calm): Can't say. Professional discretion.
+Tobin (stern): And don't *you* go looking at his line either.
+
+
+=== Wrong Pocket ===
+when: day 37-39
+You're looking for the syrup in Maya's bag. There's a note in the pocket. It says, "WRONG POCKET."
+Sym (worry): Tobin.
+Tobin (calm): I've never seen that bag before in my life.
+In the next pocket there's one that says, "COLDER." In the one after that, "HAVE YOU EATED."
+Sym (soft): How many of these are there?
+Tobin (think): If somebody had done that. I should think that he'd have put in fourteen. If it's a long round.
+[wait 0.8]
+Tobin (soft): The last one's just a drawing of a goose. I ran out. He ran out.
+
+
+=== Nothing's Going to Happen Tonight ===
+when: day 41-42
+Tobin (calm): Nothing's going to happen on Blossom Night. I just wanted to say so beforehand.
+Sym (worry): What's not going to happen?
+Tobin (focus): There won't be two chairs too few. And it won't be Kass and Petra who've got nowhere to sit. And they won't have to stand right next to the music, looking silly.
+[wait 0.8]
+Sym (awe): Tobin, that's not a prank. That's *kind*.
+Tobin (shock): Say that a bit louder, why don't you! I've got a *name* in this village!
+
+
+=== The Umbrella That Rained ===
+when: spring, rain
+Tobin (sly): Do you want to borrow an umbrella?
+- Yes, please.
+    You open it. It's full of blossom. It comes down over your head and your shoulders and into your collar.
+    Tobin (joy): It took me *all morning!*
+    You go about for the rest of the day looking like somebody who's got married.
+- What's wrong with it?
+    Tobin (pout): Everybody always asks that. It's very hurtful.
+    He opens it himself, to show you. A bucketful of petals falls on his own head.
+    [wait 0.6]
+    Tobin (calm): It's still funny. It's just a different audience.
+
+
+# --- summer
+
+=== The Bucket over the Gate ===
+when: summer
+There's a bucket balanced on top of the garden gate. It's full to the brim.
+Sym (stern): I can see that, Tobin.
+Tobin (calm): Good. It isn't for you. It's *hot*. Mind out of the way.
+[act tobin stretch]
+He goes out, shuts the gate behind him, and comes in again, whistling.
+[wait 0.6]
+Tobin (peace): Aaah. Who'd have expected *that*.
+
+
+=== A Clue for a Slow Tuesday ===
+when: summer, until 52
+Tobin's putting a footprint in the mud. He's holding the boot in his hand.
+Sym (think): What are you doing?
+Tobin (focus): Sh. It's Ilo. Ilo hasn't had a case since last Thursday. It's been terrible. Yesterday Ilo questioned a *cabbage*.
+Sym (soft): So you're leaving a clue.
+Tobin (stern): I'm leaving a *false* clue. It leads to Rook. It's a very difficult one, it should last till the weekend.
+- That's a nice thing to do for a friend.
+    Tobin (shock): We're not *friends!* We're sworn enemies! We shook hands on it!
+- Isn't the boot a bit big?
+    Tobin (sly): That's what makes it *deep*.
+
+
+=== Whose Goose Is on the Roof ===
+when: summer
+Tobin (worry): I want to say straight away that this one really wasn't me.
+Sym (think): What?
+Tobin (point): Up there.
+Margaret is sitting on the roof of the pottery. She looks as if she'd paid for it.
+Sym (awe): How did you *do* that?
+Tobin (cross): I *didn't!* She just went up! And nobody believes me! Nico said "nice one", and Corvin wants to know what I used!
+[wait 0.6]
+Tobin (sad): It's the best thing that's ever happened in this village, and it's by a *goose*.
+
+
+=== Two Days without Anything ===
+when: day 54-56
+Tobin (calm): I haven't done anything for two days. Have you noticed?
+Sym (tired): No. I'm sorry. Are you ill?
+Tobin (cross): *No*. It's just that you looked like you'd already got enough.
+[wait 0.8]
+Tobin (shy): So I'm saving it up. There's one with your name on it. It's got string in it. But it needs you to come back up that path in a good mood.
+Sym (soft): I'll do my best.
+Tobin (stern): You'd better. The jam won't *keep*.
+
+
+# --- friendship
+
+=== Hold This and Look Stupid ===
+when: hearts 1
+Tobin (focus): Quick. Hold this and look stupid.
+You hold it. It's a piece of string. It goes round the corner of the house.
+Sym (worry): What's at the other end?
+Tobin (happy): Nothing. But three people have already asked Oona what you're doing.
+[wait 0.6]
+Tobin (joy): You're a *natural*.
+
+
+=== The Four Rules ===
+when: hearts 2
+Tobin (stern): If you want to be in the business, there are rules. One: nobody cries. Two: nobody has to clean it up except you. Three: if somebody's already having a bad day, you go home.
+Sym (soft): Those are very good rules. And four?
+Tobin (calm): Four. If they laugh before you do, it's *their* prank, and you have to be nice about it.
+Sym (think): Did you think of all that yourself?
+[wait 1.0]
+Tobin (soft): No.
+[look tobin away]
+Tobin (flat): Somebody who was much better at it than me.
+Then he remembers that he has to be somewhere. He walks off without knocking anything over.
+
+
+=== Said in That Voice ===
+when: hearts 3
+From inside the house somebody calls, "TOBIN! Why is there a *hat* on the *cheese?*"
+Tobin shuts his eyes. He looks as if he were listening to music.
+Sym (worry): Aren't you going to run?
+Tobin (soft): In a minute.
+[wait 0.8]
+Tobin (calm): There's a voice that she does when she's all right. It goes up at the end. If I put a hat on the cheese and she does the voice, then it's a good day.
+Sym (soft): And if she doesn't?
+Tobin (calm): Then she says, "Oh, Tobin," quite quietly, and takes the hat off. And then I do the washing-up.
+[wait 0.8]
+The voice calls that there's another one on the *butter*.
+Tobin (happy): It's a *really* good day.
+
+
+=== Still Set ===
+when: hearts 4
+Tobin (soft): Can I show you something? You're not allowed to tell. Not Mum. And not out loud when we go past the hives.
+He takes you into the shed. On the top shelf there's a tin that says "GRAN'S PEPPERMINTS. HANDS OFF."
+Tobin (calm): There's a frog in it. A cloth one, on a spring. Rhea helped me with the legs. When you open the lid it goes right up to the ceiling.
+Tobin (soft): I put it in there the winter that she was ill. On the Sunday. She had one peppermint every evening. I sat on the step and waited.
+[wait 1.4]
+Tobin (sad): And then she didn't get up on the Monday.
+Sym (tears): Oh, Tobin.
+Tobin (calm): It's still set. I dust it.
+[wait 1.0]
+- Leave it where it is.
+    Sym (soft): I'd leave it. It's hers.
+    Tobin (soft): That's what I think. It's a really good one. She'd have said a *word*.
+    [wait 0.6]
+    Tobin (happy): She got me with a kipper once. In my bed. I was *five*.
+- (hold out your hand for a peppermint)
+    He looks at you for a long time. Then he holds out the tin.
+    You open the lid. It's green, it's got nine legs, and it goes past your nose with a scream. The scream's yours. You sit down in a bucket.
+    [act tobin laugh]
+    Tobin (glad_tears): You said a *WORD!*
+    [wait 1.0]
+    He laughs until he has to hold on to the shelf. And when he's finished, he folds up the frog, very carefully, and puts it back in, and shuts the lid.
+
+
+# --- afterwards
+
+=== Nothing Is Wrong with This Either ===
+when: quest prank
+Tobin is walking round and round a small parcel on the garden wall.
+Tobin (worry): It was there this morning. It's from *Garrick*. It says, "There's nothing wrong with this either."
+Sym (laugh): What's in it?
+Tobin (shock): A bun! With *raisins!* Why would he give me a bun? What does he *want?*
+- Perhaps it's just a bun.
+    Tobin (think): That's what I wrote on *his!*
+- You'd better not eat it.
+    Tobin (cross): I've already eaten half of it! It's *delicious!* That's what's so *frightening!*
+[wait 0.6]
+Tobin (awe): He's good. He's really, really good.
+
+
+=== The Hum at Half Past Six ===
+when: quest bees
+Tobin (calm): She does it in the mornings again. The humming. Half past six. When she thinks that I'm asleep.
+Sym (soft): And are you?
+Tobin (flat): How am I supposed to sleep with that *noise?*
+[wait 0.8]
+[look tobin away]
+Tobin (soft): I've been getting up at six. So that I don't miss the beginning.
+
+
+# --- any day
+
+=== Tobin small 1 ===
+when: always
+Tobin (calm): I was at home the whole time, and I've got a witness, and she's a bee.
+
+
+=== Tobin small 2 ===
+when: always
+Tobin (sly): You've got something on your back.
+Sym (worry): What?
+Tobin (happy): Nothing. But you're going to check, aren't you?
+You check three times before the evening.
+
+
+=== Tobin small 3 ===
+when: always
+Tobin (calm): Lovely weather. Don't open the blue door.
+Sym: Which blue door?
+[act tobin shrug]
+
+
+=== Tobin small 4 ===
+when: always
+Sym (stern): Tobin.
+Tobin (worry): Which one?
+Sym: I was only saying hello.
+Tobin (stern): You can't do that to people, Sym.

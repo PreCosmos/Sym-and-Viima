@@ -6,6 +6,9 @@ const ALL := {
 	"doro": {"title": "The bakery", "words": "\"That one is still hot. So is that one. Assume they are all hot.\"", "at": "bakery/counter", "hours": [6.5, 21.0], "goods": ["loaf"]},
 	"petra": {"title": "The forge", "words": "\"Prices are on the wall. The wall is over there.\"", "at": "forge/wheel", "hours": [7.0, 19.0], "goods": ["copper", "bell", "stone"]},
 	"rhea": {"title": "The loom", "words": "(She signs: Touch everything. That is what wool is for.)", "at": "weaver/vats", "hours": [7.5, 19.0], "goods": ["yarn", "scarf", "feather"]},
+	"mirren": {"title": "The bee garden", "words": "\"They have agreed to the price. We voted.\"", "at": "apiary/yard", "hours": [7.0, 19.0], "goods": ["honey"]},
+	"oona": {"title": "The flower stall", "words": "\"Take your ti... ti... *time*.\"", "at": "apiary/work_2", "hours": [8.0, 19.0], "goods": ["posy", "packet"]},
+	"ottoline": {"title": "The reading room", "words": "(whispered) \"The blue ones we have twice.\"", "at": "library/work", "hours": [8.5, 19.5], "goods": ["book_blue"]},
 }
 
 

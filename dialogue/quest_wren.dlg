@@ -1,0 +1,118 @@
+# Something the Size of a Thumb. A very large man and a very small bird.
+
+
+=== quest wren 1 ===
+when: never
+Osk (worry): Sym. Can you come? Quietly.
+He's sitting on the floor of the mill, right up against the wall, as far away as he can get. In the middle of the room there's a tin cup.
+Osk (soft): There's a wren in my flour cup.
+Sym (think): She's over at the school. I've just seen her.
+[wait 0.8]
+Osk (calm): The other kind.
+You look into the cup. There's a bird in it. It's about as big as your thumb. It's quite white, except for its eyes.
+Sym (soft): Oh, *hello*. Where did you come from?
+Osk: The window. It hit the glass. Then it was in the flour. It isn't broken. I don't *think* that it's broken. I haven't touched it.
+Sym (think): How long have you been sitting there?
+Osk (worry): Since yesterday.
+- Why didn't you pick it up?
+    [wait 0.8]
+    He holds out his hands, and looks at them. He puts them behind his back.
+    Osk (sad): Look how big they are.
+- Has it had anything to eat?
+    Osk (nod): I put some crumbs down. With a very long spoon.
+- What did Garrick say?
+    Osk (calm): "It won't last the night." Then he brought it his scarf. He's been in seven times.
+[wait 0.6]
+The bird shakes itself. A very small cloud rises from the cup. Osk holds his breath, so that it doesn't get in the way.
+Osk (worry): I don't know what it needs, Sym. Would you ask Maya? I'll stay here. I'll stay over *here*.
+
+
+=== quest wren 2 ===
+when: never
+Sym (worry): Maya, there's a bird in Osk's flour cup. It flew into a window. What does it need?
+Maya (calm): Is it sitting or lying?
+Sym: Sitting.
+Maya: Are its eyes open?
+Sym (think): Yes. It looks offended.
+Maya (happy): Then it'll do. It's had a fright. Warmth, quiet, and somebody to hold it.
+Sym (worry): Osk won't touch it. He's sitting against the wall. He thinks that he'll break it.
+[wait 0.8]
+Maya (think): What does he do all day?
+- He carries sacks.
+    Maya (calm): And has he ever dropped one?
+    Sym (think): No. Never.
+- He goes round ants.
+    Maya (soft): Mm. I've seen his footprints. I've never seen any so careful.
+Maya (calm): I've got small hands. I'm forever having to warm them. A bird like that sits on them as if it were on a plate.
+[wait 0.6]
+Maya (soft): His are always warm. I noticed that when he brought in Lunet with the ear. I thought, now that's a stove that can walk.
+Sym (happy): So he's got the right hands.
+Maya: I didn't say that. I asked you some questions.
+[wait 0.6]
+Maya (calm): Hay, to line them. Two armfuls, he's got a lot of hand. And two feathers, so that it's got something to complain to. And Sym? Don't show him how. Just give it to him.
+
+
+=== quest wren 3 ===
+when: never
+Osk (worry): What did Maya say?
+Sym (soft): Warmth, and quiet, and to be held. I've brought you some hay. And two feathers.
+Osk (nod): That's good. You hold it.
+Sym: I've got cold hands.
+You hold them out to him. He touches one of them with one finger. They really are cold. It's one of the few things that you're reliably good at.
+Osk (worry): Garrick, then.
+Sym (soft): Garrick's been telling it about the owl.
+[wait 1.0]
+Osk looks at the cup. The bird looks at Osk. He puts his hands together, very slowly, and they make a bowl. You put the hay in, and the feathers, and there's still room for a loaf.
+Osk (shy): What if I sneeze?
+- Then it'll sneeze back.
+    Osk (think): That's fair.
+- I'm here.
+    Osk (nod): All right. Stay on that side. In case I fall.
+You tip the cup. The bird slides out in a small heap of flour, and lands in the hay. It turns round once. It turns round again.
+[wait 1.4]
+And then it sits down, and tucks its head in, and goes to sleep.
+Osk (shock): It's *stopped!*
+Sym (soft): It's asleep, Osk.
+[wait 1.0]
+Osk (awe): It's got a heart. I can feel it. It's going like *anything*.
+[wait 0.8]
+He's crying. He can't wipe it off, because he hasn't got a hand free. You do it for him, with the end of Garrick's scarf.
+Osk (soft): How long do I have to hold it?
+Sym (soft): Until it wants to go. I'll come back tomorrow.
+
+
+=== quest wren 4 ===
+when: never
+Osk is sitting exactly where you left him. Somebody's put a blanket round his shoulders. Somebody's stood a lamp there, and half a sandwich, with a bite out of it at the right height.
+Sym (soft): Have you been sitting here all *night?*
+Osk (peace): Lunet fed me. She said, "Open. Wind's coming in."
+Sym (worry): Aren't your arms tired?
+Osk (think): I don't know. I haven't asked them.
+His hands are open. There's only hay in them.
+[wait 1.0]
+Sym (worry): Oh. Osk. Where is it?
+Osk (soft): It woke up, when it got light. It stood on my thumb. It shouted at me. It's so *loud*, Sym! It's that big, and it shouted like Doro!
+Osk: So I opened the window with my foot. And I opened my hands. And it didn't go.
+[wait 1.0]
+Osk (glad_tears): They were *open*. And it just went on sitting there.
+[wait 1.2]
+Sym (soft): And then?
+Osk (calm): Then it went.
+- Are you sad?
+    Osk (think): No. It's my hands. They keep on thinking that they've got something.
+- You didn't break it.
+    Osk (soft): No.
+    [wait 0.8]
+    He says it again, a little later, not really to you.
+    Osk (awe): No.
+Something small and brown shoots in through the window with a bit of moss in its beak.
+It flies once round Osk's head. Then it goes straight to his coat, on the nail by the door, and disappears into the pocket.
+[wait 1.0]
+There's a rustling. A button comes flying out.
+Sym (laugh): I think it's moving *in*.
+Osk (shock): Into my *coat?* But then I can't wear it. Not until the end of the summer.
+[wait 0.6]
+Osk (joy): I can't wear my *coat!*
+He gets up. He's quite stiff. He goes over to the shelf, where the four plates with the blue on them are, and the good cup. It's the thin one, with a handle.
+He takes it down. He doesn't seem to notice that he's doing it. He pours you some tea, and hands it to you.
+Osk (happy): Honey?

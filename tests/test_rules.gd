@@ -9,6 +9,8 @@ func run() -> void:
 	_satchel()
 	_neighbours()
 	_people()
+	_quests()
+	_places()
 	_words()
 	_saving()
 
@@ -77,7 +79,7 @@ func _satchel() -> void:
 			ok(Items.has(k), "%s is brewed from real things" % id)
 	for id: String in Errands.ALL:
 		var e: Dictionary = Errands.ALL[id]
-		ok(e.who in People.VILLAGERS and e.from < e.to and e.to <= Calendar.LAST_DAY, "errand %s makes sense" % id)
+		ok(e.who in People.EVERYBODY and e.from < e.to and e.to <= Calendar.LAST_DAY, "errand %s makes sense" % id)
 		for k: String in e.needs:
 			ok(Items.has(k), "errand %s asks for real things" % id)
 
@@ -116,17 +118,88 @@ func _neighbours() -> void:
 
 func _people() -> void:
 	G.new_year(5)
-	for who: String in People.VILLAGERS:
+	for who: String in People.EVERYBODY:
 		for item: String in People.ALL[who].loves + People.ALL[who].likes:
 			ok(Items.has(item), "%s likes a real thing (%s)" % [who, item])
-		for table: Dictionary in [People.DAY, People.WET]:
-			for line: Array in table[who]:
+		for wet: bool in [false, true]:
+			for line: Array in People.timetable(who, wet):
 				var where: String = line[1]
 				ok(where == "newest" or "," in where or Village.has_mark(where), "%s goes to a real place (%s)" % [who, where])
 	G.give("pear", 2, true)
 	var before: int = G.hearts.thea
 	ok(G.give_gift("thea", "pear") == "like" and G.hearts.thea == before + 38, "Thea likes pears")
 	ok(G.give_gift("thea", "pear") == "", "one gift a day is enough")
+
+
+## Every quest can be done from beginning to end, by somebody who does nothing else.
+func _quests() -> void:
+	Village.survey()
+	Ways.ready()
+	var from := Village.mark("home/door")
+	var helped := {}
+	for id: String in Quests.ALL:
+		var q: Dictionary = Quests.ALL[id]
+		ok(not helped.has(q.who) and q.who in People.EVERYBODY, "%s asks for one thing only" % q.who)
+		helped[q.who] = true
+		G.new_year(9)
+		G.day = 44
+		G.clock = 20.0
+		G.like(q.who, 60)
+		ok(q.steps[0].at == q.who, "quest %s begins with whoever asks" % id)
+		for n in q.steps.size():
+			var s: Dictionary = Quests.next(id)
+			ok(n == 0 or s.has("goal") and (s.goal as String).length() > 12, "quest %s %d tells what to do" % [id, n + 1])
+			for k: String in Quests.needs(s):
+				ok(Items.has(k), "quest %s needs a real thing (%s)" % [id, k])
+				G.give(k, s.needs[k], true)
+			if s.at == "spot":
+				var p := Quests.place(id)
+				var way := Ways.walk(from, p)
+				ok(Vector2(way[-1].x - p.x, way[-1].z - p.z).length() < 0.6 and way.size() > 1 and Ways.is_open(p), "one can walk to quest %s %d (%s)" % [id, n + 1, s.where])
+				ok(not s.has("thing") or ResourceLoader.exists("res://assets/models/items/%s.glb" % s.thing), "quest %s: there is a model of '%s'" % [id, s.get("thing", "")])
+			else:
+				ok(s.at in People.EVERYBODY, "quest %s %d is about somebody real" % [id, n + 1])
+			G.day += 1
+			while Calendar.sky(G.day) != "sun":
+				G.day += 1
+			ok(Quests.is_ready(id), "quest %s %d can go on" % [id, n + 1])
+			if s.at != "spot":
+				ok(Quests.waiting_for(s.at) != "", "%s wants to talk about quest %s" % [s.at, id])
+			ok(Quests.move_on(id) == (n == q.steps.size() - 1), "quest %s has as many steps as it has" % id)
+		for a: Array in q.get("after", []):
+			ok(ResourceLoader.exists("res://assets/models/%s.glb" % a[0]), "quest %s leaves something real behind" % id)
+	G.new_year(9)                                        # a full satchel costs nobody a present
+	var stuff: Array = Items.ALL.keys().filter(func(k: String) -> bool: return k != "acorn")
+	for i in G.POCKETS:
+		G.bag[i] = {"id": stuff[i], "n": 99}
+	G.present("acorn", 3, true)
+	ok(G.count("acorn") == 0 and G.flags.has("kept"), "a present that doesn't fit is kept")
+	G.take(stuff[4], 99)
+	G._hand_over()
+	ok(G.count("acorn") == 3 and not G.flags.has("kept"), "and handed over when there is room")
+	ok(helped.size() == People.EVERYBODY.size(), "everybody needs something (%d of %d)" % [helped.size(), People.EVERYBODY.size()])
+
+
+## Nobody sits on anybody's lap.
+func _places() -> void:
+	Ways.ready()
+	for wet: bool in [false, true]:
+		for h in 96:
+			var here := {}
+			for who: String in People.EVERYBODY:
+				var line := People.now(who, h * 0.25 + 0.01, wet)
+				if line[2] == "in" or line[1] == "newest":
+					continue
+				var p := Village.mark(line[1]) if not "," in line[1] else Vector3((line[1] as String).split_floats(",")[0], 0, (line[1] as String).split_floats(",")[1])
+				for other: String in here:
+					var q: Vector3 = here[other]
+					ok(Vector2(p.x - q.x, p.z - q.z).length() > 0.7, "%s and %s have room at %.2f (%s)" % [who, other, h * 0.25, line[1]])
+				here[who] = p
+	for who: String in Folk.ORDER:
+		for line: Array in Folk.DAY[who]:
+			if "," in line[1]:
+				var b := (line[1] as String).split_floats(",")
+				ok(Ways.is_open(Vector3(b[0], 0, b[1])), "%s stands somewhere free (%s)" % [who, line[1]])
 
 
 func _words() -> void:

@@ -1,0 +1,26 @@
+# What Calla says when she's given something.
+
+
+=== gift calla love ===
+when: always
+Calla (awe): You carried that all the way here? How many paces was it?
+Sym (happy): I didn't count.
+Calla (glad_tears): He didn't even *count*.
+
+
+=== gift calla like ===
+when: always
+Calla (happy): Oh, that's nice. That's my breakfast, or it's my pen-holder. I'll decide when I've woken up.
+
+
+=== gift calla other ===
+when: always
+Calla holds it out at arm's length, and then a bit further.
+Calla (think): No, wait. It gets better. Could you go and stand over there with it?
+
+
+=== gift calla turnip ===
+when: always
+Calla (calm): Round, pale, and nobody lives on it.
+[wait 0.6]
+Calla (sly): I've got one of those. It's better at a distance, too.

@@ -1,0 +1,28 @@
+# What Nico says when Sym gives him something.
+
+
+=== gift nico love ===
+when: always
+Nico (awe): How did you know?
+[wait 0.6]
+Nico (soft): I'll have to hide it. Not because of you. It's just that everything I like ends up being in the hay.
+
+
+=== gift nico like ===
+when: always
+Nico (happy): Thank you. I'll have half now.
+Five beaks come over the fence.
+Nico (calm): I'll have a sixth now.
+
+
+=== gift nico other ===
+when: always
+Nico (think): Hm. What does it do if you leave it alone?
+Sym: Nothing.
+Nico (peace): I like that in a thing.
+
+
+=== gift nico turnip ===
+when: always
+Nico holds it out to Margaret. Margaret looks at it. Then she looks at you, and she takes her time about it.
+Nico (soft): I'd go home by the other gate, if I were you.

@@ -48,7 +48,7 @@ func find_spot(held: String) -> Dictionary:
 			least = s
 			best = _animal(id, held)
 	for f: Array in fixed():
-		var s: float = better.call(f[0], f[1], 0.45)
+		var s: float = better.call(f[0], f[1], f[3] if f.size() > 3 else 0.45)
 		if s < least:
 			var it: Dictionary = (f[2] as Callable).call()
 			if not it.is_empty():
@@ -94,7 +94,7 @@ func _animal(id: String, held: String) -> Dictionary:
 	return it
 
 
-## Places that are always there. [where, reach, what one can do there]
+## Places that are always there. [where, reach, what one can do there, how eagerly (0.45)]
 func fixed() -> Array:
 	var list := [
 		[Village.mark("home/door"), 1.5, func() -> Dictionary: return {"words": "Go to bed" if Game.clock > 18.0 else "Go in", "do": bed}],

@@ -31,6 +31,7 @@ func _visit(node: Node) -> void:
 func _convert(mesh: ArrayMesh) -> ArrayMesh:
 	var out := ImporterMesh.new()
 	var bodies := false
+	var strands := false
 	var leaves := false
 	var corners := 0
 	for s in mesh.get_surface_count():
@@ -42,7 +43,7 @@ func _convert(mesh: ArrayMesh) -> ArrayMesh:
 		leaves = leaves or id.begins_with("leaves")
 		if skinned:
 			bodies = true
-			arrays[Mesh.ARRAY_TANGENT] = _face_axis(arrays) if id.begins_with("face_") else _surface_directions(arrays)
+			arrays[Mesh.ARRAY_TANGENT] = _face_axis(arrays) if id.begins_with("face_") else _along_strands(arrays) if id == "strand" else _surface_directions(arrays)
 		else:
 			arrays[Mesh.ARRAY_TEX_UV2] = _smooth_normals(arrays)
 		var path := DIR + id + ".tres"
@@ -51,9 +52,12 @@ func _convert(mesh: ArrayMesh) -> ArrayMesh:
 			mat = load(path)
 		else:
 			push_warning("No material %s, keeping the imported one" % path)
-		out.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, mat, id)
+		out.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays, [], _fewer_strands(arrays) if id == "strand" else {}, mat, id)
+		strands = strands or id == "strand"
 	# Far away, everything gets simpler by itself. Only trees bring their own simple versions (*_far.glb).
-	if bodies or corners > 1800 and not (leaves and "/nature/" in get_source_file()):
+	if strands:
+		pass
+	elif bodies or corners > 1800 and not (leaves and "/nature/" in get_source_file()):
 		out.generate_lods(60.0, 25.0, [])
 	var baked := out.get_mesh()
 	baked.resource_name = mesh.resource_name
@@ -95,6 +99,47 @@ func _face_axis(arrays: Array) -> PackedFloat32Array:
 
 ## The true direction of the surface at every point, averaged over points that
 ## share a position, packed the way Godot stores tangents.
+## Which way each single hair runs: from root to tip, UV.y going up.
+## For every distance the same hairs, only fewer of them. UV.x counts them.
+func _fewer_strands(arrays: Array) -> Dictionary:
+	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	var out := {}
+	for l: Array in [[0.0046, 2], [0.0080, 4], [0.0140, 9]]:
+		var some := PackedInt32Array()
+		for t in range(0, index.size(), 3):
+			if (int(uv[index[t]].x) * 7) % (l[1] as int) == 0:
+				some.append_array([index[t], index[t + 1], index[t + 2]])
+		if some.size() > 0:
+			out[l[0]] = some
+	return out
+
+
+func _along_strands(arrays: Array) -> PackedFloat32Array:
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	var sums := PackedVector3Array()
+	sums.resize(verts.size())
+	for t in range(0, index.size(), 3):
+		for k in 3:
+			var a := index[t + k]
+			var b := index[t + (k + 1) % 3]
+			var way := (verts[b] - verts[a]) * signf(uv[b].y - uv[a].y)
+			if absf(uv[b].y - uv[a].y) > 0.001:
+				for q in 3:
+					sums[index[t + q]] += way
+	var out := PackedFloat32Array()
+	out.resize(verts.size() * 4)
+	for i in verts.size():
+		var n := sums[i].normalized()
+		out[i * 4] = n.x
+		out[i * 4 + 1] = n.y
+		out[i * 4 + 2] = n.z
+		out[i * 4 + 3] = 1.0
+	return out
+
+
 func _surface_directions(arrays: Array) -> PackedFloat32Array:
 	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]

@@ -1,0 +1,120 @@
+# Nothing Rhymes with Tablecloth. Tamsin, Ottoline, Aldo, the long table, Tamsin.
+
+
+=== quest rhyme 1 ===
+when: never
+Tamsin (sad): It's over, Sym. I'm finished. Forty songs, and I'm going to be defeated by a *tablecloth*.
+Sym (worry): What did it do?
+Tamsin: It's my best one. It's about our front room. It's all true. Listen.
+Tamsin (soft): "There's snow on the step, and there's steam on the stair. There's one plate too many, there's always a chair."
+Tamsin (soft): "There's gravy, and candles burnt down to the wick, on the..." No, wait, that's the old version. "And seventeen elbows are on the tablecloth..."
+[wait 1.0]
+Sym (awe): And then?
+Tamsin (cross): And then *nothing!* That's as far as it goes! There's got to be a last line, and it's got to rhyme with tablecloth!
+- "Broth"!
+    Tamsin (flat): My father said "broth". He said it with tears in his eyes. It's a song about people, Sym. It's *not* going to end on *broth*.
+- "Moth"!
+    Tamsin (flat): So we've had the snow, and the candles, and the whole of human warmth, and then along comes a moth.
+- Couldn't it be a blanket instead?
+    Tamsin (shock): It's a *tablecloth*. It was one before I was born. I can't lie to people.
+Tamsin (worry): Go and ask Ottoline. She's got all the words there are. She must have one left over.
+
+
+=== quest rhyme 2 ===
+when: never
+Sym (happy): Ottoline, I need a...
+Ottoline (calm): Sh.
+[wait 0.6]
+Ottoline (soft): There. That was for the look of the thing. What do you need?
+Sym (soft): A word that rhymes with "tablecloth".
+Ottoline closes her book over one finger. You can feel the whole library leaning forward.
+Ottoline (calm): There are eleven. Broth. Froth. Moth. Those are for people who've given up.
+Ottoline (think): Then there's "sloth", which is an animal, or a Sunday. "Troth", which nobody's plighted since the roof was new. The rest aren't fit to be let out.
+- Isn't there a single good one?
+    Ottoline (soft): There's no such thing as a good rhyme for tablecloth. I've been looking since I was nine. I too was once a girl with a pencil.
+- What would you do?
+    Ottoline (calm): I'd do what the great poets did. I'd look out of the window until it was somebody else's problem.
+Sym (sad): Tamsin will be heartbroken.
+Ottoline (sly): Tamsin will be delighted. She's *collecting* that.
+[wait 0.5]
+Ottoline (calm): I only stock the good ones and the correct ones. If it's a truly bad one you're after, you need a specialist. Go down to the farm, and ask Aldo.
+Ottoline (soft): And say that I didn't send you. I've got a reputation, and he's got a joke about it.
+
+
+=== quest rhyme 3 ===
+when: never
+Sym (worry): Aldo, I need something really bad.
+Aldo (joy): You've come to the right man!
+Sym: It has to rhyme with "tablecloth".
+Aldo goes still. You've seen that look on people who've been handed a baby.
+Aldo (awe): Nobody's ever *asked* me before. They usually ask me to stop.
+[wait 0.6]
+Aldo (bright): What do you call a slow animal that lives in the dining room? A *table sloth!*
+[wait 1.0]
+He waits. His face is wide open.
+- (laugh)
+    You can't help it. It's the face that does it.
+    Aldo (joy): He laughed! Berit! He *laughed!* It was the sloth!
+- (groan)
+    Aldo (happy): That's a groan from quite far down! That counts double!
+- And what does it live on?
+    Aldo (awe): Leftovers. Very... *slow*... food. Oh, my boy. You've got the gift.
+Aldo (happy): I've got another one! What did the soup say when they spilled it? "I've been *broth* low!"
+Sym (soft): I don't think that it'll do for the last line, Aldo.
+Aldo (calm): No. No, it won't. A good last line's got to be something that you'd say anyway.
+[wait 0.6]
+Aldo (think): You know where I get mine from? Other people's suppers. I sit in front of the inn, and I hold my tongue, and I eat. You'd be surprised what comes past.
+Aldo (happy): Sit down at the long table, and listen. And if anybody says something about a sloth, that one's mine.
+
+
+=== quest rhyme 4 ===
+when: never
+You sit down at the long table in front of the inn, with Tamsin's songbook on your knees. You listen for something with "oth" in it.
+"Is that your elbow, or mine?" "Pass the bread. No, the *bread*." "I'm not saying that it'll rain. I'm saying that it always has."
+Nobody says "moth". Somebody's telling a story about a goose. Somebody else is telling the end of it.
+"Who's had my spoon?" "You're holding it." "I meant the other one."
+[wait 0.6]
+- (write down the one about the elbow)
+    You write it down. It's not a last line. It's a good elbow, though.
+- (write down the one about the rain)
+    You write it down. You needn't put a name to it. Everybody would know that it's Garrick.
+- (write down everything)
+    You write very small, as if the page might end. It looks like a page of people talking with their mouths full.
+Then somebody comes round the corner, late, with a cold nose, and stops. All the seats are taken. You know that sort of stopping. You've done it yourself.
+[wait 1.0]
+And a voice comes out of the kitchen window. It doesn't even look up. It says three words. It says them every night.
+There's a scraping of benches. Everybody slides along by one bottom's width, and goes on talking. Nobody's heard it. It's like the clock.
+[wait 0.8]
+Sym (awe): Oh.
+You write it down. It doesn't rhyme with tablecloth at all.
+
+
+=== quest rhyme 5 ===
+when: never
+Tamsin (worry): Well? Did anybody say it? Is there a word?
+Sym (soft): No. There isn't one. There's only the sloth.
+Tamsin (sad): I knew it. I'll have to burn the table.
+Sym (soft): But I've got a last line.
+You give her the songbook. She reads what's there. She reads it again, and moves her lips.
+[wait 1.0]
+Tamsin (think): "Budge up, there." That doesn't *rhyme*, Sym.
+Sym (soft): Sing it.
+[wait 0.6]
+Tamsin (soft): "There's snow on the step, and there's steam on the stair. There's one plate too many, there's always a chair."
+Tamsin (soft): "And seventeen elbows are on the tablecloth, and somebody's late, and..."
+[wait 1.4]
+She doesn't sing the last bit. She only says it, the way you'd say it with your hands full.
+Tamsin (awe): "Budge up, there."
+[wait 1.2]
+Tamsin (awe): It rhymes with *chair*.
+Tamsin (awe): It was never supposed to rhyme with the tablecloth! It rhymes with the *chair!* Oh, that's horribly good. Who said that?
+- Your mother.
+    Tamsin (shock): My *mother?*
+- Somebody says it every night.
+    Tamsin (think): Nobody says that every night. I'd have noticed. I've sat there for seventeen...
+From inside, over the clatter of plates, comes a voice like a trumpet. "BUDGE UP, THERE!"
+[wait 1.2]
+Tamsin (tears): I always thought that that was just noise.
+[wait 0.8]
+Tamsin (stern): You're not to tell her. She'd want it on the *sign*.
+Behind the kitchen window somebody very large is blowing his nose. He's been standing there since the snow on the step.

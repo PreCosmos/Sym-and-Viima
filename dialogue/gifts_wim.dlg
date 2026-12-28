@@ -1,0 +1,25 @@
+# What Wim says when Sym gives him something.
+
+
+=== gift wim love ===
+when: always
+Wim (awe): Where did you get that? I've been trying to invent that since *Tuesday!*
+[wait 0.5]
+Wim (happy): Well. That's saved me some trouble.
+
+
+=== gift wim like ===
+when: always
+Wim (happy): Very decent of you. Presents, that was me as well. I mostly did the string.
+
+
+=== gift wim other ===
+when: always
+Wim (think): Hm. What's it for?
+Sym: I don't know.
+Wim (joy): *Nobody* knows? Then it's still free!
+
+
+=== gift wim turnip ===
+when: always
+Wim (stern): Ah, no. That one wasn't me. You can't pin that one on me.

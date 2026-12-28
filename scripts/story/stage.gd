@@ -43,7 +43,7 @@ func perform(cmd: String, rest: String) -> void:
 	log.append([cmd, rest])
 	var w := rest.split(" ", false)
 	match cmd:
-		"give": Game.give(w[0], int(w[1]) if w.size() > 1 else 1)
+		"give": Game.present(w[0], int(w[1]) if w.size() > 1 else 1)
 		"take": Game.take(w[0], int(w[1]) if w.size() > 1 else 1)
 		"flag": Game.set_flag(w[0], w[1] if w.size() > 1 else true)
 		"unflag": Game.set_flag(w[0], false)

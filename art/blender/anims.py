@@ -12,7 +12,9 @@ and the knee or elbow follows (inverse kinematics), so feet stay planted while
 the body breathes and hands really touch what they hold:
   Step=step(...)   where the sole of a foot rests
   Grab=grab(...)   where a hand goes, and which way palm and fingers point
-  Curl=0..1        how closed the hand is
+  Curl=0..1        how closed the hand is, or five numbers: index, middle, ring, little finger, thumb
+  Hand=(flex, side, turn)   an arm that hangs free: + bends the wrist towards the palm, + turns the palm down and
+                   back. At 0 the palm looks at the thigh and the thumb leads, as it does in everybody who is not thinking about it.
   Lift=(degrees, 0, 0)  both shoulders up, or down
 
 Whose movements these are is not decided here: see manners.py.
@@ -29,6 +31,9 @@ LIMBS = ["UpperArm", "LowerArm", "Hand", "UpperLeg", "LowerLeg", "Foot"]
 PAIRS = set(LIMBS) | {"Step", "Grab", "Curl"}
 LOOSE = {"UpperArm": (2, 15, 0), "LowerArm": (-14, 0, 0), "Curl": .16}
 RAD = math.radians
+POINT = (.02, .84, .90, .92, .72)         # one finger out
+PINCH = (.52, .46, .34, .26, .55)         # something small between finger and thumb
+FINGERS = ("Index", "Middle", "Ring", "Pinky")
 
 
 def step(x=.086, y=.006, up=0.0, yaw=0.0, pitch=0.0, knee=(.16, -1, 0)):
@@ -119,19 +124,27 @@ class Figure:
         a_up, a_lo = (math.degrees(math.atan2(v.x, -v.z)) for v in (up, lo))
         fwd = math.degrees(math.atan2(-lo.y, -lo.z)) - math.degrees(math.atan2(-up.y, -up.z))
         s.fix = {"UpperArm": (0, a_up - 25, 0), "LowerArm": (fwd * .5, -(a_up - a_lo) * .75, 0)}
-        s.hand = {}
+        s.head = rig.data.get("head", 1.0)
+        s.hand, s.digits, s.flat, knuckle = {}, {}, {}, {}
         for n, m in (("_L", 1), ("_R", -1)):
-            f = (bones["Tips" + n].tail_local - h["Hand" + n]).normalized()
-            t = bones["Thumb" + n].tail_local - h["Hand" + n]
+            k = rig.data["hand" + n]
+            knuckle[n], tip, thumb = (Vector(k[i:i + 3]) for i in (0, 3, 6))
+            f = (tip - h["Hand" + n]).normalized()
+            t = thumb - h["Hand" + n]
             t = (t - f * t.dot(f)).normalized()
             s.hand[n] = (f, f.cross(t) * m, t)          # fingers, palm, thumb
-        s.palm = max(0.0, (bones["Tips_L"].tail_local - h["Hand_L"]).length - .165)      # how much longer than an ordinary hand
+            if m > 0:
+                s.palm = max(0.0, (tip - h["Hand_L"]).length - .165)      # how much longer than an ordinary hand
+            s.digits[n] = s.joints(n, h, bones)
+            t = h["Index1" + n] - h["Pinky1" + n]
+            t = (t - f * t.dot(f)).normalized()
+            s.flat[n] = (f, f.cross(t) * m)
         s.tail = {b.name: b.tail_local.copy() for b in bones}
         s.skirts = {}
         for b in bones:
             if b.name.startswith("Skirt"):
                 s.skirts.setdefault(b.name.rstrip("0123456789"), []).append(b.name)
-        s.fist = {n: grip_point(h["Hand" + n], h["Fingers" + n], s.hand[n][1]) for n in ("_L", "_R")}
+        s.fist = {n: grip_point(h["Hand" + n], knuckle[n], s.hand[n][1]) for n in ("_L", "_R")}
         s.bum, s.inward = .095 * s.arm, 90
         if body and not exact:                      # Sym and Vima are who the poses were measured on
             s.body, s.usual = body.girth(), usual()
@@ -139,6 +152,93 @@ class Figure:
             hips = max(g[i][j] for i in range(5) for j in (17, 18, 19))
             s.inward = 25 - math.degrees(math.atan2(hips + .062 * s.arm - h["UpperArm_L"].x, .40 * s.arm))
             s.bum *= max(1, min(1.35, hips / (.175 * s.arm)))
+
+    def joints(s, n, h, bones):
+        """The axis every finger bends round, and how far it has to come to lie beside its neighbours."""
+        f0, p0, t0 = s.hand[n]
+        out = {}
+        flat = lambda v: (v - p0 * v.dot(p0)).normalized()
+        way = {f: flat(h[f + "2" + n] - h[f + "1" + n]) for f in FINGERS}
+        for f in FINGERS:
+            d, mid = way[f], way["Middle"]
+            out[f] = (d.cross(p0).normalized(), math.atan2(d.cross(mid).dot(p0), d.dot(mid)))
+        th = (h["Thumb3" + n] - h["Thumb1" + n]).normalized()
+        out["Thumb"] = (th.cross(-t0 * .85 + p0 * .55).normalized(), t0.cross(p0).normalized(), th.cross(f0).normalized())
+        return out
+
+    def curl(s, n, c, put):
+        """A hand closes from the little finger, and the thumb lies down on top."""
+        c = c if isinstance(c, (tuple, list)) else (c,) * 5
+        turn = lambda deg, ax: Matrix.Rotation(RAD(deg), 3, ax)
+        p0 = s.hand[n][1]
+        for f, x, lazy in zip(FINGERS, c, (-.32, -.08, .10, .20)):
+            x = max(0.0, x)
+            x *= 1 + lazy * max(0, 4 * x * (1 - x))
+            ax, side = s.digits[n][f]
+            put(f"{f}1{n}", turn(72 * x, ax) @ Matrix.Rotation(side * .85 * smooth(.0, .22, x), 3, p0))
+            put(f"{f}2{n}", turn(96 * x ** .85, ax))
+            put(f"{f}3{n}", turn(56 * x, ax))
+        x = max(0.0, c[4])
+        ax, over, beside = s.digits[n]["Thumb"]
+        put("Thumb1" + n, turn(34 * x, over) @ turn(9 * x, ax) @ turn(13 * smooth(0, .25, x), beside))
+        put("Thumb2" + n, turn(34 * x, ax))
+        put("Thumb3" + n, turn(50 * x, ax))
+
+    def easy_hand(s, n, U, Lw, r):
+        """The hand of an arm that hangs or swings: it goes on where the forearm points, the thumb leads."""
+        m = 1 if n == "_L" else -1
+        d = Lw @ (s.h["Hand" + n] - s.h["LowerArm" + n]).normalized()
+        inward = Matrix.Rotation(RAD((16 + r[2] * m) * m), 3, d) @ (U @ Vector((-m, 0, 0)))
+        f0, p0 = s.flat[n]
+        A = frame3(d, inward)
+        flex = A @ Matrix.Rotation(RAD(r[0]), 3, "Z") @ Matrix.Rotation(RAD(r[1] * m), 3, "Y")
+        return flex @ frame3(f0, p0).transposed()
+
+    def wrist(s, n, Lw, H, free):
+        """Palms turn in the forearm, not in the wrist; and a wrist has its limits."""
+        ax = (s.h["Hand" + n] - s.h["LowerArm" + n]).normalized()
+        q = (Lw.transposed() @ H).to_quaternion()
+        if q.w < 0:
+            q.negate()
+        tw = Quaternion((q.w, *(ax * Vector((q.x, q.y, q.z)).dot(ax)))).normalized()
+        sw = q @ tw.inverted()
+        far, most = math.degrees(sw.angle), 72
+        s.strain = max(s.strain, (far, math.degrees(tw.angle)))
+        if free and far > most:
+            sw = Quaternion().slerp(sw, most / far)
+            H = Lw @ (sw @ tw).to_matrix()
+        return Lw @ Quaternion().slerp(tw, .55).to_matrix(), H
+
+    strain = (0, 0)
+
+    def effort(s, n, Lw, H):
+        ax = (s.h["Hand" + n] - s.h["LowerArm" + n]).normalized()
+        q = (Lw.transposed() @ H).to_quaternion()
+        if q.w < 0:
+            q.negate()
+        tw = Quaternion((q.w, *(ax * Vector((q.x, q.y, q.z)).dot(ax)))).normalized()
+        a, b = math.degrees((q @ tw.inverted()).angle), abs((math.degrees(tw.angle) + 180) % 360 - 180)
+        return (a / 34) ** 2 + (b / 62) ** 2
+
+    def comfort(s, n, up, lo, hd, P0, goal, pole, aim, spin):
+        """Where the elbow goes when nobody tells it: a little to every side is tried, and what bends the wrist
+        least counts most. A second hand on a handle may also turn round the handle."""
+        ax = (goal - P0).normalized()
+        th = aim @ s.hand[n][2]
+        best = lambda rows: sum(v * w for v, w in rows) / sum(w for _, w in rows)
+        for _ in range(2 if spin else 1):
+            rows = []
+            for a in range(-60, 61, 12):
+                u, l = s.bend(up, lo, hd, P0, goal, Matrix.Rotation(RAD(a), 3, ax) @ pole, -1)
+                rows.append((a, math.exp(-(s.effort(n, l, aim) + (a / 46) ** 2) * 1.6)))
+            turned = Matrix.Rotation(RAD(best(rows)), 3, ax) @ pole if sum(w for _, w in rows) > 1e-30 else pole
+            if not spin or _:
+                break
+            u, l = s.bend(up, lo, hd, P0, goal, turned, -1)
+            cost = [(a, s.effort(n, l, Matrix.Rotation(RAD(a), 3, th) @ aim) + (a / 90) ** 2) for a in range(-100, 101, 20)]
+            low = min(c for _, c in cost)
+            aim = Matrix.Rotation(RAD(best([(a, math.exp(-(c - low) * 1.2)) for a, c in cost])), 3, th) @ aim
+        return aim, turned
 
     def drop(s, height):
         """loc.z that brings the hip joints to a height above the floor (metres, already scaled)."""
@@ -257,7 +357,7 @@ class Figure:
         C = D["Chest"]
         fk = [C @ rot(*r[up])]
         fk.append(fk[0] @ rot(*r[lo]))
-        fk.append(fk[1] @ rot(*r[hd]))
+        fk.append(s.easy_hand(n, fk[0], fk[1], r[hd]))
         g, w = pose.get("Grab" + n), pose.get("w:Grab" + n, 0.0)
         f0, p0, t0 = s.hand[n]
         lift = pose.get("Lift", (0, 0, 0))[0]
@@ -267,7 +367,7 @@ class Figure:
             if w > 0:
                 at, x, y, z, elbow, fingers, palm, thumb, grip = g[1:]
                 B = D[at]
-                k = s.k if at == "Root" else 1.0 if at == "Head" else s.arm
+                k = s.k if at == "Root" else s.head if at == "Head" else s.arm
                 goal = X[at] + B @ (Vector((x, y, z)) * k)
                 aim = None
                 if fingers or palm or thumb:
@@ -286,20 +386,20 @@ class Figure:
                     if s.body and at == "Root":
                         goal = s.around(goal, X, D, False)
                 P0 = X["Chest"] + C @ (s.h[cl] - s.h["Chest"] + clav @ (s.h[up] - s.h[cl]))
-                u, l = s.bend(up, lo, hd, P0, goal, B @ Vector(elbow), -1)
-                aim = aim or l @ rot(*r[hd])
+                pole = B @ Vector(elbow)
+                if aim:
+                    aim, pole = s.comfort(n, up, lo, hd, P0, goal, pole, aim, grip and n == "_L" and (pose.get("Grab_R") or [0])[-1] is True)
+                u, l = s.bend(up, lo, hd, P0, goal, pole, -1)
+                aim = aim or s.easy_hand(n, u, l, r[hd])
                 U, Lw, H = blend(U, u, w), blend(Lw, l, w), blend(H, aim, w)
             v = C.transposed() @ U @ (s.h[lo] - s.h[up]).normalized()
             clav = rot(0, -lift * m - 24 * m * max(0, min(1.25, v.z + .30)), -13 * m * max(0, -v.y - .15))
+        Lw, H = s.wrist(n, Lw, H, not (w > 0 and g[9]))
         put(cl, clav)
         put(up, D[cl].transposed() @ U)
         put(lo, U.transposed() @ Lw)
         put(hd, Lw.transposed() @ H)
-        c = pose.get("Curl" + n, .16)
-        ax = f0.cross(p0)
-        put("Fingers" + n, Matrix.Rotation(RAD(78 * c), 3, ax))
-        put("Tips" + n, Matrix.Rotation(RAD(88 * c), 3, ax))
-        put("Thumb" + n, Matrix.Rotation(RAD(34 * c - 4), 3, ax))
+        s.curl(n, pose.get("Curl" + n, .16), put)
 
 
 def usual():
@@ -388,10 +488,10 @@ def walk(F, frames=24, speed=1.45, swing=24, lift=.05, sway=.016, bob=.013, boun
             a, fore, wrist = wave(q - .02), wave(q - .09), wave(q - .17)
             k["Step" + n] = step(width, y, z + air, toes, pitch, (.05 + toes * .008, -1, 0))
             if n in free:
-                k["UpperArm" + n] = (-3 - stoop * .5 + swing * a, arms * m, 0)
-                k["LowerArm" + n] = (bent - swing * .5 * (1 - fore) * .5, 0, -6 * m)
-                k["Hand" + n] = (hand * wrist, 0, 0)
-                k["Curl" + n] = .27 + .05 * fore
+                k["UpperArm" + n] = (1 - stoop * .5 + swing * (a if a > 0 else a * .74), arms * m, 0)
+                k["LowerArm" + n] = (bent * .62 - swing * .16 * (1 - fore), 0, -13 * m)
+                k["Hand" + n] = (4 - hand * .6 * wrist, 0, 6 * m)
+                k["Curl" + n] = .26 - .04 * wrist
         keys.append((i, P(**k)))
     return keys
 
@@ -425,13 +525,13 @@ def run(F, frames=16, stride=2.75, duty=.30, lean=0, swing=44, high=1.0, fold=-8
             if carry == "wings":
                 k["UpperArm" + n] = (6 + 5 * a, (-66 + 9 * s * m) * m, 0)
                 k["LowerArm" + n] = (-9, 0, 0)
-                k["Hand" + n] = (-12, 0, 0)
+                k["Hand" + n] = (-12, 0, 60 * m)
                 k["Curl" + n] = .02
             elif n in free:
-                k["UpperArm" + n] = (4 + swing * a, spread * m, 4 * m)
-                k["LowerArm" + n] = (fold + 16 * fore, 0, -10 * m)
-                k["Hand" + n] = (9 * wave(q - .2), 0, 0)
-                k["Curl" + n] = .62 if spread > -30 else .05
+                k["UpperArm" + n] = (8 + swing * (a if a > 0 else a * .72), spread * m, 0)
+                k["LowerArm" + n] = (fold + 12 * fore, 0, (-34 if spread > -30 else -8) * m)
+                k["Hand" + n] = (6 - 5 * wave(q - .2), 0, (8 if spread > -30 else 45) * m)
+                k["Curl" + n] = .70 if spread > -30 else .06
         keys.append((i, P(**k)))
     return keys
 
@@ -608,8 +708,8 @@ def clips(F, kind="loose", who=""):
         "think_loop": [(0, think(Head=(7, 6, 6))), (54, think(Head=(-4, 8, -7), Chest=(-2, 0, 0))), (108, think(Head=(7, 6, 6)))],
         "shrug": [(0, up()), (8, up(Grab=grab(.255, -.180, -.020, elbow=(.5, .8, -.6), fingers=(.55, -.80, .2), palm=(.1, 0, 1)), Curl=.10, Chest=(-3, 0, 0), Head=(4, 9, 0), loc=(-.02, 0, .004))),
                   (22, up(Grab=grab(.250, -.180, -.025, elbow=(.5, .8, -.6), fingers=(.55, -.80, .2), palm=(.1, 0, 1)), Curl=.12, Chest=(-3, 0, 0), Head=(3, 8, 0), loc=(-.02, 0, .002))), (34, up())],
-        "point": [(0, up()), (8, up(Grab_R=grab(.10, -.44, .16, elbow=(.8, .3, -.9), fingers=(0, -1, .05), palm=(-.7, 0, -.7)), Curl_R=.10, Chest=(2, 0, 9), Head=(-1, 0, -5))),
-                  (30, up(Grab_R=grab(.10, -.43, .155, elbow=(.8, .3, -.9), fingers=(0, -1, .05), palm=(-.7, 0, -.7)), Curl_R=.10, Chest=(2, 0, 9), Head=(-1, 0, -5))), (42, up())],
+        "point": [(0, up()), (8, up(Grab_R=grab(.10, -.44, .16, elbow=(.8, .3, -.9), fingers=(0, -1, .05), palm=(-.7, 0, -.7)), Curl_R=POINT, Chest=(2, 0, 9), Head=(-1, 0, -5))),
+                  (30, up(Grab_R=grab(.10, -.43, .155, elbow=(.8, .3, -.9), fingers=(0, -1, .05), palm=(-.7, 0, -.7)), Curl_R=POINT, Chest=(2, 0, 9), Head=(-1, 0, -5))), (42, up())],
         "wave": [(0, up()), (9, up(Grab_R=grab(.27, -.12, .40, elbow=(1, .2, -.7), fingers=(.30, -.1, .95), palm=(0, -1, 0)), Curl_R=.04, Head=(-3, 6, 0), Chest=(0, -3, 0))),
                  (15, up(Grab_R=grab(.17, -.14, .42, elbow=(1, .2, -.7), fingers=(-.28, -.1, .95), palm=(0, -1, 0)), Curl_R=.04, Head=(-3, 6, 0))), (21, up(Grab_R=grab(.27, -.12, .40, elbow=(1, .2, -.7), fingers=(.30, -.1, .95), palm=(0, -1, 0)), Curl_R=.04, Head=(-3, 6, 0))),
                  (27, up(Grab_R=grab(.18, -.14, .42, elbow=(1, .2, -.7), fingers=(-.25, -.1, .95), palm=(0, -1, 0)), Curl_R=.04, Head=(-3, 5, 0))), (40, up())],
@@ -820,7 +920,8 @@ def tween(F, keys, loop, late=0.0):
         if len(size) > 1:
             raise ValueError(f"{b}: aim the hand the same way in every key of a clip")
         goals[b] = (near, Curve(ts, flat, loop), Curve(ts, [(1.0 if g else 0.0,) for g in have], loop))
-    curl = {n: Curve(ts, [(p.get("Curl" + n, .16),) for p in ps], loop) for n in ("_L", "_R")}
+    five = lambda c: tuple(c) if isinstance(c, (tuple, list)) else (c,) * 5
+    curl = {n: Curve(ts, [five(p.get("Curl" + n, .16)) for p in ps], loop) for n in ("_L", "_R")}
     for f in range(int(ts[0]), int(ts[-1]) + 1):
         def at(b):
             t = f - LATE.get(b, 0) * late
@@ -831,7 +932,7 @@ def tween(F, keys, loop, late=0.0):
             out[b] = rebuild(near[i], c(f))
             out["w:" + b] = w(f)[0]
         for n, c in curl.items():
-            out["Curl" + n] = c(f)[0]
+            out["Curl" + n] = c(f)
         yield f, out
 
 
@@ -864,7 +965,7 @@ def make_all(rig, stand="loose", only=None, couple=False, who="", body=None):
         if only and name.replace("_loop", "") not in only or name in COUPLE and not couple:
             continue
         loop = name.endswith("_loop")
-        rows, places = {}, []
+        rows, places, F.strain = {}, [], (0, 0)
         for f, pose in tween(F, lively(name, keys, soft), loop, 0.0 if name in PAIRED + BY_THE_STEP else .6 + .6 * m["life"][1]):
             Q, loc = F.solve(pose)
             places.append((f, F.rest["Hips"].transposed() @ loc))
@@ -875,6 +976,8 @@ def make_all(rig, stand="loose", only=None, couple=False, who="", body=None):
                 if r and r[-1][1].dot(q) < 0:
                     q.negate()
                 r.append((f, q))
+        if os.environ.get("HANDS"):
+            print("STRAIN", who, name, *(round(x) for x in F.strain))
         act = bpy.data.actions.new(name)
         act.use_fake_user = True
         slot = act.slots.new(id_type="OBJECT", name="Rig")

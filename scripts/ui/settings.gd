@@ -2,9 +2,9 @@ class_name Settings
 ## What the player prefers, kept in user://settings.cfg.
 
 const QUALITY := {
-	"high": {"grass": 1.0, "mirror": 0.5, "shafts": true, "weather": 1.0, "msaa": 2, "shadows": 4096, "scale": 1.0, "soft": 1.0, "detail": 1.0, "brush": 5.0, "splits": 4, "reach": 105.0},
-	"medium": {"grass": 0.75, "mirror": 0.35, "shafts": true, "weather": 0.8, "msaa": 1, "shadows": 4096, "scale": 0.9, "soft": 1.0, "detail": 0.8, "brush": 3.0, "splits": 4, "reach": 90.0},
-	"low": {"grass": 0.45, "mirror": 0.0, "shafts": false, "weather": 0.5, "msaa": 0, "shadows": 2048, "scale": 0.75, "soft": 0.0, "detail": 0.5, "brush": 0.0, "splits": 2, "reach": 55.0},
+	"high": {"grass": 1.0, "mirror": 0.5, "shafts": true, "weather": 1.0, "msaa": 2, "shadows": 4096, "scale": 1.0, "soft": 1.0, "detail": 1.0, "brush": 5.0, "splits": 4, "reach": 105.0, "hair": 12},
+	"medium": {"grass": 0.75, "mirror": 0.35, "shafts": true, "weather": 0.8, "msaa": 1, "shadows": 4096, "scale": 0.9, "soft": 1.0, "detail": 0.8, "brush": 3.0, "splits": 4, "reach": 90.0, "hair": 6},
+	"low": {"grass": 0.45, "mirror": 0.0, "shafts": false, "weather": 0.5, "msaa": 0, "shadows": 2048, "scale": 0.75, "soft": 0.0, "detail": 0.5, "brush": 0.0, "splits": 2, "reach": 55.0, "hair": 2},
 }
 
 static var path := "user://settings.cfg"
@@ -56,6 +56,7 @@ static func apply(tree: SceneTree, world: World = null) -> void:
 	root.msaa_3d = q.msaa as Viewport.MSAA
 	root.scaling_3d_scale = q.scale
 	root.mesh_lod_threshold = 1.0 / q.detail
+	Tresses.most = q.hair
 	RenderingServer.directional_shadow_atlas_set_size(q.shadows, true)
 	if DisplayServer.get_name() != "headless":
 		var full: bool = now.fullscreen

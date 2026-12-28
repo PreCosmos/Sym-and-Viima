@@ -1,0 +1,29 @@
+# What Berit says when Sym gives her something.
+
+
+=== gift berit love ===
+when: always
+Berit (shock): What needs doing with it?
+Sym (happy): Nothing. It's for you.
+[wait 0.6]
+Berit (soft): I'll have to wash my hands first.
+
+
+=== gift berit like ===
+when: always
+Berit (calm, nod): Good. That's one thing less.
+She puts it in the pocket where she keeps the string. That's the good pocket.
+
+
+=== gift berit other ===
+when: always
+Berit (think): Does it eat anything?
+Sym: No.
+Berit (calm): Then it can stay.
+
+
+=== gift berit turnip ===
+when: always
+Berit (calm): That's a sound turnip. You've got a decent soil there.
+Sym (worry): You're the first person who's ever been *pleased*.
+Berit (flat): Theodora will be the second.

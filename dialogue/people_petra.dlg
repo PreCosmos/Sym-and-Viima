@@ -376,3 +376,82 @@ Petra (soft): No.
 That's all you get. But she puts down the hammer, and she doesn't pick it up again for as long as you're there.
 [flag answer_petra]
 [fact Petra: a wheel. Forty steps. It wasn't even a big one.]
+
+
+# --- about the neighbours
+
+=== Eleven, for Hollis ===
+when: autumn, from 4
+Petra's counting nails into a paper bag. It doesn't take long.
+Petra (flat): Hollis. Eleven.
+Sym (think): Eleven *boxes?*
+Petra: Eleven nails. One each. It's the last one, for all the things that he's nearly finished.
+Sym (bright): Then he's going to finish them!
+Petra (calm): That's what he said last year.
+[wait 0.6]
+Sym: What's he done with last year's?
+Petra (flat): He's making a box for them.
+[wait 0.8]
+Petra (think): It's short of a nail.
+
+
+=== Who Lit the Fire ===
+when: winter, from 16
+Petra (calm): Had the dragon in this morning. Fire had gone down.
+Sym (happy): Pim? Did he want to warm up?
+Petra: He wanted to help. So he breathed on it.
+Sym (sly): And?
+Petra (flat): Went up like a haystack.
+[wait 0.6]
+Sym (think): Petra. Where was your foot?
+[wait 0.8]
+Petra (calm): On the bellows.
+Sym (soft): Does he know that?
+Petra (stern): Know *what?*
+
+
+=== Hold the Hoof ===
+when: hearts 2, from 7
+Petra (calm): Did Berit's old mare. All four feet. Berit held the head.
+Sym (think): You two must have had a good chat.
+Petra (flat): No.
+[wait 0.8]
+Petra (think): She talks to the horse. She thinks that I can't hear, behind there. She says to it, "You've done enough. You're a good old girl. You can stop now."
+[wait 1.0]
+Petra (soft): So I said, "Who says that to *you?*"
+Sym (soft): What did she say?
+Petra: "Hold the hoof."
+[wait 1.2]
+Petra (calm): So I held the hoof. For a while. It was done already.
+
+
+=== It's for Drainage ===
+when: quest steps
+Petra (flat): He was in here. Asked me what that is. In the floor.
+Sym (worry): The groove? What did you say?
+Petra (calm): Drainage.
+[wait 0.6]
+Sym (laugh): And did he believe you?
+Petra: He walked round it. Twice. Said that it was a lovely bit of drainage. Then he stepped in it.
+[wait 0.8]
+Petra (soft): Left foot.
+Sym (soft): And then?
+Petra (flat): He sold me a hat.
+She's got quite red. She says that it's the fire. The fire's behind you.
+
+
+=== The Tailor Had to Sit Down ===
+when: spring, from 30
+Petra (flat): Fabian was here. Looked at my apron. Had to sit down.
+Sym (laugh): What's wrong with it?
+Petra: He says that it's an insult to cows. Wants to make me a new one. With darts.
+Sym (think): What are darts?
+Petra (worry): I didn't like to ask.
+- You should let him.
+    Petra (stern): It's an *apron*. It's for getting burnt.
+    [wait 0.8]
+    Petra (soft): He's left it here. It's in the drawer. There's a small anvil on the pocket. I'm not burning *that*.
+- What did you say to him?
+    Petra (calm): "No."
+    [wait 0.6]
+    Petra (think): Then he looked so ill that I gave him a hinge. He says that it's got beautiful *lines*.

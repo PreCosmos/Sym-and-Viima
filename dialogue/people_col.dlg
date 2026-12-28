@@ -1,0 +1,344 @@
+# Col, caretaker of the school and ringer of its bell. Dry. Talks in military reports about his war with a crow.
+
+
+=== It Looked at Me ===
+when: until 12
+Col (stern): Report. 0700. It looked at me.
+Sym (think): Who did?
+Col (flat): 0701. I looked at *it*.
+Sym (worry): Good morning, Col. Do you mean the crow?
+Col (stern): 0702. It didn't look away. We're dealing with a professional.
+
+
+=== The Leaves, Second Front ===
+when: autumn, from 2
+Col (tired): 0800. Raked up the leaves. One heap. 0815. Wind. 0816. No heap.
+- Couldn't you wait until they've all come down?
+    Col (stern): That's what they *want*.
+- Shall I help you?
+    Col (calm): 0820. Reinforcements. One man, no rake.
+    You carry leaves for a while. You say sorry to the ones on the bottom.
+    Col (flat): 0830. The enemy's been *apologised* to. We've never tried that.
+
+
+=== The Enemy's Breakfast ===
+when: autumn, from 4
+Col (flat): Lost a sandwich this morning. Cheese.
+Sym (sad): The crow?
+Col: Put it down on the wall. Turned round to sneeze. Turned back.
+[wait 0.6]
+Col (think): It left the crusts. Laid out side by side. *Parallel*.
+- That's almost polite.
+    Col (stern): That's not polite, lad. That's a *signature*.
+- Perhaps it doesn't like crusts.
+    Col (think): Hm. Neither do I.
+    [wait 0.8]
+    Col (worry): Don't tell anybody that we've got something in common.
+
+
+=== Rung with a Spanner ===
+when: day 13-15
+Col (calm): The morning when Ilo was missing. 0740, received the news. 0741, went to the bell.
+Sym (soft): I heard it. Right down at the... I heard it a long way off.
+Col: Thought, if a child's lost, it can walk towards a noise. Rang it till I couldn't lift my arm. Then I hit it with a spanner. Then with the other arm.
+[wait 0.6]
+Col (flat): The crow sat on the ridge the whole time. Didn't say a word. Every time I stopped, it shouted.
+[wait 0.6]
+Col (think): Haven't put that in the report. Don't know which column.
+
+
+=== Lantern, One ===
+when: day 14, urgent
+Col (calm): 0900. Trimmed the wick. 1000. Trimmed it again.
+Sym (soft): Is that yours, for tonight?
+Col: Lantern, one. Regulation size.
+He turns it round, so that you can't see the other side. He's cut a small shape into the tin. You only see it for a moment. It might be an envelope.
+Col (stern): It's a *window*. Move along.
+
+
+=== Four Paths and Another One ===
+when: winter, snow
+Col (calm): 0600. Shovelled. One path to the school door. One to the wood shed. One to the pump. One to the lane.
+Sym (think): There's another one there. It goes all the way along the hedge to the post office.
+[wait 0.8]
+Col (flat): Shovel slipped.
+- For a hundred metres?
+    Col (stern): It's a heavy shovel.
+- (say nothing, and admire the edges)
+    They're the neatest edges in the village. Somebody's gone back over them with a hand broom.
+    Col (flat): Broom slipped, too.
+
+
+=== It Can Fly ===
+when: winter, from 16
+Col (focus): Come here. Look at that. Don't tread on it.
+There are tracks in the snow. Three toes, three toes, three toes, in a dead straight line. They come over the yard, right up to the caretaker's door. Then they go back again.
+Col: It can *fly*, lad. It hasn't got to walk anywhere.
+Sym (think): So why did it?
+Col (calm): So that I'd know that it'd been.
+[wait 0.8]
+Col (flat): Hope it wasn't cold.
+
+
+=== Bacon Rind, by Accident ===
+when: winter, evening
+Col (stern): If anybody asks. That bacon rind on the wall. I *dropped* it.
+Sym (sly): On a saucer?
+Col (flat): I was carrying a saucer.
+- And the little dish of water?
+    Col (stern): Rain.
+    Sym (soft): It's warm, Col.
+    Col: Warm rain. You get that.
+- I didn't see anything.
+    Col (calm): Good man.
+    [wait 0.6]
+    Col (soft): It doesn't eat the end bit. I've started cutting it off.
+
+
+=== Things One Is Glad About ===
+when: day 21-23
+Col (flat): They made me say something. At the Long Table. What I'm glad about.
+Sym (happy): What did you say?
+Col: "Pass."
+[wait 0.6]
+Col (think): And then Agda said hers. She's glad about the bell. She says that she sets her tea by it.
+[wait 0.8]
+Col (calm): 1600. I've checked. I've been ringing the four o'clock for thirty years. It's not on the timetable. School finishes at noon.
+
+
+=== Enemy Reinforcements ===
+when: spring, from 30
+Col (stern): Bad news from the front. There's a *nest*.
+Sym (joy): It's got babies?
+Col: Three. They all look at me now. At the same time. I took my hat off, and one of them opened its beak, and it stayed open.
+Sym (laugh): They think that you're going to feed them.
+Col (worry): How does one *stop* that?
+
+
+=== The Third Hinge ===
+when: spring, morning
+Col (calm): Listen.
+He opens a door. It says, "Eeeh." He shuts it. It says, "Oh."
+Sym (think): It needs oil.
+Col (stern): It does *not* need oil. The little one from the mill's scared of a quiet room. She told Miss Wren. She doesn't like it when a door just happens.
+[wait 0.5]
+Col (flat): I've oiled the first two. This one's on duty.
+
+
+=== Observed, Not Relieved ===
+when: day 37-39
+Col (calm): 0500. Passed the healer's window. Light on. 0530. Passed it again. Light on.
+Sym (tired): I was sitting up with Maya.
+Col: Noted that. 0600. Split some wood. There's a stack by the back door. 0615. Swept the step, so nobody slips.
+[wait 0.6]
+Sym (soft): Thank you, Col.
+Col (stern): I'm not finished. 0630. You were asleep on the table. Somebody'd put a coat over you.
+It was a very old coat. It smelled of chalk. There was a black feather in the pocket.
+
+
+=== Blossom, Shovelled ===
+when: day 40-42
+Col (flat): It's like snow, except that people are happy about it, and it blocks the drains.
+Sym (happy): Are you going to dance tonight?
+Col (stern): I'm on the ladder. Somebody's got to hold up the lamps.
+[wait 0.6]
+- All evening?
+    Col (calm): You get a good view from a ladder. You can see everybody who's sitting down.
+- And who's holding the ladder?
+    Col (flat): The crow's on the bottom rung. I wouldn't call it *holding*.
+
+
+=== The Sound of Wet ===
+when: spring, rain
+Col (calm): A bell's different in the rain. Rounder. Goes further, too.
+Sym (think): How far?
+Col: On a dry day, to the bakery. In fog, to the old bridge.
+[wait 0.6]
+Col (flat): So I'm told. I've never been out there to listen. Not for a long while.
+
+
+=== The Boy with the Hammer ===
+when: summer
+Col (stern): 1400. Lunet asked if she could help. I gave her a hammer. 1405. I gave her a smaller hammer.
+Sym (worry): Did she hit her thumb?
+Col: She hit *mine*. 1406. Learned a new word from her. It's to do with the wind.
+
+
+=== A Recruit on the Hat ===
+when: summer, from 44
+Col's standing quite still in the sun. There's a very young crow sitting on his hat. It's got too much beak, and it looks surprised.
+Col (flat): Don't say anything.
+Sym (awe): How long has it been there?
+Col: Since eleven. It fell out of the sky. It's thinking about what to do next.
+- Shall I take it down?
+    Col (stern): Leave it. It'll work it out.
+    [wait 0.6]
+    Col (soft): I've got nowhere to be until four.
+- Does your neck hurt?
+    Col (calm): Can't feel it since noon. It weighs about as much as a letter.
+
+
+=== All Hands ===
+when: day 50-52
+Col (calm): Storm. 1500, first drops. 1510, counted the pupils. Four. 1511, counted them again. Four. 1512, Miss Wren was counting them as well.
+Sym (soft): And the crows?
+Col (flat): Not my department.
+[wait 0.8]
+Col (stern): Five. Under the roof of the wood shed. Somebody had left the door open.
+
+
+=== Eyes Front ===
+when: day 54-56
+Col (think): You've been walking past here with your shoulders up.
+Sym (tired): There's something that I've got to do. I'm not sure that I can.
+Col (stern): Then I'll tell you something about that. I once didn't do a thing because I wasn't sure. I've been not sure ever since. I'm *very* good at it now.
+[wait 0.8]
+Col (calm): That's all. Dismissed.
+
+
+# --- people
+
+=== Inspecting the Post Office ===
+when: clock 16, before 17, no quest letter 4
+Sym (happy): Hello, Col. Are you waiting for a letter?
+Col (stern): I'm walking past.
+[wait 0.8]
+Sym (think): You're standing still.
+Col (flat): I'm walking past *slowly*.
+
+
+=== What Miss Wren Doesn't Know ===
+when: autumn, from 7
+Col (calm): She polishes those hooks every day. All twenty of them. She thinks that I don't see.
+Sym (soft): She'd be embarrassed.
+Col: Number eleven came loose in the spring. I put it back at night. Didn't mention it.
+[wait 0.6]
+Col (flat): She'd have thought that it was a *sign*.
+
+
+=== A Difference of Opinion with Tobin ===
+when: winter, from 24
+Col (stern): Somebody's put a hat on the pump, and a scarf, and a pipe. Then he wrote "COL" on it.
+Sym (worry): Are you angry?
+Col (think): It's a poor likeness. I've never stood like that. I stand like *this*.
+He stands like the pump.
+[wait 0.8]
+Col (flat): Left it up. It scares off the inspectors.
+
+
+# --- friendship
+
+=== How You Shut a Door ===
+when: hearts 1
+Col (calm): I know them all by the door. Thirty years of children. Kass's friend there, Petra: *bang*. Once. Never twice.
+Sym (happy): And me?
+Col: You held it open. There was always somebody else coming. Some mornings you were still standing there at a quarter past.
+[wait 0.6]
+Col (flat): I wrote you down as "draught".
+
+
+=== The Enemy Was Ill ===
+when: hearts 2
+Col (calm): 0700, last Tuesday. It didn't look at me.
+Sym (worry): Wasn't it there?
+Col: Not on the ridge. Not on the pump. I went on sweeping. 0730. Went round the back. 0800. Went up the ladder. For the *gutter*.
+[wait 0.6]
+Col: 0815. There it was, over by the lamp. It had found half a pie. It had just been *late*.
+[wait 0.8]
+Col (stern): I gave it a piece of my mind.
+Sym (soft): You were worried.
+Col (flat): I'd swept the same metre for an hour. There's a dip in it.
+
+
+=== Handwriting ===
+when: hearts 3, no quest letter 3
+Col (calm): You'll have seen my reports. On the slate.
+Sym (worry): They're very... they've got a lot of movement in them.
+Col: Nobody can read them. I can't, myself. That's why I say them.
+[wait 0.8]
+Col (calm): The old schoolmistress used to tell me, "Col, one day you'll write something important, and it'll be a pity."
+[wait 1.0]
+Sym (soft): And did you?
+Col (flat): Once.
+He goes back to his sweeping. He sweeps very straight. You look the other way until he's got to the end.
+
+
+=== One Letter ===
+when: hearts 4, no quest letter 3
+Col (calm): I'm going to make a report. You're not to say anything until it's finished.
+Sym (soft): All right.
+Col: I was sixteen. There was a girl who could tell you what was in a parcel by holding it. I wrote her a letter. It took me nine days.
+Col (calm): I wrote where I'd be, and when. And that if she'd rather not, she needn't say anything, and I'd never mention it.
+[wait 0.8]
+Col (calm): There was a flood. I got there two hours late. Nobody. Well. Why should there be?
+Col: She never said anything. So I never mentioned it. One keeps one's word.
+[wait 1.0]
+Col (soft): I handed it in at four. So I go past at four. I've got it down to where it looks like an accident.
+[wait 1.0]
+Sym (soft): May I say something now?
+Col (stern): No. End of report.
+[wait 0.6]
+Col (soft): But you can stand here for a bit, if you like. At ease.
+
+
+=== A Path, Shovelled on Purpose ===
+when: hearts 4, quest letter
+Col (calm): Forty-seven years. I've worked it out. If you say one thing a day, that's seventeen thousand things.
+Sym (happy): What do you talk about?
+Col: Yesterday it was the price of string.
+[wait 0.8]
+Col (soft): It was very interesting. I hadn't known that she had views.
+[wait 0.6]
+Col (soft): She read me the letter. Took her two evenings and a magnifying glass. There's one word that she can't make out. She keeps asking, and I keep saying that I can't read it either.
+Sym (soft): And can you?
+Col (glad_tears): Course I can. I *wrote* it. I'm saving it up.
+
+
+# --- after the quests
+
+=== Joint Exercise ===
+when: quest crow
+Col (calm): 0659. It rang first.
+Sym (happy): The crow? On its own bell?
+Col: One minute early. Every day. So I moved up to 0658. Next day, it was 0657.
+[wait 0.6]
+Sym (think): When do you ring now?
+Col (flat): Twenty to six. The whole lane's complaining.
+Col (soft): Haven't been so punctual in years, either of us.
+
+
+=== Walking In ===
+when: quest letter
+Col (stern): Report. 1600. Went to the post office.
+Sym (happy): Past it?
+Col (calm): *In*.
+[wait 0.8]
+Col: There's a second chair in there. You can't see it from the lane. Forty-seven years I've been walking past, and I could have been *sitting*.
+
+
+# --- any day
+
+=== Col small 1 ===
+when: always
+Col (flat): Report. Gutter, loyal. Third step, wavering. You, late.
+Sym (worry): What for?
+Col: Don't know. You just look it.
+
+
+=== Col small 2 ===
+when: always
+Col (stern): Sh. Don't turn round. Is it on the ridge?
+Sym: There's a crow on the ridge, yes.
+Col (calm): Good. Carry on.
+
+
+=== Col small 3 ===
+when: always
+Col (calm): All quiet.
+[wait 1.0]
+Col (worry): *Too* quiet.
+
+
+=== Col small 4 ===
+when: always
+Col (flat): At ease, lad. You're standing like a broom.

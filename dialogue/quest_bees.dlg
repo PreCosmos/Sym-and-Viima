@@ -1,0 +1,128 @@
+# What the Bees Don't Know. Mirren's mother died last winter, and nobody has told the bees.
+
+
+=== quest bees 1 ===
+when: never
+Mirren is telling the bees the news. She's doing it very cheerfully, and rather fast.
+Mirren (bright): Fenn's got new laces. Wim has invented the spring. And that's everything!
+The bees don't hum. They sit in the doorways of all five hives, shoulder to shoulder, and look at her.
+[wait 0.8]
+Sym (worry): What's the matter with them?
+Mirren (calm): Nothing! They're a bit slow this year. It's been a long winter.
+[wait 0.6]
+Mirren (worry): They've been doing that since the first warm day. I tell them everything, and they go on waiting. As if I'd left something out.
+- Have you left something out?
+    [look mirren away]
+    Mirren (calm): I told them about the laces.
+- Perhaps they didn't believe the bit about Wim.
+    Mirren (soft): No. They never do. It isn't that.
+[wait 0.8]
+She goes past the door, where two hats with veils are hanging. She only ever takes the one. She always walks a little faster there.
+Mirren (soft): There's a thing that one's supposed to do, Sym. They say that if one doesn't do it, they leave. And I was going to do it on the Tuesday, and then it was Wednesday. And then it was a year.
+Mirren (sad): I tell them *everything*. I don't know how one tells them that.
+Sym (soft): Is there anything that I can do?
+Mirren (calm): You could ask Tobin whether he's had his lunch.
+You look over at Tobin. He's been standing by the wall the whole time. He isn't laughing about anything.
+
+
+=== quest bees 2 ===
+when: never
+Sym (soft): Tobin? Your mum wants to know if you've had your lunch.
+Tobin (flat): No, she doesn't.
+[wait 0.8]
+Sym (soft): What is it that the bees don't know?
+Tobin (calm): Not here. They can hear you.
+You go twenty steps further on. He looks back, and then he goes another ten.
+[wait 0.8]
+Tobin (soft): Gran.
+Sym (sad): Oh.
+Tobin (calm): When somebody dies in the house, you have to tell the bees. You go and knock on every hive, and say it. Gran did it for Grandad. She even told them what he'd had for breakfast.
+Tobin (sad): Mum got as far as the first one. She'd knocked already. And they hummed, like they do when it's *her*, like they were pleased. And Mum said, "It's snowing." And she came back in.
+[wait 1.0]
+- But that's more than a year ago.
+    Tobin (calm): I know. She still sets the table for four, and then she says that she's miscounted.
+- And you? Didn't you want to tell them?
+    Tobin (stern): It's not a thing you do behind somebody's back. I do *everything* behind people's backs. Not that.
+[wait 0.6]
+Tobin (soft): They think that Gran's just late.
+[wait 1.0]
+Tobin (calm): You've got to take them flowers. That's part of it. Oona knows which. I don't want to ask her, because she'll sneeze, and then I'll laugh, and I don't want to laugh.
+
+
+=== quest bees 3 ===
+when: never
+Sym (soft): Oona. What flowers does one take to the bees? When there's something that they've got to be told?
+Oona puts her scissors down.
+Oona (soft): Has she said that she'll do it?
+Sym: No. She's said that Fenn's got new laces.
+Oona (sad): Oh, Auntie.
+[wait 0.8]
+She looks along the stall, at the lilies and the roses, everything standing very straight. Then she shakes her head at all of them.
+Oona (calm): None of these. These are for people. You don't bring a bee a *rose*, that's like bringing Doro a bun.
+Sym (think): What, then?
+- Something expensive?
+    Oona (flat): Gran would come back and haggle.
+- Something that your grandmother liked?
+    Oona (soft): It's the same thing. You'll see.
+Oona (focus): Wildflowers. A whole handful, from the edges of things, whatever's out. It's got to be ones that they know.
+Oona (focus): So that it's like when somebody comes to the door with bad news, and at least it's a *neighbour*.
+[wait 0.8]
+Oona (soft): Put them down by the hives. Don't say anything about it to Mirren. She'll see them. And don't tell the bees either, Sym. That's hers.
+Sym (soft): I wouldn't.
+Oona (glad_tears): I know that you wouldn't. I'm only saying it because somebody's got to be strict, or I'll... aa...
+[wait 0.6]
+Oona (tears): No. That's not a sneeze.
+
+
+=== quest bees 4 ===
+when: never
+Five hives in a row, and an evening sort of quiet, although it isn't evening. The bees are sitting in their doorways.
+You don't know how one starts. So you take your hat off.
+Sym (soft): Good afternoon. I'm Sym. You know me. I'm the one who's too thin.
+[wait 0.8]
+One of them walks to the edge and has a look at the flowers.
+Sym (soft): Those are for you. It isn't my news. I'm not allowed to tell you. I only wanted to say that there *is* some.
+- (put the flowers in front of the middle hive)
+    You put them down on the stone there. It's worn hollow. Somebody must have put flowers there before, and more than once.
+- (share them out, a few for each)
+    It doesn't come out even. The last hive only gets a daisy and a bit of grass. You apologise to it.
+[wait 0.8]
+Sym (soft): I just thought that you might like to know that it isn't because she's forgotten you. It's the other way round. She doesn't want to be the one who makes you stop humming.
+[wait 1.2]
+They come out. They walk over the flowers, very slowly, one after another, like people reading a card.
+Behind you the kitchen window's open. Somebody was washing up in there, and has stopped.
+[wait 1.0]
+You put your hat on again. Mirren's standing in the doorway, with a tea towel in her hands. She's looking at the flowers.
+She doesn't come out yet. You think that she'd rather be asked.
+
+
+=== quest bees 5 ===
+when: never
+Sym (soft): I'm ready when you are.
+Mirren (soft): I'm never going to be. I've waited to see if I would. It doesn't come.
+[wait 0.8]
+She takes the house key off its nail. It's as long as her hand. That's what one knocks with. Tobin has come out, and he's got Oona by the sleeve. Nobody's laughing, and nobody's sneezing.
+Mirren (worry): I don't know what comes after "good evening".
+- Tell them what she had for breakfast.
+    Mirren (tears): Toast. She said that it was burnt. It *was* burnt.
+- Just knock. I'll stand here.
+    She nods. She takes hold of your sleeve with the hand that hasn't got the key in it.
+[wait 0.8]
+She knocks on the first hive, three times. And they hum, the way they do for somebody they're fond of.
+[wait 1.2]
+Mirren (tears): Good evening. It's Mirren. I've got some news, and it's old, and I'm sorry.
+Mirren (tears): Your Ebba's dead. She died the winter before this one, on a Monday. She wasn't late. She isn't coming.
+[wait 1.4]
+It stops. All five of them, all at once. You've never known before how much noise there always is in this garden.
+[quiet 2]
+[wait 1.4]
+Mirren (sad): They're going to leave.
+[wait 1.2]
+And then one of them starts. It's a low note, much lower than you've ever heard from them. And then the next hive takes it, and the next, until you can feel it through your boots.
+Tobin says, very quietly, "That's Gran's. That's what she always hummed when she was doing the jars."
+[wait 1.2]
+Mirren (glad_tears): They *knew*. You dreadful old gossips. You knew the whole time.
+Mirren (tears): You were waiting for *me*.
+[wait 1.2]
+She sits down on the bench. After a while she hums as well. There's a high bit, and she can't get up there, and Tobin does it for her, and will deny it tomorrow.
+Mirren (soft): Stay for supper, Sym. We'll lay for five. I haven't miscounted.

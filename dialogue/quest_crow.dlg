@@ -1,0 +1,108 @@
+# The War with the Crow. Col, the hoard, Rook, Col.
+
+
+=== quest crow 1 ===
+when: never
+Col (stern): Report. 0700. Went to ring the bell. Pulled the rope.
+He pulls the rope. High above you something swings, with great dignity, and makes no sound at all.
+[wait 1.0]
+Sym (worry): Is it broken?
+Col (flat): It's *empty*. The clapper's gone.
+[wait 0.6]
+Up on the ridge of the roof sits a crow. It's looking at something else, very hard.
+Sym (shock): You think that the crow...
+Col (stern): 0701. It looked at me. 0702. It *whistled*.
+- But that's a heavy thing for a crow.
+    Col (calm): I've thought about that. It must have come in the night, with a plan. That's what I'd have done.
+- Maybe it just fell off?
+    Col (flat): Unscrewed itself, did it? Left the pin on the sill? Next to a *walnut?*
+Col (tired): First it was the sandwich. Then my good pencil, and a thimble, and the button off my cuff. I said nothing. That's just skirmishing.
+Col (stern): But a bell, lad. A bell's got to say something in the morning. People *wait* for it.
+[wait 0.6]
+Sym (soft): How do they know now when school starts?
+Col (stern): I've been shouting "bong".
+[wait 0.8]
+Col (focus): It always flies off the same way. Over the lane, towards the lamp by the bend. I can't follow it. It knows my hat. But it doesn't know *you*.
+
+
+=== quest crow 2 ===
+when: never
+By the lamp at the bend the hedge is thick, and there's a hollow in it, just behind the post. You have to kneel down. You'd never see it if you were in a hurry.
+[wait 0.6]
+You'd expected a heap. It isn't a heap.
+There's moss on the ground, and somebody's pressed it flat. On the moss there's a ring of things, and they go round from small to big. A pea. A bead. A thimble. A cuff button.
+There's half a blue plate. There's a pencil, and it points north. There's a silver spoon that somebody's polished, or licked.
+Sym (awe): It's a *collection*.
+And in the middle, on a bed of its own, with a feather on either side, lies the clapper of the school bell. There isn't a scratch on it.
+[wait 1.0]
+- (take the clapper)
+    You put out your hand. Nothing moves. Nobody caws. But you've got the feeling that you get in Thea's room, when you've nearly sat down on the wrong chair.
+    You take your hand back.
+- (straighten the pencil)
+    You push it a tiny bit to the left. Above you something clears its throat. You push it back.
+- (say that it's beautiful)
+    Sym (soft): That's really beautiful. I like how the spoon comes after the button.
+    Something rustles in the hedge. It sounds like feathers being puffed up.
+Next to the clapper there's a place where the moss has been pressed flat, too. It's small and round. There's nothing on it.
+Sym (think): You've kept one free.
+[wait 0.8]
+The crow's sitting on top of the lamp. It looks at you, first with one eye, and then with the other, to see if they agree.
+Sym (soft): I don't think that this is a war.
+
+
+=== quest crow 3 ===
+when: never
+Rook (stern): Stop! How many were there? No, *don't* say it! You must never count a crow's things out loud!
+Sym (worry): What happens if you do?
+Rook (calm): Then it's got to start again from the beginning. Out of manners.
+Sym: It had put everything in order. And the clapper was in the middle.
+Rook (sly): Of course it was. That thing's been *talking* to it. Every morning, for years, at seven. If somebody rang for you every morning, wouldn't you go and see who it was?
+[wait 0.6]
+Sym (awe): It thinks that Col's ringing for *it*.
+Rook (happy): And it looked inside, and there was somebody in there, hanging by one leg in the dark. So it got him out.
+- Col says that it's a war.
+    Rook (laugh): Everybody up here knows about Col's war. He sets out bacon rind for it. It's the best-fed enemy in four valleys.
+- How do you win against a crow?
+    Rook (stern): You don't. My grandfather had a feud with one for thirty years. It came to his funeral. It brought a *spoon*.
+Rook (focus): One makes it an offer. A proper one. Three acorns, because two's a bribe, and four's showing off. And one feather, that's the signature.
+Sym (think): And then it gives the clapper back?
+Rook (bright): Then it's been *asked*. Nobody had thought of that.
+[wait 0.5]
+Rook (sly): And tell Col that he's got to take his hat off. It's the hat that it's been wondering about.
+
+
+=== quest crow 4 ===
+when: never
+Col (stern): Negotiations. With the *enemy*.
+Sym (soft): Three acorns and a feather. And you've got to take off your hat.
+Col (flat): In front of it?
+[wait 0.8]
+He takes the acorns from you, and lays them on the top step, side by side. He puts the feather down in front. He stands to attention. Then, very slowly, he takes off his hat.
+[wait 1.0]
+On the ridge the crow leans forward. It looks at Col's head for a long time. It seems to explain a good deal.
+[wait 0.6]
+Col (worry): Now what?
+- Say something to it.
+    Col (stern): I'd like my clapper back.
+    [wait 0.6]
+    Col (soft): Please.
+- Just wait.
+    Col (calm): I'm good at that.
+It comes down. It walks along the step, and it inspects the acorns, one, two, three. It takes the feather. Then it's gone, over the lane, and the step's empty.
+[wait 1.6]
+Col (flat): Well. That's that, then. I've been robbed with my hat *off*.
+And then something heavy lands on the step, and rolls, and stops against his boot.
+[wait 1.0]
+He's up that ladder in no time, sixty-three or not. He puts the pin in. He takes hold of the rope.
+[sound bell]
+[wait 1.4]
+All the way down the lane people are standing still. You can hear a window being opened.
+[wait 0.6]
+Col (soft): It misses it. Look at it. It's looking at my hand.
+He goes into the shed, and he comes back out with something small, wrapped in a duster. It's a bell. It's about as big as an apple.
+Col (flat): Off my first bicycle. I wasn't using it. There's a post there, by the wall. It's a good height, for somebody who's short.
+[wait 0.8]
+Col (stern): 0700, tomorrow. I ring mine. It can ring its own. And *no* overtaking.
+The crow looks at him.
+[wait 0.8]
+Col (soft): It looked at me.

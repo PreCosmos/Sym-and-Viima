@@ -1,0 +1,311 @@
+# Sunniva, captain. Runs an upturned boat on dry land as if it were at sea. Short orders, and a dry eye that isn't always dry.
+
+
+=== Permission to Come Aboard ===
+when: until 12
+Sunniva (stern): Halt. Who goes there?
+Sym (worry): Sym. You've known me for years, Captain.
+Sunniva (calm): I know that. *She* doesn't. You've got to say it to the ship.
+Sym (shy): Permission to come aboard?
+The *Patient Anna* is lying in the meadow with her keel in the air. A hen walks out from under the bow.
+Sunniva (think): She says to wipe your feet.
+
+
+# --- autumn
+
+=== All Hands to the Potatoes ===
+when: autumn
+Sunniva (stern): All hands to the potatoes!
+[wait 0.6]
+Nobody comes. Joss is at the lake, and Marit's hanging out the washing.
+Sunniva (flat): Mutiny. Third one this week.
+- Aye aye, Captain!
+    Sunniva (happy): *That's* the tone! You take the port potatoes. That's the left ones. No. The other left.
+- What's the punishment for mutiny?
+    Sunniva (calm): They have to eat it the way I cook it.
+    [wait 0.5]
+    Sunniva (think): There's usually somebody back by the time the water boils.
+
+
+=== Weather Report for a Meadow ===
+when: autumn, from 4
+Sunniva licks a finger and holds it up.
+Sunniva (focus): Wind south-west, force two. Visibility as far as Berit. Sea state...
+You both look at the meadow. A cow is standing in it.
+Sunniva (calm): Slight.
+
+
+=== She Never Dragged an Inch ===
+when: day 12-13
+Sunniva (happy): Did you see her? In that storm? She lay there like a church! Never dragged an *inch!*
+Sym (think): She's a house, Captain. She hasn't got any water under her.
+Sunniva (stern): Nineteen storms, lad, and not once has she lost her position. Name me *one* ship in the northern fleet of which one can say that.
+[wait 0.8]
+Sunniva (soft): I kept the lamp in the bow all night. For Ilo. One does that. It doesn't matter how far off the water is.
+
+
+=== Man the Pumps ===
+when: autumn, rain
+It's dripping in. There are seven saucepans on the floor, and every one of them has got a different note.
+Sunniva (stern): We're taking on water! Bail, lad!
+Sym (worry): Couldn't one just mend the roof?
+Sunniva (shock): That's no *roof*. That's the *bottom*. In forty years at sea I've never once had water come in through the bottom from *above*.
+[wait 0.6]
+Sunniva (peace): I'm not having that mended. It's the only bit of sea I've got.
+
+
+=== Whoever Stands on the Deck ===
+when: autumn, from 5
+Sunniva (sly): That farm girl's been up on my deck again. The older one. By nine minutes.
+Sym: Nessa? What does she do up there?
+Sunniva (calm): Stands. Looks south. Says that she's only counting sheep.
+[wait 0.6]
+Sunniva (soft): There aren't any sheep in the south. I know that look. I had it when I was fourteen, and I drove my father's cart into a pond with it.
+
+
+# --- winter
+
+=== Beset in the Ice ===
+when: winter, snow
+Sunniva (calm): Log, morning. Ship beset in the ice. Crew in good spirits. Biscuit for ten days.
+Sym (think): The bakery's just over there.
+Sunniva (stern): Don't interrupt me, I'm being *brave*.
+[wait 0.6]
+Sunniva (calm): "At noon a native of these parts came across the ice, and brought news. He was not wearing a proper hat."
+
+
+=== Reading the Washing ===
+when: winter
+Sunniva (flat): I can signal with flags, you know. So yesterday I hung three of Marit's tea towels in the rigging. "Good morning to the weaver."
+Sym (laugh): Did Rhea understand it?
+Sunniva (think): She came out, had a look, went in, and hung up four stockings and a pillowcase.
+Sym: And what did that say?
+[wait 0.8]
+Sunniva (awe): Sym, I was forty years at sea. I've been in *Portogrande*. I had to go in and sit down.
+
+
+=== The Captain's Table ===
+when: day 22-23
+Sunniva (calm): A good table, that. The Long Table. A captain knows. You look down it and count heads, and if the number's right, you can start on the soup.
+Sym (soft): And was it right?
+Sunniva (soft): Every plate. I counted twice, and the innkeeper counted, too. I saw her lips move. We nodded at each other.
+[wait 0.8]
+Sunniva (flat): And your turnip went down with all hands.
+
+
+=== A Stowaway in the Flour ===
+when: winter, from 17
+Sunniva (stern): I've caught a stowaway! In the locker, behind the flour! White from head to foot!
+Sym (think): Was it Tobin?
+Sunniva: He says he'd come aboard to put a crab in my boot. I said, "Where's the crab?" He said that he'd got to know it on the way.
+- What did you do with him?
+    Sunniva (calm): What the law of the sea demands. Cocoa, and then home by the shortest route.
+- And the crab?
+    Sunniva (soft): It's a bit of driftwood with eyes painted on. It's on the shelf. It's got a hammock.
+
+
+# --- spring
+
+=== Scraping the Roof ===
+when: spring
+The captain is sitting astride the keel, right at the top, with a scraper.
+Sunniva (happy): Every spring the bottom's got to be scraped! Barnacles!
+Sym (worry): There can't be any barnacles up there!
+Sunniva (calm): There's a swallow's nest.
+[wait 0.6]
+Sym (soft): Are you going to scrape that off?
+Sunniva (shock): Those are *passengers!*
+
+
+=== Crossing the Line ===
+when: spring, from 30
+Sunniva (stern): Stop! Do you know what you've just walked over?
+You look. It's grass.
+Sunniva: The equator. I've had it moved. It goes from the pump to the third daisy. Whoever crosses it for the first time has to be baptised.
+- With *what?*
+    Sunniva (calm): It's supposed to be a bucket. But you've got a cough every spring, so I'll be merciful.
+    She dips one finger into the pump and puts a drop on your nose.
+- I've crossed it hundreds of times.
+    Sunniva (think): Not since Tuesday.
+Sunniva (soft): There. Now nothing can happen to you in the southern half. That's as far as the hedge.
+
+
+=== An Argument with the Mapmaker ===
+when: spring, until 40
+Sunniva (cross): That Idris was here. He'd lost his way between the pottery and the pottery.
+Sym (laugh): Did you help him?
+Sunniva (stern): I gave him a bearing. North-north-east, eighty paces. And he said, "Is that where it smells of glue?"
+[wait 0.6]
+Sunniva (flat): He got there before me. I walked eighty paces north-north-east. I was standing in Berit's *beans*.
+
+
+=== Snow in the Rigging ===
+when: day 41-42
+Sunniva (calm): Blossom, force four, from the east. I've never seen that at sea. There, if it's white and it comes at you sideways, you'd better hold on to something.
+Sym (soft): And here?
+Sunniva (sly): Here, too. That's why they've all got hold of each other.
+[wait 0.6]
+Sunniva (stern): On Blossom Night you're dancing. That's an order. I don't care with whom, and I'm not asking why you've gone red.
+
+
+# --- summer
+
+=== Becalmed ===
+when: summer
+Sunniva (tired): Not a breath. Day nine. We've drunk the coffee, and now we're looking at the cat.
+Sym (think): You haven't got a cat.
+Sunniva (sad): That's how long it's been.
+[wait 0.6]
+- (whistle for a wind)
+    You whistle. Nothing. Then one single leaf turns over on the other side of the green.
+    Sunniva (awe): Belay that! Do you want to put us on the *rocks?*
+- Shall I bring you some water?
+    Sunniva (soft): One's surrounded by it for forty years, and nobody ever offers one a glass. Yes, please, lad.
+
+
+=== Treaty with a Dragon ===
+when: summer, until 53
+Sunniva (calm): There was a sea monster alongside this morning. About so high. It roared, and then it said "excuse me".
+Sym (laugh): Pim.
+Sunniva (stern): We've signed a treaty. He doesn't burn the ship, and I don't sail over his cave. He may come aboard on Thursdays, and eat what's in the tin.
+Sym (think): And what do you get?
+[wait 0.6]
+Sunniva (soft): Nobody's going to sink us from below. You've no idea how well one sleeps.
+
+
+=== The Evening Bell ===
+when: summer, evening
+Sunniva (calm): Eight bells. End of the watch. Do you want to?
+She holds out the rope to you.
+- (ring it properly)
+    [sound bell]
+    It goes right across Lower Green. Somewhere a window is shut, and somebody calls somebody in for supper.
+- (ring it very gently)
+    You ring it so quietly that only the hen looks up.
+    [wait 0.6]
+    Sunniva (soft): For a sleeping crew. Yes. That's how one does it.
+Sunniva (peace): At sea it means that you can go below. That somebody else is awake now.
+
+
+=== Sailing Orders ===
+when: day 54-56
+Sunniva (calm): You're putting out. Don't tell me where. I know what somebody looks like the night before.
+Sym (worry): What did you do, on nights like that?
+Sunniva (think): Checked the knots. Wrote a letter, tore it up. Checked the knots.
+[wait 0.8]
+Sunniva (soft): And then I always went and stood in the galley for a bit. Because it was warm there, and somebody was making bread, and it was all the same to *him* what day it was.
+Sunniva (stern): Orders. Go carefully. Come back. Everything else is up to the weather.
+
+
+# --- friendship
+
+=== Ordinary Seaman Sym ===
+when: hearts 1
+Sunniva (stern): You've been promoted. As of today you're an ordinary seaman.
+Sym (happy): What was I before?
+Sunniva (calm): Cargo.
+
+
+=== What the Oar Was For ===
+when: hearts 2
+Over the door hangs an oar. It's quite black where the hands go.
+Sunniva (calm): I put that over my shoulder, and I walked. Inland. I said to myself, I'll go on until somebody looks at that thing and asks me what it is.
+Sym (soft): How long did it take?
+Sunniva: Nine days. On the first one they all said, "Lost your boat, Captain?" On the sixth they said, "That's a long spoon."
+[wait 0.6]
+Sunniva (happy): And then there was a man here, on this green, sitting in front of an upside-down boat with a fishing rod. And he looked at it for a good long time, and he said...
+Sym (soft): "What's that?"
+Sunniva (soft): "Would you like to put that down?"
+[wait 0.8]
+Sunniva (flat): He hadn't asked what it was. I've never told him that it doesn't count.
+
+
+=== One Potato at a Time ===
+when: hearts 3
+Sunniva (calm): I had a boy on board once. Lasse. Sixteen, and seasick since the harbour wall. His mother had stood on the quay. She didn't cry. She said, "You bring me that one back."
+Sunniva: And I said, "Aye." One says that. It's only a word.
+[wait 0.8]
+Sunniva (soft): Then came the storm. Nineteen days. He was so frightened that he couldn't let go of the mast.
+Sunniva (soft): So I sat down next to him with a sack, and I said, "Lad. We're not going to get through nineteen days. We're going to peel *that* potato."
+Sym (soft): And then?
+Sunniva (calm): The next one. Four sacks. We had nothing to boil them with, the fire was out. We threw them in the sea, beautifully peeled.
+[wait 1.0]
+Sunniva (soft): I took him up her garden path by the collar, and rang the bell. And then I went back on board, and couldn't let go of the mast.
+Sunniva (flat): Somebody had to go ashore with me, too, you see. There was only the oar.
+
+
+=== All Aboard ===
+when: hearts 4
+Sunniva (soft): I'm going to show you something. You keep your mouth shut about it.
+It's the ship's log. On every page there's the date, and the wind, and under that a list of names. It isn't three names long. It's the whole village.
+Sunniva (calm): I can't sleep until they're all aboard. Forty years, one doesn't get rid of that.
+Sunniva (calm): So I sit up on the keel in the evenings, and count the windows. Doro, lit, that doesn't count. Garrick. The school. The farm.
+Sym (awe): Every *night?*
+Sunniva (soft): It doesn't take long. They're reliable. There's only one who's always late.
+[wait 1.0]
+You find your name. It's right at the bottom, on every single page. The ink's a bit darker, as if somebody had waited with the pen in their hand.
+Sym (worry): I'm sorry. I didn't know that anybody was...
+Sunniva (stern): Where you've been is your own business. A captain doesn't ask. A captain *counts*.
+[wait 0.8]
+Sunniva (soft): Your gate squeaks. You can hear that right across the green, when the wind's in the north. And then I write you in, and put the lamp out.
+[wait 1.2]
+Sunniva (flat): So don't you ever dare to oil it.
+
+
+# --- afterwards
+
+=== Nothing Sighted by Noon ===
+when: quest log
+Sunniva (stern): "Log. Morning. No answer. Forenoon. No answer. Noon. A postman sighted. He was carrying a cabbage."
+Sym (soft): It's a long way there, Captain. And then it's just as long again.
+Sunniva (cross): I'm aware of how *distance* works.
+[wait 0.8]
+Sunniva (worry): Perhaps I shouldn't have put "report at once".
+- It sounds just like you.
+    Sunniva (soft): That's what I mean.
+- He'll be pleased.
+    Sunniva (think): He'll stand to attention. In his own kitchen. The fool.
+    Her face is doing something that isn't in any of the regulations.
+
+
+=== Position: Kitchen ===
+when: quest log, heard Nothing Sighted by Noon, hearts 3, from 27
+The captain is standing very straight. She's got a letter in her hand, and she holds it out to you with her arm stiff.
+Sunniva (stern): Read that. I haven't got my glasses.
+They're on her nose.
+Sym (soft): "To the Captain of the Patient Anna. Beg to report. Position: kitchen. Wind: light, smells of onions. Peeling potatoes, one at a time."
+[wait 1.0]
+Sym (soft): "Have taken on one new hand. She is five weeks old and seasick. We have called her Sunniva. Request permission to bring her aboard as soon as she can hold her head up. Lasse."
+[wait 1.6]
+Sunniva turns round, and looks out over the meadow, with her hands behind her back. It takes a while. It's a big meadow.
+Sunniva (glad_tears): Wind's got up.
+Sym (soft): Yes, Captain.
+[wait 0.8]
+Sunniva (stern): Don't stand about, lad. We need a very small hammock.
+
+
+# --- any day
+
+=== Sunniva small 1 ===
+when: always
+Sunniva (calm): All's well. Nothing to report. That's the best report there is, and don't let Corvin tell you anything else.
+
+
+=== Sunniva small 2 ===
+when: always
+Sunniva (stern): Belt. Bootlace. Hat.
+You put all three of them straight.
+Sunniva (happy): Carry on.
+
+
+=== Sunniva small 3 ===
+when: always
+Sym: What do you see, Captain?
+Sunniva (focus): Land.
+[wait 0.6]
+Sunniva (calm): Still.
+
+
+=== Sunniva small 4 ===
+when: always, evening
+Sunniva (soft): Evening watch. Go home by the lane, lad, not through the nettles. I can hear nettles from up here.

@@ -1,0 +1,137 @@
+# The One That Isn't in the Book. A very small star, and what it's called.
+
+
+=== quest star 1 ===
+when: never
+Calla (calm): Good morning. Sit down. Have you got good eyes?
+Sym (think): I think so.
+Calla: And no opinions? About stars?
+Sym (worry): I... like them?
+Calla (happy): That's all right. That's a very small one.
+[wait 0.6]
+Calla (focus): Every night, when the last lamp's gone out, I lean over the wall and I say, "Anybody still up?" It's only polite. I drop things. And if nobody says anything, I begin.
+Calla (soft): And I always begin at the big one, over the mill. And to the left of it there's another one. Very small. I've seen it on four hundred nights. And it isn't in the book.
+- Maybe the book's wrong.
+    Calla (shock): The *book?*
+    [wait 0.6]
+    Calla (worry): I've thought so, too. At four in the morning. I didn't want to be the first to say it.
+- Maybe it's new.
+    Calla (think): It hasn't got the look of being new. It's got the look of having been waiting to be asked.
+- Maybe there's something on the lens.
+    Calla (flat): I've cleaned it. I've cleaned it with *spirits*. I've cleaned my *glasses*, and I don't wear any.
+Sym (happy): Show me!
+Calla (stern, shake): No. If I point, you'll see it to be kind to me. You're like that.
+Calla (soft): Go by yourself. After eight, on the lane in front of the tower. Left of the big one. And if it isn't there, then you must say so.
+
+
+=== quest star 2 ===
+when: never
+You wait on the lane until your neck hurts. There's always a gap in the sky somewhere, if one's got time.
+There's the big one, over the mill. You can't miss it. It's the sort of star that comes into a room and talks about its journey.
+Sym (focus): And to the left of that...
+Nothing. It's dark. You look harder. It gets darker.
+[wait 1.0]
+Sym (sad): Oh, Calla.
+You don't want to be the one who tells her. You look away, at the edge of the roof, and you think about how to put it.
+[wait 1.2]
+And there it is.
+Sym (awe): *There* you are.
+You look straight at it, and it's gone. You look a little to one side, as if you'd only happened to be passing, and it comes back.
+- (wave)
+    You wave. A window opens in the mill, and Garrick asks if something terrible has happened. You say no. He sounds a bit let down.
+- "Good evening."
+    You feel silly for a moment. But it's been up there for all this time, and you don't suppose that many people have said it.
+- "I'm sorry I stared."
+    It doesn't seem to hold it against you.
+[wait 0.6]
+It's very small. It isn't doing anything special. It's just there, next to all that showing off, and it's there again every time you look.
+Sym (soft): I wonder if you're in *any* of the books. Ottoline would know.
+
+
+=== quest star 3 ===
+when: never
+Sym (happy): Ottoline! It's about a star!
+Ottoline (calm): Sh. How big?
+Sym: Very small. Left of the big one, over the mill.
+Ottoline (focus): I have six books on the subject. Two of them are right, and one of them's beautiful. Sit.
+She turns the pages without making any noise at all. You try to breathe like that, and get the hiccups.
+[wait 1.0]
+Ottoline (think): The big one has eleven names. A king named it, and then another king. The one to the right's called after somebody's *horse*.
+Ottoline (calm): To the left of it there's a full stop. I took it for a full stop. For twenty years.
+Sym (awe): So nobody's ever...
+Ottoline (soft): Nobody has ever named it. And I should know, I'd have fined them for writing in the margin.
+A slip of paper falls out of the last book. It's a note, in white ink on blue.
+Ottoline (flat): That's Calla. She posts things into my books at night, through the *letter box*. "If it hasn't got a name, please ask somebody who isn't used to them."
+- Would you like to do it?
+    Ottoline (soft): I'm used to everything, Sym. I'd call it after somebody in a novel, and only I would be pleased.
+- Could I do it?
+    Ottoline (sly): I've heard what you call your vegetables. One of them's called Sorry.
+Sym (think): Somebody who isn't used to stars. Somebody who hardly ever gets to see them.
+Ottoline (calm): There's a dragon at the joiner's. He's five. He's in bed by seven.
+[wait 0.6]
+Ottoline (soft): And he owes me a biscuit.
+
+
+=== quest star 4 ===
+when: never
+Sym (happy): Pim? I need a dragon.
+Pim (stern): I am one.
+Sym: There's a very small star, and it hasn't got a name. Calla would like you to give it one.
+Pim (focus): Does it bite?
+Sym (think): I don't think so.
+Pim: Is it hot?
+Sym: Very hot.
+Pim (happy, nod): Good. Me too.
+[wait 0.6]
+Pim (think): What does it do?
+Sym: It... shines. The whole night.
+Pim (shock): The *whole* night?
+Sym (worry): Yes?
+Pim (cross): When does it go to bed?
+Sym: In the morning, I suppose. When it gets light.
+Pim's mouth stays open. He has never heard of anything so unfair in his life.
+Pim (cross, jump): I have to go to bed at *seven!* And I'm *big!* And then Mama comes up the stairs, and she says, "And who's still up?" And I say, "Nobody." And it's *HIM!*
+- (keep a straight face)
+    Pim (stern): It isn't funny. He can see in our *window*.
+- Maybe nobody's ever told it to go to bed.
+    Pim (awe): *Nobody?*
+    [wait 0.8]
+    Pim (worry): Hasn't he got a mama?
+    Sym (soft): He's got Calla.
+    Pim (calm, nod): That's all right, then.
+Sym (soft): So what's it called?
+Pim gives you a look. You really are very slow, for somebody so tall.
+Pim (stern): Still Up. I *said*.
+[wait 0.6]
+Sym (think): Still Up?
+Pim (calm): That's his name. You can tell him that I'm not cross. But I *know* about it.
+He roars at the sky, quite politely, in case it's listening.
+
+
+=== quest star 5 ===
+when: never
+Calla (focus): Good morning. I've sharpened the pencil. I've sharpened it four times. Don't tell me if it's somebody's horse.
+Sym (worry): It isn't a horse. You mustn't laugh.
+Calla (calm): I shan't laugh. It's going in the *book*, Sym.
+Sym: Pim says that he's got to go to bed at seven, and it hasn't. He's very upset about it. He says that it's called Still Up.
+[wait 0.6]
+Calla (laugh, laugh): Still *Up!*
+Sym (laugh): He says that he isn't cross. But he knows about it.
+Calla (laugh): Oh, that's lovely. That's... number four thousand and nine, "Still..."
+The pencil stops.
+[wait 1.6]
+She looks at what she's written. She's only got as far as the first word.
+Calla (think): Every night. When the last lamp's gone out. I lean over the wall, and I...
+[wait 1.2]
+Calla (soft): I always do that *before* I look.
+You don't say anything. A long way down, somebody's calling somebody in to supper.
+- (wait)
+    She writes the second word. It takes her quite a long time, for two letters.
+- Four hundred nights, you said.
+    Calla (glad_tears): Two thousand one hundred and ninety. I've only been *counting* it for four hundred.
+[wait 0.8]
+She gets up, and goes over to the edge, and puts both hands on the wall. It isn't dark yet. There's nothing to be seen up there, not even the big one.
+Calla (shy): Anybody still up?
+[look calla sky]
+[wait 2.0]
+Calla (glad_tears): Good morning.

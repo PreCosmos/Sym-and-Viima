@@ -1,0 +1,310 @@
+# Agda, postmistress. Slow and exact. Weighs letters and words, and rounds neither of them up.
+
+
+=== Nineteen Grams ===
+when: until 12
+Agda has got a letter on the scales. She waits for the needle to stop. She's got time. It's the needle that's in a hurry.
+Agda (calm): Nineteen grams. That's an apology.
+Sym (think): How can you tell?
+Agda (calm): A bill is seven. A birthday's twelve. When people are sorry, they go on to a third sheet.
+[wait 0.6]
+Agda (sly): Good morning, Sym. You've lost a little weight, or you've put down something heavy. Which is it?
+
+
+=== The Drawer That Sticks ===
+when: autumn, no quest letter
+Agda pulls at a drawer. It doesn't want to. She waits. It opens by itself.
+Sym (think): What's in there?
+Agda (calm): The undeliverables. Fourteen of them. Wrong street, wrong name, no name. "To my brother, if he's still cross."
+Sym (worry): Why don't you throw them away?
+Agda (stern): Young man. They're not *rubbish*. They're *late*.
+
+
+=== The Boy Is Not a Horse ===
+when: autumn, from 3
+Agda (calm): Fenn has worn out another pair of boots. That's the fifth this year. A horse gets through four.
+Sym (laugh): Have you told him that he could walk?
+Agda: I tell him every morning. He says "yes", and by the time I hear it he's at the mill.
+[wait 0.6]
+Agda (soft): I've started sending him to the far end of the village first. Then he's got the wind behind him when he's tired. He thinks that I can't read a map.
+
+
+=== A Man at Four O'Clock ===
+when: autumn, no quest letter, from 4
+Agda (calm): In a moment the caretaker from the school is going to walk past.
+Sym (think): How do you know?
+Agda: Because it'll be four. He stops by the wall, he looks at the letterbox, he clears his throat, and he goes home.
+Sym: What does he *want*?
+Agda (think): I've often asked myself. I believe he likes the wall.
+
+
+=== Two Hats and a Gutter ===
+when: day 12-13
+Agda (calm): The storm has been using my letterbox. Two hats, a gutter, and half a bird's nest. None of it was stamped.
+Sym (laugh): What are you going to do with it?
+Agda (focus): I've sorted it. The hats are Kass's. The gutter's ours. The nest I've put back, facing the other way. They can complain in the spring.
+- And if nobody claims the rest?
+    Agda (calm): Then it goes in the drawer. I've had a trombone in there since before you were born.
+- Were you frightened, last night?
+    Agda (think): I counted the seconds between the lightning and the thunder. It got to one, and I thought: that's local.
+- (hold the hats)
+    Agda (happy): Thank you. You look like a hall.
+
+
+=== One in a Hurry, One in Love ===
+when: autumn, from 6
+Agda puts three envelopes down in front of you.
+Agda (sly): One's in a hurry, one's in love, and one owes money. Which is which? Don't read. *Look.*
+- The crooked one's in love.
+    Agda (calm): That's Hollis. He writes with the pencil he's just found. He's in love, but it isn't news.
+- The neat one owes money.
+    Agda (happy, nod): Very good. People who can pay don't bother with the curly bit.
+- They're all in a hurry.
+    Agda (think): Interesting. That's you, today. It isn't them.
+[wait 0.6]
+Agda (soft): Your mother made her "g" like a fish hook. I could have picked it out of a hundred.
+
+
+=== The Scales Have Caught Cold ===
+when: winter, snow
+Agda (stern): Everything's two grams too heavy this morning. I've had to put the scales to bed.
+Sym (think): To bed?
+Agda (calm): Under my shawl, with a hot brick. Brass shrinks. If I'd gone by the scales, Marit would have received a tragedy.
+Sym (worry): What was it really?
+Agda (flat): Soap.
+
+
+=== String ===
+when: day 21-23
+Agda (calm): Everybody brings a dish to the Long Table. I bring string.
+Sym (think): Why string?
+Agda: Every year, somebody says, "If only we had a bit of string." It takes until about the soup.
+Sym (laugh): And what do they need it for?
+Agda (focus): Three years ago, a table leg. Then it was Pim, who'd been told he could leave the table, and *left*. Last year it was Kass's trousers.
+[wait 0.6]
+Agda (soft): I've never heard anybody say, "How delicious." But I've been told, "Thank heavens, *Agda*." I prefer it.
+
+
+=== A Jumper for the Letterbox ===
+when: winter, from 17
+The letterbox is wearing something. It's knitted. It's got a flap for the flap.
+Agda (calm): People's fingers stick to it in the frost.
+Sym (happy): That's so *kind*.
+Agda (stern): It's practical. There was a child last winter who posted a tongue.
+Sym (worry): Not...
+Agda (calm): Professional secrecy, Sym. But the report was very thorough. It had a drawing.
+
+
+=== I Only Said It Was Cold ===
+when: winter
+Agda (calm): Marit was here. She'd like to know who's been writing to the music house.
+Sym: Did you tell her?
+Agda: I told her that it's cold for the time of year.
+Sym (laugh): And what did she say?
+Agda (think): She said: "So it's a *long* letter, from *abroad*, and you're *worried* about it." In one breath. And she was right.
+[wait 0.6]
+Agda (awe): I'd only said it was *cold*. I've got to be more careful about how I say "time".
+
+
+=== Spring Comes to Forty Grams ===
+when: spring
+Agda (happy): Smell that.
+She holds an envelope under your nose. It smells of earth, and a bit of somebody else's shed.
+Sym (bright): Seeds?
+Agda (nod): Beans. Climbers. Sent on by a woman who's got a cat and doesn't get on with her neighbour.
+Sym (awe): You can *smell* that?
+Agda (calm): No. She's written on the back, "Sorry about the hairs. I had to go round by the road."
+
+
+=== The Trouble with Postcards ===
+when: spring, from 30
+Agda is carrying something past you at arm's length, with her face turned to the wall.
+Sym (worry): What is it? Is it dangerous?
+Agda (stern): It's a postcard.
+[wait 0.6]
+Agda (cross): No envelope! People have no shame. There it lies with everything *showing*. I have to put a cloth over it, like a parrot.
+Sym (sly): So you don't know what it says.
+Agda (flat): I couldn't possibly tell you that the weather's nice, and that the food's not what it was.
+
+
+=== A Petal under the Stamp ===
+when: day 41-42
+Agda (focus): It's snowing blossom through the hatch. I've cancelled eleven petals this morning by mistake.
+You look. There's a small round postmark on every one of them. They're all dated today.
+Sym (happy): Can I have one?
+Agda (think): It's been officially posted. I can only give it to the person that it's meant for.
+[wait 0.6]
+She turns it over. She weighs it. The needle doesn't move at all.
+Agda (soft): Take it. If you should think of somebody on the way, then that's who it was for.
+
+
+=== Rain, Second Class ===
+when: spring, rain
+Agda (calm): I like the sound of rain on the roof. It's like a great many people making up their minds to write.
+Sym (soft): And then?
+Agda: And then it stops, and they've made tea instead.
+
+
+=== Corvin Would Like a Comment ===
+when: summer
+Agda (flat): Corvin has been asking me for a statement. "Post Office Silent."
+Sym (think): Silent about what?
+Agda: About why the post office is silent.
+Sym (laugh): And what did you tell him?
+Agda (calm): Nothing. So it's on the front page.
+[wait 0.6]
+Agda (sly): There's a correction next week. I weighed the envelope with the proofs in. It's a *long* one.
+
+
+=== It's Too Hot for Glue ===
+when: summer, until 53
+Agda (tired): In this heat the envelopes shut themselves. I've had four people in who'd forgotten to put the letter *in*.
+Sym (think): What do you do with those?
+- Send them empty.
+    Agda (think): I did. She wrote back. She said that it was the first time he'd *listened*.
+- Open them again.
+    Agda (stern): *Open* a sealed letter? In *my* post office?
+    [wait 0.6]
+    She has to sit down. You bring her a glass of water. You both agree that you never said it.
+
+
+=== A Barrel, Addressed to the Sea ===
+when: summer, from 45
+Agda (calm): Sunniva would like to post a barrel. "To the sea. Any of it."
+Sym (laugh): Can you do that?
+Agda (think): The rules say name, street, and town. I asked her for the street. She drew me a *current*.
+[wait 0.6]
+Agda (happy): It's perfectly clear. I wish everybody took that much trouble.
+
+
+=== The Date Stamp ===
+when: day 54-56
+Agda is turning the little wheels on the date stamp. She breathes on it, and tries it out on her own hand.
+Agda (calm): Every evening I turn it on by one. It's the only thing in here that I do quickly.
+Sym (tired): Couldn't you leave it for once? Just on today?
+[wait 0.8]
+Agda (soft): I tried that, one year. I didn't want it to be the next day. I had very good reasons.
+Sym: And?
+Agda (calm): All the letters arrived a day before they'd been sent. People were very nice about it. But it did mean that nobody could *answer*.
+
+
+# --- friendship
+
+=== What You Smell Of ===
+when: hearts 1
+Agda (calm): Stand still a moment.
+She doesn't come any closer. She only breathes in.
+Agda (think): Lavender. That's Maya's. Earth, and an apology.
+Sym (worry): An apology?
+Agda (calm): Turnips. And your sleeves have been in cold water. You've been leaning over something.
+- It's only washing-up.
+    Agda (nod): Of course. In a very large bowl. With reeds.
+- How much do I weigh?
+    Agda (sly): Less than you did in the autumn before last. I don't mean the part one can put on scales.
+[wait 0.6]
+Agda (soft): I don't open them, Sym. I only hold them up.
+
+
+=== The Ones I Take Myself ===
+when: hearts 2
+Agda is putting on her good coat. She's got one letter in her hand, and she isn't holding it like the others.
+Sym (soft): Isn't Fenn taking the post?
+Agda (calm): Not this one. Fenn runs. One mustn't come at people with this in a hurry.
+[wait 0.8]
+Sym (worry): Do you say anything to them?
+Agda (think): I say, "I'll sit down for a minute, if I may. It's my knees." And then I'm sitting there. And they can open it, or they can make tea first.
+[wait 0.6]
+Sym (soft): What's wrong with your knees?
+Agda (calm): Nothing. They're excellent.
+
+
+=== What One Does with a Whole Evening ===
+when: hearts 3
+Agda (calm): I once waited by the old bridge. A whole evening, until the frogs had finished.
+Sym (soft): Who for?
+Agda: Somebody who'd said that he'd write, and tell me which evening. He didn't write. So I thought, I'll choose one myself.
+[wait 0.8]
+Agda (think): I'd brought two rolls. By nine o'clock I'd eaten mine. By ten I was looking at the other one.
+if quest letter:
+    Sym (soft): That was the Wednesday.
+    Agda (happy): That was the Wednesday. I've told him that the roll was his.
+    [wait 0.6]
+    Agda (soft): He was quiet for a good minute. He'd walked past it twice, he said, and he'd been so *hungry*.
+else:
+    Sym (soft): Did you eat it?
+    Agda (calm): I left it there, on the railing. It would have been rude, somehow. It wasn't mine.
+    [wait 1.0]
+    Agda (soft): That's when I asked for the job here. I thought, if they do write, those men, then I'd like to be standing where it arrives.
+
+
+=== Still Deciding ===
+when: hearts 4
+Agda (soft): Sym. Sit down for a minute. It's my knees.
+You sit down very quickly.
+Agda (calm): No. It isn't a bad one. I just don't know what it is.
+She puts a parcel on the counter. It's tied with string. There are seven thin booklets in it, one on top of the other. *Seeds and Bulbs. The New Season.*
+[wait 0.8]
+Every one of them is addressed to your mother.
+Agda (soft): They come in spring. I ought to have sent the first one back. There's a stamp for that. "Gone away." I had it in my hand.
+[wait 1.0]
+Agda (calm): It's an ugly stamp. So I wrote to them that the lady hadn't quite made up her mind.
+Sym (tears): For *seven years*?
+Agda (soft): They've been very patient. They say she should take all the time she needs.
+[wait 1.2]
+- She never could decide.
+    Sym (glad_tears): She used to put a cross next to all of them. And then she'd take turnips.
+    Agda (soft): I know. I used to weigh the order. Eight grams. All that thinking, and eight grams.
+- (untie the string)
+    You turn a page. Sweet peas. There isn't a cross next to them. You feel in your pocket for a pencil before you've noticed what you're doing.
+    Agda has already put one down next to your hand.
+Agda (calm): I'll have to tell them something in spring.
+Sym (soft): Tell them that she's still deciding. But that we'll take the sweet peas.
+
+
+# --- after the letter
+
+=== Thursday, at Six ===
+when: quest letter
+Agda (calm): We went to the bridge.
+Sym (joy): And?
+Agda (think): He'd ironed his collar. One could have cut bread with it. He said, "Good evening." I said, "Good evening." Then we both looked at the water for an hour.
+Sym (worry): Is that... was it nice?
+Agda (peace): There was forty-seven years of it, Sym. One doesn't want to start in the *middle*.
+
+
+=== He Comes In Now ===
+when: quest letter, from 14
+Agda (happy): At four o'clock he comes in. He used to walk past.
+Sym (happy): What does he say?
+Agda: He asks if there's anything for him. I look. I look quite thoroughly, in all the pigeonholes. And then I say, "Not today, Col."
+Sym (think): Isn't that sad?
+Agda (sly): And then he says, "I'll have to try again tomorrow." You'd have to hear *how* he says it.
+[wait 0.6]
+Agda (calm): On Friday there *was* one. I'd put it in myself. He was so shocked that he saluted.
+
+
+# --- any day
+
+=== Agda small 1 ===
+when: always
+Agda (calm): Nothing for you today, Sym. But it was a very *friendly* nothing.
+
+
+=== Agda small 2 ===
+when: always
+Agda is weighing an envelope. She takes it off, blows on the scales, and weighs it again.
+Agda (sly): Somebody's getting married. Don't ask me who. I shouldn't think that *they* know yet.
+
+
+=== Agda small 3 ===
+when: always
+Agda (calm): If you see Fenn, tell him that he's forgotten something.
+Sym: What?
+Agda (flat): The post.
+
+
+=== Agda small 4 ===
+when: always, evening
+Agda (soft): I'm closing. If you want to write to anybody, you've got until I've found my other glove.
+[wait 0.8]
+She's wearing it. She looks for it for quite a while.

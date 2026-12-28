@@ -281,8 +281,8 @@ Vima (happy): What?
 Sym (shy): Nothing. It's a good one. I always said so.
 [wait 1.0]
 [hold vima nothing]
-[place sym -12.955,5.76,21]
-[place vima -12.845,6.04,201,0.335]
+[place sym -12.968,5.723,21]
+[place vima -12.832,6.077,201,0.335]
 [feel sym peace]
 [feel vima peace]
 [pose sym kiss]
@@ -297,8 +297,8 @@ And then we did that thing that they do at weddings.
 I'd let go of the mirror. It didn't fall. It stayed where it was for a moment, the way you do when you can't think why you came into the room, and then it went off to be sunlight.
 [wait 1.6]
 I don't think that it had ever been anything else.
-[place sym -12.84,6.05,201]
-[place vima -12.96,5.75,21,+0.0]
+[place sym -12.825,6.096,201]
+[place vima -12.975,5.704,21,+0.0]
 [pose sym embrace]
 [pose vima embrace]
 [camera at -10.48,1.35,4.5 -12.9,1.22,5.9 32]

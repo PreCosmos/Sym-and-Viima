@@ -17,14 +17,18 @@ The year begins on the first morning of autumn and ends in the last night of sum
 | ![Sym and a deer called Pear](docs/screens/deer.jpg) | ![The garden in spring](docs/screens/garden.jpg) |
 | ![Letters in the mud, and a long beam of light that means laughter](docs/screens/letters.jpg) | ![The same village square in all four seasons](docs/screens/four_seasons.jpg) |
 
-- **A story in fifty scenes**, with 519 conversations. Some chapters are Vima's, and then you hold the mirror.
+![Five of the new neighbours: Calla, Saskia, Nessa, Lunet and Mirren, on the square in spring](docs/screens/neighbours.jpg)
+
+- **A story in fifty scenes**, and 1,886 conversations around it. Some chapters are Vima's, and then you hold the mirror.
 - **A garden**, fifteen crops, and a seed that nobody has labelled.
 - **Twelve wild neighbours.** Build a home that suits them and somebody moves in. Feed them, and they teach you
   what they know: a badger digs nine tiles at once, an otter waters without a can.
-- **Eight villagers** with their own hours, their own troubles and their own opinions about bread.
+- **Fifty people**, forty-three of them in the village, each with a face, a walk, a daily round, troubles and opinions about bread
+  of their own.
+- **Forty-three side quests**: a letter that has been lying four steps from the person it is for, a war with a crow, a very good plank.
 - **56 days**, each with its own weather. When there is no sun, she can't answer.
 - Nobody can fail, nothing dies in the garden, and nothing has to be hurried.
-- Fifteen people, each with a build, a way of standing, a walk and gestures of their own.
+- Real hair on everybody, tens of thousands of single strands close up, that hangs, swings and settles.
 - Twenty-eight pieces of music that all grow out of the same four notes. Whoever walks past a door hears who lives there.
 
 It is free software, made with free software: [Godot](https://godotengine.org) and [Blender](https://www.blender.org).
@@ -40,7 +44,7 @@ certificate. Choose *More info*, then *Run anyway*.
 **On Linux and macOS**, or to look behind the scenes, play it with Godot:
 
 1. Install [Godot 4.8](https://godotengine.org/download). On Windows: `winget install GodotEngine.GodotEngine`
-2. [Download the project](https://github.com/PreCosmos/Sym-and-Viima/archive/refs/heads/main.zip) (350 MB) and open
+2. [Download the project](https://github.com/PreCosmos/Sym-and-Viima/archive/refs/heads/main.zip) (830 MB) and open
    `project.godot` with it. The first time, it reads all the pictures, models and music. That takes a few minutes.
 3. Press **F5**.
 
@@ -101,7 +105,7 @@ A year you have begun to play isn't part of the project. It is in
 |---|---|
 | `python tools/dev.py play` | start the game |
 | `python tools/dev.py edit` | open it in Godot |
-| `python tools/dev.py test` | 28,000 little checks, in a few seconds |
+| `python tools/dev.py test` | 170,000 little checks, in half a minute |
 | `python tools/dev.py scene 7 "Letters in the Mud"` | film a conversation, all of it on one sheet of pictures |
 | `python tools/dev.py bot` | somebody plays the whole year by themselves and complains about whatever doesn't work |
 | `python tools/dev.py models people:sym` | build a model again after changing its script |
@@ -110,14 +114,14 @@ A year you have begun to play isn't part of the project. It is in
 | Where | What |
 |---|---|
 | [`dialogue/`](dialogue) | Every word anybody says, in plain text. [How to write more of it](docs/WRITING.md) |
-| [`scripts/core/`](scripts/core) | The rules: calendar, crops, animals, shops, hearts. `items.gd`, `neighbours.gd` and `people.gd` are lists one can simply add to |
+| [`scripts/core/`](scripts/core) | The rules: calendar, crops, animals, shops, hearts. `items.gd`, `neighbours.gd`, `people.gd`, `folk.gd` and `quests.gd` are lists one can simply add to |
 | [`scripts/world/`](scripts/world), [`scripts/actors/`](scripts/actors) | The valley, and everybody in it |
 | [`scripts/story/`](scripts/story) | What happens when, stage directions, and the parts one plays instead of reads |
 | [`scripts/ui/`](scripts/ui), [`shaders/`](shaders) | What is on the screen, and how all of it is drawn |
 | [`art/`](art) | The scripts that build the models, textures, icons, the valley itself, the music and the noises |
 | [`assets/`](assets), [`materials/`](materials) | What those scripts have built. The game only needs this |
 | [`tests/`](tests), [`tools/`](tools) | Tests, the automatic player, and `dev.py` |
-| [`docs/`](docs) | [How the game is meant](docs/DESIGN.md), [how people talk](docs/WRITING.md), and [how to take pictures of it all](docs/FILMING.md) |
+| [`docs/`](docs) | [How the game is meant](docs/DESIGN.md), [how people talk](docs/WRITING.md), [who lives on the two new lanes](docs/PEOPLE.md), and [how to take pictures of it all](docs/FILMING.md) |
 
 Before the first `build`, Godot needs its export templates: open the project with `python tools/dev.py edit`, then
 *Editor > Manage Export Templates > Download and Install*. On Windows, the automatic player has been through the whole
@@ -126,7 +130,7 @@ year. Linux and macOS builds come out of the same command, but nobody has tried 
 To publish a new version, raise the number in `project.godot` and `export_presets.cfg`, build, push, and then:
 
 ```powershell
-gh release create v0.3.0 "build/Sym-and-Vima-windows.zip" --title "Sym and Vima 0.3.0" --generate-notes
+gh release create v0.4.0 "build/Sym-and-Vima-windows.zip" --title "Sym and Vima 0.4.0" --generate-notes
 ```
 
 The download link at the top of this page always leads to the newest version, as long as the zip keeps its name.
@@ -143,3 +147,6 @@ another name.
 The code is [MIT](LICENSE). Art, music and words are [CC BY-SA 4.0](LICENSE-ASSETS.txt). The story comes from the book
 *Fantasia II*, which is not part of this project and not covered by these licences. The full list, with
 everybody whose recordings, meshes and fonts are in here: [CREDITS.md](CREDITS.md).
+
+The neighbours of the two new lanes aren't in that folder, because they would double the download. To make one:
+`python tools/dev.py models people:linnea`.

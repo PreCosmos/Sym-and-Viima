@@ -1,0 +1,118 @@
+# Whatever Is Missing. Bram, Berit, Bram, Wim, Bram.
+
+
+=== quest soup 1 ===
+when: never
+Bram (sad): Open your mouth. Don't ask.
+You open your mouth. A spoon comes in. It's soup, and it's wonderful, and it goes all the way down to your knees.
+Sym (happy): Bram, that's *marvellous*.
+Bram (tears): Yes. That's what's so awful.
+[wait 0.6]
+Bram: It's my mother's. The brown one. She made it every Wednesday. I've got the barley, and the thyme, and the bone. And something's missing, Sym. There's a hole in it. About *here*.
+He points at the middle of the soup.
+- Did she write it down?
+    Bram (soft): She said, "Watch, then." So I watched. I was six. I can tell you everything about her elbow.
+- Maybe it needs salt?
+    Bram (glad_tears): Bless you. It's had salt. It's had more than it was *meant* to have.
+Bram (sad): For eleven years I've been trying. It's like when you're humming something, and you know that there was one more verse.
+Sym (soft): Is there anybody else who ate it?
+Bram (think): Berit. At the farm. She used to come in as a girl, on Wednesdays, when there were too many of them at home. She never said a word. But she always had the same spoon.
+Bram (glad_tears): Ask Berit. Ask her gently. No, don't, she doesn't like that. Ask her while she's *doing* something.
+
+
+=== quest soup 2 ===
+when: never
+Berit (calm): Hold this rope.
+You hold the rope. You ask her about the soup. Berit doesn't stop working, but she gets slower.
+Berit (think): Brown one. Wednesdays.
+Sym (happy): You remember it!
+Berit (calm): There were seven of us at our table. Six chairs. I was quick at walking and slow at sitting down.
+[wait 0.6]
+Berit (soft): She'd never ask. She'd just look round, and there'd be a bowl. "Mind, that's hot." That was all.
+- What was in it?
+    Berit (think): Mushrooms. The chestnut ones. She'd have a boy fetch them. Two of them, and she cut them so thick that you had to chew.
+- What did it taste of?
+    Berit (flat): Soup.
+    [wait 0.6]
+    Berit (think): Woods. It tasted of woods. She'd put mushrooms in. Two, the chestnut sort, cut thick.
+Sym (focus): Mushrooms. And how did she cook it?
+Berit: On a wood fire. Not that iron thing he's got now. You came out of there smelling like a ham.
+Berit (soft): I didn't wash my hair on Wednesdays.
+[wait 0.8]
+Berit (stern): You can let go of the rope. It isn't tied to anything. You just looked as if you needed something to hold.
+
+
+=== quest soup 3 ===
+when: never
+Bram (awe): Mushrooms. *Mushrooms!* She used to send me out for them! I thought that that was just so I'd get some air!
+He takes the mushrooms from you with both hands, and the wood under his arm, and for quite some time you only see him from behind.
+He makes the fire on the ground outside the kitchen. The smoke goes wherever Bram goes. He talks to the pot. He says "thick" to himself, and cuts.
+[wait 0.8]
+It smells of woods. It smells of coming in with cold ears. Two guests have opened their window, and are just standing at it.
+Sym (soft): Now?
+Bram takes a spoon. He blows on it. He shuts his eyes.
+[wait 1.4]
+Bram (glad_tears): That's her. That's her, in the doorway. That's her *apron*.
+Sym (joy): You've got it!
+[wait 0.8]
+Bram (sad): She's in the doorway, Sym. She isn't coming *in*.
+- What does it still need?
+    Bram (tears): I don't know. There's nothing left to put in. It's all there, and it's not there.
+- Try it again. Perhaps she's shy.
+    Bram tries it again. He tries it nine times. It's very good, and he's getting quite full.
+Bram (sad): I need somebody who's older than the soup.
+Sym (think): Wim's eighty-four.
+Bram (worry): Wim says that he *invented* soup.
+Sym (soft): Well. Then he ought to know.
+
+
+=== quest soup 4 ===
+when: never
+Wim (bright): Soup? That was me. A Thursday. I dropped a carrot in the bath.
+Sym (worry): And you... drank it?
+Wim (calm): A man of science has to.
+Sym: It's about Bram's mother's soup. The brown one. He's put everything in. The mushrooms, and the wood fire. And there's still something missing.
+Wim (think): Who makes it?
+Sym: Bram.
+Wim: And who stirs it?
+Sym: Bram.
+Wim (sly): And who puts it in front of him?
+[wait 1.0]
+Sym (think): ...Nobody. He eats it out of the ladle. Standing up.
+Wim (happy): There you are, then. I'd like it noted that I solved that sitting down.
+- I don't quite understand.
+    Wim (calm): His mother couldn't stand that soup. She told me so. "Tastes of nothing, Wim." She used to come over here on Fridays for my wife's, and my wife's was *dreadful*. She had two helpings.
+- Is that really all it is?
+    Wim (soft): *All*, he says. His mother walked across here every Friday to eat my wife's soup. My wife could burn water. And she sat there with her eyes shut, and said, "Oh, that's good."
+Wim: You can put a great deal in a pot, my boy. But you can't put in that somebody *else* did it.
+[wait 0.6]
+Wim (stern): I invented that as well. But they've never given me the credit for it.
+
+
+=== quest soup 5 ===
+when: never
+Bram (worry): What did he say? Is it a root? Is it something with a *claw?*
+Sym (stern): Sit down, Bram.
+Bram (think): I can't sit down. The soup's...
+Sym (soft): I know. Sit down.
+You take the ladle away from him. It's like taking a stick from a very big dog. He sits. He doesn't know what to do with his hands.
+You fill a bowl. You look for the salt, and it's on a little board, much too low. You put in a good pinch, because that's how one finishes a soup. You're nearly sure.
+- (put it in front of him, and say nothing)
+    You turn the bowl a little, so that the chip's on the other side. You put the spoon where his hand is.
+- "Mind, that's hot."
+    Sym (soft): Mind. That's hot.
+    Bram looks up as if somebody had called him in from outside.
+[wait 1.0]
+He eats one spoonful.
+[wait 1.6]
+Sym (worry): Bram? Is something still missing?
+Bram (soft): It's got too much salt in it.
+Sym (shock): Oh no! I'm so sorry! Had you already...
+Bram (tears): *Much* too much. It's terrible.
+[wait 0.8]
+Bram (glad_tears): She couldn't taste it any more, at the end. She'd put it in twice. And we all sat there, the whole table, and we said, "Lovely, Mum."
+[wait 1.4]
+He eats all of it. He doesn't cry until the bowl's empty, and then he does it properly.
+Bram (glad_tears): Lovely.
+[wait 0.6]
+Bram (shy): Is there any more?

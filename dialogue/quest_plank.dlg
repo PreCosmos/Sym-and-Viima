@@ -1,0 +1,155 @@
+# Two Men and a Plank (Father, Hollis). Neither of them is a talker. The first of
+# the eleven Hms is not in here, and nobody mentions it.
+
+
+=== quest plank 1 ===
+when: never
+There's a plank on the bench. Your father's standing in front of it with his hands behind his back, the way people stand in front of a painting.
+Father: Cherry.
+Sym (awe): It's *beautiful*. What's it going to be?
+Father: Hollis ought to have it.
+Sym (think): Then take it to him.
+Father (think): Went over. Tuesday.
+Sym: And?
+Father (worry): He was there.
+[wait 0.6]
+Father: He said, "Morning." I said, "Morning." Then he'd lost his pencil. So we looked for it.
+Sym (happy): That's nice! Did you find it?
+Father (flat): It was behind his ear. Didn't like to say.
+Sym (think): And the plank?
+[wait 0.8]
+Father (calm): Forgot the plank.
+- Just tell him that it's a present.
+    Father (worry): Then he'll ask me what for.
+- What do you want to say to him?
+    Father: Hm.
+    The tenth. *I heard that, and I've decided that I didn't.*
+- You could write him a note.
+    Father (worry): He might write back.
+Sym (soft): Shall *I* take it?
+Father (calm): I owe him one. That's all. You needn't make a speech.
+He wipes it down once more with his sleeve, the whole length, both sides, as if it were going to school.
+
+
+=== quest plank 2 ===
+when: never
+Hollis is walking round his workbench, bent over, looking at the ground.
+Hollis (worry): You haven't seen a pencil, have you?
+- It's behind your ear.
+    Hollis (think): No, no. That's the *spare*.
+- (help him look)
+    You both look. It's behind his ear. You don't like to say. It seems to run in the family.
+Sym (bright): I've got something for you. It's from my father.
+Hollis takes it off your shoulder, and then he stops looking for anything.
+He runs his thumb along it. He shuts one eye and looks down the whole length. He knocks on it, once, and listens.
+Hollis (awe): That's cherry. That's been drying for *seven years*. That isn't a leftover, Sym. Somebody's been turning that.
+Hollis (worry): What does he want for it?
+Sym: Nothing. He says that he owes you one.
+[wait 1.2]
+Hollis puts the plank down, very slowly. He looks up the lane, to where you can just see your father's roof.
+Hollis (soft): Hm.
+Sym (shock): Not *you* as well!
+You've got a list of those at home. That one isn't on it. It's got a completely different accent.
+Sym (think): What shall I tell him?
+Hollis (worry): That.
+Sym: "Hm"?
+Hollis (shake): Not like *that*. The way I said it.
+You practise it all the way home. You say it to a gate, and to two hens. The hens seem to think that there's more in it.
+
+
+=== quest plank 3 ===
+when: never
+Father (think): And?
+Sym (bright): He shut one eye, and looked all the way along it. And he knocked on it.
+Father: Where?
+Sym (think): In the middle.
+Father (calm): Good.
+[wait 0.6]
+Father (worry): Say anything?
+Sym (focus): Yes. Wait. I've been practising.
+- (short, and down at the end)
+    Sym (stern): Hm.
+    Father (sad): Didn't like it.
+    Sym (worry): No! He did! That was *me*!
+- (long, with a sort of hill in the middle)
+    Sym (focus): Hmmmmm.
+    Father (worry): Is he ill?
+- (high, and quite cheerful)
+    Sym (happy): Hm!
+    Father (flat): That's a hen.
+Sym (tired): Let me do it again.
+You shut your eyes. You stop trying to get it right. You only think of how he looked up the lane.
+Sym (soft): Hm.
+[wait 1.4]
+Your father puts the chisel down.
+Father (soft): Like that?
+Sym (soft): Like that. Is it a good one?
+Father (calm): It's a good one. He drops the end a bit. But he's young.
+Sym (bright): What does it *mean*?
+Father looks at you as if you'd asked him what a chair means.
+Father (think): What's he going to make out of it?
+Sym: You could go over and ask him.
+Father (flat): You're going that way.
+You weren't. You've just come from there.
+
+
+=== quest plank 4 ===
+when: never
+Sym (happy): My father says that it's a good Hm.
+Hollis (awe): Did he? Did he say *good*?
+He stands up a bit straighter. You think it best not to mention the end.
+Sym: And he'd like to know what you're going to make.
+Hollis (worry, scratch): Well, that's just it. I only wanted to see how it took the plane. And then it was planed. And then it seemed to want legs.
+Hollis: So I sat down on it, to see where it wobbled. And it didn't. And I got up to do the rest. And I looked, and there wasn't any rest.
+[wait 0.8]
+Hollis (shock): Sym, I think that I've *finished* something.
+Sym (worry): Are you all right?
+Hollis (think): I had to have a lie-down. Saskia came out, and shook my hand.
+Sym (bright): Can I see it?
+Hollis (shy): It's at yours. I took it round the back way. Your father was at the lathe, and I was behind the water butt. We got on very well.
+- Why didn't you knock?
+    Hollis (worry): What with? I was holding a bench.
+- Did you say anything to each other?
+    Hollis (calm): I coughed. He stopped the lathe. Then I went home.
+[wait 0.8]
+Hollis (worry): Sym. That other thing. That I made for your house, that time. He never said, and I didn't like to ask him. Was it all right?
+Sym (think): What other thing?
+[wait 1.0]
+He starts looking for his pencil. He looks for it for a long time, for somebody who hasn't got anything to write.
+Hollis (soft): Never mind. You go home. Go and sit down on it.
+
+
+=== quest plank 5 ===
+when: never
+It's standing by the wall, where the sun gets to it. It's low, and plain, and there's room on it for two people who don't want to crowd each other.
+Father (calm): No nails in it.
+Sym (happy): Have you tried it?
+Father: Was waiting for you.
+You both sit down. It doesn't make a sound. It's as if it had been told about you.
+Sym (soft): He asked me something. He made something else for us once, and he'd like to know if it was all right. I didn't know what he meant.
+[wait 1.8]
+Father (soft): Seven years ago. He was up all night with it. Brought it round before it got light, so that you wouldn't see it come.
+[wait 1.4]
+Sym (soft): Oh.
+Father (soft): Dovetails. All the way round. On a thing that nobody was ever going to look at again.
+[wait 1.0]
+Father (soft): I looked.
+Sym (tears): And you never told him.
+Father (sad): He wouldn't take any money. So I put a plank by. I thought, by the time that's dry, I'll know what to say.
+Sym (soft): And do you?
+Father (calm): No.
+- You've said it. He looked all the way along it.
+    [act father nod go]
+    He thinks about that. He runs his thumb over the edge, once, there and back.
+- (move up, so that your shoulders touch)
+    You move up. He lets you. The bench doesn't say anything either.
+There's something under your leg. It's short, and it's flat, and somebody's been chewing it.
+Father (think): That's his pencil. He'll be looking for that.
+He gets up. He goes down the path. By the gate he stops, and you think that he's going to turn round. He's only putting it behind his ear, so as to have his hands free.
+It's quiet for a bit. Then, a long way off, a hammer stops. It doesn't start again for an hour.
+[wait 1.2]
+He comes back, and sits down next to you.
+Father (calm): Told him. Dovetails, I said.
+Sym (soft): And what did he say?
+Father (soft): Hm.
+That one's Hollis's. He does it very well. He even drops the end.

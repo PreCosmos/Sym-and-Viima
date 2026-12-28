@@ -21,7 +21,7 @@ signal flag_changed(id: String)
 signal notice(text: String, picture: Texture2D)
 
 const SECONDS_PER_HOUR := 42.0
-const POCKETS := 30
+const POCKETS := 40
 const FULL := 100.0
 const CAN_HOLDS := 20
 var save_path := "user://sym_and_vima.save"
@@ -85,7 +85,7 @@ func new_year(with_seed := -1) -> void:
 		a.clear()
 	knack = ""
 	rain_called = 0
-	for p: String in People.VILLAGERS:
+	for p: String in People.EVERYBODY:
 		hearts[p] = 0
 	hearts.father = 100
 	hearts.maya = 100
@@ -332,6 +332,28 @@ func give(id: String, n := 1, quietly := false) -> bool:
 	return true
 
 
+## A present or a reward. It never gets lost: what doesn't fit in the satchel is kept until there is room.
+func present(id: String, n := 1, quietly := false) -> void:
+	if has_room(id):
+		give(id, n, quietly)
+		return
+	var kept: Dictionary = flags.get("kept", {})
+	kept[id] = int(kept.get(id, 0)) + n
+	flags["kept"] = kept
+	notice.emit("The satchel is full. This is kept for you: %s" % Items.some(id, n), Items.icon(id))
+
+
+func _hand_over() -> void:
+	var kept: Dictionary = flags.get("kept", {})
+	for id: String in kept.keys():
+		if has_room(id):
+			var n := int(kept[id])
+			kept.erase(id)
+			give(id, n)
+	if kept.is_empty():
+		flags.erase("kept")
+
+
 func take(id: String, n := 1) -> bool:
 	if count(id) < n:
 		return false
@@ -344,6 +366,8 @@ func take(id: String, n := 1) -> bool:
 			if bag[i].n <= 0:
 				bag[i] = null
 	bag_changed.emit()
+	if flags.has("kept"):
+		_hand_over.call_deferred()           # later: whoever is taking may be about to give
 	return true
 
 
@@ -530,7 +554,7 @@ func heart_level(who: String) -> int:
 
 
 func like(who: String, points: int) -> void:
-	if not who in People.VILLAGERS:
+	if not who in People.EVERYBODY:
 		return
 	var before := heart_level(who)
 	hearts[who] = clampi(int(hearts.get(who, 0)) + points, 0, People.HEART * People.MOST_HEARTS)

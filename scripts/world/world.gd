@@ -17,6 +17,7 @@ var lake: Lake
 var weather: Weather
 var garden: Garden
 var gleanings: Gleanings
+var favours: Favours
 var homes: Homes
 var player: Player
 var cam: Cam
@@ -80,6 +81,9 @@ func _ready() -> void:
 	add_child(homes)
 	gleanings = Gleanings.new()
 	add_child(gleanings)
+	favours = Favours.new()
+	favours.world = self
+	add_child(favours)
 	Ways.ready()
 	cam = Cam.new()
 	add_child(cam)
@@ -89,7 +93,7 @@ func _ready() -> void:
 	player.world = self
 	add_child(player)
 	player.stepped.connect(_on_step)
-	for id: String in People.VILLAGERS:
+	for id: String in People.EVERYBODY:
 		var v := Villager.make(id, self)
 		villagers[id] = v
 		add_child(v)
@@ -193,6 +197,7 @@ func settle_day(at_home := true) -> void:
 			_add_wild(id)
 	for v: Villager in villagers.values():
 		v.be_there()
+	favours.refresh()
 	if at_home:
 		player.appear(Village.mark("home/door") + Vector3(0, 0, 0.7), 0.0)
 		cam.follow(player)
@@ -313,7 +318,7 @@ const NEWS_A_DAY := 2                   ## nobody tells everything at once
 
 
 func has_news(who: String) -> bool:
-	if not story.waiting_for(who).is_empty():
+	if not story.waiting_for(who).is_empty() or Quests.waiting_for(who) != "":
 		return true
 	var t := Playbook.pick("people_" + who, who, NEWS_A_DAY)
 	return not t.is_empty() and not ("always" in t.when or "daily" in t.when)
@@ -327,6 +332,10 @@ func talk_to(who: String) -> void:
 	var b := story.waiting_for(who)
 	if not b.is_empty():
 		await story._tell(b)
+		return
+	var q := Quests.waiting_for(who)
+	if q != "":
+		await favours.go_on(q, who)
 		return
 	var t := Playbook.pick("people_" + who, who, NEWS_A_DAY)
 	if t.is_empty() or (("always" in t.when or "daily" in t.when) and Shops.open(who) and Game.heard.get("shop " + who, 0) == Game.day):

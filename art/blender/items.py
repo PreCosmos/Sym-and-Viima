@@ -1606,7 +1606,26 @@ def debris():
     save("mound", m)
 
 
-ALL = {f.__name__: f for f in (turnip, carrot, pumpkin, sage, leek, cabbage, wintermint, potato, peas, strawberry, chamomile, tomato, corn, melon, lavender, sprout,
+def kite():
+    """Lunet's. It can read, and there is something written on it."""
+    m = MB("kite")
+    A = [(0, .80), (-.52, .22), (0, -.80), (.52, .22)]
+    C = ("#f2607a", "#ffd166", "#6ec5e9", "#fbf4e4")
+    for k in range(4):
+        a, b = A[k], A[(k + 1) % 4]
+        for o in (-1, 1):
+            m.face([m.vert((0, 0, .22), C[k]), m.vert((a[0], .05, a[1]), C[k]), m.vert((b[0], .05, b[1]), C[k])][::o], "toon", False)
+    beam(m, (0, .01, -.80), (0, .01, .80), .022, .022, OAK, r=R)
+    beam(m, (-.52, .05, .22), (.52, .05, .22), .020, .020, OAK, r=R)
+    tail = [Vector((.10 * math.sin(i * .9), .02 * i, -.80 - .16 * i)) for i in range(12)]
+    m.tube(tail, [.008, .006], "#fbf4e4", 5, 22)
+    for i in range(1, 12, 2):
+        for s in (-1, 1):
+            m.ball(tail[i] + Vector((s * .05, 0, 0)), (.055, .012, .032), C[(i // 2) % 4], 8, 6)
+    save("kite", m)
+
+
+ALL = {f.__name__: f for f in (kite, turnip, carrot, pumpkin, sage, leek, cabbage, wintermint, potato, peas, strawberry, chamomile, tomato, corn, melon, lavender, sprout,
                                sunflower, sunflower_field, little_mirrors, seed, hoe, axe, sickle, watering_can, hammer, broom, basket_carry, small_tools, hand_things, flask, ice_hole, mirror, fruits, forage, keepsakes, placeables, debris)}
 
 

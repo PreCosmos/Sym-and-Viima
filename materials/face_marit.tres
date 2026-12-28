@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://materials/outline_face.tres" id="1_kyih8"]
+[ext_resource type="Shader" path="res://shaders/face.gdshader" id="2_xhmjl"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/marit_iris.png" id="3_dsuce"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/marit_line.png" id="4_b3ng1"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/marit_mask.png" id="5_5saoj"]
+[ext_resource type="Texture2D" path="res://assets/textures/faces/marit_shade.png" id="6_jwv78"]
+
+[resource]
+resource_name = "face_marit"
+render_priority = 0
+next_pass = ExtResource("1_kyih8")
+shader = ExtResource("2_xhmjl")
+shader_parameter/tint = null
+shader_parameter/edge_tint = Color(1, 0.6117647, 0.5019608, 1)
+shader_parameter/edge_width = 0.03
+shader_parameter/softness = 0.012
+shader_parameter/turn = 0.42
+shader_parameter/occlusion = null
+shader_parameter/rim = 0.22
+shader_parameter/flatten_light = null
+shader_parameter/line_sheet = ExtResource("4_b3ng1")
+shader_parameter/mask_sheet = ExtResource("5_5saoj")
+shader_parameter/iris_tex = ExtResource("3_dsuce")
+shader_parameter/shade_map = ExtResource("6_jwv78")
+shader_parameter/eye_at = Vector3(0.0492, -0.0275, 0.0516)
+shader_parameter/mouth_at = Vector3(0, -0.0815, 0.0205)
+shader_parameter/iris_size = null
+shader_parameter/iris_mid = null

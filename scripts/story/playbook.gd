@@ -168,6 +168,7 @@ static func _line(words: String, list: Array, where: String, n: int) -> void:
 ##   sun rain storm snow grey · voice (she can answer) · morning day evening night · clock 17 (or later) · before 9.5
 ##   hearts 2 (of the person talking) · hearts thea 3 · life 6 · friend pear · knack rill
 ##   flag x · no flag x · has pear · has pear 3 · coins 50 · heard <title> · told apple
+##   quest crow (finished) · quest crow 2 (at least two steps of it are done)
 ##   today x (something that [today x] has marked since this morning)
 ##   daily always once soon · random 0.3
 static func holds(cond: String, who := "") -> bool:
@@ -229,6 +230,8 @@ static func _one(c: String, who: String) -> bool:
 			return Game.money >= int(w[1])
 		"errand":
 			return Game.errands.get(w[1], "") == "done"
+		"quest":                                 # quest crow: all done. quest crow 2: at least two steps of it
+			return Quests.stage(w[1]) >= int(w[2]) if w.size() > 2 else Quests.is_done(w[1])
 		"today":
 			return Game.used.get(w[1], 0) == Game.day
 		"told":
@@ -284,7 +287,7 @@ static func pick(file: String, who := "", most := 99) -> Dictionary:
 		for c: String in talk.when:
 			if c.begins_with("day ") and not "-" in c:
 				score += 12.0
-			elif c.begins_with("flag") or c.begins_with("day ") or c.begins_with("friend") or c.begins_with("told") or c.begins_with("errand"):
+			elif c.begins_with("flag") or c.begins_with("day ") or c.begins_with("friend") or c.begins_with("told") or c.begins_with("errand") or c.begins_with("quest"):
 				score += 6.0
 			elif c.begins_with("hearts"):
 				score += 3.0

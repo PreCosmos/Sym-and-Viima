@@ -312,3 +312,66 @@ Maya (happy): No. It's just very quiet in here when you do that.
 === Maya small 9 ===
 when: always, evening
 Maya (tired): Eleven people today, and all of them had "nothing". It's going round.
+
+
+# --- about the neighbours
+
+=== How Long Has He Got It For ===
+when: autumn, from 4
+Maya (calm): Garrick was here. He wanted to know what he's got.
+Sym (worry): And what *has* he got?
+Maya: Nothing. He's as sound as a millstone.
+Sym (happy): Did you tell him?
+Maya (think): He asked how long he'd have it.
+[wait 0.6]
+Maya (sly): I said forty years, if he looks after it. He nodded. He said that he'd feared as much. And then he whistled, the whole way down the path.
+
+
+=== A Case of Fire ===
+when: winter, from 16
+Maya (think): I had a dragon in here this morning. With a sore throat.
+Sym (happy): Pim? What did he say?
+Maya (calm): That it was on fire in there.
+Sym: And what did *you* say?
+Maya: I had a look. I said, "Yes. That's fire." He was very relieved. Everybody else had told him that it was a cold.
+[wait 0.6]
+Maya (soft): Then he asked me if the syrup would put it out. For good.
+Sym (soft): Oh.
+Maya (calm): We've agreed on half a spoon. I've written it on the label. "Leaves the small flame on."
+
+
+=== It's about a Cow ===
+when: hearts 2, from 7
+Maya (calm): Berit came. It's about a cow.
+Sym (focus): What's wrong with it?
+Maya: Her back hurts. She gets up at five, and she doesn't sleep. And when somebody speaks kindly to her, she goes and mends a fence.
+Sym (think): That's... a very unusual cow.
+Maya: I said that this cow ought to sit down for an afternoon. Berit said that the cow hasn't got the time.
+[wait 0.8]
+Maya (soft): So I asked her what the cow's called.
+[wait 0.8]
+Sym (soft): Berit names all of them. She names the *hens*.
+Maya (soft): Yes. She couldn't think of one. I gave her a jar of salve, and I told her to rub it on the cow. Between the shoulders, where one can't reach by oneself.
+Maya (calm): Aldo's been to fetch the second jar.
+
+
+=== The Recipe ===
+when: quest jar
+Maya (flat): Bram has been to see me. He'd like the recipe.
+Sym (shock): For *what?* For *that?*
+Maya: I told him that it needs an apprentice of eleven who isn't staying.
+Sym (shy): And what did he say?
+Maya (calm): He cried. Then he wrote it down. Then he asked me if one could get them by the dozen.
+
+
+=== The Man Who Wanted a Library ===
+when: from 6
+Maya (think): I had Idris here for half an hour. I looked at his throat, I listened to his heart, and I tapped him on the back.
+Sym: What was the matter with him?
+Maya (calm): He was looking for the library.
+Sym (laugh): Why didn't he *say* so?
+Maya: He did. When he was doing up his shirt. He said that he'd thought it was a very thorough library.
+- Did you tell him the way?
+    Maya (sly): I did. "Up the lane, and left at the house that looks as if it knows better." He was there in five minutes. He says that I've got a gift.
+- And how is he?
+    Maya (happy): He's the healthiest man in the valley. He never takes the short way anywhere.

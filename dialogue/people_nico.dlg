@@ -1,0 +1,328 @@
+# Nico, the younger twin, for now. Gentle, slow and sly. The geese do what he says, and he hardly says anything.
+
+
+=== They Say You May Pass ===
+when: until 12
+There are five geese across the path. They look at you, all with the same side of their heads.
+Nico (calm): They'd like to know who you are.
+Sym (worry): They've known me since they were eggs!
+Nico (soft): That's why they'd like to hear it from you.
+- (bow)
+    Sym (shy, bow): I'm Sym. From the garden.
+    Nico (soft): That was nice. They like it if somebody bends down.
+- "I'm a friend of Nico's."
+    Nico (shy): Oh.
+    [wait 0.4]
+    Nico (happy): They didn't know that. They're impressed.
+- "Honk."
+    There's a terrible silence.
+    Nico (worry): Sym. You can't say *that*. Not to a lady.
+[wait 0.6]
+The biggest one takes one step to the side. It's a very small step.
+Nico (peace): That's Margaret. That was a welcome.
+
+
+=== Who Is Who ===
+when: autumn
+Nico (calm): Margaret you know. That's Colin. That one's Susan. That's the other Susan.
+Sym (think): And the one at the back?
+Nico (soft): That's Mr Pettifer.
+Sym: Why's *he* got a surname?
+[wait 0.6]
+You both look at Mr Pettifer. He looks back, down the whole length of his beak.
+Nico (calm): Would you call him anything else?
+
+
+=== Ask Him, He's Quieter ===
+when: autumn, from 3
+Nico (think): People tell me things for Nessa. "Tell your sister that she's left the gate open." "Tell your sister to come down from the mill."
+Sym (soft): And do you tell her?
+Nico (sly): I tell her some of it.
+Sym: Which bits?
+Nico (calm): Yesterday Miss Wren said, "Tell your sister that she's the brightest girl I've ever wanted to put in a cupboard."
+[wait 0.6]
+Nico (happy): I told her the first half. She's been washing up ever since. Nobody knows why.
+
+
+=== The Search Party ===
+when: day 12-13
+Nico (tired): I took the geese out. To look for Ilo.
+Sym (awe): In the middle of the *night?*
+Nico (nod): They shout at everybody. And I thought, whoever Margaret shouts at, shouts back. It can't be helped. And then we'd know.
+[wait 0.6]
+Sym (soft): That's really clever, Nico.
+Nico (sad): We found Mr Garrick, two badgers and Idris. Idris hadn't gone out to look. He was just on his way home from Tuesday.
+
+
+=== For Albert ===
+when: day 13-14
+Nico (soft): My lantern's for Albert. He was a goose. He heard the wild ones going over, one evening, and he went with them.
+Sym (soft): Do you miss him?
+Nico (think): He was the only one who wasn't bossy.
+[wait 0.6]
+Nico (calm): They come over twice a year. I count them. If there's one who flies a bit badly, and looks down, I wave.
+Sym (soft): And is there one?
+Nico (peace): There's always one.
+
+
+=== What's in the Basket ===
+when: winter, no quest needles
+Nico pushes a basket behind him with his foot. Something red's hanging out of it.
+Sym (think): What's that?
+Nico (calm): What's what?
+- "The red thing."
+    Nico (flat): That's a hen.
+    Sym (worry): It's *wool*, Nico.
+    Nico (calm): It's a very soft hen.
+- (look at the sky)
+    Sym (calm): Nice weather for hens.
+    [wait 0.4]
+    Nico (happy): I've always liked you.
+- (help him push)
+    You both push. It goes behind the hay quite easily, with two.
+    Nico (soft): You haven't asked.
+    Sym (happy): No.
+
+
+=== Left, Left, Left ===
+when: winter, snow
+The geese are coming across the snow in single file. They're keeping step.
+Sym (awe): Did you *teach* them that?
+Nico (shake): I walked in front this morning, because it was deep. And they put their feet where mine had been.
+[wait 0.6]
+Nico (shy): I took the long way round the pond. Just to see. And now they're writing an N.
+- "Can they do an S?"
+    It takes a quarter of an hour. It's a wonderful S. Mr Pettifer's the dot.
+    Sym (soft): There isn't a dot on an S, Nico.
+    Nico (calm): You tell him.
+- "What would they write by themselves?"
+    You both stand still and wait. The geese go off across the clean white meadow, and write one long straight line to the kitchen door.
+
+
+=== Bare Necks ===
+when: winter, from 17
+Nico (focus): Eleven.
+Sym (think): Eleven what?
+Nico (soft): People without a scarf. I count them from the hay. Fenn's got one, but he runs out of it. Osk's is a sack. Joss puts his round the fish that he hasn't caught.
+Sym (soft): You could tell Rhea. She'd want to know.
+Nico (worry): I'm not saying that I'm *doing* anything about it. I'm only counting.
+
+
+=== It's Mostly Listening ===
+when: day 21-23
+Nico (peace): I liked the Long Table. I sat between Osk and Matthis.
+Sym (think): And what did the three of you talk about?
+Nico (calm): Nothing. For two hours.
+[wait 0.8]
+Nico (happy): And when we got up, Osk said, "That was good." And Matthis looked at his shoes and said, "Yes. It's *thawing* a bit."
+
+
+=== Eleven Goslings ===
+when: spring, until 40
+Nico's walking very slowly and very strangely. He's lifting up his feet, and putting them down again as if the ground were asleep.
+Sym (think): What's the matter with your legs?
+Nico (soft): Look behind me.
+You look behind him. There are eleven goslings there. When he stops, they stop. The last one falls over.
+Nico (peace): I was the first thing that they saw. Now they think that this is how one walks.
+- (join the end of the queue)
+    You go last. The last gosling turns round and looks at you, very much relieved.
+- "And if you sit down?"
+    He sits down. All eleven of them sit down. One of them sits on his boot.
+    Nico (calm): I haven't been able to scratch my nose since Monday.
+- "What does Margaret say?"
+    Nico (sly): She's asleep under the cart. It's the first day off she's had in years.
+
+
+=== Good Weather for Everybody Else ===
+when: spring, rain
+Nico's sitting in the rain in the middle of the meadow. He looks quite content.
+Sym (worry): Nico! You're soaked!
+Nico (peace): I'm working. They like it so much. Somebody's got to be there who can see it.
+
+
+=== Margaret at Maya's Door ===
+when: day 36-39
+Nico (calm): I've lent Maya Margaret.
+Sym (worry): As a *present?*
+Nico (shake): As a door. Everybody goes in and says that Maya needs peace and quiet. They stay for an hour, saying it.
+[wait 0.6]
+Sym (think): And nobody gets past her?
+Nico (soft): Thea did. She said, "Good morning, dear, you've put on weight." And Margaret got up and carried her *basket*.
+
+
+=== A Bad Foot ===
+when: day 41-42
+Nico (happy): I'm not dancing. I've got a bad foot.
+Sym (sly): Yesterday it was the left one.
+Nico (calm): It moves about.
+[wait 0.6]
+Sym (think): Don't you like dancing?
+Nico (soft): I like it a lot. But if I dance, they'll want both of us. And she'd be *so* cross in a ribbon.
+
+
+=== How to Lose by a Nose ===
+when: summer
+Sym (think): Nessa says that she beats you every single time.
+Nico (calm): Yes.
+Sym: You weren't even out of breath.
+[wait 0.6]
+Nico (sly): It's hard, you know. It's got to be only just. If I'm too slow, she notices. I practise with the goat.
+Sym (soft): Doesn't it bother you?
+Nico (soft, shake): She lets me win at draughts. She thinks that I don't know. So we're even.
+
+
+=== The Hour under the Cart ===
+when: summer, day
+It's so hot that nobody's even arguing. Under the cart there are five geese, one boy, Wim's hat, and a small space.
+Nico (sleep): That's for you. You've got to come in backwards.
+- (crawl in backwards)
+    You crawl in backwards. Somebody puts a beak on your knee.
+    Nico (peace): You're not allowed to say anything. It's a very old rule.
+    [wait 1.4]
+    It's the best conversation that you've had all week.
+- "I've really got to get on."
+    Nico (calm): Mm. That's what the postman said.
+    You look more closely. There's a pair of boots sticking out at the back. They've got a letter on them.
+
+
+=== Asked by a Swallow ===
+when: summer, evening
+Nico (think): There are nine of them on the barn. Swallows. They're talking about it already.
+Sym (think): About what?
+Nico (soft): Going. There's one that sits a bit further along. I think that she doesn't want to.
+[wait 0.6]
+Sym (soft): And do the others make her?
+Nico (calm, shake): They just start sitting a bit further along as well.
+
+
+=== Two Speeds ===
+when: summer, until 53
+Nico (calm): Dad wants to teach me how to plough. Mum wants to teach me how to plough *properly*.
+Sym (laugh): What's the difference?
+Nico (think): Dad's is crooked, and you laugh the whole way. Mum's is straight, and Hilda gets a kiss at the end when she thinks that you've gone.
+[wait 0.5]
+Nico (soft): I do it straight. But I leave a bend in it for him, down by the hedge. He always finds it.
+
+
+=== You Can Borrow One ===
+when: day 54-56
+Nico (soft): You're worried.
+Sym (tired): Does it show?
+Nico (nod): Susan said. The other one.
+He picks up a goose, and puts it in your arms. It's heavier than it looks, and as warm as a loaf. It sighs.
+Nico (calm): You can have her until you've finished.
+[wait 1.0]
+Sym (soft): What does she do?
+Nico (peace): She doesn't mind.
+
+
+# --- friendship
+
+=== How to Be Furniture ===
+when: hearts 1
+Sym (think): How do you do it, with the geese? They never even hiss at you.
+Nico (calm): You mustn't want anything. They notice. You've got to stand there like furniture.
+- (be a chair)
+    You're a chair. It's harder than you'd think. Your nose itches.
+- (be a cupboard)
+    You're a cupboard. You keep it all in. Colin tries to open your pocket.
+- (be a coat stand)
+    You hold out your arms. Nico hangs his hat on you, and then his jacket. You suspect that he's enjoying it.
+[wait 1.0]
+Mr Pettifer comes over. He looks at you for a long time. He leans on your leg.
+Nico (awe, clap): He's never leant on *anybody!* You must be oak!
+
+
+=== Things Nobody Asks ===
+when: hearts 2
+Nico (think): People always ask Nessa what she wants to be. And then they look at me, and say, "And you're helping your dad!"
+Sym (soft): And what do you want to be?
+[wait 0.8]
+Nico (shock): I haven't got one ready. Nobody's ever *waited*.
+Sym (happy): I've got time.
+You sit down in the hay. It gets quite late. He starts four times, and stops again. It's going to be something with wool.
+
+
+=== The One Who Would Like To ===
+when: hearts 3
+Nico (soft): Can I ask you something? If somebody'd like to have the farm. One day. Later. How would he say that?
+Sym (think): He'd say, "I'd like to have the farm."
+Nico (worry): But Nessa's older.
+Sym (soft): Nessa wants to go to *sea*.
+Nico (worry): But she'd be hurt if nobody had asked her first. And Mum would think that I think that she's old. And Dad would cry.
+[wait 0.8]
+Sym (soft): And if you told Hilda? When your mum's on the other side?
+Nico looks at you. He doesn't often look surprised.
+[wait 1.0]
+Nico (sly): In a *loud* voice.
+
+
+=== Something Red ===
+when: hearts 4
+Nico's on the barn roof. He's tying a red cloth to the weathercock.
+Sym (worry): What are you doing up there?
+Nico (focus): I'm seeing how far it goes. I walked up to the pass with my back to it, and I turned round at every bend. You can see it from all of them. It gets quite small.
+[wait 0.6]
+Sym (soft): Who's it for?
+Nico (calm): Idris says that after the pass it's gone. That's half a day. After that there are still three and a half.
+Nico (think): So I thought, she'll look round at every bend. She'll say that she isn't. And it'll be there. And at the pass she can stop looking, and go.
+[wait 1.0]
+Sym (soft): Have you told her?
+Nico (soft, shake): No. It's our old blanket, from the cradle. She thinks that the goat ate it.
+
+
+# --- afterwards
+
+=== Casting Off ===
+when: quest needles
+Nico (calm): I've started something new.
+He isn't hiding it. It's just lying there on his knees, in the middle of the yard. It's got five holes in it.
+Sym (happy): What's it going to be?
+Nico (soft): A hat for Margaret.
+[wait 0.6]
+Sym (think): Why's it got *five* holes?
+Nico (sly): I don't know yet which one she'll bite.
+
+
+=== Seen Home by a Goose ===
+when: quest geese
+Nico (happy): Fenn brings Margaret an apple every day now. And then she walks him back to the gate.
+Sym (soft): He told me that she *chases* him to the gate.
+Nico (calm): She's got short legs. She's got to hurry, if she wants to see him off.
+[wait 0.6]
+Nico (soft): She stands there until he's round the corner. I haven't told him. He'd have to be brave about it.
+
+
+=== Half the Buckets ===
+when: quest nine
+Nico (calm): I do six buckets now. She's got to be on deck at noon.
+Sym (soft): Is that a lot?
+Nico (think): No. It's just that I still put three down on her side.
+[wait 0.8]
+Nico (happy): She came past yesterday, and picked them up, and carried them over. She didn't even notice. She was telling me about *rope*.
+
+
+# --- any day
+
+=== Nico small 1 ===
+when: always
+Nico (soft): Sh. Colin's just dropped off.
+
+
+=== Nico small 2 ===
+when: always
+Nico (calm): She's over there. If you wanted the loud one.
+Sym (happy): I wanted to say hello to you.
+Nico (happy): Oh. Hello.
+
+
+=== Nico small 3 ===
+when: always
+Nico (peace): Sit down a minute. The hay's still warm from me.
+
+
+=== Nico small 4 ===
+when: always
+Nico (sly): Margaret says that you've been eating strawberries.
+Sym (worry): How does she know that?
+Nico (calm): She doesn't. But now *I* do.

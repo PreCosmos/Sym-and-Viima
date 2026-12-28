@@ -190,7 +190,7 @@ func _grass() -> void:
 	var far := _pattern("grass_far", GRASS_TILE * 2, 2.2 * grass_amount, 3)
 	var blooms := {}
 	for id: String in ["daisy", "poppy", "bell", "butter", "aster", "snowdrop"]:
-		blooms[id] = _pattern(id, GRASS_TILE, 1.7 * lerpf(0.6, 1.0, grass_amount), hash(id))
+		blooms[id] = _pattern(id, GRASS_TILE, 2.6 * lerpf(0.5, 1.0, grass_amount), hash(id))
 		var bed := Node3D.new()
 		bed.name = id.capitalize()
 		add_child(bed)
@@ -207,7 +207,7 @@ func _grass() -> void:
 				_patch(mid, "grass_mid", p, GRASS_TILE, s, 24.0, 64.0)
 			if green.y > 0.0:
 				for id: String in blooms:
-					_patch(blooms[id], "flower_" + id, p, GRASS_TILE, s, 0.0, 38.0, _blooms[id][0])
+					_patch(blooms[id], "flower_" + id, p, GRASS_TILE, s, 0.0, 46.0, _blooms[id][0])
 			if i % 2 == 0 and j % 2 == 0 and _richness(p, GRASS_TILE * 2).x > 0.0:
 				_patch(far, "grass_far", p, GRASS_TILE * 2, _span(p.x, p.z, GRASS_TILE * 2), 56.0, 150.0)
 
