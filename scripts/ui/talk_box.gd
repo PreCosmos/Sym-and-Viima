@@ -6,6 +6,7 @@ extends CanvasLayer
 
 signal _pressed
 signal _picked(i: int)
+signal syllable(letter: String)
 
 const WIDE := 1060.0
 
@@ -222,6 +223,7 @@ func _type(who: String) -> void:
 				beat += 1
 				if beat % 3 == 1 and who != "" and not skipping:
 					Sound.voice(who, c)
+					syllable.emit(c.to_lower())
 		_text.visible_characters = i
 	_text.visible_characters = -1
 	_typing = false

@@ -26,7 +26,7 @@ const PAGES := {
 		["pick", "edges", "Extra edge smoothing", "", [[0, "Off"], [1, "FXAA"], [2, "SMAA"]]],
 		["pick", "shadows", "Shadows", "", [[0, "Off"], [1, "Low"], [2, "Medium"], [3, "High"], [4, "Ultra"]]],
 		["pick", "mirror", "Reflections in the lake", "", [[0, "Off"], [1, "Low"], [2, "High"], [3, "Ultra"]]],
-		["pick", "hair", "Strands of hair", "", [[2, "Few"], [6, "Many"], [12, "All of them"]]],
+		["pick", "hair", "Strands of hair", "How many individual hairs to draw in close-ups.", [[2, "Few"], [6, "Many"], [12, "Fine"], [24, "Ultra"]]],
 		["slide", "grass", "Grass and flowers", "", [0.2, 1.3, 0.05, "%"]],
 		["slide", "detail", "Detail in the distance", "", [0.4, 1.5, 0.05, "%"]],
 		["slide", "weather", "Rain, snow and leaves", "", [0.2, 1.0, 0.05, "%"]],

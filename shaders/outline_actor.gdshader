@@ -27,11 +27,11 @@ vec2 so_far(vec3 p) {
 }
 
 uniform bool is_hair = false;                          // the tips move, and the line goes along
-instance uniform vec3 toss : instance_index(9) = vec3(0.0);
+#include "fibres.gdshaderinc"
 
 void vertex() {
 	if (is_hair) {
-		VERTEX += toss * UV.y * UV.y;
+		VERTEX += comb(UV.y);
 	}
 	float d = max(0.05, -(MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).z);
 	float px = 2.0 / (abs(PROJECTION_MATRIX[1][1]) * 1080.0);

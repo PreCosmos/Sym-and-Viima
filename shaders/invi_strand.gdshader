@@ -8,7 +8,7 @@ uniform vec4 cool : source_color = vec4(0.62, 0.88, 1.0, 1.0);
 uniform float strength : hint_range(0.0, 1.0) = 0.09;
 
 instance uniform float presence : hint_range(0.0, 1.0), instance_index(1) = 1.0;
-instance uniform vec3 toss : instance_index(9) = vec3(0.0);
+#include "fibres.gdshaderinc"
 
 varying float own;
 varying float high;
@@ -23,12 +23,13 @@ void vertex() {
 	float edge = fract(UV.x) < 0.5 ? -1.0 : 1.0;
 	vec3 across = normalize(cross(NORMAL, normalize(TANGENT)));
 	float free = UV.y * UV.y;
-	VERTEX += toss * free * (0.8 + 0.4 * own);
+	VERTEX += comb(UV.y);
 	float now = TIME * (0.6 + own * 0.5);
-	VERTEX += (across * sin(now + own * 40.0 + UV.y * 3.0) + NORMAL * sin(now * 0.7 + own * 90.0)) * 0.005 * free;
+	float wave = sin(now + own * 40.0 + UV.y * 3.0);
+	VERTEX += (across * wave + NORMAL * sin(now * 0.7 + own * 90.0) + hair_wind * (0.5 + 0.3 * wave)) * 0.005 * free * (1.0 - 0.5 * wetness);
 	float d = max(0.05, -(MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).z);
 	float half_px = d / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);
-	VERTEX += across * edge * (max(half_px * 0.8, 0.00022) - UV2.x * 0.001);
+	VERTEX += across * edge * (max(half_px * 0.8, 0.00022) - max(UV2.x, 0.0) * 0.001);
 	if (own < 0.72) {                                     // most of them stay dark
 		VERTEX = vec3(0.0);
 	}

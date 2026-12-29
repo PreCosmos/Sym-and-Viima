@@ -73,13 +73,19 @@ vec4 bank(sampler2D strip, vec3 dir, float az, float el, float top, float shift,
 	vec3 n = normalize(right * e.x + upward * e.y - dir * sqrt(max(0.0, 1.0 - dot(e, e))));
 	float w = dot(n, sun_dir) * 0.5 + 0.5;
 	float brush = textureLod(noise, uv * vec2(14.0, 3.0), 0.0).g - 0.5;
-	float lit = smoothstep(0.40, 0.56, w + brush * 0.10) * 0.72 + smoothstep(0.66, 0.80, w + brush * 0.08) * 0.28;
-	lit *= mix(0.72, 1.0, smoothstep(0.0, 0.55, el / top * 2.2));
-	lit *= mix(0.42, 1.0, smoothstep(-0.52, 0.16, n.y + brush * 0.34));       // every billow has a belly, also with the sun behind us
-	vec3 shade = cloud_shade.rgb * mix(0.80, 1.16, smoothstep(0.25, 0.85, n.y * 0.5 + 0.5 + brush * 0.12));
+	// B records height within this particular heap of cloud. Soft reflected
+	// sky underneath, then two sharper planes where the billows catch the sun.
+	float tower = smoothstep(0.02, 0.80, s.b + brush * 0.12);
+	float lit = smoothstep(0.42, 0.51, w + brush * 0.13) * 0.62 + smoothstep(0.66, 0.78, w + brush * 0.10) * 0.38;
+	lit *= mix(0.62, 1.0, tower);
+	lit *= mix(0.34, 1.0, smoothstep(-0.46, 0.16, n.y + brush * 0.34));
+	vec3 shade = cloud_shade.rgb * mix(vec3(0.72, 0.76, 0.88), vec3(1.05, 1.08, 1.15), tower);
+	shade *= mix(0.86, 1.13, smoothstep(0.25, 0.85, n.y * 0.5 + 0.5 + brush * 0.12));
 	vec3 c = mix(shade, cloud_lit.rgb, lit);
 	float ahead = max(dot(dir, sun_dir), 0.0);
 	float thin = 1.0 - smoothstep(0.50, 0.98, s.a);
+	float silver = smoothstep(0.18, 0.66, thin + brush * 0.32) * smoothstep(0.32, 0.72, w);
+	c = mix(c, cloud_lit.rgb * vec3(1.16, 1.09, 1.00), silver * 0.65);
 	c += sun_tone.rgb * thin * thin * pow(ahead, 5.0) * 0.40;
 	c = mix(c, glow.rgb * mix(0.62, 1.25, thin), glow.a * pow(ahead, 6.0) * mix(0.34, 0.92, thin));
 	gate += glow.a * smoothstep(0.90, 0.985, ahead) * 0.42;       // clouds make room for a low sun
@@ -99,8 +105,8 @@ void sky() {
 	}
 
 	float y = clamp(up, 0.0, 1.0);
-	vec3 c = mix(horizon.rgb, middle.rgb, smoothstep(0.0, 0.30, y));
-	c = mix(c, zenith.rgb, smoothstep(0.18, 0.85, y));
+	vec3 c = mix(horizon.rgb, middle.rgb, smoothstep(0.0, 0.32, y));
+	c = mix(c, zenith.rgb, smoothstep(0.14, 0.74, y));
 	float ahead = max(dot(dir, sun_dir), 0.0);
 	float low = 1.0 - smoothstep(0.05, 0.55, sun_dir.y);
 	c = mix(c, sun_tone.rgb, pow(ahead, 5.0) * 0.40 * low * (1.0 - y) * (1.0 - overcast));
@@ -180,8 +186,10 @@ void sky() {
 	if (up > 0.02) {
 		vec2 q = dir.xz / (up + 0.18);
 		float w1 = textureLod(noise, q * vec2(0.055, 0.16) + drift * 1.4, 0.0).r;
-		float w2 = textureLod(noise, q * vec2(0.13, 0.42) + drift * 1.4 + 0.3, 0.0).g;
-		float wisp = smoothstep(0.52, 0.86, w1 * 0.62 + w2 * 0.46) * smoothstep(0.04, 0.35, up) * mix(0.25, 0.70, cover);
+		vec2 stroke = vec2(q.x, q.y + q.x * 0.13 + w1 * 0.27);
+		vec2 texture_ = textureLod(noise, stroke * vec2(0.13, 0.42) + drift * 1.4 + 0.3, 0.0).rg;
+		float wisps = w1 * 0.56 + texture_.r * 0.23 + texture_.g * 0.27;
+		float wisp = smoothstep(0.53, 0.85, wisps) * smoothstep(0.04, 0.35, up) * mix(0.18, 0.45, cover);
 		c = mix(c, mix(cloud_lit.rgb, cloud_shade.rgb, 0.18), wisp * (1.0 - overcast) * (1.0 - 0.72 * stars) * (1.0 - open));
 	}
 
@@ -199,25 +207,38 @@ void sky() {
 		c = mix(c, mix(lid, horizon.rgb, smoothstep(0.35, 0.0, y) * 0.6), overcast);
 	}
 
-	// mountains beyond the valley
+	// Three ridges. Long planes of exposed stone, broken streaks of snow near
+	// the high peaks, and a wash of air between each ridge and the next.
 	for (int i = 0; i < 3; i++) {
 		float k = float(i);
 		float s = 1.0 + k;
 		float ridge = 1.0 - abs(textureLod(noise, vec2(az * s, 0.13 + k * 0.29), 0.0).r * 2.0 - 1.0);
 		float crag = 1.0 - abs(textureLod(noise, vec2(az * s * 3.0, 0.53 + k * 0.21), 0.0).r * 2.0 - 1.0);
 		float top = (0.30 - k * 0.055) * ridge * ridge * (0.72 + 0.28 * crag) + 0.012 * textureLod(noise, vec2(az * s * 9.0, 0.77), 0.0).r + 0.030;
-		float on = smoothstep(top, top - 0.0035, el) * (1.0 - open);
-		vec3 tone = mix(horizon.rgb, hills.rgb, 0.34 + k * 0.22);
-		tone = mix(tone, horizon.rgb, smoothstep(top, top - 0.24, el) * 0.55);
-		tone = mix(tone, glow.rgb, pow(ahead, 7.0) * glow.a * mix(0.62, 0.40, k * 0.5));
-		c = mix(c, tone, on);
+		if (el < top && open < 1.0) {
+			float on = smoothstep(0.0, 0.0035, top - el) * (1.0 - open);
+			float side = dot(right, sun_dir);
+			vec2 slope = vec2(az * s * 5.0 + el * 0.72, el * 0.48 + k * 0.31);
+			float vein = textureLod(noise, slope, 0.0).r;
+			float flake = textureLod(noise, slope * 2.0 + 0.13, 0.0).g;
+			float rock = vein + (flake - 0.5) * 0.33;
+			float face = smoothstep(-0.07, 0.06, (rock - 0.5) * side + 0.12 * sun_dir.y);
+			vec3 tone = mix(horizon.rgb, hills.rgb, 0.48 + k * 0.20);
+			tone *= mix(vec3(0.82, 0.90, 1.00), vec3(1.08, 1.03, 1.00), face * (1.0 - overcast));
+			float frost = smoothstep(0.23, 0.255, el + (rock - 0.5) * 0.13);
+			vec3 snow = mix(cloud_shade.rgb, cloud_lit.rgb, 0.20 + 0.68 * face);
+			tone = mix(tone, snow, frost * 0.86);
+			tone = mix(tone, horizon.rgb, smoothstep(0.0, 0.19, top - el) * 0.55);
+			tone = mix(tone, glow.rgb, pow(ahead, 7.0) * glow.a * mix(0.62, 0.40, k * 0.5));
+			c = mix(c, tone, on);
+		}
 	}
 	if (up < 0.0) {
 		c = mix(c, mix(mix(horizon.rgb, hills.rgb, 0.35), vec3(0.070, 0.106, 0.311), open), smoothstep(0.0, -0.05, up));
 	}
 	if (flash > -0.9) {
 		float s = 0.5 - dir.x * 0.5;
-		float front = exp(-pow((s - flash) * 4.2, 2.0));
+		float front = exp(-17.64 * (s - flash) * (s - flash));
 		float after = smoothstep(flash, flash - 0.65, s) * (1.0 - smoothstep(0.6, 1.5, flash));
 		c += vec3(1.0, 0.84, 0.50) * (front * 0.92 + after * 0.34) * mix(1.0, 0.55, y);
 	}

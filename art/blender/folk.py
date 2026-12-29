@@ -4,6 +4,7 @@ import os
 import sys
 
 from cast import *
+from hairstyles import CUTS
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import folk_looks as looks
@@ -88,7 +89,8 @@ def tail(s, H, name, base, path, n=14, spread=.030, w=.018, tie="#e2b04a", tip=.
 def do_hair(s):
     d, hd, k = s.sp["do"], s.h, s.h.k
     o = hd.o
-    H = Hair(s.hair, hd, s.sp["hair"], s.sp["hair_tip"], s.sp["seed"], whorl=d.get("whorl", (10, 76)))
+    part = CUTS[s.name].part if s.name in CUTS else 10
+    H = Hair(s.hair, hd, s.sp["hair"], s.sp["hair_tip"], s.sp["seed"], whorl=d.get("whorl", (part, 76)))
     r, kind, tie = H.rnd, d["kind"], d.get("tie", "#e2b04a")
     tint = (lambda a: .62 if abs(abs(a) - 26) < 8 else None) if d.get("streak") else None
     if kind != "bald":
@@ -210,11 +212,11 @@ def do_hair(s):
             p = hd.out(aim(a, -8 + r.uniform(-4, 6)), .006)
             v = aim(a, 0)
             H.lock([p, p + (v * .024 + Vector((0, 0, .006))) * k, p + (v * .046 + Vector((0, 0, -.012 + .02 * (i % 2)))) * k], .0170, .012, n=12, root=.7, taper=2.0, twist=r.uniform(-30, 30))
-    if d.get("bangs"):
+    if s.name not in CUTS and d.get("bangs"):
         bangs(H, d["bangs"], d.get("long2", d.get("long", .9)), d.get("m", 1))
         if H.fine:                                   # a few loose hairs in between, or the forehead looks bare
             bangs(H, "wispy", .9, 1, .010)
-    if kind in ("pony", "low_bun", "top_bun", "buns_two", "crown", "braid_side", "braids_two"):
+    if s.name not in CUTS and kind in ("pony", "low_bun", "top_bun", "buns_two", "crown", "braid_side", "braids_two"):
         for m in (1, -1):                              # what comes loose in front of the ears
             L = r.uniform(.05, .11)
             H.lock([hd.out(aim(m * 60, 30), .012), hd.out(aim(m * 70, 6), .020), o + dn(k, m * .117, -.036, -.055), o + dn(k, m * .110, -.044, -.055 - L)], .0095, .007, n=20, root=.5, taper=2.2, twist=m * 22)
@@ -224,7 +226,7 @@ def do_hair(s):
         z = d["tash"]
         for m in (1, -1):
             for x, y, dz in ((.004, -.0660, -.004), (.008, -.0690, -.012)):
-                H.lock([hd.at(m * x, y, .006), hd.at(m * (x + .022 * z), y - .003 + dz * .3, .013), hd.at(m * (x + .042 * z), y + dz * .4 + .004, .010), hd.at(m * (x + .052 * z), y + .010, .008)], .0062 * min(z, 1.2), .006, n=14, root=.7, taper=1.9)
+                H.lock([hd.at(m * x, y, .006), hd.at(m * (x + .022 * z), y - .003 + dz * .3, .013), hd.at(m * (x + .042 * z), y + dz * .4 + .004, .010), hd.at(m * (x + .052 * z), y + .010, .008)], .0062 * min(z, 1.2), .006, n=14, root=.7, taper=1.9, beard=True)
     extras(s, H, d)
 
 
@@ -350,6 +352,68 @@ def extras(s, H, d):
 
 
 # ================================================================= clothes
+def fastening(f, cloth, gap, accent, lace, sleeves):
+    """Two rows of brass buttons, or lacing threaded through the front panels."""
+    tree = cloth.bvh()
+    weight = f.near if sleeves else lambda p: f.b.weight_on("trunk", p)
+    m0 = len(f.mb.v)
+    rows = []
+    for i in range(4):
+        z = lerp(f.waist + .052, f.nk.z - .134, i / 3)
+        x = gap(z) + (.021 if lace else .033)
+        hits = [tree.ray_cast(Vector((sign * x, -1, z)), Y, 1 + f.y0)[0] for sign in (-1, 1)]
+        if any(p is None for p in hits):
+            continue
+        rows.append([p - Y * .006 for p in hits])
+        for p in rows[-1]:
+            r = .0065 if lace else .009
+            f.mb.ball(p, (r, .004, r), "#efb957", 10, 6, mat="metal", w=weight(p))
+            f.mb.ball(p - Y * .004, (r * .54, .0018, r * .54), shade(accent, .66) if lace else "#ffe095", 8, 5, mat="metal", w=weight(p))
+    solid(f.mb, m0)
+    if lace:
+        for lower, upper in zip(rows, rows[1:]):
+            for i in (0, 1):
+                a, b = lower[i], upper[1 - i]
+                mid = a.lerp(b, .5) - Y * (.012 + i * .005)
+                strap(f.mb, [a - Y * .003, mid, b - Y * .003], .0036, .0016, accent, weight, -Y, "cloth", 12)
+
+
+def bow(f, skirt, colour, trim_colour, k):
+    """Folded loops at the back and loose ends lying over the skirt."""
+    q = f.round(32, .017)
+    hips = {"Hips": 1}
+    tree = skirt.bvh()
+    for m in (-1, 1):
+        d = X * m
+        loop = [q, q + (d * .052 + Z * .031 + Y * .020) * k,
+                q + (d * .091 + Z * .017) * k, q + (d * .059 - Z * .006 + Y * .027) * k, q]
+        strap(f.mb, loop, [v * k for v in (.012, .022, .027, .020, .012)], .002, colour, lambda p: hips, Y, "cloth", 24)
+        pts = [q]
+        for i in range(1, 8):
+            x = m * k * (.028 + .006 * i)
+            z = q.z - i * k * (.025 if m > 0 else .019)
+            p = tree.ray_cast(Vector((x, .6, z)), -Y, .6 - f.y0)[0]
+            if p is not None:
+                pts.append(p + Y * .014)
+        if len(pts) > 2:
+            strap(f.mb, pts, [k * v for v in (.013, .020, .023)], .002, colour, f.sw, Y, "cloth", 24)
+    m0 = len(f.mb.v)
+    f.mb.ball(q + Y * .012, (.021 * k, .018 * k, .023 * k), trim_colour, 12, 8, mat="cloth", w=hips)
+    solid(f.mb, m0)
+
+
+def arm_guards(f, sides, leather, edge):
+    """Tapered leather guards, tied at the wrist, on a craftsperson's working arm."""
+    for name, n in (("left", "_L"), ("right", "_R")):
+        if sides not in (name, "both"):
+            continue
+        c, d = f.on_arm(n, .856)
+        w = {"LowerArm" + n: 1}
+        profile = [(-.004, -.048), (.005, -.048), (.007, -.043), (.006, -.035), (.010, .041), (.012, .049), (.009, .055), (-.004, .055)]
+        wrap(f.mb, [f.b.tree], c, d, profile, lambda p: edge if abs((p - c).dot(d)) > .038 else leather,
+             w, "leather", 36, miss=.032, far=.075)
+
+
 def do_wear(s):
     o, f = s.sp["fit"], Fit(s)
     J, w, nk = s.b.J, f.waist, f.nk
@@ -357,10 +421,11 @@ def do_wear(s):
     top = {"low": az + .070, "mid": lerp(az, kz, .52), "tall": kz - .075}[o["boots"][0]]
     blend_ = lambda c, z0, z1: (lambda p, n: mix(c, shade(c, .84), smooth(z0, z1, p.z)))
     sleeve = o["shirt"][1]
+    band = "trim_" + o.get("motif", "plain")
+    cuff = o.get("turnback", .015)
     hem, bare = None, True
     if o.get("trousers"):
-        low = top
-        f.trousers(low, o["trousers"][0], room=.018)
+        f.trousers(top, o["trousers"][0], room=o.get("room", .018))
         bare = False
     elif o.get("hose"):
         f.trousers(top, o["hose"], room=.0, grow=.01, up=kz + .100 if o.get("shorts") else lerp(kz, w, .42) if o.get("skirt") and o["skirt"][2] > .25 else 9.0)
@@ -372,31 +437,47 @@ def do_wear(s):
         f.shorts(kz + .040, o["shorts"], room=.026)
     coat, vest = o.get("coat"), None if o.get("shawl") else o.get("vest")
     open_ = coat or vest
-    sh = f.shirt(sleeve=.05 if coat else sleeve, neck=.050, dip=.026 if not o.get("scarf") else .010, loose=.011, wide=.018 if sleeve > .5 else .012, puff=.002 if vest else .008 if not o.get("skirt") else .004, tight=.5 < sleeve and not coat, grow=.05)
+    sh = f.shirt(sleeve=.05 if coat else sleeve, neck=.050, dip=.026 if not o.get("scarf") else .010, loose=.011,
+                 wide=.018 if sleeve > .5 else .012, puff=.002 if vest else .008 if not o.get("skirt") else .004,
+                 tight=.5 < sleeve and not coat, grow=.05, gather=o.get("gather", 0))
     if not open_:
         sh.emit(s.body, blend_(o["shirt"][0], nk.z, w), s.near, soft_n=2, back=False)
     if not coat:
-        f.cuffs(sh, sleeve if sleeve < 1 else 1.0, o["shirt"][2], wide=.015, fat=1.5)
+        f.cuffs(sh, min(sleeve, 1.0), o["shirt"][2], wide=cuff, fat=1.5)
     if o.get("skirt"):
         c0, c1, hem_, tr = o["skirt"]
         hem = lerp(az, w, hem_ * .62 + .02)
-        sk = f.skirt(w + .010, hem, max(.200, f.round_hips + .075), lambda p, n: mix(c0, c1, smooth(w, hem, p.z)), folds=(12, .05), petti=.16 if hem_ < .5 else None, over=(f.worn[0],) if not bare else (), frames=26)
+        flare = o.get("flare", .075)
+        def edge_height(a):
+            petals = o.get("petals", 0)
+            scallop = .022 * (1 - math.cos(a * petals))
+            return hem + scallop + o.get("train", 0) * (.5 + .5 * math.cos(a))
+        wide = max(.188, f.round_hips + flare)
+        sk = f.skirt(w + .010, edge_height, wide, lambda p, n: mix(c0, c1, smooth(w, hem, p.z)),
+                     folds=(o.get("pleats", 12), .032 + .29 * flare), petti=wide * .70 if hem_ < .5 else None,
+                     over=(f.worn[0],) if not bare else (), frames=26)
         for r in sk.loops():
             if sk.v[r[0]].z < w - .08:
-                trim(s.body, sk, r, .022, tr, f.sw, ("trim_wave", "trim_leaf", "trim_diamond", "trim_sun")[s.sp["seed"] % 4], repeat=.060, smooth_n=2)
+                trim(s.body, sk, r, .020 + .095 * flare, tr, f.sw, band, repeat=.069, smooth_n=2, edge=shade(c1, .73))
     if open_:
-        gap = lambda z: lerp(.032, .060, smooth(w + .06, nk.z - .02, z))
-        band = ("trim_leaf", "trim_diamond", "trim_sun", "trim_wave")[s.sp["seed"] % 4]
+        gap = lambda z: lerp(.020 if o.get("lace") else .032, .060, smooth(w + .06, nk.z - .02, z))
         if coat:
-            f.coat(blend_(coat[0], nk.z, w), coat[1], gap, w + .004, sleeve=.98, off=.0230, band=band, wide=.006, under=sh, inner=shade(coat[1], .9))
+            ve = f.coat(blend_(coat[0], nk.z, w), coat[1], gap, w + .004, sleeve=.98, off=.0230, band=band, wide=.006, under=sh, inner=shade(coat[1], .9))
+            f.cuffs(ve, .98, coat[1], wide=cuff, mat=band, fat=1.35)
         else:
             ve = f.coat(blend_(vest[0], nk.z, w), vest[1], gap, w + .004, off=.0200, under=sh, band=band)
         sh.emit(s.body, o["shirt"][0], s.near if coat else s.b.tucked(s.near, ve.bvh()), soft_n=2, back=False)
+        if o.get("brass") or o.get("lace"):
+            fastening(f, ve, gap, open_[1], o.get("lace"), coat)
         if coat and coat[2] > .35:
-            f.tails(w + .018, lerp(az, w, 1 - coat[2]), 26, f.round_hips + .115, blend_(coat[0], w, kz), coat[1], band=band, folds=(9, .04), inner=shade(coat[1], .9), over=(f.worn[0],) if not bare else (), gap=.020)
+            f.tails(w + .018, lerp(az, w, 1 - coat[2]), o.get("tail_open", 26), f.round_hips + o.get("tail_extra", .115),
+                    blend_(coat[0], w, kz), coat[1], band=band, folds=(9, .04), inner=shade(coat[1], .9), over=(f.worn[0],) if not bare else (), gap=.020)
     if o.get("apron"):
         c, edge = o["apron"]
-        f.apron(blend_(c, nk.z, kz), nk.z - .110, max(kz + .02, (hem or 0) + .07), f.wx * 1.03, bib=.082, off=.018, pocket=shade(c, .93), edge=edge)
+        f.apron(blend_(c, nk.z, kz), nk.z - .110, max(kz + .02, (hem or 0) + .07), f.wx * 1.03, bib=o.get("bib", .082),
+                off=.018, pocket=shade(c, .87), edge=edge, curve=o.get("curve", 0))
+    if o.get("guard"):
+        arm_guards(f, o["guard"], o["belt"], o["shirt"][2])
     if o.get("braces"):
         t1 = f.outer(skin=False)
         # clear of the folds of the shirt
@@ -409,7 +490,12 @@ def do_wear(s):
                 pts.append((h or c + v * .08) + v * .004)
             pts.append(f.hug(t1, Vector((m * -.045, f.y0 + .1, w + .02)), .004))
             strap(s.body, f.ride(t1, pts, .0120), .0120, .0032, o["braces"], s.near, lambda p: Vector((0, p.y - f.y0, .06 if p.z < nk.z - .02 else .2)).normalized(), "leather", 60)
-    f.belt(w + .002, o["belt"], high=.032, fat=.0085, buckle="#e2b04a" if s.sp["seed"] % 3 else None, mat="leather" if s.sp["seed"] % 3 else "cloth")
+    if o.get("sash"):
+        f.belt(w + .002, o["belt"], high=o["sash"], fat=.0085, mat=band, buckle=None)
+        if o.get("petals") and not coat and not o.get("apron"):
+            bow(f, sk, o["belt"], o["skirt"][3], f.k)
+    else:
+        f.belt(w + .002, o["belt"], high=.032 * f.k, fat=.0085)
     if o.get("pouch"):
         f.pouch(-13, o["pouch"])
         if s.sp["seed"] % 2:
@@ -418,7 +504,8 @@ def do_wear(s):
         a, b, c = o["shawl"]
         f.shawl([a, a, b, a, c, a], wide=.232, drop=.180, point=.55, edge=c)
     if o.get("scarf"):
-        f.scarf(o["scarf"], tails=((.024, -.004, -.060, .014), (-.020, -.004, -.050, .013)), fat=.88)
+        k = o.get("scarf_size", .88)
+        f.scarf(o["scarf"], tails=((.031 * k, -.006, -.086 * k, .017 * k), (-.024 * k, -.004, -.058 * k, .015 * k)), fat=k, stripes=o.get("stripe"))
     boots(s, top, o["boots"][1], shade(o["boots"][1], .55), shade(o["boots"][1], 1.25), straps=o["boots"][0] == "tall")
     if not bare:
         legs = True

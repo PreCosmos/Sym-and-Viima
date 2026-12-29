@@ -98,7 +98,7 @@ class Fit:
         return path
 
     # ---------------------------------------------------------------- pieces
-    def shirt(s, sleeve=1.0, neck=.050, dip=.0, loose=.0095, wide=.019, puff=.010, grow=.085, tuck=.035, tight=True):
+    def shirt(s, sleeve=1.0, neck=.050, dip=.0, loose=.0095, wide=.019, puff=.010, grow=.085, tuck=.035, tight=True, gather=0):
         J, nk, waist = s.J, s.nk, s.waist
 
         def push(p, n):
@@ -106,6 +106,10 @@ class Fit:
             t = smooth(s.sx, J["elbow_L"].x, ax)
             cuff = smooth(sleeve - .16, sleeve - .02, s.arm(p)) if ax > s.sx and tight else 0
             pf = puff * smooth(waist, waist + .04, p.z) * smooth(waist + .13, waist + .05, p.z) * (ax < s.sx)
+            if gather and ax > s.sx:
+                # Extra material above the cuff, gathered back into the band.
+                u = s.arm(p)
+                pf += gather * smooth(s.sx, s.sx + .044, ax) * smooth(0, .14, u) * smooth(sleeve, sleeve - .11, u)
             return p + n * (lerp(loose + wide * t, .0045, cuff) + pf)
 
         def keep(p):
@@ -257,7 +261,7 @@ class Fit:
         s.worn.append(sk)
         return sk
 
-    def apron(s, col, top, low, half, bib=.075, off=.010, pocket=None, straps=True, edge=None):
+    def apron(s, col, top, low, half, bib=.075, off=.010, pocket=None, straps=True, edge=None, curve=0):
         """Hangs from the widest point of whoever wears it."""
         t0 = s.outer()
         waist = s.waist
@@ -266,7 +270,7 @@ class Fit:
         ys = {}
 
         def at(t, u):
-            z = lerp(top, low, t)
+            z = lerp(top, low, t) + curve * u ** 4 * smooth(.68, 1, t)
             x = u * width(z)
             j = round((u + 1) * segs / 2)
             c = s.axis(z)
@@ -309,6 +313,14 @@ class Fit:
                 pk = Sheet([p + Vector((0, -.0045, 0)) for r in g for p in r], [(i * 5 + j, (i + 1) * 5 + j, (i + 1) * 5 + j + 1, i * 5 + j + 1) for i in range(3) for j in range(4)])
                 pk.f = [x[::-1] for x in pk.f] if pk.normals()[7].y > 0 else pk.f
                 pk.emit(s.mb, pocket, s.sw, thick=.0030)
+                if curve:
+                    # The turned opening and two tacks follow the pocket's own weights.
+                    pts = [p - Y * .002 for p in pk.v[:5]]
+                    strap(s.mb, pts, .004, .0018, edge or pocket, s.sw, -Y, "cloth", 12)
+                    m0 = len(s.mb.v)
+                    for p in (pts[0], pts[-1]):
+                        s.mb.ball(p - Y * .002, (.0034, .0017, .0034), "#edbd65", 8, 5, mat="metal", w=s.sw(p))
+                    solid(s.mb, m0)
         return ap
 
     def shawl(s, cols, wide=.27, drop=.30, point=.0, rows=26, mat="wool", frames=34, grow=0.0, neck=.072, high=.036, bend=.6, edge=None, open_=False):
@@ -644,20 +656,24 @@ def beard(s, H, length=.085, full=1.0, col=None):
         for j in range(segs):
             q = (ids[i][j], ids[i + 1][j], ids[i + 1][j + 1], ids[i][j + 1])
             H.mb.face(q, "hair")
-    for lay, (lower, n, w, root) in enumerate(((27, 15, .0165, .7), (14, 21, .0150, .6), (2, 27, .0128, .34))):
+    # Broad undercoat, then overlapping, finer groups. The outer hairs emerge
+    # from the skin and sweep inward below the cheek instead of hanging in rows.
+    for lay, (lower, n, w, root) in enumerate(((25, 19, .013, .7), (13, 30, .0105, .58), (2, 52, .0066, .48))):
         for i in range(n):
             t = max(-1, min(1, lerp(-1, 1, (i + .5 * (lay % 2)) / (n - 1 + .5 * (lay % 2))) + r.uniform(-.018, .018)))
             a = abs(t)
-            d = edge(t, lower)
-            p = hd.out(d, .0005 + .0022 * lay)
+            d = edge(t, lower + r.uniform(-3.2, 3.2))
+            p = hd.out(d, .0003 if lay < 2 else -.001)
             flat = Vector((d.x, d.y, 0)).normalized()
             L = length * lerp(1, .56, smooth(.08, .85, a)) * r.uniform(.90 - .16 * a, 1.08 + .16 * a) * (.80, .92, 1)[lay]
-            way = (Vector((-d.x * .30 * (1 - a), 0, -1)) + Vector((0, -.42, 0)) * smooth(.35, .9, a)).normalized()
-            pts = [p, p + (flat * .0085 * full + way * L * .40) * k, p + (flat * .0060 * full * (1 - .7 * a) + way * L) * k]
-            H.lock(pts, w * lerp(1, .82, a), .0085 * full, n=11, root=root, taper=2.1, twist=r.uniform(-14, 14))
+            way = Vector((-d.x * (.13 + .48 * (1 - a)) + r.uniform(-.08, .08), -.48 * smooth(.35, .9, a), -1)).normalized()
+            arch = flat * (.0060 + .0029 * lay) * full
+            pts = [p, p + (arch * .73 + way * L * .22) * k, p + (arch + way * L * .53) * k,
+                   p + (arch * (.64 - .35 * a) + way * L) * k]
+            H.lock(pts, w * lerp(1, .84, a), (.007, .005, .0031)[lay] * full, n=13, root=root, taper=2.5, twist=r.uniform(-20, 20), beard=True)
     for m in (1, -1):                             # moustache
         for j, (x, z, dz) in enumerate(((.005, -.0660, -.013), (.010, -.0680, -.021), (.003, -.0640, -.006))):
-            H.lock([hd.at(m * x, z, .005), hd.at(m * (x + .023), z - .002 + dz * .2, .012), hd.at(m * (x + .047), z + dz, .007)], .0076, .0062, n=12, root=.72, taper=1.9)
+            H.lock([hd.at(m * x, z, .001), hd.at(m * (x + .023), z - .002 + dz * .2, .012), hd.at(m * (x + .047), z + dz, .007)], .0076, .0062, n=12, root=.72, taper=1.9, beard=True)
 
 
 def curls(H, pts, size, w=None):

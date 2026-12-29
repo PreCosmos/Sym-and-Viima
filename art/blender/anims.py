@@ -324,20 +324,24 @@ class Figure:
         h0 = u1.cross(Vector((0, back, 0)))
         return tuple(frame3(w, hinge) @ frame3(u, h0).transposed() for w, u in ((K - P0, u1), (P0 + d * L - K, u2)))
 
+    def foot_goal(s, n, g):
+        kind, x, y, z, yaw, pitch = g[:6]
+        turn = Matrix.Rotation(RAD(yaw), 3, "Z")
+        F = turn @ Matrix.Rotation(RAD(pitch), 3, "X")
+        at = Vector((x, y, z)) * s.k
+        if kind == "sole":             # roll over the ball of the foot, or over the heel
+            A, ball = s.h["Foot" + n], s.h["Toes" + n]
+            piv = Vector((ball.x, ball.y, 0)) if pitch > 0 else Vector((A.x, A.y + .045 * s.k, 0))
+            at += turn @ (piv - Vector((A.x, A.y, 0))) + F @ (A - piv)
+        return at, F
+
     def leg(s, n, pose, D, X, Q, put):
         up, lo, ft = "UpperLeg" + n, "LowerLeg" + n, "Foot" + n
         g = pose.get("Step" + n)
         w = pose.get("w:Step" + n, 1.0 if g else 0.0)
-        A = s.h[ft]
         fk = [rot(*pose.get(b, (0, 0, 0))) for b in (up, lo, ft)]
         if w > 0:
-            kind, x, y, z, yaw, pitch = g[:6]
-            F = Matrix.Rotation(RAD(yaw), 3, "Z") @ Matrix.Rotation(RAD(pitch), 3, "X")
-            at = Vector((x, y, z)) * s.k
-            if kind == "sole":             # roll over the ball of the foot, or over the heel
-                ball = s.h["Toes" + n]
-                piv = Vector((ball.x, ball.y, 0)) if pitch > 0 else Vector((A.x, A.y + .045 * s.k, 0))
-                at += Matrix.Rotation(RAD(yaw), 3, "Z") @ (piv - Vector((A.x, A.y, 0))) + F @ (A - piv)
+            at, F = s.foot_goal(n, g)
             P0 = X["Hips"] + D["Hips"] @ (s.h[up] - s.h["Hips"])
             U, Lw = s.bend(up, lo, ft, P0, at, g[6:9], 1)
             ik = [D["Hips"].transposed() @ U, U.transposed() @ Lw, Lw.transposed() @ F]
@@ -442,8 +446,35 @@ def carried(kind, c=0.0):
     return {b: r for b, r in h.items() if b[0] in "GC"}, ()
 
 
+def load_steps(F, keys):
+    """Make room for both legs before solving them. Otherwise a wide stride or a
+    short shin leaves the heel hanging in midair at the instant of contact."""
+    frames = len(keys) - 1
+    need = []
+    length = (F.thigh + F.shin) * .996    # knees still slightly bent under load
+    for i, pose in keys[:-1]:
+        h = F.h["Hips"]
+        at = h + Vector(pose["loc"]) * F.k
+        hips = rot(*pose["Hips"])
+        down = 0
+        for n in ("_L", "_R"):
+            g = pose["Step" + n]
+            if g[3] >= .11:
+                continue
+            offset = at + hips @ (F.h["UpperLeg" + n] - h) - F.foot_goal(n, g)[0]
+            reach = math.sqrt(max(0, length ** 2 - offset.x ** 2 - offset.y ** 2))
+            down = max(down, (offset.z - reach) * smooth(.11, .065, g[3]) / F.k)
+        need.append(down)
+    # Spread the weight over the approach and release, wrapping through frame zero.
+    for i, pose in keys:
+        down = max(d * smooth(.23, 0, min(abs(i - j), frames - abs(i - j)) / frames) for j, d in enumerate(need))
+        x, y, z = pose["loc"]
+        pose["loc"] = (x, y, z - down)
+    return keys
+
+
 def walk(F, frames=24, speed=1.45, swing=24, lift=.05, sway=.016, bob=.013, bounce=0.0, stoop=0, roll=1.0, width=.066, toes=3, arms=13, bent=-22, hand=7, nod=0,
-         duty=.62, heel=-21, push=50, twist=1.0, carry="swing", hop=0.0, tip=0.0, sink=0.0, limp=0.0, tiltw=0.0, post=None):
+         duty=.55, heel=-21, push=50, twist=1.0, carry="swing", hop=0.0, tip=0.0, sink=0.0, limp=0.0, tiltw=0.0, post=None):
     """One foot rolls heel to toe while the other swings; matched to the ground. The weight
     leads, the shoulders answer the hips, and forearm and hand come after the arm.
 
@@ -452,7 +483,8 @@ def walk(F, frames=24, speed=1.45, swing=24, lift=.05, sway=.016, bob=.013, boun
     foot lands and leaves. hop: metres off the ground in every step. tip: never puts the heels down. limp: one
     side is slower than the other. carry: what the hands do meanwhile."""
     stride = speed * frames / 24
-    front = -.445 * duty * stride
+    duty = min(duty, .90 / stride)
+    front = -.412 * duty * stride
     held, free = carried(carry)
     post = post or {}
 
@@ -460,13 +492,14 @@ def walk(F, frames=24, speed=1.45, swing=24, lift=.05, sway=.016, bob=.013, boun
         p %= 1
         if p < duty:
             y = front + stride * p
-            pitch = heel * (1 - smooth(0, .085, p)) + push * smooth(duty * .55, duty + .02, p) ** 1.5
-            return y, 0, max(tip, pitch)
+            pitch = heel * (1 - smooth(0, .10, p)) + push * smooth(duty * .50, duty + .035, p) ** 1.45
+            return y, 0, max(tip, pitch) if tip else pitch
         t = (p - duty) / (1 - duty)
-        y = lerp(front + stride * duty, front, smooth(0, 1, t) * .72 + t * .28)
-        top = push * 1.16
-        pitch = lerp(max(tip, push * .96), top, smooth(0, .22, t)) if t < .22 else lerp(top, heel, smooth(.22, .92, t))
-        return y, lift * math.sin(math.pi * t) ** 1.3 + .012 * math.sin(math.pi * t), pitch
+        # Match ground speed at both ends, including the little sweep back before the heel lands.
+        y = front + stride * (p - smooth(0, 1, t))
+        top = push * 1.06
+        pitch = lerp(max(tip, push * .96), top, smooth(0, .22, t)) if t < .22 else lerp(top, max(tip, heel) if tip else heel, smooth(.22, .86, t))
+        return y, lift * math.sin(math.pi * t) ** 1.35 * (.92 - .5 * t), pitch
     wave = lambda x: math.cos(TAU * x)
     keys = []
     for i in range(frames + 1):
@@ -476,9 +509,9 @@ def walk(F, frames=24, speed=1.45, swing=24, lift=.05, sway=.016, bob=.013, boun
         up = -math.cos(2 * TAU * (p - .06)) + bounce * .45 * math.cos(4 * TAU * (p - .02))
         air = hop * max(0, math.cos(2 * TAU * (p - duty * .5 - .02))) ** .8 if hop else 0
         drag = limp * math.sin(TAU * (p - .1))
-        k = dict(loc=(sway * math.sin(TAU * (p - .06)), -.010, -.020 - sink + bob * up + air - .012 * drag + (.045 if tip else 0)),
-                 Hips=(3 + stoop * .25 + .8 * math.cos(2 * TAU * (p - .02)), -3.2 * s * roll, -7.5 * c * twist), Spine=(1 + stoop * .35, 2.0 * s * roll, 6 * late * twist),
-                 Chest=(1 + stoop * .40 - .9 * math.cos(2 * TAU * (p - .10)) + 2.5 * drag, 1.9 * s * roll, 9.5 * later * (.7 + .3 * roll) * twist),
+        k = dict(loc=(sway * math.sin(TAU * (p - .06)), -.010, -.016 - sink + .72 * bob * up + air - .012 * drag + (.045 if tip else 0)),
+                 Hips=(3 + stoop * .25 + .8 * math.cos(2 * TAU * (p - .02)), -3.2 * s * roll, -7.5 * c * twist), Spine=(1 + stoop * .35, 2.0 * s * roll, 5 * late * twist),
+                 Chest=(1 + stoop * .40 - .9 * math.cos(2 * TAU * (p - .10)) + 2.5 * drag, 1.9 * s * roll, 8 * later * (.7 + .3 * roll) * twist),
                  Neck=(-1 - stoop * .3, 0, -4 * later * twist), Head=(-3 - stoop * .4 + (.9 + nod) * math.cos(2 * TAU * (p - .15)), (-.7 * roll + tiltw) * s, -4.5 * later * twist), **held)
         for b, r in post.items():
             if b in ("Neck", "Head", "Lift"):
@@ -488,39 +521,57 @@ def walk(F, frames=24, speed=1.45, swing=24, lift=.05, sway=.016, bob=.013, boun
             a, fore, wrist = wave(q - .02), wave(q - .09), wave(q - .17)
             k["Step" + n] = step(width, y, z + air, toes, pitch, (.05 + toes * .008, -1, 0))
             if n in free:
-                k["UpperArm" + n] = (1 - stoop * .5 + swing * (a if a > 0 else a * .74), arms * m, 0)
-                k["LowerArm" + n] = (bent * .62 - swing * .16 * (1 - fore), 0, -13 * m)
-                k["Hand" + n] = (4 - hand * .6 * wrist, 0, 6 * m)
-                k["Curl" + n] = .26 - .04 * wrist
+                k["UpperArm" + n] = (1 - stoop * .5 + swing * .73 * (a if a > 0 else a * .78), (arms - .7 - abs(a) * swing * .08) * m, 0)
+                k["LowerArm" + n] = (bent * .62 - swing * .20 * (1 - fore), 0, (-13 + 4 * fore) * m)
+                k["Hand" + n] = (4 - hand * .6 * wrist, hand * .65 * m * wave(q - .20), (6 + 4 * wrist) * m)
+                k["Curl" + n] = .23 - .065 * wrist
         keys.append((i, P(**k)))
-    return keys
+    return load_steps(F, keys)
 
 
-def run(F, frames=16, stride=2.75, duty=.30, lean=0, swing=44, high=1.0, fold=-82, width=.055, spread=14, roll=1.0, carry="swing", heavy=1.0):
+def run(F, frames=16, stride=2.75, duty=.26, lean=0, swing=44, high=1.0, fold=-82, width=.055, spread=14, roll=1.0, carry="swing", heavy=1.0, sprint=False):
     """spread: arms in towards the body, or (below 0) away from it. heavy: how far the hips fall at every step."""
     reach = stride / 2.75
-    front = -.33 * reach ** .7
+    duty = min(duty, .75 / stride)
+    front = -.249 * reach ** .60
     held, free = carried(carry)
+    # Heel folds up behind the seat, knee comes through first, then the lower leg
+    # reaches out and starts pulling back before landing. Horizontal speed at both
+    # joins equals the ground speed in the planted part of this stride.
+    back = front + stride * duty
+    # These are distances from the sole. Rolling over the ball already raises
+    # the ankle, so the heel peaks *behind* the hip and descends before passing it.
+    out = -front + .073 * reach
+    drive = .045 if sprint else 0
+    land = -3 if sprint else -7
+    flight = Curve([0, .15, .29, .41, .54, .67, .78, .90, 1], [
+        (back, 0, 52), (back + .126 * reach, .133 + drive, 75), (.54 * reach, .19 + drive, 81),
+        (.36 * reach, .187 + drive, 70), (.126 * reach, .106 + drive, 45),
+        (-.095 * reach, .058 + drive, 16), (-out * .76, .043 + drive * .68, 0),
+        (-out, .043 + drive * .33, land), (front, 0, land)], False)
+    flight.ms[0] = (stride * (1 - duty), .92, 134)
+    flight.ms[-1] = (stride * (1 - duty), -.78, 0)
 
     def foot(p):
         p %= 1
         if p < duty:
-            return front + stride * p, 0, -9 * (1 - smooth(0, .05, p)) + 56 * smooth(.12, duty + .01, p) ** 1.3
+            return front + stride * p, 0, land * (1 - smooth(0, duty * .29, p)) + 52 * smooth(.39, 1, p / duty) ** 1.45
         t = (p - duty) / (1 - duty)
-        y = sample([front + stride * duty, .62 * reach, .30 * reach, -.18 * reach, -.47 * reach, -.45 * reach, front], t)
-        up = sample([0, .20, .31, .24, .13, .06, 0], t) * high
-        return y, up, sample([56, 84, 70, 26, 0, -10, -9], t)
+        y, up, pitch = flight(t)
+        return y, up * high, pitch
     wave = lambda x: math.cos(TAU * x)
     keys = []
     for i in range(frames + 1):
         p = i / frames
-        c, s, late = wave(p - .04), math.sin(TAU * (p - .04)), wave(p - .08)
-        k = dict(loc=(.012 * s * roll, -.02, -.040 - .010 * (heavy - 1) + .036 * heavy * math.cos(2 * TAU * (p - .41))), Hips=(9 + lean * .4 + 1.5 * math.cos(2 * TAU * (p - .1)), -2.6 * s * roll, -10 * c),
-                 Spine=(6 + lean * .3, 1.4 * s * roll, 9 * c), Chest=(5 + lean * .3 - 1.6 * heavy * math.cos(2 * TAU * (p - .18)), 1.4 * s * roll, 16 * late),
-                 Neck=(-6 - lean * .4, 0, -7 * late), Head=(-10 - lean * .5 + 1.8 * math.cos(2 * TAU * (p - .24)), 0, -8.5 * late), **held)
+        c, s, late = wave(p + .075), math.sin(TAU * (p + .04)), wave(p + .035)
+        load = math.cos(2 * TAU * (p - duty * .49))
+        k = dict(loc=(.014 * s * roll, -.009, -.039 - .009 * (heavy - 1) - .031 * heavy * load),
+                 Hips=(5 + lean * .32 + .95 * load, -2.5 * s * roll, -8 * c),
+                 Spine=(3 + lean * .27, 1.6 * s * roll, 7 * c), Chest=(2 + lean * .23 - .85 * heavy * math.cos(2 * TAU * (p - .15)), 1.9 * s * roll, 10 * late),
+                 Neck=(-3 - lean * .3, 0, -4 * late), Head=(-5 - lean * .4 + .95 * math.cos(2 * TAU * (p - .2)), -.6 * s, -5 * late), **held)
         for n, q, m in (("_L", p, 1), ("_R", p + .5, -1)):
             y, z, pitch = foot(q)
-            a, fore = wave(q - .04), wave(q - .11)
+            a, fore = wave(q + .055), wave(q - .015)
             k["Step" + n] = step(width, y, z, 0, pitch, (.03, -1, 0))
             if carry == "wings":
                 k["UpperArm" + n] = (6 + 5 * a, (-66 + 9 * s * m) * m, 0)
@@ -528,12 +579,12 @@ def run(F, frames=16, stride=2.75, duty=.30, lean=0, swing=44, high=1.0, fold=-8
                 k["Hand" + n] = (-12, 0, 60 * m)
                 k["Curl" + n] = .02
             elif n in free:
-                k["UpperArm" + n] = (8 + swing * (a if a > 0 else a * .72), spread * m, 0)
-                k["LowerArm" + n] = (fold + 12 * fore, 0, (-34 if spread > -30 else -8) * m)
-                k["Hand" + n] = (6 - 5 * wave(q - .2), 0, (8 if spread > -30 else 45) * m)
-                k["Curl" + n] = .70 if spread > -30 else .06
+                k["UpperArm" + n] = (1.5 + swing * .72 * a - lean * .37, (spread + 2.0 - 1.2 * a) * m, 0)
+                k["LowerArm" + n] = (fold - 9 + 5 * fore, 0, (-25 + 4 * fore if spread > -30 else -8) * m)
+                k["Hand" + n] = (6 - 5 * wave(q - .2), 6 * m * wave(q - .17), (8 if spread > -30 else 45) * m)
+                k["Curl" + n] = .65 - .08 * wave(q - .22) if spread > -30 else .06
         keys.append((i, P(**k)))
-    return keys
+    return load_steps(F, keys)
 
 
 def paces(F, m):
@@ -680,17 +731,20 @@ def clips(F, kind="loose", who=""):
                       (232, P(**nudge(S, Chest=(-1.4, 0, -.4), Head=(.6, .4, -1.2), loc=(.002, 0, .003)))), (264, P(**S))],
         "walk_loop": walk(F, **m["walk"], post=m["post"]),
         "run_loop": run(F, **m["run"]),
-        "sprint_loop": run(F, **{**m["run"], "frames": max(9, m["run"].get("frames", 16) - 2), "stride": m["run"].get("stride", 2.75) * 1.16, "duty": .26, "lean": m["run"].get("lean", 0) + 9,
+        "sprint_loop": run(F, **{**m["run"], "frames": max(9, m["run"].get("frames", 16) - 2), "stride": m["run"].get("stride", 2.75) * 1.16, "duty": .23, "sprint": True, "lean": m["run"].get("lean", 0) + 9,
                                  "swing": m["run"].get("swing", 44) * 1.27, "high": m["run"].get("high", 1.0) * 1.12, "fold": m["run"].get("fold", -82) - 10}),
         # Off the ground: pushed off, gathered up, and already looking for the floor again.
-        "jump": [(0, P(loc=(0, -.02, .02), Hips=(7, 0, 0), Spine=(3, 0, 0), Chest=(-5, 0, 0), Head=(-9, 0, 0), UpperArm=(-46, 4, 0), LowerArm=(-46, 0, 0), Curl=.35,
+        "jump": [(0, P(loc=(0, -.02, .02), Hips=(7, 0, -6), Spine=(3, 0, 5), Chest=(-5, -2, 8), Head=(-9, 2, -7), UpperArm_L=(-16, 5, 2), UpperArm_R=(-55, -4, 0), LowerArm=(-46, 0, 0), Curl=.35,
                        UpperLeg_L=(-20, 2, 0), LowerLeg_L=(34, 0, 0), Foot_L=(30, 0, 0), UpperLeg_R=(17, -2, 0), LowerLeg_R=(14, 0, 0), Foot_R=(46, 0, 0))),
-                 (6, P(loc=(0, -.01, .05), Hips=(9, 0, 0), Spine=(6, 0, 0), Chest=(3, 0, 0), Head=(-10, 0, 0), UpperArm=(-26, -20, 0), LowerArm=(-40, 0, 0), Curl=.22,
+                 (6, P(loc=(0, -.01, .05), Hips=(9, -3, -9), Spine=(6, 1, 8), Chest=(3, -3, 10), Head=(-10, 4, -9),
+                       UpperArm_L=(11, -23, 0), UpperArm_R=(-48, 4, 0), LowerArm_L=(-28, 0, 0), LowerArm_R=(-52, 0, 0), Hand=(-10, 7, 12), Curl_L=.08, Curl_R=.29,
                        UpperLeg_L=(-58, 3, 0), LowerLeg_L=(84, 0, 0), Foot_L=(16, 0, 0), UpperLeg_R=(-6, -2, 0), LowerLeg_R=(62, 0, 0), Foot_R=(34, 0, 0))),
-                 (12, P(loc=(0, .0, .02), Hips=(6, 0, 0), Spine=(7, 0, 0), Chest=(6, 0, 0), Head=(-4, 0, 0), UpperArm=(2, -30, 0), LowerArm=(-32, 0, 0), Curl=.12,
+                 (12, P(loc=(0, .0, .02), Hips=(6, -1, -3), Spine=(7, 0, 3), Chest=(6, -2, 4), Head=(-4, 2, -4),
+                        UpperArm_L=(12, -32, 0), UpperArm_R=(-10, 25, 0), LowerArm=(-32, 0, 0), Hand=(4, -9, 26), Curl=.08,
                        UpperLeg_L=(-40, 3, 0), LowerLeg_L=(40, 0, 0), Foot_L=(-4, 0, 0), UpperLeg_R=(-22, -2, 0), LowerLeg_R=(46, 0, 0), Foot_R=(12, 0, 0))),
-                 (16, P(loc=(0, .01, .0), Hips=(6, 0, 0), Spine=(8, 0, 0), Chest=(7, 0, 0), Head=(-2, 0, 0), UpperArm=(8, -20, 0), LowerArm=(-30, 0, 0), Curl=.12,
-                       UpperLeg_L=(-30, 3, 0), LowerLeg_L=(24, 0, 0), Foot_L=(-6, 0, 0), UpperLeg_R=(-20, -2, 0), LowerLeg_R=(30, 0, 0), Foot_R=(2, 0, 0)))],
+                 (16, P(loc=(0, -.01, -.055), Hips=(6, 0, -3), Spine=(8, 0, 2), Chest=(7, 0, 4), Head=(-6, 0, -3), UpperArm=(8, -20, 0), LowerArm=(-30, 0, 0), Hand=(10, 2, 15), Curl=.15,
+                        UpperLeg_L=(-39, 3, 0), LowerLeg_L=(38, 0, 0), Foot_L=(-9, 0, 0), UpperLeg_R=(-18, -2, 0), LowerLeg_R=(32, 0, 0), Foot_R=(1, 0, 0),
+                        Step_L=step(.11, -.16, 0, 7, -4), Step_R=step(.10, .09, 0, 9, 9)))],
         # What people do when they have nothing to do.
         "glance": [(0, P(**S)), (14, P(**nudge(S, Chest=(0, 0, 7), Neck=(0, 0, 10), Head=(-3, 2, 24), loc=(.010, 0, 0)))), (40, P(**nudge(S, Chest=(0, 0, 8), Neck=(0, 0, 10), Head=(1, 3, 25), loc=(.011, 0, 0)))),
                    (58, P(**nudge(S, Chest=(0, 0, -7), Neck=(0, 0, -9), Head=(-2, -3, -20), loc=(.022, 0, -.002)))), (84, P(**nudge(S, Chest=(0, 0, -8), Neck=(0, 0, -9), Head=(-5, -4, -21), loc=(.022, 0, -.002)))), (104, P(**S))],
@@ -891,7 +945,7 @@ class Curve:
         return tuple(a * p + b * m + c * q + d * n for p, m, q, n in zip(s.vs[i], s.ms[i], s.vs[i + 1], s.ms[i + 1]))
 
 
-def tween(F, keys, loop, late=0.0):
+def tween(F, keys, loop, late=0.0, gesture=False):
     """Turn key poses into one pose per frame. Goals are blended as places, not
     as angles, so a foot on the floor stays on the floor in between. A movement begins in
     the hips and arrives in the head: that is what `late` is for."""
@@ -923,16 +977,19 @@ def tween(F, keys, loop, late=0.0):
     five = lambda c: tuple(c) if isinstance(c, (tuple, list)) else (c,) * 5
     curl = {n: Curve(ts, [five(p.get("Curl" + n, .16)) for p in ps], loop) for n in ("_L", "_R")}
     for f in range(int(ts[0]), int(ts[-1]) + 1):
-        def at(b):
-            t = f - LATE.get(b, 0) * late
+        def delayed(frames):
+            t = f - frames * late
             return ts[0] + (t - ts[0]) % (ts[-1] - ts[0]) if loop else max(ts[0], t)
-        out = {b: c(at(b)) for b, c in cv.items()}
+        out = {b: c(delayed(LATE.get(b, 0))) for b, c in cv.items()}
         for b, (near, c, w) in goals.items():
-            i = min(range(len(ts)), key=lambda j: abs(ts[j] - f))
-            out[b] = rebuild(near[i], c(f))
-            out["w:" + b] = w(f)[0]
+            t = delayed(.7) if gesture and b.startswith("Grab") else f
+            i = min(range(len(ts)), key=lambda j: abs(ts[j] - t))
+            out[b] = rebuild(near[i], c(t))
+            out["w:" + b] = w(t)[0]
         for n, c in curl.items():
-            out["Curl" + n] = c(f)
+            # One finger leads the others into a conversational pose. Leave anything
+            # gripping an object or another person precisely on its original keys.
+            out["Curl" + n] = tuple(c(delayed(d))[i] for i, d in enumerate((1.6, 1.3, 1, .7, 1.8))) if gesture else c(f)
         yield f, out
 
 
@@ -966,7 +1023,9 @@ def make_all(rig, stand="loose", only=None, couple=False, who="", body=None):
             continue
         loop = name.endswith("_loop")
         rows, places, F.strain = {}, [], (0, 0)
-        for f, pose in tween(F, lively(name, keys, soft), loop, 0.0 if name in PAIRED + BY_THE_STEP else .6 + .6 * m["life"][1]):
+        late = 0.0 if name in PAIRED + BY_THE_STEP else .6 + .6 * m["life"][1]
+        gesture = name in GESTURES or name.startswith(("talk", "fid"))
+        for f, pose in tween(F, lively(name, keys, soft), loop, late, gesture):
             Q, loc = F.solve(pose)
             places.append((f, F.rest["Hips"].transposed() @ loc))
             for b, B in Q.items():

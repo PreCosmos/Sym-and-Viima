@@ -402,7 +402,9 @@ func before_line(node: Dictionary) -> void:
 			_line_clip = node.clip
 		elif not n.is_busy() and n.rest_clip in ["idle", "sit"] and randf() < 0.55:
 			n.act("sign" if who == "rhea" else "talk", randf_range(0.9, 1.1))
-		n.talking = who != "rhea" and who != "vima" or Game.flag("vima_seen")
+		n.talking = who != "rhea" and (who != "vima" or Game.flag("vima_seen"))
+		if n.talking:
+			world.box.syllable.connect(n.speak)
 		for other: String in _pair:
 			if other != who and other != "":
 				var o := _node(other)
@@ -438,6 +440,8 @@ func after_line(node: Dictionary) -> void:
 		n = world.vima
 	if n is Actor:
 		n.talking = false
+		if world.box.syllable.is_connected(n.speak):
+			world.box.syllable.disconnect(n.speak)
 		if n._busy in ["talk", "talk2", "talk3", "sign"] or (n._busy == _line_clip and n.is_loop(_line_clip)):
 			n.stop()
 

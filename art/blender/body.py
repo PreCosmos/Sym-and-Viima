@@ -7,6 +7,7 @@ from one fits all of them.
 import numpy as np
 
 from lib import *
+from proportions import CONTOURS, Contour
 
 HEAD_SETS = {27, 28, 29, 37, 44, 45, 46, 47, 48, 49}
 NECK, CHEST, WAIST, THIGH, CALF, ANKLE = 6, 259, 258, 256, 257, 288
@@ -48,7 +49,12 @@ class Body:
     hand and foot are scales, belly and bust are how far they stand out. Everything is 1 (or 0) for an ordinary person."""
 
     def __init__(s, male=0.0, height=1.0, leg=1.0, belly=0.0, slim=1.0, shoulders=1.0, neck=None, torso=1.0, arm=1.0, neck_len=1.0,
-                 chest=1.0, deep=1.0, waist=1.0, hips=1.0, seat=1.0, upper=1.0, fore=1.0, thigh=1.0, calf=1.0, hand=1.0, foot=1.0, bust=0.0, traps=0.0, room=.045):
+                 chest=1.0, deep=1.0, waist=1.0, hips=1.0, seat=1.0, upper=1.0, fore=1.0, thigh=1.0, calf=1.0, hand=1.0, foot=1.0, bust=0.0, traps=0.0, room=.045, name=None):
+        shape = s.contour = CONTOURS.get(name, Contour())
+        chest *= 1 + .01 * shape.ribs
+        deep *= 1 + .006 * shape.ribs
+        waist *= 1 + .01 * shape.waist
+        hips *= 1 + .01 * shape.hips
         b = base()
         s.faces, s.sets = b["faces"], b["sets"]
         v = b["female"] * (1 - male) + b["male"] * male
@@ -80,9 +86,19 @@ class Body:
         fore_aft = 1 + ((deep - 1) * hill(rib, .12) + (waist - 1) * .8 * hill(middle, .08) + ((seat - 1) * 1.0 + (hips - 1) * .35) * hill(hip - .015, .10)) * trunk
         y = mid + (y - mid) * fore_aft
         # Shoulders: the arms are carried outwards whole, the trunk stretches to meet them.
-        dx = (shoulders - 1) * ball[0]
+        dx = (shoulders - 1) * ball[0] + shape.span * .001
         reach = up(.045, ball[0] * .96, out) * np.where(arms, 1, up(rib - .13, collar - .055, z)) * ~dead * ~(throat & (z > collar + .02))
         x = x + side * dx * reach + side * (chest - 1) * .45 * ball[0] * np.where(arms, 1, 0)
+        # Carry each arm as a unit with the end of the clavicle. The falloff
+        # stays below the throat, so the head and its attachments keep their fit.
+        if shape.rise or shape.roll:
+            z = z + shape.rise * .001 * reach
+            y = y - shape.roll * .001 * reach
+        # A longer shin or a longer thigh without moving the hips or soles.
+        # A smooth ramp on each side keeps the knee joint's own shape intact.
+        if shape.knee:
+            knee = s.ring(THIGH, CALF)[2]
+            z = z + .001 * shape.knee * up(.16, knee - .04, z) * up(hip - .10, knee + .04, z) * ~arms
         if traps:                                               # the slope between neck and shoulder
             z = z + traps * .05 * np.exp(-((out - .085) / .045) ** 2) * up(collar - .10, collar - .01, z) * ~dead * ~(throat & (z > collar + .03))
         if bust:
@@ -145,9 +161,25 @@ class Body:
                 last = hand if long is arm and sets == {UPPER, FORE} else lerp(1, foot, .5)
                 k = 1 + (k - 1) * st(0, .20, u)
                 k = k + (last - k) * st(.84, 1.0, u)
+                # Sculpt muscle bellies separately from the joint radii. Keep
+                # both ends of each segment fixed, including the wrist seam.
+                def bulge(start, peak, end):
+                    return st(start, peak, u) * st(end, peak, u)
+                if sets == {UPPER, FORE}:
+                    k *= 1 + .01 * (s.contour.upper * bulge(.02, .25, .48) + s.contour.fore * bulge(.51, .66, .94))
+                else:
+                    k *= 1 + .01 * s.contour.calf * bulge(.53, .68, .90)
                 moved = c2 + (P - c) * k[:, None]
                 if sets == {UPPER, FORE}:                      # everything beyond the wrist goes along
                     rest = np.array([i for i, x in enumerate(s.vsets) if x & HAND and s.v[i][0] * sd > 0 and not x & sets])
+                    # Measure across the hand in its own plane, not the world's.
+                    # Widen at the metacarpals before locating the finger bones.
+                    if s.contour.palm:
+                        across = s.ring(PALM, DIGITS["Index"][0], sd) - s.ring(PALM, DIGITS["Pinky"][0], sd)
+                        across /= max(np.linalg.norm(across), 1e-8)
+                        q = s.v[rest] - b
+                        taper = st(.018, .075, np.linalg.norm(q, axis=1))
+                        s.v[rest] += (.01 * s.contour.palm * taper * (q @ across))[:, None] * across
                     s.v[rest] = b2 + (s.v[rest] - b) * hand
                 else:
                     rest = np.array([i for i, x in enumerate(s.vsets) if x & (FEET | {ANKLE}) and s.v[i][0] * sd > 0 and not x & sets])

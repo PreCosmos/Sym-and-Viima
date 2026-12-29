@@ -4,9 +4,12 @@ extends Node
 ## godot --path . -- --test do=path/to/orders.txt [out=folder] [size=1600x900]
 ## One order a line; see `_order` for what it understands.
 
+const PROFILE_OFFSET := Vector3(0, 0.21, 2.0)
+
 var world: World
 var out := "user://"
 var _pushing := false
+var _profile := false
 var _ears: AudioEffectRecord
 var _heard := ""
 
@@ -45,8 +48,23 @@ func _run(text: String) -> void:
 		await _order(line.get_slice(" ", 0), line.substr(line.find(" ") + 1) if " " in line else "")
 		if Time.get_ticks_msec() - t > 4000:
 			print("(%s took %.1f s)" % [line, (Time.get_ticks_msec() - t) / 1000.0])
+	await _drain_audio()
 	print("harness: finished")
 	get_tree().quit()
+
+
+func _drain_audio() -> void:
+	# The mixer releases stopped loops on its own clock, even with --fixed-fps.
+	get_tree().paused = true
+	Sound.process_mode = Node.PROCESS_MODE_DISABLED
+	var pending: Array[WeakRef] = []
+	for player: AudioStreamPlayer in Sound.get_children():
+		if player.has_stream_playback():
+			pending.append(weakref(player.get_stream_playback()))
+			player.stop()
+	var until := Time.get_ticks_msec() + 250
+	while Time.get_ticks_msec() < until and pending.any(func(p: WeakRef) -> bool: return p.get_ref() != null):
+		await get_tree().process_frame
 
 
 func _listen(rest: String) -> void:
@@ -67,6 +85,12 @@ func _listen(rest: String) -> void:
 func _process(_delta: float) -> void:
 	if _pushing and world.telling:
 		world.box.push()
+	if _profile and world.cam.mode == Cam.SHOT:
+		var centre := world.player.global_position + Vector3.UP * 0.90
+		world.cam._shot.origin = centre + PROFILE_OFFSET
+		# The movie writer crops the stride if Windows resizes the recording window.
+		if DisplayServer.get_name() != "headless" and get_window().size != _frame:
+			get_window().size = _frame
 
 
 func _order(what: String, rest: String) -> void:
@@ -97,6 +121,7 @@ func _order(what: String, rest: String) -> void:
 			var p: Array = world.stage._where(rest)
 			world.cave.inside = false
 			world.player.appear(p[0], p[1] if p[1] != null else 0.0)
+			_profile = false
 			world.cam.follow(world.player, true)
 		"beside":                                  # beside pear: next to that animal, and it stays where it is
 			var a: Wild = world.wild[w[0]]
@@ -104,19 +129,33 @@ func _order(what: String, rest: String) -> void:
 			a.walker.halt()
 			var there: Vector3 = a.beast.global_position + a.beast.global_basis.z.normalized() * 1.25
 			world.player.appear(there, Actor.yaw_to(there, a.beast.global_position))
+			_profile = false
 			world.cam.follow(world.player, true)
 		"beside_person":                           # in front of somebody, wherever they are at this hour
 			var here: Vector3 = world.stage._beside(world.villagers[w[0]].actor)
 			world.player.appear(here, Actor.yaw_to(here, world.villagers[w[0]].actor.global_position))
+			_profile = false
 			world.cam.follow(world.player, true)
 		"cam":
+			_profile = false
 			world.cam.follow(world.player, false)
 			world.cam.yaw = deg_to_rad(float(w[0]))
 			world.cam.pitch = deg_to_rad(float(w[1]))
 			world.cam.distance = float(w[2]) if w.size() > 2 else 5.6
 			world.cam._away = world.cam.distance
-		"shot": world.stage._camera(PackedStringArray(["at"]) + w)
-		"free": world.cam.follow(world.player, false)
+		"profile": # Side-on locomotion study. Keep the floor and the entire stride in view.
+			_profile = rest != "off"
+			if _profile:
+				var centre := world.player.global_position + Vector3.UP * 0.90
+				world.cam.shot(centre + PROFILE_OFFSET, centre, 60.0)
+			else:
+				world.cam.follow(world.player, false)
+		"shot":
+			_profile = false
+			world.stage._camera(PackedStringArray(["at"]) + w)
+		"free":
+			_profile = false
+			world.cam.follow(world.player, false)
 		"ui":
 			world.hud.shown(rest == "on")
 			world.box.without_bars(rest != "on")

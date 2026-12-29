@@ -15,12 +15,15 @@ varying float left;
 void vertex() {
 	float luck = fract(INSTANCE_CUSTOM.x * 1.731 + float(INSTANCE_ID) * 0.6180339);
 	float t = TIME * (1.6 + luck * 1.9) + luck * 40.0;
+	// Let passing bits of colour slip away before they can cover a face.
+	VERTEX *= smoothstep(0.30, 1.2, distance(CAMERA_POSITION_WORLD, MODEL_MATRIX[3].xyz));
 	if (kind < 2) {
-		float a = sin(t) * 1.1;
+		float flutter = sin(t * 2.35 + luck * 5.0) * wind.z;
+		float a = sin(t) * 1.1 + flutter * 0.37;
 		float b = t * 0.7 + luck * 6.0;
 		mat3 rx = mat3(vec3(1.0, 0.0, 0.0), vec3(0.0, cos(a), sin(a)), vec3(0.0, -sin(a), cos(a)));
 		mat3 ry = mat3(vec3(cos(b), 0.0, -sin(b)), vec3(0.0, 1.0, 0.0), vec3(sin(b), 0.0, cos(b)));
-		VERTEX = ry * rx * vec3(VERTEX.x, 0.0, VERTEX.y);
+		VERTEX = ry * rx * vec3(VERTEX.x, VERTEX.x * (UV.y - 0.5) * (0.48 + 0.40 * flutter), VERTEX.y);
 		NORMAL = ry * rx * vec3(0.0, 1.0, 0.0);
 	} else {
 		float s = length(MODEL_MATRIX[0].xyz);
@@ -35,10 +38,14 @@ void fragment() {
 	float inside;
 	vec3 c = tone;
 	if (kind == 0) {
-		inside = 1.0 - abs(p.x) / (0.62 * sqrt(max(0.0, 1.0 - p.y * p.y)) * (1.0 - 0.35 * p.y) + 0.001);
-		c *= abs(p.x) < 0.05 ? 0.82 : 1.0;
+		float x = p.x + 0.10 * p.y * p.y;
+		float width = 0.63 * sqrt(max(0.0, 1.0 - p.y * p.y)) * (1.0 - 0.35 * p.y);
+		inside = width * (0.94 + 0.06 * sin(16.0 * p.y)) - abs(x);
+		c *= mix(vec3(0.78, 0.66, 0.84), vec3(1.19, 1.14, 0.90), smoothstep(-0.08, 0.05, x));
+		c *= 0.76 + 0.24 * smoothstep(0.012, 0.052, abs(x));
 	} else if (kind == 1) {
 		inside = 0.86 - length(p * vec2(1.25, 1.0)) - 0.25 * smoothstep(0.25, 0.0, abs(p.x)) * step(0.0, -p.y) * -p.y;
+		c *= mix(vec3(1.0), vec3(0.97, 0.61, 0.75), smoothstep(-0.2, 0.8, p.y + p.x * 0.45));
 	} else {
 		inside = 0.80 - length(p);
 	}

@@ -34,8 +34,10 @@ var mood := "calm":
 			_lean_speed.x += STARTS[v][1]
 		mood = v
 var clip := "idle"
+var anim: AnimationPlayer
 var talking := false
 var pace := 0.0                         ## metres a second
+var walk_pace := 1.45                   ## at full stride, unscaled
 var soft := 1.0                         ## how far they swing before they settle
 var slow := 1.0                         ## how long a breath takes them
 var sway := 1.0                         ## how little they can keep still
@@ -62,8 +64,16 @@ var _beat_speed := 0.0
 var _next_beat := 0.0
 var _feet := 0.0                        # how much the feet mind the ground
 var _under: Dictionary[String, float] = {"_L": 0.0, "_R": 0.0}    # and how high it is there
+var _marks: Dictionary[String, Vector3] = {}       # fixed place on the ground during the loaded part of a stride
+var _offset: Dictionary[String, Vector3] = {"_L": Vector3.ZERO, "_R": Vector3.ZERO}
+var _last_step: Dictionary[String, Transform3D] = {}
+var _closing := 1.0                       # finish the last step before bringing the other foot in
+var _pivot := 1.0                        # one pair of steps to turn on the spot
+var _pivot_yaw := 0.0
+var _first := "_L"
 var _sunk := 0.0
 var _weight := 1.0
+var _reach := 1.0
 
 
 ## Something heavy happened to them: they have landed, or been bumped into.
@@ -81,6 +91,12 @@ func settle() -> void:
 	_drop = 0.0
 	_drop_speed = 0.0
 	_lead = 0.0
+	_turning = 0.0
+	_reach = 1.0
+	_clear_steps()
+	_under["_L"] = 0.0
+	_under["_R"] = 0.0
+	_sunk = 0.0
 
 
 func _find(sk: Skeleton3D) -> void:
@@ -88,7 +104,7 @@ func _find(sk: Skeleton3D) -> void:
 	for b: String in ["Hips", "Spine", "Chest", "Neck", "Head"]:
 		_bones[b] = sk.find_bone(b)
 	for n: String in ["_L", "_R"]:
-		for b: String in ["Shoulder", "UpperArm", "LowerArm", "UpperLeg", "LowerLeg", "Foot"]:
+		for b: String in ["Shoulder", "UpperArm", "LowerArm", "UpperLeg", "LowerLeg", "Foot", "Toes"]:
 			_bones[b + n] = sk.find_bone(b + n)
 
 
@@ -99,7 +115,7 @@ func _process_modification_with_delta(step: float) -> void:
 	var delta := minf(step, 0.05)
 	if delta <= 0.0:
 		return
-	_feel_the_way(sk, delta)
+	var turned := _feel_the_way(sk, delta)
 	_weight = move_toward(_weight, 0.0 if clip in EXACT else amount, delta * 4.0)
 	if _weight <= 0.001:
 		return
@@ -110,6 +126,9 @@ func _process_modification_with_delta(step: float) -> void:
 	if near and stands:
 		for n: String in ["_L", "_R"]:
 			feet[n] = sk.get_bone_global_pose(_bones["Foot" + n])
+		_step(sk, feet, turned, delta)
+	else:
+		_clear_steps()
 	_find_the_ground(sk, feet, delta)
 	_lay_it_on(sk, stands)
 	if not feet.is_empty():
@@ -118,16 +137,18 @@ func _process_modification_with_delta(step: float) -> void:
 
 
 ## Speed and turning, from where they were a moment ago. Then the springs.
-func _feel_the_way(sk: Skeleton3D, delta: float) -> void:
+func _feel_the_way(sk: Skeleton3D, delta: float) -> float:
 	var x := sk.global_transform
 	var yaw := atan2(x.basis.z.x, x.basis.z.z)
 	if _at == Vector3.INF or x.origin.distance_squared_to(_at) > 1.0:        # carried there by the story
+		_clear_steps()
 		_at = x.origin
 		_yaw = yaw
 		_speed = Vector3.ZERO
 	var now := (x.origin - _at) / delta
 	now.y = 0.0
-	var turned := clampf(angle_difference(_yaw, yaw) / delta, -9.0, 9.0)
+	var angle := angle_difference(_yaw, yaw)
+	var turned := clampf(angle / delta, -9.0, 9.0)
 	_at = x.origin
 	_yaw = yaw
 	var before := _speed
@@ -155,6 +176,7 @@ func _feel_the_way(sk: Skeleton3D, delta: float) -> void:
 	var how: Array = BEARING.get(mood, [0.0, 0.0, 0.0, 0.0])
 	for i in 4:
 		_bearing[i] = lerpf(_bearing[i], how[i], 1.0 - exp(-delta * 4.5))
+	return angle
 
 
 func _tip(sk: Skeleton3D, bone: String, forward: float, left: float, turn := 0.0) -> void:
@@ -191,6 +213,107 @@ func _lay_it_on(sk: Skeleton3D, stands: bool) -> void:
 	var say := (sin(_clock * 2.3) * 1.4 + sin(_clock * 3.7 + 0.8) * 0.9) * sway
 	_tip(sk, "Neck", -_lean.x * 0.40 * k + _bearing[1] * 0.4 + air * deep * 0.5, -_lean.y * 0.35 * k + _bearing[2] * 0.4, turn * 0.25)
 	_tip(sk, "Head", -_lean.x * 0.35 * k + _bearing[1] * 0.6 + air * deep * 0.3 + _beat * _word - hang * 0.8, -_lean.y * 0.25 * k + _bearing[2] * 0.6 + drift + say * _word * 0.7, turn * 0.40 + say * _word * 1.1)
+
+
+func _clear_steps() -> void:
+	_marks.clear()
+	_last_step.clear()
+	_closing = 1.0
+	_offset["_L"] = Vector3.ZERO
+	_offset["_R"] = Vector3.ZERO
+	_pivot = 1.0
+
+
+## In a turn on the spot the inside foot steps round first and the other follows.
+## During a stride, hold the planted foot still through changes of speed and direction.
+func _step(sk: Skeleton3D, feet: Dictionary, angle: float, delta: float) -> void:
+	if clip in Actor.STRIDES and anim.current_animation == clip:
+		_pivot = 1.0
+		# A last small step up to a doorstep should cover only the distance
+		# travelled, even when the walk cycle is already at its slowest.
+		var reach := 1.0
+		if clip == "walk":
+			reach = clampf(pace / maxf(walk_pace * anim.speed_scale, 0.01), 0.15, 1.0)
+		_reach = reach if _closing > 0.0 else lerpf(_reach, reach, 1.0 - exp(-delta * 24.0))
+		_closing = 0.0
+		var phase := anim.current_animation_position / anim.current_animation_length
+		for n: String in feet:
+			feet[n] = _support(sk, feet[n], n, fposmod(phase + (0.5 if n == "_R" else 0.0), 1.0), delta)
+			_last_step[n] = feet[n]
+		_first = "_L" if _last_step["_L"].origin.y > _last_step["_R"].origin.y else "_R"
+		return
+	if not clip in Actor.STANCES:
+		_clear_steps()
+		return
+	_marks.clear()
+	if _closing < 1.0:
+		if _closing == 0.0:
+			# As the planted leg catches the last of the weight, the chest carries on.
+			var force := smoothstep(0.75, 11.0, -_lean.x)
+			jolt(0.50 * force, 62.0 * force)
+		_closing = minf(1.0, _closing + delta / (0.32 * clampf(slow, 0.85, 1.2)))
+		for n: String in feet:
+			_offset[n] = Vector3.ZERO
+			var t := smoothstep(0.0, 0.58, _closing) if n == _first else smoothstep(0.36, 1.0, _closing)
+			var foot := _last_step[n].interpolate_with(feet[n], t)
+			var gap := _last_step[n].origin.distance_to((feet[n] as Transform3D).origin)
+			foot.origin.y += minf(0.06, gap * 0.25) * sin(PI * t)
+			feet[n] = foot
+		return
+	if _pivot >= 1.0 and absf(angle) > delta * 0.65:
+		_first = "_L" if angle > 0 else "_R"
+		_pivot_yaw = 0.0
+		_pivot = 0.0
+	_pivot_yaw = clampf(_pivot_yaw + angle, -0.95, 0.95)
+	_pivot = minf(1.0, _pivot + delta / (0.34 * clampf(slow, 0.85, 1.2)))
+	for n: String in feet:
+		var foot: Transform3D = feet[n]
+		if _pivot < 1.0:
+			var t := clampf(_pivot * 2.0 - (0.0 if n == _first else 1.0), 0.0, 1.0)
+			var lag := Basis(Vector3.UP, -_pivot_yaw * (1.0 - smoothstep(0.0, 1.0, t)))
+			foot.origin = lag * foot.origin
+			foot.origin.y += 0.055 * sin(PI * t) * smoothstep(0.05, 0.55, absf(_pivot_yaw))
+			foot.basis = lag * foot.basis
+		feet[n] = foot
+
+
+## Recover the point the animator placed on the ground, accounting for the roll
+## over heel and ball in Figure.foot_goal. Pinning the ankle itself arrests that roll.
+func _support(sk: Skeleton3D, foot: Transform3D, n: String, phase: float, delta: float) -> Transform3D:
+	var rest := sk.get_bone_global_rest(_bones["Foot" + n])
+	var turn := foot.basis * rest.basis.inverse()
+	var pivot := sk.get_bone_global_rest(_bones["Toes" + n]).origin - rest.origin
+	pivot.y = 0.0
+	if turn.z.y >= 0.0:
+		pivot = Vector3.FORWARD * 0.045 * sk.get_bone_global_rest(_bones["UpperLeg" + n]).origin.y / 0.859
+	var heading := Basis(Vector3.UP, atan2(turn.z.x, turn.z.z))
+	var arm := pivot - Vector3.UP * rest.origin.y
+	var roll := heading * pivot - turn * arm
+	var sole := foot.origin - roll
+	if clip == "walk" and _reach < 0.999:
+		# Shorten the sweep around the point of contact. Rolling the ankle
+		# less as well prevents a tiny shuffle from becoming a high step.
+		sole.z *= _reach
+		sole.y *= lerpf(0.55, 1.0, _reach)
+		turn = heading.slerp(turn.orthonormalized(), lerpf(0.38, 1.0, _reach))
+		foot.basis = turn * rest.basis
+		foot.origin = sole + heading * pivot - turn * arm
+	foot.origin.y -= clampf(sole.y, -0.025, 0.0)   # a blend between two poses can sink the sole
+	var x := sk.global_transform
+	# Individual walks have a longer or shorter stance. Release as the
+	# sole rises, with a little hysteresis across interpolated keys.
+	var support := 0.71 if clip == "walk" else (0.24 if clip == "sprint" else 0.28)
+	if phase < support and sole.y < (0.008 if _marks.has(n) else 0.004):
+		if not _marks.has(n):
+			_marks[n] = x * (sole + _offset[n])
+		var shift := x.affine_inverse() * _marks[n] - sole
+		shift.y = 0.0
+		_offset[n] = _offset[n].move_toward(shift.limit_length(0.10), delta * 1.6)
+	else:
+		_marks.erase(n)
+		_offset[n] *= exp(-delta * 22.0)
+	foot.origin += _offset[n]
+	return foot
 
 
 ## How high the ground is under each foot, as far as that is any of their business.
@@ -230,7 +353,10 @@ func _plant(sk: Skeleton3D, n: String, was: Transform3D) -> void:
 		var to := goal - hip.origin
 		var far := clampf(to.length(), absf(l1 - l2) + 0.01, (l1 + l2) * 0.9985)
 		to = to.normalized()
-		var bend := a - to * a.dot(to)
+		# Keep the original knee plane when a turn shifts the ankle across the body.
+		var axis := (ankle.origin - hip.origin).normalized()
+		var bend := a - axis * a.dot(axis)
+		bend -= to * bend.dot(to)
 		bend = bend.normalized() if bend.length_squared() > 0.000004 else (Vector3.BACK - to * to.z).normalized()
 		var q := (l1 * l1 - l2 * l2 + far * far) / (2.0 * far)
 		var k := to * q + bend * sqrt(maxf(0.0, l1 * l1 - q * q))

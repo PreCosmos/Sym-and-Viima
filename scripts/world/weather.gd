@@ -6,6 +6,7 @@ extends Node3D
 signal thunder(how_far: float)
 
 const WIND := {"sun": 0.34, "cloud": 0.46, "grey": 0.30, "rain": 0.55, "storm": 0.62, "snow": 0.26, "moon": 0.22}
+const DIRECTION := Vector3(0.94, 0.0, -0.34)
 
 var world: World
 var amount := 1.0                        ## 0.3 .. 1, how much of everything, for slow computers
@@ -181,7 +182,9 @@ func show_sky(sky: String, clock: float, day: int, delta: float) -> void:
 	rain = move_toward(rain, 1.0 if wet else 0.0, delta * 0.25)
 	wetness = move_toward(wetness, 1.0 if wet else 0.0, delta * (0.10 if wet else 0.02))
 	_wind = lerpf(_wind, WIND.get(sky, 0.34) + (0.25 if sky == "storm" and clock > 14.0 else 0.0), 1.0 - exp(-delta * 0.5))
-	RenderingServer.global_shader_parameter_set("wind", Vector4(0.94, -0.34, _wind, 0))
+	Tresses.breeze = DIRECTION * _wind
+	Tresses.gust_time = _t
+	RenderingServer.global_shader_parameter_set("wind", Vector4(DIRECTION.x, DIRECTION.z, _wind, 0))
 	RenderingServer.global_shader_parameter_set("wetness", wetness)
 	if world == null or world.cave == null or not world.cave.inside:
 		RenderingServer.global_shader_parameter_set("snow_amount", Calendar.snow_cover(day, clock))

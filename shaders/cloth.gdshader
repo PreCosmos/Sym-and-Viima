@@ -65,11 +65,15 @@ void light() {
 		}
 		DIFFUSE_LIGHT += cel(NORMAL, l, ao, in_sun) * LIGHT_COLOR / PI;
 		float facing = 1.0 - max(dot(NORMAL, VIEW), 0.0);
-		float r = smoothstep(0.62, 0.70, facing) * smoothstep(0.42, 0.62, dot(NORMAL, l) * 0.5 + 0.5);
-		DIFFUSE_LIGHT += r * rim * mix(0.35, 1.0, in_sun) * ao * LIGHT_COLOR / PI;
+		float r = smoothstep(0.58, 0.70, facing) * smoothstep(0.42, 0.65, dot(NORMAL, l) * 0.5 + 0.5);
+		DIFFUSE_LIGHT += r * rim * mix(0.25, 1.0, in_sun) * ao * LIGHT_COLOR / PI;
+		// A soft nap at the edge of fabric, strongest on wool.
+		float fibre = smoothstep(0.25, 0.92, facing) * weave_amount * ao;
+		SPECULAR_LIGHT += fibre * (0.25 + 0.6 * in_sun) * mix(ALBEDO, vec3(1.0), 0.48) * LIGHT_COLOR / PI;
 		if (gloss > 0.0) {
 			float h = dot(NORMAL, normalize(l + VIEW));
-			SPECULAR_LIGHT += smoothstep(gloss_size, gloss_size + 0.015, h) * gloss * in_sun * LIGHT_COLOR / PI;
+			float sparkle = smoothstep(gloss_size, gloss_size + 0.018, h) * 0.44 + smoothstep(0.966, 0.987, h) * 0.72;
+			SPECULAR_LIGHT += sparkle * gloss * in_sun * mix(vec3(1.0), ALBEDO, gloss * 0.35) * LIGHT_COLOR / PI;
 		}
 	} else {
 		float w = dot(NORMAL, l) * 0.5 + 0.5;

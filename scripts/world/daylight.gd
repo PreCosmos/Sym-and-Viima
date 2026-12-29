@@ -79,25 +79,25 @@ func _ready() -> void:
 	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_DEPTH
-	env.fog_depth_begin = 18.0
-	env.fog_depth_end = 260.0
-	env.fog_depth_curve = 1.0
+	env.fog_depth_begin = 11.0
+	env.fog_depth_end = 215.0
+	env.fog_depth_curve = 0.87
 	env.fog_sky_affect = 0.0
 	env.fog_aerial_perspective = 0.0
 	env.fog_sun_scatter = 0.12
 	_mirror_env = env.duplicate()
 	env.glow_enabled = true
 	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
-	env.glow_intensity = 0.70
+	env.glow_intensity = 0.64
 	env.glow_strength = 1.05
-	env.glow_bloom = 0.055
-	env.glow_hdr_threshold = 0.90
+	env.glow_bloom = 0.028
+	env.glow_hdr_threshold = 0.94
 	env.glow_hdr_scale = 1.6
 	for i in 7:
 		env.set_glow_level(i, [0.0, 0.4, 0.8, 1.0, 0.7, 0.4, 0.0][i])
 	env.adjustment_enabled = true
 	env.adjustment_contrast = 1.04
-	env.adjustment_saturation = 1.10
+	env.adjustment_saturation = 1.055
 	if shafts:
 		env.volumetric_fog_enabled = true
 		env.volumetric_fog_density = 0.0
@@ -193,19 +193,29 @@ func show_hour(clock: float, season_at: float, lid := 0.0) -> void:
 	RenderingServer.global_shader_parameter_set("cloud_shadow", lerpf(0.30, 1.0, lid) if lit > 0.3 else 0.0)
 
 	var hill := energy * lerpf(1.0, 0.8, lid)
+	# A deeper blue on clear days, a longer band of apricot in the evenings.
+	# The lake and brook take their reflected colour from the finished sky.
+	var clear := smoothstep(0.06, 0.62, sun_dir.y) * lit
+	var sky_wash := Color.WHITE.lerp(Color("b2e2f9"), clear * (1.0 - winter * 0.48))
+	var reflected := Color.BLACK
 	var names := {"zenith": 4, "middle": 5, "horizon": 6, "cloud_lit": 7, "cloud_shade": 8, "hills": 9}
 	for id: String in names:
 		var k: Color = c.call(names[id])
 		if id in ["zenith", "middle"]:
+			k *= sky_wash if id == "zenith" else Color.WHITE.lerp(sky_wash, 0.55)
 			k = k.lerp(grey * clampf(hill, 0.3, 1.0), lid * 0.7)
+			if id == "middle":
+				reflected = k
 		elif id == "horizon":
+			k = k.lerp(Color("ffb07d"), (1.0 - clear) * lit * 0.22)
 			k = k.lerp(Color("c3cfdd") * clampf(hill, 0.3, 1.0), lid * 0.6)
+			reflected = reflected.lerp(k, 0.42)
 		elif lid > 0.0:
 			k = k.lerp(Color("aab6cc") * clampf(hill, 0.25, 1.0), lid * 0.6)
 		sky.set_shader_parameter(id, k)
 		if id == "horizon":
-			env.fog_light_color = k.lerp(c.call(9), 0.40)
-			env.fog_light_energy = 0.95
+			env.fog_light_color = k.lerp(c.call(9), 0.54)
+			env.fog_light_energy = 0.90
 	sky.set_shader_parameter("sun_tone", light)
 	sky.set_shader_parameter("sun_dir", sun_dir)
 	sky.set_shader_parameter("moon_dir", moon)
@@ -235,8 +245,7 @@ func show_hour(clock: float, season_at: float, lid := 0.0) -> void:
 		_mirror_env.set(k, env.get(k))
 
 	var water: ShaderMaterial = load("res://materials/water.tres")
-	var up: Color = c.call(5)
-	water.set_shader_parameter("sky_tone", up.lerp(c.call(6), 0.45))
+	water.set_shader_parameter("sky_tone", reflected)
 	water.set_shader_parameter("sun_dir", sun_dir if is_sun else moon)
 	water.set_shader_parameter("sun_tone", Color(light, lit * (1.0 - lid)))
 	water.set_shader_parameter("glitter", (1.2 if is_sun else 0.5) * (1.0 - lid * 0.9))
@@ -245,9 +254,9 @@ func show_hour(clock: float, season_at: float, lid := 0.0) -> void:
 	else:
 		var full := 0.5 - 0.5 * cos(phase * TAU)
 		water.set_shader_parameter("road", Color(Color("9db8ff"), 0.55 * full * (1.0 - lid) * smoothstep(20.6, 21.6, h if h > 12.0 else 24.0) * (1.0 - smoothstep(4.4, 5.2, h if h < 12.0 else 0.0))))
-	(load("res://materials/stream.tres") as ShaderMaterial).set_shader_parameter("sky_tone", up.lerp(c.call(6), 0.45))
+	(load("res://materials/stream.tres") as ShaderMaterial).set_shader_parameter("sky_tone", reflected)
 	sky.set_shader_parameter("open", 1.0 if heavenly else 0.0)
-	env.fog_depth_begin = 60.0 if heavenly else 18.0
+	env.fog_depth_begin = 60.0 if heavenly else 11.0
 	if heavenly:                             # the light comes from everywhere it can
 		sun.look_at_from_position(Vector3.ZERO, Vector3(0.35, -0.62, -0.70))
 		sun.light_color = Color("dfe6ff")

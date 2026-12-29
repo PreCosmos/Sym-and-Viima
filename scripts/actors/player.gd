@@ -18,9 +18,10 @@ var staged := false                      ## a scene moves him; the keys do not
 var _speed := 0.0
 var _heading := 0.0
 var _last := Vector3.ZERO
+var _last_yaw := 0.0
 var _in_air := false
 var _falling := 0.0                      # how fast he comes down
-var _step := 0.0
+var _step := -1.0                       # fraction of a step since the last heel strike
 var _splash := 0.0
 static var running := "hold"             ## the key: hold it, press it once, or always (then it is for walking)
 var _runs := false
@@ -48,8 +49,10 @@ func appear(at: Vector3, yaw := 0.0) -> void:
 	velocity = Vector3.ZERO
 	actor.rotation.y = yaw
 	_heading = yaw
+	_last_yaw = yaw
 	_last = global_position
 	_speed = 0.0
+	_step = -1.0
 	actor.settle.call_deferred()
 
 
@@ -57,11 +60,24 @@ func ahead(distance := 0.95) -> Vector3:
 	return global_position + Vector3(sin(actor.rotation.y), 0, cos(actor.rotation.y)) * distance
 
 
+## Render the rig between physics ticks. Foot placement and the hair springs
+## otherwise see alternating stops and jolts on a high-refresh display.
+func _process(_delta: float) -> void:
+	var back := 0.0
+	if free and not staged and not working and not get_tree().is_physics_interpolation_enabled():
+		if _last.distance_squared_to(global_position) < 0.16 and (actor.speed > 0.1 or _in_air):
+			back = 1.0 - clampf(Engine.get_physics_interpolation_fraction(), 0.0, 1.0)
+	actor.body.position = actor.global_basis.inverse() * (_last - global_position) * back
+	actor.body.rotation.y = angle_difference(actor.rotation.y, _last_yaw) * back
+
+
 func _physics_process(delta: float) -> void:
 	if staged:
+		_step = -1.0
 		RenderingServer.global_shader_parameter_set("player_pos", Vector4(actor.global_position.x, actor.global_position.y, actor.global_position.z, 0))
 		return
 	var push := Vector2.ZERO
+	_last_yaw = actor.rotation.y
 	if free and not working:
 		push = Input.get_vector("left", "right", "up", "down")
 	var want := Vector3.ZERO
@@ -113,8 +129,8 @@ func _physics_process(delta: float) -> void:
 	_stay_in_the_valley()
 	_give_way()
 	var moved := Vector2(global_position.x - _last.x, global_position.z - _last.z).length() / delta
-	actor.speed = 0.0 if working else lerpf(actor.speed, minf(moved, _speed), 0.35)
-	_steps(delta, moved)
+	actor.speed = 0.0 if working else lerpf(actor.speed, minf(moved, _speed), 1.0 - exp(-delta * 38.0))
+	_steps(moved)
 	RenderingServer.global_shader_parameter_set("player_pos", Vector4(global_position.x, global_position.y, global_position.z, 0))
 
 
@@ -160,14 +176,17 @@ func surface() -> String:
 	return "path" if Land.cover(p.x, p.z).r > 0.45 else "grass"
 
 
-func _steps(delta: float, moved: float) -> void:
-	if moved < 0.4 or _in_air:
-		_step = 0.6
+## Both footfalls are baked into the stride, at the beginning and halfway through.
+## Sound, dust and the rings in the water all follow the actual foot, even as the gait changes.
+func _steps(moved: float) -> void:
+	var motion := actor.anim
+	if moved < 0.4 or _in_air or not is_on_floor() or not motion.current_animation in Actor.STRIDES:
+		_step = -1.0
 		return
-	_step += delta * (0.75 + moved * 0.42)
-	if _step >= 1.0:
-		_step -= 1.0
+	var phase := fposmod(2.0 * motion.current_animation_position / motion.current_animation_length, 1.0)
+	if phase < _step - 0.25:
 		stepped.emit(surface(), clampf(moved / 4.0, 0.4, 1.2))
+	_step = phase
 
 
 ## Plays a clip and calls `at_the_blow` when the tool meets the ground. Nothing

@@ -26,7 +26,6 @@ def hair_maya(s):
     silver = lambda a: .55 if abs(abs(a) - 34) < 9 else H.rnd.uniform(-.10, .10)
     swept(H, aim(180, -14), at, n=25, lift=.020, tint=silver)
     bun(H, at + dn(k, 0, .030, -.006), .050 * k, (0, 1, -.25), strands=5)
-    bangs(H, "swept", .82)
     m0 = len(s.hair.v)
     a, b = at + dn(k, -.075, .040, .030), at + dn(k, .080, .030, -.034)
     s.hair.tube([a, a.lerp(b, .5), b], [.0052, .0044, .0026], "#8a5a34", 8, 10, "leather", ws={"Head": 1})
@@ -108,7 +107,7 @@ def hair_ilo(s):
     nape(H, el=-30, L=.048, w=.024, kick=.034)
     for i in range(12):                           # cut by an uncle, with a bowl, in poor light
         a = lerp(-74, 74, i / 11)
-        end = lerp(-2, -14, abs(a) / 74) + r.uniform(-5, 5)
+        end = lerp(4, -12, smooth(28, 74, abs(a))) + r.uniform(-2.5, 3.5)
         pts = [hd.out(slerp(H.whorl, aim(a, 50), j / 3), lerp(.010, .028, j / 3)) for j in range(4)] + [hd.out(aim(a, 24), .036), hd.out(aim(a + r.uniform(-4, 4), end), .022)]
         H.lock(pts, .0215, .011, n=22, root=.45, taper=2.4, twist=r.uniform(-20, 20))
     for i in range(16):
@@ -160,7 +159,6 @@ def hair_thea(s):
     braid(H, path, .0125 * k, .0125 * k, 26)
     for m in (1, -1):
         H.lock([hd.out(aim(m * 60, 26), .018), hd.out(aim(m * 70, 4), .024), hd.o + dn(k, m * .118, -.036, -.070), hd.o + dn(k, m * .108, -.044, -.098)], .008, .006, n=20, root=.5, taper=2.2, twist=30 * m)
-    bangs(H, "swept", .62, -1)
     glasses(s, .0415)
 
 
@@ -236,7 +234,7 @@ def hair_kass(s):
     gold(s.hair, base + dn(k, 0, .010, -.012), .020 * k, .006 * k, (0, .8, -.6), {"Head": 1}, "#b98a3c")
     F = lambda q: [hd.at(x, z, d) if z < .118 else hd.out(aim(x * 420, lerp(52, 76, smooth(.118, .145, z))), d) for x, z, d in q]
     for q, w in ((((-.020, .143, .012), (-.050, .112, .030), (-.080, .060, .032), (-.092, .006, .026), (-.080, -.052, .017)), .0165),
-                 (((-.012, .143, .014), (-.030, .114, .034), (-.056, .072, .038), (-.070, .026, .030), (-.062, -.016, .018)), .0140),
+                 (((-.012, .143, .014), (-.030, .114, .034), (-.056, .072, .038), (-.070, .042, .030), (-.069, .017, .018)), .0140),
                  (((.010, .143, .012), (.050, .112, .026), (.090, .066, .028), (.106, .010, .024), (.110, -.052, .016)), .0150)):
         H.lock(F(q), w, .009, n=24, root=.45, taper=2.4, twist=r.uniform(-14, 14))
     for x, L in ((-.010, .042), (.010, .042), (0, .052), (-.019, .028), (.019, .028)):      # goatee, much regretted by his mother
@@ -338,7 +336,7 @@ def hair_rhea(s):
     bundle(H, [e, e + dn(k, 0, 0, -.03), e + dn(k, 0, .004, -.075)], n=7, spread=.012, w=.010, jag=.08)
     H.weights = lambda p: {"Head": 1}
     F = lambda q: [hd.at(x, z, d) if z < .118 else hd.out(aim(x * 500, lerp(52, 78, smooth(.118, .145, z))), d) for x, z, d in q]
-    for x, tx, tz, w in ((-.070, -.092, -.020, .0175), (-.046, -.066, .004, .0185), (-.020, -.034, .014, .0180), (.006, .002, .018, .0175), (.032, .038, .012, .0180), (.056, .072, .000, .0185), (.076, .096, -.026, .0170)):
+    for x, tx, tz, w in ((-.070, -.092, -.020, .0175), (-.046, -.066, .016, .0185), (-.020, -.034, .025, .0180), (.006, .002, .026, .0175), (.032, .038, .021, .0180), (.056, .072, .014, .0185), (.076, .096, -.026, .0170)):
         H.lock(F(((x * .35, .144, .012), (x * .8, .112, .028), (x, .072, .032), ((x + tx) / 2, .034, .030), (tx, tz, .017))), w, .009, n=22, root=.45, taper=2.6, twist=r.uniform(-10, 10))
     for m in (1, -1):
         H.lock([hd.out(aim(m * 66, 24), .014), hd.out(aim(m * 74, 0), .022), hd.o + dn(k, m * .118, -.044, -.080), hd.o + dn(k, m * .106, -.056, -.135)], .0100, .007, n=22, root=.5, taper=2.2, twist=m * 24)
@@ -380,7 +378,6 @@ def hair_sava(s):
     hd, k = s.h, s.h.k
     H = Hair(s.hair, hd, s.sp["hair"], s.sp["hair_tip"], 105, whorl=(0, 80))
     H.cap(3)
-    bangs(H, "curtain", .72)
     o, r = hd.o, H.rnd
     for n, x in (("HairB", 0), ("HairL", .09), ("HairR", -.09)):
         s.chains[n] = ("Head", [o + dn(k, x, .110, -.03), o + dn(k, x * 1.15, .150, -.24), o + dn(k, x * 1.2, .170, -.50), o + dn(k, x * 1.1, .200, -.78), o + dn(k, x, .240, -1.02)])
@@ -439,7 +436,6 @@ def hair_nim(s):
             continue
         pts += [e + (d * .026 + o * .010) * k, e + (d * .044 + o * .034) * k, e + (d * .046 + o * .062 + Z * .012) * k]
         H.lock(pts, r.uniform(.016, .020), .009, n=26, root=.45, taper=1.9, twist=r.uniform(-24, 24))
-    bangs(H, "spiky", .92)
     for i in range(14):
         pts = H.flow(360 * i / 14 + r.uniform(-9, 9), r.uniform(26, 44), .032, steps=4, arc=r.uniform(-.2, .2))
         d, o = (pts[-1] - pts[-2]).normalized(), aim(360 * i / 14, 0)
@@ -494,12 +490,11 @@ def hair_oru(s):
             pts = H.flow(m * a, el, .014, steps=4)
             H.lock(pts + [pts[-1] + Vector((m * .001, .003, -L)) * k], .015, .007, n=16, root=.5, taper=2.8)
         for j, (x, z, dz, w) in enumerate(((.005, -.0660, -.008, .0048), (.008, -.0685, -.013, .0050), (.011, -.0650, -.004, .0042))):      # a moustache with manners
-            H.lock([hd.at(m * x, z, .006), hd.at(m * (x + .020), z - .002 + dz * .2, .013), hd.at(m * (x + .040), z + dz, .010), hd.at(m * (x + .052), z + dz + .006, .009)], w, .006, n=14, root=.8, taper=2.0)
-    bangs(H, "swept", .50)
+            H.lock([hd.at(m * x, z, .006), hd.at(m * (x + .020), z - .002 + dz * .2, .013), hd.at(m * (x + .040), z + dz, .010), hd.at(m * (x + .052), z + dz + .006, .009)], w, .006, n=14, root=.8, taper=2.0, beard=True)
     for i in range(7):
         x = lerp(-.016, .016, i / 6)
         p = hd.at(x, -.1035, .003)
-        H.lock([p, p + dn(k, x * .2, -.010, -.016), p + dn(k, -x * .5, -.008, -.036 + abs(x) * .5)], .0080, .006, n=12, root=.8, taper=2.2)
+        H.lock([p, p + dn(k, x * .2, -.010, -.016), p + dn(k, -x * .5, -.008, -.036 + abs(x) * .5)], .0080, .006, n=12, root=.8, taper=2.2, beard=True)
 
 
 def wear_oru(s):
@@ -551,7 +546,7 @@ def hair_bel(s):
     for lay in range(2):                          # the fringe, with a ruler
         for i in range(11 - lay):
             x = lerp(-.084, .084, (i + .5 * lay) / 10)
-            H.lock(F(((x * .35, .146, .012 + .006 * lay), (x * .8, .114, .028 + .006 * lay), (x, .070, .031 + .005 * lay), (x * 1.03, .030, .027), (x * 1.04, .004, .019))), .0135, .008, n=22, root=.45, taper=5.5, twist=r.uniform(-5, 5))
+            H.lock(F(((x * .35, .146, .012 + .006 * lay), (x * .8, .114, .028 + .006 * lay), (x, .070, .031 + .005 * lay), (x * 1.03, .041, .027), (x * 1.04, .018, .019))), .0135, .008, n=22, root=.45, taper=5.5, twist=r.uniform(-5, 5))
     for m in (1, -1):                             # two long plaits, for the wind
         line = [hd.out(aim(m * 74, 2), .020), o + dn(k, m * .122, -.034, -.090), o + dn(k, m * .116, -.066, -.200), o + dn(k, m * .108, -.082, -.310), o + dn(k, m * .104, -.080, -.400)]
         name = "HairL" if m > 0 else "HairR"

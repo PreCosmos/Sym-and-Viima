@@ -3,7 +3,7 @@ follows the skull, then falls free, so the lines flow the way drawn hair does.""
 from lib import *
 
 CHUNKY = 1.34
-FINE = .80                                               # single hairs stored in the model. Close by, the game draws up to twelve of each (tresses.gd)
+FINE = .80                                               # guide hairs in the model, with up to 24 strands per guide at runtime
 RIB = [(-1, 0), (-.62, .74), (-.2, 1.0), (.22, .96), (.64, .70), (1, 0), (.5, -.34), (-.5, -.34)]
 
 
@@ -31,7 +31,7 @@ class Hair:
         s.fine = FINE                                    # above 0: single strands (how many, against the usual) over a dark core
         mb.custom_normals = True
 
-    def strands(s, frames, w, t, first, tone=0.0, own=None, share=1.0):
+    def strands(s, frames, w, t, first, tone=0.0, own=None, share=1.0, beard=False):
         """Single hairs over one lock. frames: (point, side, normal, width, thickness, u, weights) from root to tip.
         They wander a little, some stop early, and a few want to be somewhere else. own: the vertex they get their shade from."""
         mb, r, k = s.mb.__dict__.setdefault("fine", MB("Strands")), s.rnd, s.k
@@ -40,11 +40,11 @@ class Hair:
         m = len(frames) - 1
         for _ in range(max(4, int(w / (.00088 * k) * s.fine * share))):
             a0, ph, fr = r.uniform(-1.04, 1.04), r.uniform(0, TAU), r.uniform(2.0, 5.5)
-            deep, wild = r.random() ** 2 * .42, r.random() < .06
+            deep, wild = r.random() ** 2 * .36, r.random() < (.014 if beard else .036)
             end = 1 - .34 * r.random() ** 1.6 if not wild else r.uniform(.66, .95)
             start, num = r.uniform(0, .05), mb.__dict__.setdefault("count", 0)
             mb.count += 1
-            wide, light = r.uniform(.00052, .00086) * k, r.uniform(-.10, .10)
+            wide, light = r.uniform(.00048, .00080) * k, r.uniform(-.055, .055)
             rows, n = [], max(7, m // 2)
             for i in range(n + 1):
                 u = lerp(start, end, i / n)
@@ -54,7 +54,7 @@ class Hair:
                 p, sd, no = A[0].lerp(B[0], f), A[1].lerp(B[1], f).normalized(), A[2].lerp(B[2], f).normalized()
                 ww, tt = lerp(A[3], B[3], f), lerp(A[4], B[4], f)
                 ww = max(ww, w * .13 * smooth(.5, .9, u))        # the end of a real lock is a brush, not a needle
-                a = a0 + .20 * math.sin(u * fr + ph) * smooth(0, .3, u) + (.55 * math.copysign(u * u, a0) if wild else 0)
+                a = a0 + .12 * math.sin(u * fr + ph) * smooth(0, .3, u) + (.48 * math.copysign(u * u, a0) if wild else 0)
                 b = math.sqrt(max(0, 1 - min(1, abs(a)) ** 2))
                 q = p + sd * (a * ww) + no * (b * tt * (1 - deep) + (.0065 * k * math.sin(u * 2.6) if wild else .0006 * k))
                 out = (sd * (a * .80) + no * (b + .20)).normalized()
@@ -64,11 +64,13 @@ class Hair:
                 ac = out.cross(tan).normalized()
                 h = wide * lerp(.55, 1, smooth(0, .12, i / n)) * max(.16, 1 - (i / n) ** 3)
                 big = (q - s.o)
-                nn = out.lerp(Vector((big.x, big.y, big.z * (1 if big.z > 0 else .12))).normalized(), .45).normalized()
+                nn = out.lerp(Vector((big.x, big.y, big.z * (1 if big.z > 0 else .12))).normalized(), .69).normalized()
                 c = shade(mix(s.col, s.tip, smooth(.25, 1.0, u) * .85), 1 + light + tone * .8 - .20 * smooth(.22, 0, u) - deep * .35)
                 rib = min(range(6), key=lambda e: abs(RIB[e][0] - a))
                 for e in (-1, 1):
-                    mb.vert(q + ac * (h * e), c, wt, nn, uv=(num + .5 + .25 * e, u), uv2=(h * 1000, 0))
+                    # The second component follows the whole lock. It survives the import
+                    # and lets the light sweep across a group of hairs in one brush stroke.
+                    mb.vert(q + ac * (h * e), c, wt, nn, uv=(num + .5 + .25 * e, u - 2 if beard else u), uv2=(h * 1000, a))
                     src.append(own if own is not None else first + j * len(RIB) + rib)
                 if i:
                     z = len(mb.v)
@@ -80,7 +82,7 @@ class Hair:
     def face(s, x, z, off=.012):
         return s.h.at(x, z, off)
 
-    def lock(s, pts, w=.018, t=None, n=None, root=.45, taper=2.3, twist=0.0, tone=None, soft=.55, fat=1.0, center=None, bare=False):
+    def lock(s, pts, w=.018, t=None, n=None, root=.45, taper=2.3, twist=0.0, tone=None, soft=.55, fat=1.0, center=None, bare=False, beard=False):
         """pts: control points (world). w: half width. t: thickness."""
         k = s.k
         w, t = w * k * CHUNKY, (t or w * .42) * k * fat * 1.12       # few big shapes, the way hair is drawn
@@ -90,7 +92,7 @@ class Hair:
         tone = tone if tone is not None else s.rnd.uniform(-.09, .09)
         roll, seed = s.rnd.uniform(-.12, .12), s.rnd.random()
         rows, frames, first = [], [], len(s.mb.v)
-        thin, flat, skin_ = (.80, .62, "hair_core") if s.fine else (1, 1, "hair")
+        thin, flat, skin_ = (.91, .82, "hair_core") if s.fine else (1, 1, "hair")
         for i, p in enumerate(path):
             u = i / m
             tan = (path[min(i + 1, m)] - path[max(i - 1, 0)]).normalized()
@@ -116,13 +118,13 @@ class Hair:
                 geo = (side * (a_ * .85) + nor * (b_ + .25)).normalized()
                 nn = geo.lerp(big, soft).normalized() if b_ >= 0 else (nor * -.4 + big * .6).normalized()
                 cc = mix(s.col, s.tip, smooth(.30, 1.0, u) * .85)
-                cc = shade(cc, (1 + tone - (.30 if b_ < 0 else 0) - .16 * smooth(.25, 0, u)) * (.80 if s.fine else 1))
-                j = s.mb.vert(q, cc, wt, nn, uv=((a_ * .5 + .5) * .9 + seed * 7, u))
+                cc = shade(cc, (1 + tone - (.30 if b_ < 0 else 0) - .16 * smooth(.25, 0, u)) * (.90 if s.fine else 1))
+                j = s.mb.vert(q, cc, wt, nn, uv=((a_ * .5 + .5) * .9 + seed * 7, u - 2 if beard else u))
                 row.append(j)
             rows.append(row)
         r = len(RIB)
         if bare:                                         # only the single hairs, nothing underneath
-            s.strands(frames, w, t, first, tone)
+            s.strands(frames, w, t, first, tone, beard=beard)
             return path
         for i in range(m):
             for j in range(r):
@@ -131,7 +133,7 @@ class Hair:
         s.mb.face(rows[0][::-1], skin_)
         s.mb.face(rows[-1], skin_)
         if s.fine:
-            s.strands(frames, w, t, first, tone)
+            s.strands(frames, w, t, first, tone, beard=beard)
         return path
 
     def cap(s, line=.0, off=.004, col=None):

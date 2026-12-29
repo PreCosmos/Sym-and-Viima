@@ -4,9 +4,10 @@ render_mode ambient_light_disabled, specular_disabled;
 // map, broken up with noise so that no edge is ever straight.
 
 #include "valley.gdshaderinc"
+#include "meadow.gdshaderinc"
 
-uniform vec4 path_a : source_color = vec4(0.94, 0.86, 0.70, 1.0);
-uniform vec4 path_b : source_color = vec4(0.83, 0.72, 0.56, 1.0);
+uniform vec4 path_a : source_color = vec4(0.90, 0.81, 0.66, 1.0);
+uniform vec4 path_b : source_color = vec4(0.76, 0.62, 0.50, 1.0);
 uniform vec4 sand : source_color = vec4(0.93, 0.84, 0.64, 1.0);
 uniform vec4 rock_a : source_color = vec4(0.80, 0.76, 0.75, 1.0);
 uniform vec4 rock_b : source_color = vec4(0.63, 0.58, 0.65, 1.0);
@@ -16,6 +17,26 @@ varying vec3 at;
 varying float sky;
 varying float brush;      // shadows on the ground have edges that somebody painted
 varying float ao;
+varying float puddle;
+
+// Chips of slate in the ruts, with one broken edge catching the light. The
+// shape is small enough to stay inside its cell even on the diagonal.
+vec3 gravel(vec3 dust, vec2 q, float density, float aa) {
+	vec2 cell = floor(q);
+	vec3 h = fract(vec3(cell.xyx) * vec3(0.1031, 0.11369, 0.13787));
+	h += dot(h, h.yxz + 19.19);
+	h = fract((h.xxy + h.yxx) * h.zyx);
+	vec2 d = fract(q) - 0.5 - (h.xy - 0.5) * 0.37;
+	d.y += d.x * (h.x - 0.5) * 0.72;
+	float size = mix(0.065, 0.23, h.y);
+	float edge = max(abs(d.x) + 0.72 * abs(d.y), abs(d.y + 0.12 * d.x) * 1.92);
+	float chip = 1.0 - smoothstep(size - aa, size + aa, edge);
+	float ink = 1.0 - smoothstep(size - aa, size + aa, edge - 0.025);
+	vec3 stone = dust * mix(vec3(0.52, 0.49, 0.60), vec3(1.17, 1.09, 1.03), h.x);
+	stone *= mix(0.76, 1.22, smoothstep(-0.02, 0.02, d.y));
+	vec3 mark = mix(dust * (1.0 - 0.40 * ink), stone, chip);
+	return mix(dust, mark, smoothstep(h.z, h.z + 0.13, density));
+}
 
 // Leaves in autumn, petals in spring: one little oval per cell, some cells empty.
 vec4 fallen(vec2 p, float size, float many) {
@@ -48,7 +69,7 @@ void fragment() {
 	float grit = texture(valley_noise, p * 1.3).b;
 	vec4 g = ground_at(p + (vec2(small, fine) - 0.5) * 0.5);
 
-	vec3 grass = grass_tone(p, big, small) * mix(0.80, 1.02, fine);
+	vec3 grass = meadow_tone(p, big, small) * mix(0.76, 1.00, fine);
 	float autumn = smoothstep(0.35, 0.9, season) * (1.0 - smoothstep(1.7, 2.1, season));
 	vec3 floor_ = mix(grass * vec3(0.72, 0.74, 0.70), litter.rgb * mix(0.65, 1.15, fine), mix(0.30, 0.78, autumn) * smoothstep(0.35, 0.65, small + 0.15));
 	vec3 c = mix(grass, floor_, g.b * 0.85);
@@ -56,7 +77,15 @@ void fragment() {
 	// worn path: pale in the middle, darker lip, pebbles
 	float worn = g.r + (fine - 0.5) * 0.30;
 	float on_path = smoothstep(0.42, 0.52, worn);
-	vec3 dust = mix(path_b.rgb, path_a.rgb, smoothstep(0.35, 0.95, worn) * 0.8 + (small - 0.5) * 0.5);
+	float track = worn + (small - 0.5) * 0.35;
+	vec3 dust = mix(path_b.rgb, path_a.rgb, smoothstep(0.38, 1.02, track) * 0.8 + (fine - 0.5) * 0.28);
+	float aa = max(length(fwidth(p)), 0.0001);
+	if (on_path > 0.0 && aa < 0.055) {
+		float scattered = (0.32 + 0.55 * (1.0 - smoothstep(0.5, 0.95, worn))) * smoothstep(0.30, 0.61, small);
+		scattered *= 1.0 - smoothstep(0.018, 0.055, aa);
+		dust = gravel(dust, p * 3.15, scattered, aa * 1.8);
+		dust = gravel(dust, mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * p * 6.7, scattered, aa * 3.9);
+	}
 	float pebble = smoothstep(0.80, 0.86, grit) * smoothstep(0.55, 0.7, fine);
 	dust = mix(dust, vec3(0.80, 0.72, 0.62), pebble * 0.8);
 	c = mix(c, dust, on_path);
@@ -128,6 +157,16 @@ void fragment() {
 	c = mix(c, with_snow(c, n.y * (1.0 - 0.30 * on_path) * (1.0 - g.b * 0.18), 1.0 - small), dry);
 	c *= mix(1.0, 0.70, wetness * (1.0 - snow_amount) * dry * mix(0.6, 1.0, on_path));
 
+	// Shallow puddles gather in level stretches of road. Keep crops and their
+	// watered furrows readable, even during a storm.
+	puddle = 0.0;
+	if (wetness > 0.0) {
+		float hollow = small + (fine - 0.5) * 0.24 + wetness * 0.32;
+		float level = smoothstep(0.988, 0.999, n.y) * on_path * (1.0 - till) * (1.0 - snow_amount) * wetness;
+		puddle = level * smoothstep(0.86, 0.93, hollow);
+		c *= 1.0 - 0.28 * level * smoothstep(0.79, 0.88, hollow);
+		c = mix(c, vec3(0.30, 0.36, 0.46), puddle * 0.66);
+	}
 	brush = fine - 0.5;
 	// Washes of a warmer and a cooler colour, and dry strokes over them.
 	float wash = noise_at(p * 0.031 + 0.4);
@@ -145,8 +184,13 @@ void fragment() {
 void light() {
 	float ndl = dot(NORMAL, LIGHT);
 	if (LIGHT_IS_DIRECTIONAL) {
-		DIFFUSE_LIGHT += scene_light(ndl, smoothstep(0.20, 0.80, ATTENUATION + brush * 0.55 * step(0.02, ATTENUATION)) * sky, ao, 0.10) * LIGHT_COLOR / PI;
+		float sun = smoothstep(0.20, 0.80, ATTENUATION + brush * 0.55 * step(0.02, ATTENUATION)) * sky;
+		vec3 lit = scene_light(ndl, sun, ao, 0.10);
+		float glancing = 1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0);
+		lit += vec3(0.46, 0.72, 1.05) * puddle * (0.12 + glancing * glancing);
+		DIFFUSE_LIGHT += lit * LIGHT_COLOR / PI;
 	} else {
-		DIFFUSE_LIGHT += smoothstep(-0.2, 0.5, ndl) * lamplight(ATTENUATION) * LIGHT_COLOR / PI;
+		float sheen = smoothstep(0.80, 0.98, dot(reflect(-LIGHT, NORMAL), VIEW));
+		DIFFUSE_LIGHT += (smoothstep(-0.2, 0.5, ndl) + puddle * sheen * 2.3) * lamplight(ATTENUATION) * LIGHT_COLOR / PI;
 	}
 }

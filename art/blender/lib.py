@@ -480,7 +480,10 @@ def export(name, objs=None, anims=False, sub="", save_blend=False):
         filepath=os.path.join(out, name + ".glb"), export_format="GLB", use_selection=True,
         export_yup=True, export_apply=False, export_vertex_color="ACTIVE",
         export_all_vertex_colors=False, export_texcoords=True, export_normals=True,
-        export_animations=anims, export_animation_mode="ACTIONS", export_skins=True,
+          export_animations=anims, export_animation_mode="ACTIONS", export_skins=True,
+          # Only the rig is animated. Do not skin every strand and garment
+          # in the viewport as the exporter samples the rig's actions.
+          export_optimize_disable_viewport=anims and sub == "people",
         export_morph=False, export_optimize_animation_size=True, export_materials="EXPORT")
     if save_blend:
         os.makedirs(BLENDS, exist_ok=True)

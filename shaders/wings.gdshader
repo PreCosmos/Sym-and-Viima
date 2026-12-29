@@ -15,13 +15,21 @@ varying vec3 tone;
 
 void vertex() {
 	float luck = fract(float(INSTANCE_ID) * 0.6180339 + 0.13);
-	float t = TIME * beat * (0.85 + luck * 0.3) + luck * 20.0;
-	float flap = sin(t) * mix(1.0, smoothstep(-0.2, 0.5, sin(TIME * 0.9 + luck * 9.0)), glide);
-	float a = flap * swing + 0.25;
+	float t = TIME * beat * mix(1.38, 2.45, glide) * (0.85 + luck * 0.3) + luck * 20.0;
+	float cycle = sin(TIME * (1.52 + luck * 0.58) + luck * 9.0);
+	float effort = mix(0.85 + 0.15 * cycle, smoothstep(-0.24, 0.45, cycle), glide);
+	// Swallows fold at the wrist on the return stroke, then stretch out
+	// into a glide. The butterflies close both wings almost upright.
+	float phase = t - 0.18 * cos(t);
+	float elbow = mix(0.43, 0.12, glide) + sin(phase) * swing * effort;
+	float tip = mix(0.46, 0.06, glide) + sin(phase - mix(0.16, 0.70, glide)) * swing * effort;
+	float outer = smoothstep(0.48, 1.0, COLOR.r) * 0.61;
 	float side = sign(VERTEX.x);
 	float d = abs(VERTEX.x);
-	VERTEX.x = side * d * cos(a * COLOR.r);
-	VERTEX.y += d * sin(a * COLOR.r);
+	vec2 span = mix(vec2(cos(elbow), sin(elbow)), vec2(cos(tip), sin(tip)), outer);
+	VERTEX.x += (span.x - 1.0) * side * d * (1.0 - COLOR.b);
+	VERTEX.y += d * span.y * (1.0 - COLOR.b);
+	VERTEX.y -= mix(0.007, 0.025, glide) * sin(phase - 0.48) * effort;
 	tone = mix(tone_a.rgb, tone_b.rgb, step(0.5, luck));
 	tone = mix(tone, vec3(0.05, 0.03, 0.05), COLOR.b);
 	tone *= mix(1.0, 0.45, smoothstep(0.72, 0.95, COLOR.g));

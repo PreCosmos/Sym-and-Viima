@@ -56,14 +56,17 @@ python tools/dev.py build windows         a game to give away
 - In `--script` runs the name `Game` doesn't exist. Tools that need it are scenes (see `tools/make_portraits.tscn`).
 - `RenderingServer.frame_post_draw` never comes in headless runs.
 - Shader instance uniforms are numbered by hand, and they are shared: 0 in_sun, 1 presence, 2 made, 3 eyes, 4 mouth, 5 gaze, 6 air,
-  7 lit, 8 blush, 9 toss.
+  7 lit, 8 blush, 9 toss, 10 blink, 11 lip_scale, 12 hair_wind, 13 thinning, 14 invi_detail.
 - People move in layers: the clip (`art/blender/anims.py`), then `Seat`, `Arms`, `Life` (weight, breath, mood, feet on the slope) `Gaze` and `Tresses` (hair), in
   that order. A clip in which two people touch belongs in `Life.EXACT`, one without feet on the floor in `Life.NO_FEET`.
 - Everybody has a body of their own (`cast.py`, `characters.py`) and ways of their own (`manners.py`: walk, stances, talking, fidgets, and
   which version of a gesture they use). The clips of a person are baked with these, and what the game needs to know about them (pace,
   stances, habits) goes into `assets/models/people/<name>.json`. After changing `anims.py` or `manners.py`, build everybody. Hair sways by `tresses.gd`: long hair on bones called `Hair*`, short hair by
   `toss` in the shaders (instance uniform 9). Everybody's hair is single hairs (`strands()` in `hair.py`, shader `strand`)
-  over a thinner dark core (`hair_core`). The model holds one layer, `tresses.gd` draws up to twelve near the camera and fewer further away.
+  over a thinner dark core (`hair_core`). The model holds one layer. `tresses.gd` draws up to 24 near the camera and thins them gradually with distance.
+  The importer centres each guide before skinning. Negative UV2.x indicates a centred guide, with the half width in millimetres.
+  A lock runs from UV.y 0 to 1 on the scalp and from -2 to -1 on the beard. Both use the same wind as the valley.
+  After a cast rebuild, `tools/dev.py models` also refreshes the eye and mouth placements from the generated face data.
 - Under a long skirt go stockings, or whoever walks has no legs between hem and boots. The springs of skirts are in `actor.gd`.
 - What lies on a garment has to have the weights of that garment (`weight_on("trunk", p)` for waistcoats), or it sinks in when the arms move.
 - Music by day: `Story.choose_music` plays the tune of a house (`DOORS`) near its door, otherwise the season. A new tune belongs in

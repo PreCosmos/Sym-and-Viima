@@ -46,16 +46,20 @@ vec2 so_far(vec3 p) {
 
 // How lit a point is, from its normal, the light and the baked occlusion.
 vec3 cel(vec3 n, vec3 l, float ao, float sun) {
-	float w = dot(n, l) * 0.5 + 0.5;
-	w *= mix(1.0, ao, occlusion);
+	float shape = dot(n, l) * 0.5 + 0.5;
+	float w = shape * mix(1.0, ao, occlusion);
 	float lit = smoothstep(turn - softness, turn + softness, w) * sun;
 	float near = smoothstep(turn - edge_width - softness * 2.0, turn - softness, w) * sun;
 	float deep = smoothstep(0.10, 0.34, w);
-	vec3 shade = shade_tint.rgb * mix(0.80, 1.0, deep);
+	vec3 shade = shade_tint.rgb * mix(0.72, 1.02, deep);
 	// The ground throws a little warmth back up into the side that lies in shade.
 	shade += vec3(0.085, 0.050, 0.020) * smoothstep(0.42, 0.05, w) * sun;
-	vec3 band = mix(shade, edge_tint.rgb, 0.55);
-	return mix(mix(shade, band, near), vec3(1.0), lit);
+	// Glaze a red edge over the penumbra, keeping its value between the two
+	// adjacent tones. A hot stripe here cuts across the neck and shoulders.
+	vec3 band = mix(shade, vec3(1.0), 0.18) * mix(vec3(1.0), edge_tint.rgb, 0.16);
+	vec3 key = mix(vec3(0.86, 0.84, 0.88), vec3(1.0), smoothstep(0.36, 0.93, shape));
+	vec3 paint = mix(mix(shade, band, near), key, lit);
+	return paint * mix(1.0, 0.52 + 0.48 * ao, occlusion);
 }
 
 // Right beside a lantern things are bright, but they do not burn out.

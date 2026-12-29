@@ -97,9 +97,6 @@ func _face_axis(arrays: Array) -> PackedFloat32Array:
 	return out
 
 
-## The true direction of the surface at every point, averaged over points that
-## share a position, packed the way Godot stores tangents.
-## Which way each single hair runs: from root to tip, UV.y going up.
 ## For every distance the same hairs, only fewer of them. UV.x counts them.
 func _fewer_strands(arrays: Array) -> Dictionary:
 	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
@@ -115,20 +112,47 @@ func _fewer_strands(arrays: Array) -> Dictionary:
 	return out
 
 
+## Collapse the edges of a ribbon onto the same centre line. The shader opens
+## it toward the camera after skinning. Reconstructing the edges from the soft
+## lighting normal instead would twist the ribbon as it turns away.
 func _along_strands(arrays: Array) -> PackedFloat32Array:
 	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	var widths: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV2]
+	var pairs := PackedInt32Array()
+	pairs.resize(verts.size())
+	pairs.fill(-1)
+	for t in range(0, index.size(), 3):
+		for k in 3:
+			var a := index[t + k]
+			var b := index[t + (k + 1) % 3]
+			if uv[a].y == uv[b].y:
+				pairs[a] = b
+				pairs[b] = a
+				break
+	for i in verts.size():
+		var j := pairs[i]
+		if j > i:
+			var mid := (verts[i] + verts[j]) * 0.5
+			verts[i] = mid
+			verts[j] = mid
+			# A negative sign distinguishes centred guides from older imports.
+			widths[i].x = -absf(widths[i].x)
+			widths[j].x = -absf(widths[j].x)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_TEX_UV2] = widths
 	var sums := PackedVector3Array()
 	sums.resize(verts.size())
 	for t in range(0, index.size(), 3):
 		for k in 3:
 			var a := index[t + k]
 			var b := index[t + (k + 1) % 3]
-			var way := (verts[b] - verts[a]) * signf(uv[b].y - uv[a].y)
-			if absf(uv[b].y - uv[a].y) > 0.001:
-				for q in 3:
-					sums[index[t + q]] += way
+			if uv[a].x == uv[b].x:
+				var way := (verts[b] - verts[a]).normalized() * signf(uv[b].y - uv[a].y)
+				sums[a] += way
+				sums[b] += way
+				break
 	var out := PackedFloat32Array()
 	out.resize(verts.size() * 4)
 	for i in verts.size():

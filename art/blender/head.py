@@ -17,6 +17,46 @@ EYE_X, EYE_Z, EYE_S = .0470, -.0185, .0410     # centre and half size of a paint
 MOUTH_Z, MOUTH_S = -.0830, .0220
 MAP_W, MAP_H = .28, .34                        # metres covered by the face textures
 
+# The lane people share patterns for their clothes. Cut their profiles separately.
+# These override the starting head in folk_looks, before hair, glasses and beards fit to it.
+PORTRAITS = {
+    "odile": dict(jaw=1.01, bones=.62, nose=1.10, chin=.009),
+    "bram": dict(square=.40, tip=1.42, chin=.001),
+    "tamsin": dict(jaw=.94, crown=1.045, cheeks=1.45, tip=1.25),
+    "wren": dict(wide=.99, full=.5, jaw=.94, chin=.001),
+    "col": dict(square=.55, jaw=1.075, tip=1.32, bones=.68),
+    "fenn": dict(jaw=1.015, square=.23, chin=.003, nose=1.18),
+    "agda": dict(wide=1.065, chin=-.004, full=1.14, tip=1.24),
+    "garrick": dict(bones=.93, chin=.017, tip=1.23, nose=1.65),
+    "lunet": dict(wide=1.015, crown=1.05, jaw=.93, chin=-.004),
+    "osk": dict(jaw=1.12, full=.57, tip=1.33, crown=.96),
+    "mirren": dict(wide=1.01, jaw=.99, chin=.006, cheeks=1.62, tip=1.2),
+    "tobin": dict(jaw=1.04, square=.27, full=.50, nose=.95),
+    "oona": dict(wide=1.04, jaw=.98, cheeks=1.65, tip=1.28),
+    "hollis": dict(wide=.96, chin=.012, square=.75, bones=.47),
+    "saskia": dict(bones=.82, square=.51, jaw=1.015, tip=1.35),
+    "pim": dict(crown=1.05, tip=1.36, chin=-.009),
+    "sunniva": dict(wide=.985, square=.62, full=.24, nose=1.62, bones=.42),
+    "anselm": dict(jaw=.94, chin=.015, nose=1.83, bones=.73),
+    "linnea": dict(wide=.95, jaw=.94, chin=.007, bones=.31),
+    "ottoline": dict(jaw=.90, wide=.935, chin=.013, nose=1.14, bones=.74),
+    "corvin": dict(wide=.945, jaw=.93, bones=.74, nose=1.34),
+    "juno": dict(square=.32, chin=.004, jaw=1.01, full=.28),
+    "matthis": dict(wide=1.01, jaw=1.07, square=.56, tip=1.32),
+    "berit": dict(wide=1.045, jaw=1.08, square=.68, full=.44, nose=1.2),
+    "aldo": dict(wide=1.10, chin=-.004, full=1.24, nose=1.22),
+    "nessa": dict(jaw=.90, chin=.004, bones=.51, crown=1.03),
+    "nico": dict(wide=.95, chin=.009, square=.19, cheeks=1.12),
+    "wim": dict(wide=1.02, full=.74, tip=1.47, chin=.003),
+    "fabian": dict(crown=1.03, jaw=.90, nose=1.22, chin=.009),
+    "edda": dict(jaw=.94, wide=.94, chin=.011, full=.29, bones=.89),
+    "joss": dict(wide=1.04, full=.42, tip=1.43, chin=.004),
+    "marit": dict(jaw=1.10, full=.79, nose=1.18, tip=1.37),
+    "calla": dict(wide=1.02, jaw=.91, cheeks=1.4, crown=1.04, tip=1.18),
+    "idris": dict(wide=.965, jaw=1.06, chin=.011, tip=1.26),
+    "rook": dict(wide=1.025, chin=.003, full=.42, jaw=.96, nose=.88),
+}
+
 
 def spline(rows, z):
     """Smooth lookup down the profile table (which runs top to bottom)."""
@@ -41,11 +81,15 @@ def bump(x, z, cx, cz, sx, sz_up, sz_dn=None):
 
 
 class Head:
-    def __init__(s, origin, scale=1.0, jaw=1.0, chin=0.0, cheeks=1.0, nose=1.0, wide=1.0, age=0.0, square=0.0, full=0.0, crown=1.0, bones=0.0, tip=1.0, tall=1.0):
+    def __init__(s, origin, scale=1.0, jaw=1.0, chin=0.0, cheeks=1.0, nose=1.0, wide=1.0, age=0.0, square=0.0, full=0.0, crown=1.0, bones=0.0, tip=1.0, tall=1.0, eye=(EYE_X, EYE_Z, EYE_S), socket=1.0, bridge=1.0, lip=None):
         s.o, s.k = Vector(origin), scale
         s.jaw, s.chin, s.cheeks, s.nose, s.wide, s.age = jaw, chin, cheeks, nose, wide, age
         # square: corners of the jaw. full: soft lower cheeks. crown: width above the eyes. bones: high cheekbones. tip: how round the nose is.
         s.square, s.full, s.crown, s.bones, s.tip, s.tall = square, full, crown, bones, tip, tall
+        s.eye = eye
+        s.socket, s.bridge, s.lip = socket, bridge, lip
+        s.brow_at = (eye[0], eye[1] + .011 + eye[2] * .76)
+        s.nose_z = -.0525 - .20 * s.chin
         s.surface = MB("surface")
         s.loft(s.surface, "#ffffff", 72, 64)
         s.tree = bvh(s.surface)
@@ -55,7 +99,7 @@ class Head:
         low = smooth(-.03, -.11, z)
         W *= s.wide * lerp(1.0, s.jaw, low)
         W *= lerp(1.0, s.crown, smooth(.015, .085, z))
-        W += .0125 * s.full * math.exp(-((z + .062) / .044) ** 2) + .010 * s.square * math.exp(-((z + .088) / .020) ** 2) * (1 if z > -.118 else .5)
+        W += (.010 * s.full * math.exp(-((z + .062) / .040) ** 2) + .011 * s.square * math.exp(-((z + .088) / .022) ** 2)) * smooth(-.130, -.114, z)
         W += .0055 * s.bones * math.exp(-((z + .034) / .016) ** 2) - .0060 * s.bones * math.exp(-((z + .070) / .018) ** 2)
         front = math.cos(phi) > 0
         nf = lerp(2.0, 2.45, smooth(.09, .0, z)) - .45 * low * (1 - .8 * s.square)
@@ -66,10 +110,15 @@ class Head:
         zz = z - s.chin * low + (s.tall - 1) * max(0, z - .05)
         if front and y < -.02:
             ax = abs(x)
-            y -= s.nose * (.0115 * bump(ax, z, 0, -.0530, .0095 * s.tip, .0170, .0062 * s.tip) + .0032 * bump(ax, z, 0, -.028, .010, .020))
-            y += .0042 * bump(ax, z, EYE_X, -.016, .026, .020)                         # shallow sockets
-            y -= .0026 * bump(ax, z, 0, -.0800, .021, .0085)                           # lips
-            y += .0024 * bump(ax, z, 0, -.0935, .020, .0070)
+            y -= s.nose * (.0125 * bump(ax, zz, 0, s.nose_z, .0095 * s.tip, .0185, .0062 * s.tip)
+                           + .0042 * s.bridge * bump(ax, zz, 0, -.028, .010, .023 * s.bridge)
+                           + .0028 * bump(ax, zz, .008 * s.tip, s.nose_z - .003, .005, .005))
+            y += .0038 * s.socket * bump(ax, zz, s.eye[0], s.eye[1], .026, .019)
+            y -= .0024 * bump(ax, zz, s.brow_at[0], s.brow_at[1], .035, .016)
+            centre, width = s.lip if s.lip else (-.0800, .028)
+            level = zz if s.lip else z
+            y -= .0026 * bump(ax, level, 0, centre, .75 * width, .0085)
+            y += .0024 * bump(ax, level, 0, centre - .0135, .020, .0070)
             y -= .0030 * s.cheeks * bump(ax, z, .062, -.054, .024, .020) + .0050 * s.full * bump(ax, z, .058, -.066, .026, .020)
         return Vector((x, y, zz))
 
@@ -96,7 +145,7 @@ class Head:
             under = smooth(-.112, -.128, p.z) + smooth(.0, .05, p.y) * smooth(-.05, -.08, p.z)
             n = egg.lerp(Vector((egg.x * .4, egg.y * .3, -1)).normalized(), min(1, under)).normalized()
             if p.y < -.05:                 # let the nose catch the light
-                n = n.lerp(true[i], .55 * bump(abs(p.x), p.z, 0, -.052, .013, .018)).normalized()
+                n = n.lerp(true[i], .78 * bump(abs(p.x), p.z, 0, s.nose_z, .014 * s.tip, .020)).normalized()
             mb.n[i] = n
         return base
 
@@ -114,11 +163,13 @@ class Head:
         p, n, _, _ = s.tree.ray_cast(c + d * .5 * s.k, -d)
         return p + d * off * s.k
 
-    def brow(s, mb, k, col, thick=1.0, arch=1.0, length=1.0):
+    def brow(s, mb, k, col, thick=1.0, arch=1.0, length=1.0, tail=0, lead=0):
         """Tapered brush stroke above one eye, on its own bone."""
         bone = {"Brow_L" if k > 0 else "Brow_R": 1}
         n = 18
-        path = catmull([(.0225, 0, .0315), (.0370, 0, .0350 + .001 * arch), (.0540, 0, .0355 + .0028 * arch), (.0225 + .0520 * length, 0, .0280)], n)
+        peak = .0355 + .0028 * arch + .021 * lead * k
+        path = catmull([(.0225, 0, .0315 - tail * .30), (.0370, 0, .0350 + .001 * arch),
+                        (.0540 + tail * .45, 0, peak + tail * .47), (.0225 + .0520 * length, 0, .0280 + tail)], n)
         rows = []
         for i, p in enumerate(path):
             t = (path[min(i + 1, n)] - path[max(i - 1, 0)]).normalized()
@@ -127,7 +178,8 @@ class Head:
             row = []
             for e in (-1, -.35, .35, 1):
                 r = p + q * e * w
-                row.append(mb.vert(s.at(r.x * k, r.z, .0024 + .0012 * (1 - abs(e))), col, bone))
+                x, z = s.brow_at
+                row.append(mb.vert(s.at((r.x + x - .046) * k, r.z + z - .034, .003 + .0012 * (1 - abs(e))), col, bone))
             rows.append(row)
         for i in range(n):
             for j in range(3):
@@ -152,7 +204,7 @@ def ears(mb, head, verts, faces, face_sets, skin, scale=.80):
             q = Vector((p.x - inner, p.y - mid.y, p.z - mid.z)) * scale
             q = R @ Vector((q.x * .62, q.y * .92, q.z * .88))
             c = mix(skin, shade(skin, .80), smooth(.012, -.002, abs(q.x)) * .6)
-            remap[i] = mb.vert(head.o + (Vector((.1030 * k, .014, -.016)) + q) * head.k, c, {"Head": 1})
+            remap[i] = mb.vert(head.o + (Vector((.1030 * head.wide * k, .014, -.016)) + q) * head.k, c, {"Head": 1})
         for f in fs:
             mb.face([remap[i] for i in f], "skin")
         # normals follow the ear itself

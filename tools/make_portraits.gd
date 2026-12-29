@@ -3,8 +3,10 @@ extends Node
 ## little round pictures.
 ##
 ## godot --path . res://tools/make_portraits.tscn [-- only=maya,pear]
+## Add "lineup" after -- for a full-length fitting at a common scale.
 
 const SIZE := 768
+const BATCH := 5                      ## limit the number of 8x MSAA viewports in memory
 ## mood, how tall the picture is in metres, how far up it looks, and how far they turn
 const PEOPLE := {"sym": ["bright", 0.50, 0.075, 0.42], "vima": ["bright", 0.50, 0.05, -0.36], "maya": ["soft", 0.48, 0.06, -0.40], "father": ["calm", 0.54, 0.03, 0.40], "ilo": ["joy", 0.47, 0.055, -0.38],
 	"thea": ["sly", 0.52, 0.08, 0.40], "doro": ["happy", 0.60, 0.08, -0.36], "kass": ["sly", 0.68, 0.09, 0.44], "petra": ["stern", 0.48, 0.06, -0.38], "rhea": ["happy", 0.50, 0.05, 0.36],
@@ -18,27 +20,47 @@ const ANIMALS := {"pear": [0.62, "idle"], "button": [1.1, "idle"], "tax": [1.25,
 	"admiral": [1.0, "idle"], "drama": [1.32, "idle"], "hurry": [1.12, "idle", 0.11], "bee": [1.0, "idle"], "bees": [1.0, "idle"]}
 
 var only: PackedStringArray = []
+var lineup := false
 
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("only="):
 			only = a.trim_prefix("only=").split(",")
+		elif a == "lineup":
+			lineup = true
 	await get_tree().process_frame
 	_run()
 
 
 func _run() -> void:
+	var folder := "res://art/.cache/lineup/" if lineup else "res://art/.cache/portraits/"
 	for d: String in ["people", "animals"]:
-		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://art/.cache/portraits/" + d))
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder + d))
 	RenderingServer.global_shader_parameter_set("season", 2.6)
+	Tresses.most = 24
 	var jobs := []
-	for id: String in PEOPLE.keys() + Folk.ORDER:
+	var people := PEOPLE.keys() + Folk.ORDER
+	# These three have no songbook icon, but can still sit for a model check.
+	for id: String in ["oru", "bel", "hask"]:
+		if lineup or id in only:
+			people.append(id)
+	for id: String in people:
 		if only.is_empty() or id in only:
-			jobs.append(["people", id, await _booth("people", id)])
+			jobs.append(["people", id])
 	for id: String in ANIMALS:
-		if (only.is_empty() or id in only) and ResourceLoader.exists("res://assets/models/animals/%s.glb" % id):
-			jobs.append(["animals", id, await _booth("animals", id)])
+		if not lineup and (only.is_empty() or id in only) and ResourceLoader.exists("res://assets/models/animals/%s.glb" % id):
+			jobs.append(["animals", id])
+	for start in range(0, jobs.size(), BATCH):
+		await _photograph(jobs.slice(start, start + BATCH), folder)
+	print("%d portraits" % jobs.size())
+	get_tree().quit()
+
+
+func _photograph(jobs: Array, folder: String) -> void:
+	for j: Array in jobs:
+		seed(hash(j[1]))
+		j.append(await _booth(j[0], j[1]))
 	for i in 50:
 		await get_tree().process_frame
 		if i == 38:                          # some stand with their weight on one leg: the camera goes along
@@ -46,17 +68,20 @@ func _run() -> void:
 				if j[2].has_meta("sitter"):
 					var who: Actor = j[2].get_meta("sitter")
 					var eye: Camera3D = j[2].get_meta("eye")
-					eye.position.x += who.head().x - sin(who.rotation.y) * 0.02
+					who._blink = 5.0
+					who.gaze.leapt = false
+					if not lineup:
+						eye.position.x += who.head().x - sin(who.rotation.y) * 0.02
 	await RenderingServer.frame_post_draw
 	for j: Array in jobs:
-		(j[2] as SubViewport).get_texture().get_image().save_png("res://art/.cache/portraits/%s/%s.png" % [j[0], "committee" if j[1] == "bee" else j[1]])
-	print("%d portraits" % jobs.size())
-	get_tree().quit()
+		(j[2] as SubViewport).get_texture().get_image().save_png(folder + "%s/%s.png" % [j[0], "committee" if j[1] == "bee" else j[1]])
+		(j[2] as SubViewport).queue_free()
+	await get_tree().process_frame
 
 
 func _booth(kind: String, id: String) -> SubViewport:
 	var v := SubViewport.new()
-	v.size = Vector2i(SIZE, SIZE)
+	v.size = Vector2i(640, 1152) if lineup else Vector2i(SIZE, SIZE)
 	v.transparent_bg = true
 	v.own_world_3d = true
 	v.msaa_3d = Viewport.MSAA_8X
@@ -80,12 +105,15 @@ func _booth(kind: String, id: String) -> SubViewport:
 		v.add_child(a)
 		var how: Array = PEOPLE.get(id, [FOLK.get(id, "calm"), 0.60, 0.075, 0.38 if hash(id) % 2 == 0 else -0.38])
 		a.rotation.y = how[3]
-		a.feel(how[0])
+		a.feel("calm" if lineup else how[0])
 		await get_tree().process_frame
 		var head := a.skeleton.get_bone_global_rest(a.skeleton.find_bone("Head")).origin * a.size
 		var at: Vector3 = Vector3(0, head.y + how[2], 0) + Vector3(sin(a.rotation.y), 0, cos(a.rotation.y)) * 0.03
 		cam.fov = 14.0
 		var away: float = maxf(how[1], 0.60) * (1.12 if id in ["father", "ilo", "nim", "thea", "sava"] else 1.0) * 0.5 / tan(deg_to_rad(7.0))
+		if lineup:
+			at = Vector3(0, 1.105, 0)
+			away = 1.18 / tan(deg_to_rad(7.0))
 		cam.look_at_from_position(at + Vector3(0.0, 0.02, away), at)
 		a.look_at_point(cam.position)
 		v.set_meta("sitter", a)

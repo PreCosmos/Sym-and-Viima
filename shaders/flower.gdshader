@@ -3,6 +3,7 @@ render_mode cull_disabled, ambient_light_disabled, specular_disabled, world_vert
 // Meadow flowers: like grass, but they pick their patch and their weeks.
 
 #include "valley.gdshaderinc"
+#include "meadow.gdshaderinc"
 
 uniform float reach = 46.0;
 uniform vec4 weeks = vec4(1.6, 2.0, 2.9, 3.2);   // on the year line: from, full, fading, gone
@@ -30,10 +31,15 @@ void vertex() {
 	grow *= smoothstep(reach, reach * 0.8, distance(p, CAMERA_POSITION_WORLD.xz)) * step(dice, 0.86);
 	vec3 off = (VERTEX - root) * grow * mix(0.8, 1.25, dice);
 	vec2 away = p - player_pos.xz;
-	vec2 lean = wind.xy * wind.z * (0.06 + 0.42 * gust_at(p)) + vec2(sin(TIME * 2.1 + p.x * 3.0), cos(TIME * 1.7 + p.y * 3.0)) * 0.03;
-	lean += normalize(away + 0.0001) * smoothstep(0.7, 0.1, length(away)) * 0.8;
-	off.xz += lean * UV.y * UV.y * 0.7 * grow;
-	VERTEX = vec3(p.x, height_at(p) - 0.01, p.y) + off;
+	float gust = gust_at(p);
+	float ground = height_at(p);
+	vec2 lean = wind.xy * wind.z * (0.06 + 0.42 * gust + 0.24 * wind_crest(p, gust, 0.14 + dice * 0.16));
+	lean += vec2(sin(TIME * 2.1 + p.x * 3.0), cos(TIME * 1.7 + p.y * 3.0)) * 0.03;
+	lean += normalize(away + 0.0001) * (1.0 - smoothstep(0.1, 0.7, length(away))) * step(abs(ground - player_pos.y), 1.6);
+	vec2 bow = lean * inversesqrt(0.62 + dot(lean, lean)) * clamp(UV.y, 0.0, 1.0);
+	off.xz += bow * off.y;
+	off.y *= sqrt(1.0 - dot(bow, bow));
+	VERTEX = vec3(p.x, ground - 0.01, p.y) + off;
 	sky = cloud_at(p);
 }
 

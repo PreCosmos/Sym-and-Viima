@@ -2,7 +2,7 @@
 
 For each person it writes three textures to assets/textures/faces:
   <name>_line.png   lashes, lids and mouths, as a 4x4 sheet of expressions
-  <name>_mask.png   r = where the eyeball shows, g = shade under the lid, b = mouth
+  <name>_mask.png   r = eye opening, g = shade under the lid, b = freckles (cell 8)
   <name>_iris.png   the iris on its own, so the eyes can look around
 
 One eye fills one cell, seen as the character's LEFT eye (outer corner at the
@@ -14,6 +14,7 @@ import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+from visages import FACES
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "textures", "faces")
 os.makedirs(OUT, exist_ok=True)
@@ -93,7 +94,7 @@ def small(a):
 
 
 # ------------------------------------------------------------------------ iris
-def iris(col, deep=None, glow=None, seed=1):
+def iris(col, deep=None, glow=None, seed=1, spoke=None, sun=False):
     base = rgb(col)
     deep = rgb(deep) if deep else base * np.array([.30, .26, .38])
     glow = rgb(glow) if glow else np.clip(base * 1.25 + np.array([.16, .16, .10]), 0, 1)
@@ -113,11 +114,34 @@ def iris(col, deep=None, glow=None, seed=1):
     c += (np.clip(glow * 1.18 + .06, 0, 1) - c) * (cres * .80)[..., None]
     ring = np.clip((r - .80) / .16, 0, 1) ** 1.3
     c += (deep * .62 - c) * (ring * .92)[..., None]
-    pr = np.hypot(U / .33, (V - .06) / .35)
+    size = rng.uniform(.88, 1.075) if seed != 1 else 1.0
+    pr = np.hypot(U / (.33 * size), (V - .06) / (.35 * size))
     pupil = np.clip((1.12 - pr) / .22, 0, 1)
     c += (deep * .46 - c) * pupil[..., None]
     halo = np.exp(-((pr - 1.28) / .17) ** 2) * .34
     c += (base * 1.1 - c) * halo[..., None]
+    if spoke:
+        # A broken amber star around the pupil, strongest in the lower half.
+        petals = int(rng.integers(10, 21)) if seed != 1 else 14
+        tips = .55 + .075 * np.sin(ang * petals + .6) + .040 * np.cos(ang * (2 * petals - 1))
+        light = np.clip((tips - r) / .055, 0, 1) * np.clip((r - .365) / .12, 0, 1)
+        light *= np.clip(.28 - V * .94, 0, .74)
+        c += (rgb(spoke) - c) * light[..., None]
+        if seed != 1:
+            # Shards of the inner colour caught in the lower crescent.
+            for a in rng.uniform(3.45, 5.96, 7):
+                x, y = rng.uniform(.57, .76), rng.uniform(.011, .035)
+                fleck = np.exp(-((U - x * math.cos(a)) ** 2 + (V - x * math.sin(a)) ** 2) / y**2)
+                c += (glow * .54 + .46 - c) * fleck[..., None]
+    if sun:
+        # A scalloped aureole and gold flecks as in the embroidery on Vima's sash.
+        petals = .59 + .044 * np.cos(12 * ang + .2) + .012 * np.sin(27 * ang)
+        edge = np.exp(-((r - petals) / .026) ** 2) * np.clip(.38 - V, .035, .68)
+        c += (rgb("#ffdd8e") - c) * edge[..., None]
+        for a, distance, size in ((3.66, .72, .033), (3.99, .65, .015), (4.38, .78, .023),
+                                  (4.99, .60, .021), (5.20, .74, .034), (5.79, .70, .013)):
+            spot = np.exp(-((U - distance * math.cos(a)) ** 2 + (V - distance * math.sin(a)) ** 2) / size**2)
+            c += (rgb("#fff9d8") - c) * spot[..., None]
     a = np.clip((1.0 - r) / .035, 0, 1)
     out = np.dstack([np.asarray(small(c[..., i])) for i in range(3)] + [np.asarray(small(a))])
     return Image.fromarray(out)
@@ -140,6 +164,11 @@ class Style:
     flick = 3
     bags = 0
     smile = (.46, .13)                       # half width, and how far the corners go up
+    crooked = 0.0
+    almond = 0.0
+    pearl = False
+    rim = 0.0
+    freckles = ()
 
     def __init__(self, **k):
         self.__dict__.update(k)
@@ -184,9 +213,19 @@ def eye_cell(s, kind):
         zero = np.zeros((N, N), np.float32)
         return L, zero, zero
 
-    up = bez(I, [-W * .72, lift * 1.02], [W * .34, lift * 1.40], O)
-    dn = bez(O, [W * .86, -low * .98], [-W * .30, -low * 1.36], I)
+    up = bez(I, [-W * (.72 - s.almond * .26), lift * 1.02], [W * .34, lift * (1.40 - s.almond * .26)], O)
+    dn = bez(O, [W * (.86 - s.almond * .22), -low * .98], [-W * .30, -low * (1.36 - s.almond * .25)], I)
     opening = poly(np.concatenate([up, dn]), .0012)
+    if s.pearl:
+        # A narrow glint along the lower waterline and a soft plum eyelid.
+        lid = ribbon(up, [.005, .125, .195, .23, .05], .94)
+        L.put(poly(lid, .024), rgb("#ba637d"), .22)
+        L.put(poly(ribbon(dn[12:40] + [0, -.024], [.001, .031, .023, .001]), .003), rgb("#fff4d9"), .84)
+    elif s.rim:
+        # A soft fold of skin where the lashes turn. Follow each person's
+        # lid, including the change of curve on a half-closed eye.
+        L.put(poly(ribbon(up, [.003, .095, .18, .16, .005], .98), .019), warm, .19)
+        L.put(poly(ribbon(dn[10:37] + [0, -.019], [.001, .025, .017, .001]), .002), rgb("#fff0d6"), s.rim)
     lidpath = up + [0, 0]
     under = poly(np.concatenate([up + [0, .3], (up - [0, .30])[::-1]]), .035)
     # crease and lower lid sit under the ink of the lashes
@@ -194,7 +233,7 @@ def eye_cell(s, kind):
     L.put(poly(ribbon(cr, [.002, .020, .026, .016, .002]), .0008), sk, .95 * s.crease)
     if s.bags:
         L.put(poly(ribbon(bez([-W * .5, -low - .10], [-W * .1, -low - .20], [W * .4, -low - .16], [W * .75, -low + .02]), [.002, .018, .002]), .001), sk, .8)
-    lo = bez([W * .98, s.outer - .06], [W * .80, -low * .86], [W * .18, -low * 1.08], [-W * .30, -low * .98])
+    lo = dn[1:33] + [0, -.023] if s.rim else bez([W * .98, s.outer - .06], [W * .80, -low * .86], [W * .18, -low * 1.08], [-W * .30, -low * .98])
     L.put(poly(ribbon(lo, [.030 * s.lower, .024 * s.lower, .016 * s.lower, .002]), .0008), ink * .5 + warm * .5)
     if s.lower > .8:
         for f, l in ((.18, .085), (.33, .075)):
@@ -240,7 +279,15 @@ def mouth_cell(s, kind):
         line(np.concatenate([top[::1], bottom]), [.024, .030, .024, .020, .026, .024])
     if kind == "smile":
         w, up = s.smile
-        line(bez([-w, .02 + up], [-w * .52, -.12], [w * .52, -.12], [w, .02 + up]), [.010, .036, .046, .036, .010])
+        if s.rim:
+            lower = bez([-.82*w, up*.52 - s.crooked], [-w*.42, -.19], [w*.43, -.20], [.82*w, up*.52 + s.crooked])
+            L.put(poly(ribbon(lower, [.005, .092, .129, .085, .002]), .018), (lip + rgb("#cf6257")) * .5, s.rim * .62)
+            line(lower[16:27] + [0, -.034], [.002, .018, .013, .001], rgb("#ffe9c9"), s.rim)
+        if s.pearl:
+            path = bez([-.85*w, up*.62], [-w*.40, -.21], [w*.46, -.19], [.85*w, up*.83])
+            L.put(poly(ribbon(path, [.006, .087, .13, .092, .002]), .018), rgb("#dd6f78"), .38)
+            line(bez([-.14, -.146], [-.10, -.155], [.02, -.161], [.086, -.148]), [.002, .023, .019, .002], rgb("#fff8da"), .93)
+        line(bez([-w, .02 + up - s.crooked], [-w * .52, -.12], [w * .52, -.12], [w, .02 + up + s.crooked]), [.010, .036, .046, .036, .010])
         line(bez([-.15, -.24], [-.05, -.28], [.05, -.28], [.15, -.24]), [.002, .020, .002], lip, .7)
     elif kind == "flat":
         line(bez([-.36, .00], [-.12, -.03], [.12, -.03], [.36, .00]), [.004, .034, .040, .034, .004])
@@ -264,10 +311,15 @@ def mouth_cell(s, kind):
 
 
 STYLES = {
-    "sym": (Style(lift=.415, open=.42, width=.655, outer=-.055, inner=-.065, lash=.86, wing=.46, crease=1.15, lower=.75, flick=2, smile=(.70, .30), ink="#33211f", warm="#9c5c44", skin="#c47f64"),
-            dict(col="#6fa65c", deep="#2f5a3a", glow="#f3eda0")),
-    "vima": (Style(lift=.58, open=.52, width=.66, outer=.17, lash=1.0, wing=.95, ink="#231a2c", warm="#8f4a52", skin="#c98a76"),
-             dict(col="#e39b2a", deep="#6a2c18", glow="#ffe489")),
+    "sym": (Style(lift=.385, open=.365, width=.665, outer=.095, inner=-.060, almond=.80, lash=.85, wing=.50, crease=1.22, lower=.90,
+                  flick=1, smile=(.69, .16), crooked=.048, ink="#311d29", warm="#934537", skin="#c88162",
+                  freckles=((-46, -47, 1.15), (-38, -51, .84), (-60, -49, .85), (-23, -48, .98),
+                            (26, -48, .81), (52, -47, 1.11), (42, -51, .88), (61, -51, .7))),
+            dict(col="#388976", deep="#162c40", glow="#d4ed89", spoke="#fcd56d")),
+    "vima": (Style(lift=.404, open=.382, width=.692, outer=.153, inner=-.065, almond=.72, lash=.98,
+                   wing=.88, crease=1.12, lower=1.09, flick=2, pearl=True, smile=(.633, .163), crooked=.027,
+                   ink="#2c1a38", warm="#994455", skin="#c47471"),
+             dict(col="#c77431", deep="#491c32", glow="#ffdd86", spoke="#ffb132", sun=True)),
     "maya": (Style(lift=.43, open=.37, width=.62, outer=.13, lash=.85, wing=.5, crease=1.2, lower=.8, bags=1, flick=2, ink="#2b2630", warm="#8a5a50", skin="#bd8468"),
              dict(col="#6c93ae", deep="#28405a", glow="#c4e6ee")),
     "father": (Style(lift=.38, open=.36, width=.58, outer=.04, lash=.62, wing=.10, crease=1.1, lower=.55, bags=1, flick=0, ink="#2c1f1c", warm="#8c5240", skin="#b9785a"),
@@ -312,7 +364,14 @@ def make(name):
         blank = L.a < 1e-3
         L.c[blank] = rgb(s.ink)
         line.paste(Image.merge("RGBA", [small(L.c[..., j]) for j in range(3)] + [small(L.a)]), box)
-        mask.paste(Image.merge("RGB", [small(op), small(sh), Image.new("L", (C, C))]), box)
+        # A patch 180 mm across at the bridge of the nose. Keep even the
+        # smallest freckles round when the face mesh switches levels of detail.
+        marks = Image.new("L", (C, C))
+        if i == 8 and s.freckles:
+            dots = sum(poly(ellipse(x / 90, (y + 50) / 90, r / 90, r * .88 / 90), .0009)
+                       for x, y, r in s.freckles)
+            marks = small(dots)
+        mask.paste(Image.merge("RGB", [small(op), small(sh), marks]), box)
     line.save(os.path.join(OUT, name + "_line.png"))
     mask.save(os.path.join(OUT, name + "_mask.png"))
     iris(**ir).save(os.path.join(OUT, name + "_iris.png"))
@@ -352,6 +411,25 @@ def preview(name, path):
 
 import folk_looks                                   # the people of Upper Lane and Lower Green
 STYLES.update(folk_looks.styles(Style))
+
+for name, p in FACES.items():
+    s, ir = STYLES[name]
+    s.width, s.almond, s.outer, s.tilt = p.width * 1.05, p.taper, p.rise, 0
+    s.lift *= 1.01 - .14 * p.taper
+    s.open *= .98 - .13 * p.taper
+    s.inner = -.08 + .17 * p.rise
+    s.rim = .34 + .14 * s.flick
+    s.smile, s.crooked = (.575 + .36 * p.smile, p.smile), p.lead
+    # The seed is derived from the name, independent of build order.
+    ir.update(seed=sum((i + 1) * ord(c) for i, c in enumerate(name)), spoke=p.ring)
+    if name in {"ilo", "fenn", "mirren", "tobin", "juno", "nessa", "nico"}:
+        rng = np.random.default_rng(ir["seed"])
+        s.freckles = tuple((side * rng.uniform(18, 68), rng.normal(-52, 4), rng.uniform(.60, 1.43))
+                           for side in (-1, 1) for _ in range(8))
+    else:
+        s.freckles = {"odile": ((-54, -51, 1.85),), "linnea": ((53, -49, 1.35),),
+                      "kass": ((-59, -46, 1.22),), "calla": ((-55, -52, 1.5), (-51, -54, .7)),
+                      "marit": ((33, -72, 1.52),), "rhea": ((-46, -51, 1.07),)}.get(name, ())
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("preview=")]

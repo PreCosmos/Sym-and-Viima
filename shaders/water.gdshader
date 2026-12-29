@@ -37,19 +37,27 @@ void vertex() {
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
+// Crossed wave trains. Each normal comes from both slopes of the same
+// height field, so the reflection can turn as well as slide up and down.
+vec2 wave_slope(vec2 uv) {
+	float h = texture(valley_noise, uv).r;
+	return vec2(h) - vec2(texture(valley_noise, uv + vec2(0.006, 0.0)).r,
+			texture(valley_noise, uv + vec2(0.0, 0.006)).r);
+}
+
 vec2 waves(vec2 p, float t) {
 	vec2 w = wind.xy;
-	vec2 a = texture(valley_noise, p * 0.050 + w * t * 0.010).rr - texture(valley_noise, p * 0.050 + w * t * 0.010 + 0.006).rr;
-	vec2 b = texture(valley_noise, p * 0.115 - w.yx * t * 0.015 + 0.37).rr - texture(valley_noise, p * 0.115 - w.yx * t * 0.015 + vec2(0.378, 0.37)).rr;
-	float c = texture(valley_noise, p * 0.300 + vec2(-w.y, w.x) * t * 0.028).r - 0.5;
-	return (a * 1.6 + b * vec2(1.6, 0.9)) * 3.2 + vec2(c, -c) * 0.22;
+	vec2 a = wave_slope(p * 0.050 - w * t * 0.012);
+	vec2 b = wave_slope(p * 0.115 + w.yx * t * 0.016 + 0.37);
+	return a * 4.8 + b * 3.6;
 }
 
 vec2 ring_push(vec2 p, vec2 c, float age, float force) {
 	vec2 d = p - c;
 	float r = length(d) + 0.0001;
 	float front = age * 1.15;
-	float w = exp(-pow((r - front) / (0.14 + age * 0.10), 2.0)) * exp(-age * 0.85) * force;
+	float offset = (r - front) / (0.14 + age * 0.10);
+	float w = exp(-offset * offset - age * 0.85) * force;
 	return d / r * sin((r - front) * 16.0) * w;
 }
 
@@ -109,7 +117,9 @@ void fragment() {
 	float far = distance(CAMERA_POSITION_WORLD, at);
 	float calm = mix(1.0, 0.30, smoothstep(8.0, 90.0, far));
 	vec2 n = waves(p, t) * ripple * (0.55 + 0.75 * wind.z) * calm * mix(1.0, 0.30, endless);
-	n += drops(p) * rain * 0.35 * calm;
+	if (rain > 0.0) {
+		n += drops(p) * rain * 0.35 * calm;
+	}
 	for (int i = 0; i < 8; i++) {
 		if (rings[i].w > 0.0 && rings[i].z < 6.0) {
 			n += ring_push(p, rings[i].xy, rings[i].z, rings[i].w) * 0.5;
@@ -129,23 +139,31 @@ void fragment() {
 	bed = mix(bed, weed.rgb * mix(0.55, 1.15, patch_), smoothstep(0.30, 1.6, d + (patch_ - 0.5) * 1.4));
 	float k1 = texture(valley_noise, q * 0.32 + t * vec2(0.012, 0.008)).r;
 	float k2 = texture(valley_noise, q * 0.36 + 0.4 - t * vec2(0.010, 0.013)).r;
-	bed *= 1.0 + smoothstep(0.060, 0.0, abs(k1 - k2)) * 0.80 * smoothstep(2.6, 0.15, d) * sun_tone.a;
+	float caustic = 1.0 - smoothstep(0.012, 0.057, abs(k1 - k2));
+	bed *= 1.0 + caustic * 0.95 * (1.0 - smoothstep(0.15, 2.6, d)) * sun_tone.a;
 	float murk = 1.0 - exp(-d * 0.62);
 	vec3 body = mix(bed, shallow.rgb * mix(0.75, 1.0, patch_), clamp(murk * 1.35, 0.0, 1.0) * 0.80);
-	body = mix(body, deep.rgb, smoothstep(0.35, 0.98, murk));
+	body = mix(body, deep.rgb * vec3(0.80, 0.85, 1.14), smoothstep(0.35, 0.98, murk));
+	// A light turquoise shelf just before the bottom falls away.
+	float shelf = smoothstep(0.06, 0.50, d) * (1.0 - smoothstep(0.80, 2.25, d));
+	body = mix(body, shallow.rgb * vec3(0.68, 1.04, 1.12), shelf * (0.36 + 0.32 * caustic));
 
 	// the world upside down
 	float facing = clamp(dot(view, nw), 0.0, 1.0);
 	float fres = mix(0.05, 1.0, pow(1.0 - facing, 3.4));
 	vec2 m = vec2(SCREEN_UV.x, 1.0 - SCREEN_UV.y) + n * vec2(0.030, 0.085) * mix(1.0, 0.40, smoothstep(5.0, 60.0, far));
 	vec3 up = mix(sky_tone.rgb, texture(mirror, clamp(m, 0.002, 0.998)).rgb, mirror_on);
+	// Leave room for the blue of the lake even opposite a wall of green.
+	up = mix(up, sky_tone.rgb * vec3(0.52, 0.84, 0.98), (0.08 + 0.16 * facing) * (1.0 - endless) * sun_tone.a);
 	fres = mix(clamp(fres * 0.96 + 0.04, 0.0, 0.92), 0.96, endless);
 
 	// sunlight breaking on the ripples
 	vec3 half_ = normalize(view + sun_dir);
 	vec3 fine = normalize(vec3(n.x * 2.4 + (texture(valley_noise, p * 0.9 + t * 0.045).r - 0.5) * 0.8, 1.0, n.y * 2.4 + (texture(valley_noise, p * 0.8 - t * 0.05).r - 0.5) * 0.8));
 	float spec = max(dot(fine, half_), 0.0);
-	float spark = smoothstep(0.9965, 0.9990, spec) + smoothstep(0.975, 1.0, spec) * 0.18;
+	float blur = clamp(fwidth(spec) * 0.28, 0.0013, 0.033);
+	float spark = smoothstep(0.9976 - blur, 0.9976 + blur, spec) * min(1.0, 0.0048 / blur);
+	spark += smoothstep(0.971, 1.0, spec) * 0.20;
 	spark *= smoothstep(-0.04, 0.05, sun_dir.y);
 
 	// the road that a low sun lays over the water, straight to whoever is looking
@@ -165,8 +183,10 @@ void fragment() {
 
 	// foam where water meets land
 	float lap = 0.09 + 0.045 * sin(t * 0.9 + patch_ * 14.0) + (grain - 0.5) * 0.10;
-	float foam = smoothstep(lap + 0.02, lap - 0.01, d0) * 0.85;
-	foam = max(foam, smoothstep(0.025, 0.0, abs(d0 - lap - 0.10 - 0.03 * sin(t * 0.7))) * 0.40 * smoothstep(0.40, 0.62, grain));
+	float foam = (1.0 - smoothstep(lap - 0.01, lap + 0.02, d0)) * 0.42;
+	foam += (1.0 - smoothstep(0.005, 0.023, abs(d0 - lap))) * 0.52;
+	float fringe = abs(d0 - lap - 0.10 - 0.03 * sin(t * 0.7));
+	foam = max(foam, (1.0 - smoothstep(0.0, 0.024, fringe)) * 0.68 * smoothstep(0.36, 0.62, grain));
 
 	// her answer
 	vec2 away = p - answer.xy;
@@ -193,7 +213,7 @@ void fragment() {
 	}
 
 	// winter closes the lake from its edges
-	float crust = smoothstep(0.02, 0.06, ice * 2.6 - d0 * 0.75 + (patch_ - 0.5) * 0.6);
+	float crust = smoothstep(0.0, 0.06, ice) * smoothstep(0.02, 0.06, ice * 2.6 - d0 * 0.75 + (patch_ - 0.5) * 0.6);
 	float crack = smoothstep(0.018, 0.0, abs(texture(valley_noise, p * 0.09).g - 0.5)) + smoothstep(0.012, 0.0, abs(texture(valley_noise, p * 0.17 + 0.2).r - 0.52));
 	vec3 icy = mix(vec3(0.62, 0.79, 0.90), vec3(0.90, 0.96, 1.0), grain * 0.6 + patch_ * 0.4) + crack * 0.10;
 	icy = mix(icy, vec3(0.93, 0.96, 1.0), smoothstep(0.45, 0.60, patch_ + snow_amount * 0.20) * snow_amount);

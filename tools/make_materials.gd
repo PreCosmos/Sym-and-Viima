@@ -70,6 +70,10 @@ const FLOWERS := {
 
 func _init() -> void:
 	DirAccess.make_dir_recursive_absolute("res://materials")
+	if "faces" in OS.get_cmdline_user_args():
+		_faces()
+		quit()
+		return
 	for f in DirAccess.get_files_at("res://materials"):       # leftovers from older versions
 		if f.begins_with("leaves_") or f.begins_with("year_"):
 			DirAccess.remove_absolute("res://materials/" + f)
@@ -172,6 +176,11 @@ func _people() -> void:
 	_save(_shader("cloth", {"rim": 0.0, "occlusion": 0.0, "forward": 0.075}), "brow_front")      # Sym: brows show through the fringe
 	var face_line := _shader("outline_actor", {"use_normal": true, "width": 1.7})
 	_save(face_line, "outline_face")
+	_faces()
+	_unseen()
+
+
+func _faces() -> void:
 	for f in DirAccess.get_files_at("res://assets/textures/faces"):
 		if f.ends_with("_iris.png"):
 			var who := f.trim_suffix("_iris.png")
@@ -186,18 +195,31 @@ func _people() -> void:
 				face.set_shader_parameter(k + "_at", Vector3(place[k][0], place[k][1], place[k][2]))
 			face.next_pass = load("res://materials/outline_face.tres")
 			_save(face, "face_" + who)
+			if who == "vima":
+				var params := {"is_face": true, "noise": _tex("noise"), "line_sheet": tex.call("line"), "mask_sheet": tex.call("mask"), "iris_tex": tex.call("iris")}
+				for k in ["eye_at", "mouth_at"]:
+					params[k] = face.get_shader_parameter(k)
+				_veil("invi_face", params)
+
+
+func _unseen() -> void:
+	var noise := _tex("noise")
 	var elun := {"fade_from": 0.45, "fade_to": -0.35, "line": 1.35, "bend": 0.028, "water": 0.3, "floors": 1.0}
 	var elun_gold := elun.merged({"cool": Color("ffdf9a"), "warm": Color("ffeec4")})
 	_save(_shader("invi_strand", {}), "invi_strand")
-	for f: Array in [["invi", {}], ["invi_face", {"is_face": true, "line_sheet": _tex("faces/vima_line"), "mask_sheet": _tex("faces/vima_mask")}], ["invi_brow", {"stroke": 1.0, "bend": 0.0}], ["invi_hair", {"hair": 1.0}], ["invi_mirror", {"fade_from": -8.0, "fade_to": -9.0, "line": 1.9, "bend": 0.012, "cool": Color("ffd98a"), "warm": Color("fff0c0"), "water": 0.0}], ["invi_glass", {"fade_from": -8.0, "fade_to": -9.0, "line": 0.6, "bend": 0.012, "warm": Color("fff0c0"), "water": 0.0, "sheen": 1.0}], ["invi_stone", elun], ["invi_gold", elun_gold]]:
+	for f: Array in [["invi", {}], ["invi_brow", {"stroke": 1.0, "bend": 0.0}], ["invi_hair", {"hair": 1.0}], ["invi_mirror", {"fade_from": -8.0, "fade_to": -9.0, "line": 1.9, "bend": 0.012, "cool": Color("ffd98a"), "warm": Color("fff0c0"), "water": 0.0}], ["invi_glass", {"fade_from": -8.0, "fade_to": -9.0, "line": 0.6, "bend": 0.012, "warm": Color("fff0c0"), "water": 0.0, "sheen": 1.0}], ["invi_stone", elun], ["invi_gold", elun_gold]]:
 		var params := {"noise": noise}
 		params.merge(f[1])
-		var show := _shader("invi", params)
-		show.render_priority = 1
-		_save(show, f[0] + "_show")
-		var veil := _shader("invi", params.merged({"veil": true}))
-		veil.next_pass = load("res://materials/%s_show.tres" % f[0])
-		_save(veil, f[0])
+		_veil(f[0], params)
+
+
+func _veil(id: String, params: Dictionary) -> void:
+	var show := _shader("invi", params)
+	show.render_priority = 1
+	_save(show, id + "_show")
+	var veil := _shader("invi", params.merged({"veil": true}))
+	veil.next_pass = load("res://materials/%s_show.tres" % id)
+	_save(veil, id)
 
 
 func _tex(id: String) -> Texture2D:

@@ -231,6 +231,12 @@ def models(*groups):
         return broken
     with cf.ThreadPoolExecutor(max(1, min(6, (os.cpu_count() or 4) // 4))) as pool:
         broken = list(pool.map(one, jobs))
+    # Blender places the eyes and mouth on the new skull. Refresh their material
+    # coordinates too, even when only one person was rebuilt.
+    if not any(broken) and any(job.startswith("people:") for job in jobs):
+        code, _ = game("--headless", "--script", "tools/make_materials.gd", "--", "faces")
+        if code:
+            return code
     return import_() or int(any(broken))
 
 

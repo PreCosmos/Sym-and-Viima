@@ -14,6 +14,7 @@ var inside := false
 var line: Array = []
 var _wait := 0.0
 var _glance := 0.0
+var _watching: Actor
 var _news := false
 var _bubble: Sprite3D
 var _news_wait := 0.0
@@ -152,20 +153,28 @@ func _fade(to: float) -> void:
 
 func _look_about(delta: float) -> void:
 	if busy or inside:
+		_watching = null
+		_glance = 0.0
 		return
 	_glance -= delta
 	if _glance > 0.0:
+		# Decide whom to watch occasionally, then follow that person's eyes all the way.
+		if is_instance_valid(_watching) and _watching.visible:
+			actor.look_at_point(_watching.head() + Vector3.UP * 0.07)
 		return
 	_glance = randf_range(0.3, 0.9)
+	_watching = null
 	var me := actor.global_position
 	var sym := world.player.global_position
 	var d := me.distance_to(sym)
 	if d < 4.2 and (randf() < 0.75 or actor.gaze.target != null and randf() < 0.8):
-		actor.look_at_point(world.player.actor.head() + Vector3.UP * 0.07)
+		_watching = world.player.actor
+		actor.look_at_point(_watching.head() + Vector3.UP * 0.07)
 		return
 	for v: Villager in world.villagers.values():
 		if v != self and not v.inside and v.actor.global_position.distance_to(me) < 3.0 and randf() < 0.4:
-			actor.look_at_point(v.actor.head() + Vector3.UP * 0.07)
+			_watching = v.actor
+			actor.look_at_point(_watching.head() + Vector3.UP * 0.07)
 			_glance = randf_range(1.5, 4.0)
 			return
 	actor.look_at_point(null)

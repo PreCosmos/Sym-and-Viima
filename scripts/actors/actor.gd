@@ -10,7 +10,7 @@ extends Node3D
 
 signal acted(clip: String)
 
-## mood: [left eye, right eye, mouth, brows: height, slant (+ = worried), extra blink]
+## mood: [left eye, right eye, mouth, brows: height, slant (+ = worried)]
 ## The numbers are drawings on the sheet made by art/make_faces.py.
 const MOODS := {
 	"calm": [0, 0, 8, 0.0, 0.0], "happy": [3, 3, 14, 0.4, 0.1], "joy": [3, 3, 10, 0.7, 0.1], "bright": [0, 0, 14, 0.5, 0.0],
@@ -24,8 +24,7 @@ const MOODS := {
 ## Who feels like this goes red.
 const BLUSHES := {"shy": 1.0, "pout": 0.45}
 ## How far each person's brows relax from the way they were drawn.
-const BROW_REST := {"vima": 0.95, "sym": 0.85}
-const TALK := [9, 10, 9, 11, 9, 8, 10, 9]
+const BROW_REST := {"vima": 0.62, "sym": 0.85}
 
 var who := "sym"
 var size := 1.0
@@ -98,15 +97,19 @@ var _mood: Array = MOODS.calm
 var _red := 0.0                         # how red this mood makes them, and how red they are by now
 var _blush := 0.0
 var _brow_now := Vector2.ZERO
-var _blink := 2.0
+var _blink := randf_range(0.7, 4.5)
+var _spoken := 9.0
+var _syllable := 0.0
+var _jaw := 0.0
+var _round := 0.0
 var _busy := ""
 var _held := {}
 var _sun := 1.0
 var _sun_wait := 0.0
 var _motes: GPUParticles3D
-var _clock := 0.0
 var _head := -1
 var _head_now := Vector3.ZERO
+var _shade: FootShade
 var _changing := 0.0                    # how long ago they started to do something else
 var _bored := randf_range(5.0, 16.0)    # until they look about, or rock on their heels
 var _fidget := ""
@@ -141,7 +144,7 @@ func _ready() -> void:
 		m.layers = Valley.LAYER_BODIES
 		if m.name == &"Face":
 			_face = m
-		elif m.name == &"Brows" and who == "sym":
+		elif m.name == &"Brows":
 			m.material_override = load("res://materials/brow_front.tres")
 	for side: String in ["L", "R"]:
 		var b := skeleton.find_bone("Brow_" + side)
@@ -152,6 +155,8 @@ func _ready() -> void:
 	arms = Arms.new()
 	skeleton.add_child(arms)
 	life = Life.new()
+	life.anim = anim
+	life.walk_pace = walk_pace
 	life.soft = manner.get("soft", 1.0)
 	life.slow = manner.get("slow", 1.0)
 	life.sway = manner.get("sway", 1.0)
@@ -159,7 +164,10 @@ func _ready() -> void:
 	gaze = Gaze.new()
 	skeleton.add_child(gaze)
 	_head = skeleton.find_bone("Head")
-	skeleton.skeleton_updated.connect(func() -> void: _head_now = skeleton.get_bone_global_pose(_head).origin)
+	_shade = FootShade.new()
+	add_child(_shade)
+	_shade.fit(skeleton)
+	skeleton.skeleton_updated.connect(_after_pose)
 	_add_springs()
 	tresses = Tresses.new()
 	tresses.soft = manner.get("soft", 1.0)
@@ -167,11 +175,15 @@ func _ready() -> void:
 	tresses.set_up(skeleton, _meshes)
 	if is_invi:
 		_become_unseen()
-	_clock = randf() * 10.0
 	anim.animation_finished.connect(_clip_over)
 	anim.play(rest_clip)
 	anim.seek(randf() * anim.current_animation_length, true)
 	feel("calm")
+
+
+func _after_pose() -> void:
+	_head_now = skeleton.get_bone_global_pose(_head).origin
+	_shade.place(skeleton, 0.0 if is_invi else presence)
 
 
 ## How somebody walks, breathes and passes the time: assets/models/people/<who>.json
@@ -202,6 +214,7 @@ func act(clip: String, pace := 1.0, blend := 0.22) -> void:
 		seat.keep = true
 	else:
 		seat.keep = false
+	anim.speed_scale = 1.0
 	anim.play(clip, blend, pace)
 	if anim.current_animation == clip and anim.get_animation(clip).loop_mode == Animation.LOOP_NONE:
 		anim.seek(0.0)
@@ -218,8 +231,12 @@ var asleep := false:
 			return
 		asleep = on
 		anim.active = not on
-		for m: SkeletonModifier3D in [seat, arms, life, gaze]:
+		for m: SkeletonModifier3D in [seat, arms, life, gaze, tresses]:
 			m.active = not on
+		if springs:
+			springs.active = not on
+		if not on:
+			settle()
 		set_process(not on)
 
 
@@ -276,7 +293,7 @@ func feel(mood: String) -> void:
 	_mood = MOODS.get(mood, MOODS.calm)
 	_red = BLUSHES.get(mood, 0.0)
 	life.mood = mood if MOODS.has(mood) else "calm"
-	_show_face(false)
+	_show_face(0.0)
 
 
 func look_at_point(p: Variant) -> void:
@@ -388,7 +405,6 @@ func settle() -> void:
 # --- every frame ------------------------------------------------------------
 
 func _process(delta: float) -> void:
-	_clock += delta
 	_changing += delta
 	if _busy == "" and anim:
 		var clip := rest_clip
@@ -401,7 +417,8 @@ func _process(delta: float) -> void:
 			pace = clampf(speed / (run_pace * size), 0.6, 1.5)
 		elif speed > 0.15:
 			clip = "walk"
-			pace = clampf(speed / (walk_pace * size), 0.55, 1.7)
+			# Below a comfortable cadence Life shortens the stride instead.
+			pace = clampf(speed / (walk_pace * size), 0.68, 1.7)
 		if clip == "idle":
 			_get_bored(delta)
 			clip = _fidget if _fidget != "" else _stand(delta)
@@ -411,28 +428,38 @@ func _process(delta: float) -> void:
 			_fill_hands(clip)
 		if anim.current_animation != clip:
 			_changing = 0.0
-			var along := -1.0                   # how far through a stride they are
-			if clip in STRIDES and anim.current_animation in STRIDES:
+			var last := anim.current_animation
+			var along := -1.0
+			var blend := 0.35 if _fidget != "" else 0.25
+			if clip in STRIDES and last in STRIDES:
 				along = anim.current_animation_position / anim.current_animation_length
-			var settling: bool = clip in STANCES and anim.current_animation in STANCES
-			anim.play(clip, 0.9 if settling else 0.35 if _fidget != "" else (0.18 if along >= 0.0 else 0.25))
+				blend = 0.14
+			elif clip in STRIDES and last in STANCES:
+				# Push off from under the hips. Frame zero is already at full extension.
+				along = 0.22 if clip == "walk" else 0.12
+				blend = 0.14
+			elif clip in STANCES and last in STRIDES:
+				blend = 0.18
+			elif clip in STANCES and last in STANCES:
+				blend = 0.9
+			anim.play(clip, blend)
 			if along >= 0.0:
 				anim.seek(along * anim.current_animation_length)
 		seat.keep = _changing < 0.4 and clip == rest_clip and seat.stays(clip)       # nobody hops when their hands come to rest
-		anim.speed_scale = 1.0
-		if anim.get_playing_speed() != pace:
-			anim.play(clip, -1, pace)
+		# Calling play again on each change of speed cancels the crossfade.
+		anim.speed_scale = pace
 	life.clip = anim.current_animation
 	gaze.whole = 1.0 if life.clip.begins_with("idle") or life.clip.begins_with("talk") else 0.0
-	life.talking = talking
+	_syllable = maxf(0.0, _syllable - delta) if talking else 0.0
+	life.talking = _syllable > 0.0
 	life.pace = speed / size
 	if gaze.leapt:                          # eyes that jump to something new blink on the way
 		gaze.leapt = false
 		_blink = minf(_blink, 0.0)
 	_blink -= delta
-	if _blink < -0.16:
+	if _blink < -0.175:
 		_blink = randf_range(1.6, 5.5) if randf() > 0.15 else 0.12
-	_show_face(true)
+	_show_face(delta)
 	_sun_wait -= delta
 	if _sun_wait <= 0.0:
 		_sun_wait = 0.12
@@ -483,30 +510,55 @@ func _clip_over(clip: String) -> void:
 	acted.emit(clip)
 
 
-func _show_face(alive: bool) -> void:
+## TalkBox issues one cue per voice sound, so pauses and a finished line always
+## leave time to settle back into the expression, even with automatic text off.
+func speak(letter: String) -> void:
+	_syllable = 0.124
+	if letter in "bmp":
+		_spoken = 12.0
+	elif letter in "ouw":
+		_spoken = 11.0
+	elif letter in "aeh":
+		_spoken = 10.0
+	else:
+		_spoken = 9.0
+
+
+func _show_face(delta: float) -> void:
 	if _face == null:
 		return
 	var l: float = _mood[0]
 	var r: float = _mood[1]
-	if alive and _blink < 0.0 and l in [0.0, 4.0, 5.0, 6.0, 7.0]:
-		var shut := 2.0 if _blink > -0.11 and _blink < -0.03 else 1.0
-		l = shut
-		if r in [0.0, 4.0, 5.0, 6.0, 7.0]:
-			r = shut
+	# A quick close, a short hold and a slower release. Leave a wink alone.
+	var shut := smoothstep(0.0, 0.048, -_blink) * (1.0 - smoothstep(0.087, 0.175, -_blink))
+	if shut > 0.91:
+		l = 2.0 if l != 3.0 else l
+		r = 2.0 if r != 3.0 else r
 	var mouth: float = _mood[2]
-	if talking:
-		mouth = TALK[int(_clock * 9.5) % TALK.size()]
+	var opening := smoothstep(0.0, 0.078, _syllable)
+	var target := 0.0 if _spoken == 12.0 else opening * (0.53 if _spoken == 9.0 else 1.0)
+	_jaw = lerpf(_jaw, target, 1.0 - exp(-delta * (44.0 if target > _jaw else 30.0)))
+	_round = lerpf(_round, opening if _spoken == 11.0 else 0.0, 1.0 - exp(-delta * 42.0))
+	var lips := Vector2.ONE
+	if _spoken == 12.0 and _syllable > 0.04:
+		mouth = 12.0
+	elif _jaw > 0.1:
+		mouth = 10.0 if _jaw > 0.58 else 9.0
+		lips = Vector2(1.0 - 0.52 * _round, _jaw if mouth == 10.0 else 1.94 * _jaw)
 	_face.set_instance_shader_parameter("eyes", Vector2(l, r))
+	_face.set_instance_shader_parameter("blink", shut)
 	_face.set_instance_shader_parameter("mouth", mouth)
+	_face.set_instance_shader_parameter("lip_scale", lips)
 	_face.set_instance_shader_parameter("gaze", gaze.eyes)
-	_blush = lerpf(_blush, _red, 0.05) if alive else _blush
+	_blush = lerpf(_blush, _red, 1.0 - exp(-delta * 3.1))
 	_face.set_instance_shader_parameter("blush", _blush if _blush > 0.004 else 0.0)
-	_brow_now = _brow_now.lerp(Vector2(_mood[3], _mood[4]), 0.2 if alive else 1.0)
+	var intent := Vector2(_mood[3], _mood[4]) + Vector2(0.20 * _jaw + 0.13 * gaze.eyes.y - 0.28 * shut, 0.0)
+	_brow_now = _brow_now.lerp(intent, 1.0 - exp(-delta * 14.0))
 	for side: String in _brows:
 		var b: int = _brows[side]
 		var rest := skeleton.get_bone_rest(b)
 		var s := 1.0 if side == "L" else -1.0
-		skeleton.set_bone_pose_position(b, rest.origin + rest.basis.inverse() * Vector3.ZERO + Vector3(0, _brow_now.x * 0.006 + absf(_brow_now.y) * 0.001, 0))
+		skeleton.set_bone_pose_position(b, rest.origin + Vector3(0, _brow_now.x * 0.006 + absf(_brow_now.y) * 0.001, 0))
 		skeleton.set_bone_pose_rotation(b, rest.basis.get_rotation_quaternion() * Quaternion(rest.basis.inverse() * Vector3.BACK, -s * (_brow_now.y + BROW_REST.get(who, 0.3)) * 0.26))
 
 
@@ -576,7 +628,21 @@ func _become_unseen() -> void:
 		elif m.name == &"Strands":
 			m.material_override = load("res://materials/invi_strand.tres")
 	if _face:
-		_face.material_override = load("res://materials/invi_face.tres")
+		# Keep each actor's own expressions, placement and irises in both
+		# passes. Sharing Vima's drawing moves the eyes off their sockets.
+		var glass := load("res://materials/invi_face.tres") as ShaderMaterial
+		if who != "vima":
+			var features := load("res://materials/face_%s.tres" % who) as ShaderMaterial
+			glass = glass.duplicate()
+			glass.next_pass = glass.next_pass.duplicate()
+			for param: String in ["eye_at", "mouth_at", "line_sheet", "mask_sheet", "iris_tex"]:
+				var value: Variant = features.get_shader_parameter(param)
+				glass.set_shader_parameter(param, value)
+				(glass.next_pass as ShaderMaterial).set_shader_parameter(param, value)
+		_face.material_override = glass
+	for m in _meshes:
+		if m.name in [&"Hair", &"Face", &"Body"]:
+			m.set_instance_shader_parameter("invi_detail", 1.0 if who == "vima" else 0.48)
 	_motes = Motes.trail(size)
 	add_child(_motes)
 	presence = presence
@@ -587,7 +653,7 @@ func _become_unseen() -> void:
 func become_seen() -> void:
 	is_invi = false
 	for m in _meshes:
-		m.material_override = null
+		m.material_override = load("res://materials/brow_front.tres") if m.name == &"Brows" else null
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if m.name != &"Strands" else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		m.layers = Valley.LAYER_BODIES
 		m.visible = true

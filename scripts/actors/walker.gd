@@ -92,7 +92,18 @@ func _process(delta: float) -> void:
 		want = minf(pace, maxf(0.35, dist * 2.6))
 	var ahead := Vector3(sin(body.rotation.y), 0, cos(body.rotation.y))
 	var dir := flat / dist
-	want *= clampf(0.35 + 0.65 * ahead.dot(dir), 0.25, 1.0)
+	if body is Actor:
+		# Turn on the supporting foot before setting off. At a sharp
+		# corner, brake on approach instead of sliding round it sideways.
+		if not last:
+			var onward := path[_i + 1] - to
+			onward.y = 0.0
+			var corner := smoothstep(-0.2, 0.86, dir.dot(onward.normalized()))
+			var through := pace * lerpf(0.16, 1.0, corner)
+			want = minf(want, sqrt(through * through + 10.0 * maxf(0.0, dist - 0.34)))
+		want *= smoothstep(0.12, 0.89, ahead.dot(dir))
+	else:
+		want *= clampf(0.35 + 0.65 * ahead.dot(dir), 0.25, 1.0)
 	_speed = move_toward(_speed, want, delta * 5.0)
 	body.speed = _speed
 	body.turn_to(atan2(dir.x, dir.z), delta)

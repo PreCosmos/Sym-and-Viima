@@ -68,33 +68,31 @@ ivec2 inside(ivec2 q) {
 // metres in front of the lens; the sky is a kilometre away
 float away(ivec2 q) {
 	float d = texelFetch(depths, inside(q), 0).r;
-	return min(p.near * p.far / (p.near + d * (p.far - p.near)), 1000.0);
+	return d <= 0.0 ? 1000.0 : p.near * p.far / (p.near + d * (p.far - p.near));
 }
 
-vec3 soft(ivec2 q) {
-	vec3 c = texelFetch(sketch, inside(q), 0).rgb;
+vec3 soft(vec2 q) {
+	vec3 c = textureLod(sketch, (clamp(q, vec2(0.0), p.size - 1.0) + 0.5) / p.size, 0.0).rgb;
 	return c / (1.0 + max(c.r, max(c.g, c.b)));
 }
 
-// Four corners around the point; whichever is the calmest lends its colour. That is what
-// a brush does: small detail goes, edges stay.
+// Four corners around the point. Bilinear taps move continuously with the
+// brush radius and keep the cost fixed at 36 samples even at high resolutions.
 vec3 brushed(ivec2 at, vec3 was, float r, float keep) {
-	int n = int(ceil(r));
 	vec3 best = vec3(0.0);
 	float all = 0.0;
 	for (int k = 0; k < 4; k++) {
-		ivec2 way = ivec2((k & 1) * 2 - 1, (k & 2) - 1);
+		vec2 way = vec2((k & 1) * 2 - 1, (k & 2) - 1);
 		vec3 sum = vec3(0.0), sq = vec3(0.0);
 		float many = 0.0;
-		for (int y = 0; y <= n; y++) {
-			for (int x = 0; x <= n; x++) {
-				float w = clamp(r + 1.0 - length(vec2(x, y)), 0.0, 1.0);
-				if (w > 0.0) {
-					vec3 c = soft(at + ivec2(x, y) * way);
-					sum += c * w;
-					sq += c * c * w;
-					many += w;
-				}
+		for (int y = 0; y < 3; y++) {
+			for (int x = 0; x < 3; x++) {
+				vec2 offset = (vec2(x, y) + 0.28) / 3.0;
+				float w = 1.0 - 0.68 * dot(offset, offset);
+				vec3 c = soft(vec2(at) + offset * r * way);
+				sum += c * w;
+				sq += c * c * w;
+				many += w;
 			}
 		}
 		sum /= many;
@@ -105,7 +103,23 @@ vec3 brushed(ivec2 at, vec3 was, float r, float keep) {
 	}
 	best /= all;
 	best = best / max(1.0 - max(best.r, max(best.g, best.b)), 0.02);
-	return mix(was, best, keep);
+	return mix(was, best, keep * 0.90);
+}
+
+// Inverse depth changes linearly along a plane. Take the smaller derivative
+// on each axis so a discontinuity at a boot's edge won't tilt the floor.
+float slope(ivec2 at, float z, ivec2 axis) {
+	float a = z / away(at + axis) - 1.0;
+	float b = 1.0 - z / away(at - axis);
+	return abs(a) < abs(b) ? a : b;
+}
+
+float contact(ivec2 at, float z, vec2 plane, ivec2 offset) {
+	float other = away(at + offset);
+	float height = z * (z / other - 1.0 - dot(plane, vec2(offset)));
+	float spread = length(vec2(offset)) * z / p.lens;
+	float shade = smoothstep(0.008 + spread * 0.1, 0.028 + spread * 0.55, height);
+	return shade * (1.0 - smoothstep(0.18, 1.20, abs(other - z)));
 }
 
 void main() {
@@ -125,18 +139,19 @@ void main() {
 	}
 	if (p.paint > 0.0) {
 		// shade behind whatever stands in front
-		if (z < 900.0) {
-			float wide = clamp(p.lens * 0.34 / z, 5.0 * unit, 46.0 * unit);
-			float turn = hash(vec2(at)) * 6.2832;
+		if (z < 80.0) {
+			float wide = clamp(p.lens * 0.24 / z, 5.0 * unit, 32.0 * unit);
+			vec2 plane = vec2(slope(at, z, ivec2(1, 0)), slope(at, z, ivec2(0, 1)));
 			float shade = 0.0;
-			for (int i = 0; i < 12; i++) {
-				float a = turn + float(i) * 2.39996;
-				float r = wide * sqrt((float(i) + 0.5) / 12.0);
-				float d = z - away(at + ivec2(vec2(cos(a), sin(a)) * r));
-				shade += smoothstep(0.10, 0.55, d) * (1.0 - smoothstep(2.2, 9.0, d)) * (1.0 - r / wide * 0.6);
+			// Two staggered rings: the tight contact and its softer penumbra.
+			for (int i = 0; i < 6; i++) {
+				float a = float(i) * 0.523599;
+				float r = wide * (i % 2 == 0 ? 0.27 : 0.84);
+				ivec2 v = ivec2(round(vec2(cos(a), sin(a)) * r));
+				shade += contact(at, z, plane, v) + contact(at, z, plane, -v);
 			}
-			shade = min(shade / 12.0 * 1.55, 1.0) * p.outside * (1.0 - smoothstep(28.0, 90.0, z));
-			c *= mix(vec3(1.0), mix(vec3(0.52, 0.44, 0.66), vec3(0.55, 0.55, 0.72), p.night), shade * 0.95 * p.paint);
+			shade = min(1.0, shade * 0.14) * p.outside * (1.0 - smoothstep(28.0, 80.0, z));
+			c *= mix(vec3(1.0), mix(vec3(0.54, 0.43, 0.62), vec3(0.55, 0.55, 0.72), p.night), shade * p.paint);
 		}
 		// the thin line of light
 		if (p.rim > 0.0 && z < 45.0) {
@@ -146,7 +161,9 @@ void main() {
 			float line = smoothstep(0.5 + z * 0.02, 1.1 + z * 0.05, gap) * 0.65 + smoothstep(0.5 + z * 0.02, 1.1 + z * 0.05, gap2) * 0.35;
 			float lum = dot(c, W);
 			line *= p.rim * (1.0 - smoothstep(22.0, 45.0, z)) * smoothstep(0.015, 0.12, lum) * (1.0 - smoothstep(0.65, 1.1, lum));
-			c = mix(c, c * vec3(1.75, 1.55, 1.25) + vec3(0.13, 0.095, 0.045), line * p.paint);
+			vec3 behind = soft(vec2(at) + p.sun * (px + 1.0));
+			vec3 wrap = vec3(0.09, 0.065, 0.035) + behind * vec3(0.55, 0.48, 0.40);
+			c = mix(c, c * vec3(1.65, 1.48, 1.22) + wrap, line * p.paint);
 		}
 	}
 	float top = max(c.r, max(c.g, c.b));
@@ -165,14 +182,17 @@ void main() {
 		float day = 1.0 - p.night;
 		float dark = 1.0 - smoothstep(0.0, 0.26, lum);
 		float light = smoothstep(0.22, 0.80, lum);
-		vec3 tone = mix(vec3(1.0), vec3(0.93, 0.90, 1.16), dark * day);
-		tone = mix(tone, vec3(1.050, 1.015, 0.955), light * mix(1.0, 0.25, p.night));
+		vec3 tone = mix(vec3(1.0), vec3(0.89, 0.93, 1.20), dark * day);
+		tone = mix(tone, vec3(1.040, 1.015, 0.968), light * mix(1.0, 0.25, p.night));
 		vec3 g = c * tone;
 		g = mix(vec3(dot(g, W)), g, 1.0 + 0.10 * day);                         // a little more colour in it
 		g = max(g, vec3(0.0));
 		g *= mix(1.0, 0.90 + 0.22 * smoothstep(0.03, 0.55, lum), day);        // and a little more between dark and light
-		vec3 over = max(g - 0.78, vec3(0.0));
-		g = min(g, vec3(0.78)) + over / (1.0 + over * 0.75);
+		// Compress by the strongest channel, keeping a sunlit face or cloud
+		// the same hue. The brightest lamps can still bloom.
+		float peak = max(g.r, max(g.g, g.b));
+		float over = max(peak - 0.68, 0.0);
+		g *= (0.68 + over / (1.0 + over * 1.12)) / (0.68 + over);
 		vec2 uv = (vec2(at) + 0.5) / p.size;
 		float ratio = p.size.x / p.size.y;
 		float corner = smoothstep(0.55, 1.15, length((uv - 0.5) * vec2(min(ratio, 1.9), 1.0)));
@@ -197,6 +217,7 @@ var _rd: RenderingDevice
 var _shaders: Array[RID] = []
 var _pipelines: Array[RID] = []
 var _sampler: RID
+var _linear: RID
 
 
 func _init() -> void:
@@ -220,12 +241,16 @@ func _build() -> void:
 			return
 		_shaders.append(_rd.shader_create_from_spirv(code))
 		_pipelines.append(_rd.compute_pipeline_create(_shaders[-1]))
-	_sampler = _rd.sampler_create(RDSamplerState.new())
+	var sampling := RDSamplerState.new()
+	_sampler = _rd.sampler_create(sampling)
+	sampling.mag_filter = RenderingDevice.SAMPLER_FILTER_LINEAR
+	sampling.min_filter = RenderingDevice.SAMPLER_FILTER_LINEAR
+	_linear = _rd.sampler_create(sampling)
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
-		for s in _shaders + [_sampler]:
+		for s in _shaders + [_sampler, _linear]:
 			if s.is_valid():
 				RenderingServer.get_rendering_device().free_rid(s)
 
@@ -266,7 +291,7 @@ func _render_callback(_type: int, data: RenderData) -> void:
 	# Which way the sun is on the picture. Right behind the camera it is nowhere, and there is no line.
 	var to := scene.get_cam_transform().basis.orthonormalized().inverse() * sun
 	var flat := Vector2(to.x, -to.y)
-	var rim := sunny * smoothstep(0.15, 0.5, flat.length())
+	var rim := sunny * smoothstep(0.08, 0.38, flat.length()) * lerpf(1.0, 0.50, smoothstep(-0.15, 0.80, to.z))
 	flat = flat.normalized() if flat.length() > 0.001 else Vector2.UP
 	for view in buffers.get_view_count():
 		var picture := buffers.get_color_layer(view)
@@ -275,5 +300,5 @@ func _render_callback(_type: int, data: RenderData) -> void:
 		_run(0, UniformSetCacheRD.get_cache(_shaders[0], 0, [_uniform(0, RenderingDevice.UNIFORM_TYPE_IMAGE, [picture]), _uniform(1, RenderingDevice.UNIFORM_TYPE_IMAGE, [sketch])]),
 				PackedFloat32Array([size.x, size.y, 12.0, 0.0]), size)
 		_run(1, UniformSetCacheRD.get_cache(_shaders[1], 0, [_uniform(0, RenderingDevice.UNIFORM_TYPE_IMAGE, [picture]),
-				_uniform(1, RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, [_sampler, sketch]), _uniform(2, RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, [_sampler, depth])]),
+				_uniform(1, RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, [_linear, sketch]), _uniform(2, RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, [_sampler, depth])]),
 				PackedFloat32Array([size.x, size.y, night, paint, flat.x, flat.y, rim, brush * paint, lens.get_z_near(), lens.get_z_far(), absf(lens.y.y) * size.y * 0.5, outside]), size)

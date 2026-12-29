@@ -3,8 +3,8 @@ class_name Settings
 
 ## What the five words for a whole set of pictures mean. Every value can also be chosen on its own.
 const QUALITY := {
-	"ultra": {"scale": 1.0, "sharp": true, "msaa": 3, "edges": 2, "shadows": 4, "grass": 1.2, "detail": 1.3, "mirror": 3, "shafts": true, "weather": 1.0, "hair": 12, "soft": true, "shine": true, "brush": 5.0},
-	"high": {"scale": 1.0, "sharp": true, "msaa": 2, "edges": 2, "shadows": 3, "grass": 1.0, "detail": 1.0, "mirror": 2, "shafts": true, "weather": 1.0, "hair": 12, "soft": true, "shine": true, "brush": 5.0},
+	"ultra": {"scale": 1.0, "sharp": true, "msaa": 3, "edges": 2, "shadows": 4, "grass": 1.2, "detail": 1.3, "mirror": 3, "shafts": true, "weather": 1.0, "hair": 24, "soft": true, "shine": true, "brush": 5.0},
+	"high": {"scale": 1.0, "sharp": true, "msaa": 2, "edges": 2, "shadows": 3, "grass": 1.0, "detail": 1.0, "mirror": 2, "shafts": true, "weather": 1.0, "hair": 24, "soft": true, "shine": true, "brush": 5.0},
 	"medium": {"scale": 0.9, "sharp": true, "msaa": 1, "edges": 2, "shadows": 2, "grass": 0.75, "detail": 0.8, "mirror": 1, "shafts": true, "weather": 0.8, "hair": 6, "soft": true, "shine": true, "brush": 3.0},
 	"low": {"scale": 0.75, "sharp": true, "msaa": 0, "edges": 1, "shadows": 1, "grass": 0.45, "detail": 0.5, "mirror": 0, "shafts": false, "weather": 0.5, "hair": 2, "soft": false, "shine": true, "brush": 0.0},
 }
@@ -19,7 +19,7 @@ const NEXT_TIME := ["grass", "detail", "shafts", "weather"]
 const FIRST := {
 	"quality": "high",
 	"window": "window", "size": "1600x900", "monitor": 0, "vsync": "on", "limit": 0, "brightness": 1.0, "contrast": 1.0, "gamma": 1.0, "colour": 1.0, "ui": 1.0, "fps": false,
-	"scale": 1.0, "sharp": true, "msaa": 2, "edges": 2, "shadows": 3, "grass": 1.0, "detail": 1.0, "mirror": 2, "shafts": true, "weather": 1.0, "hair": 12, "soft": true, "shine": true,
+	"scale": 1.0, "sharp": true, "msaa": 2, "edges": 2, "shadows": 3, "grass": 1.0, "detail": 1.0, "mirror": 2, "shafts": true, "weather": 1.0, "hair": 24, "soft": true, "shine": true,
 	"brush": 5.0, "paper": true,
 	"all": 1.0, "music": 0.8, "effects": 0.9, "air": 0.8, "voices": 0.8, "hush": true, "mono": false, "even": false, "speaker": "Default",
 	"look": 1.0, "stick": 1.0, "deadzone": 0.25, "invert": false, "invert_x": false, "run": "hold", "rumble": 1.0, "keys": {},

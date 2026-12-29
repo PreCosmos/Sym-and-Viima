@@ -1,45 +1,70 @@
 """Everyone in the valley. Each person is a body mix, a head, a hairstyle, and a
 function that sews their clothes."""
+import sys
 import time
 
 import anims
 from body import *
 from cloth import *
 from hair import *
+from hairstyles import portrait_hair
 from head import *
 from lib import *
 from sdf import *
 
+sys.path.insert(0, os.path.join(ROOT, "art"))
+from visages import FACES as PORTRAIT_DETAILS
 
-def drawn(sp):
-    """From an ordinary person to one that somebody has drawn: a bigger and rounder head, a small nose and chin, great big
-    eyes, narrow shoulders, small hands. What makes everybody different is kept, only milder where it would not be kind."""
+
+def drawn(name, sp):
+    """Translate the cast's proportions into the valley's drawn style before fitting clothes and hair."""
     sp = {**sp, "body": dict(sp.get("body", {})), "face": dict(sp.get("face", {}))}
     b, f = sp["body"], sp["face"]
     calm = lambda d, k, by, plus=0.0, one=1.0: d.__setitem__(k, one + (d.get(k, one) - one) * by + plus)
-    calm(b, "slim", .85, -.05), calm(b, "shoulders", .78, -.10), calm(b, "hand", .60, -.10), calm(b, "foot", .7, -.03)
-    calm(b, "neck_len", .6, -.16), calm(b, "fore", .7), calm(b, "upper", .75), calm(b, "traps", .5, 0, 0)
+    # Keep the span of a smith's shoulders and the slope of a scholar's.
+    # Use the same proportions for the skin, the garment patterns and the rig.
+    calm(b, "slim", 1.0, -.035), calm(b, "shoulders", .97, -.025), calm(b, "hand", .78, -.075), calm(b, "foot", .7, -.03)
+    calm(b, "neck_len", .82, -.11), calm(b, "fore", .86), calm(b, "upper", .9), calm(b, "traps", .75, 0, 0)
     if "neck" in b:
         b["neck"] *= .90
-    calm(f, "jaw", .7, -.07), calm(f, "wide", .7, .035), calm(f, "nose", .30, -.52), calm(f, "tip", .6, -.05)
-    calm(f, "chin", .75, -.011, 0), calm(f, "bones", .3, 0, 0), calm(f, "square", .55, 0, 0), calm(f, "full", .8, .45, 0), calm(f, "cheeks", .8, .25)
-    sp["head"] = sp.get("head", 1.0) * 1.28
+    f.update(PORTRAITS.get(name, {}))
+    calm(f, "jaw", .96, -.025), calm(f, "wide", .9), calm(f, "nose", .67, -.18), calm(f, "tip", .85)
+    calm(f, "chin", .9, -.002, 0), calm(f, "bones", .73, 0, 0), calm(f, "square", .86, 0, 0), calm(f, "full", .85, .06, 0)
+    sp["head"] = sp.get("head", 1.0) * lerp(1.19, 1.115, smooth(.65, .96, b.get("height", 1.0)))
+    # Keep a sclera-width of space between the eyes, even on a narrow skull.
+    # Smaller eyes on adults, with the largest, roundest shapes reserved for the children.
     x, z, size = sp.get("eye", (EYE_X, EYE_Z, EYE_S))
-    sp["eye"] = (x + .0025, z - .0085, .0410 + (size - .0410) * .75 + .0125)
-    sp["mouth"] = sp.get("mouth", (-.0815, .0205))
-    sp["rosy"] = .55 + sp.get("rosy", 1) * .75
+    sp["eye"] = ((x - .002) * lerp(1, f["wide"], .62), z - .002, .0405 + (size - EYE_S) * .84)
+    mz, ms = sp.get("mouth", (-.0815, .0235))
+    sp["mouth"] = (mz - f["chin"] * .52, ms * lerp(1.10, 1.26, f["square"]))
+    sp["rosy"] = .28 + sp.get("rosy", 1) * .81
+    if name in PORTRAIT_DETAILS:
+        p = PORTRAIT_DETAILS[name]
+        x, z, size = sp["eye"]
+        sp["eye"] = (x + .001 * p.spacing, z + .001 * p.height, size)
+        sp["brows"] = dict(sp.get("brows", {}), arch=p.arch, tail=p.tail * .001,
+                           length=.99 + (p.width - .65) * 1.6, lead=p.lead)
+        sp["mouth"] = (sp["mouth"][0] + p.height * .00058, p.mouth * .001)
+        # Give the lower face some of the weight of the chin and the smile.
+        # These affect the surface used by the hair and spectacle fittings too.
+        f["jaw"] += .0028 * (p.mouth - 29)
+        f["cheeks"] = f.get("cheeks", 1.0) * (.80 + p.smile * 1.64)
+        f["socket"] = .62 + .90 * p.taper
+        f["bridge"] = .85 + .15 * p.taper + .08 * p.height
+        f["lip"] = sp["mouth"]
+        sp.pop("freckles", None)  # painted individually on the expression sheet
     return sp
 
 
 class Person:
     def __init__(s, name, sp):
-        sp = drawn(sp)
+        sp = drawn(name, sp)
         s.name, s.sp = name, sp
-        s.b = Body(**sp.get("body", {}))
+        s.b = Body(name=name, **sp.get("body", {}))
         k = sp.get("head", 1.0)
         f = sp.get("face", {})
         z = s.b.chin_z + sp.get("neck", -.006) * s.b.h + (.1305 + f.get("chin", 0)) * k
-        s.h = Head((0, s.b.J["head"].y - .012, z), k, **f)
+        s.h = Head((0, s.b.J["head"].y - .012, z), k, eye=sp["eye"], **f)
         s.skin = sp["skin"]
         s.body, s.hair, s.face, s.brows = (MB(n) for n in ("Body", "Hair", "Face", "Brows"))
         s.w = Wardrobe(s.b)
@@ -51,7 +76,8 @@ class Person:
 
     def rig(s):
         o, k = s.h.o, s.h.k
-        brows = {"Brow_L": s.h.at(.046, .024, 0), "Brow_R": s.h.at(-.046, .024, 0)}
+        bx, bz = s.h.brow_at
+        brows = {"Brow_L": s.h.at(bx, bz), "Brow_R": s.h.at(-bx, bz)}
         rig = s.b.rig(o.z + .145 * k, s.chains, brows)
         rig.data["head"] = k / .945
         return rig
@@ -111,10 +137,19 @@ class Person:
                 continue
             c = s.face.c[i]
             ax = abs(q.x)
-            c = mix(c, blush, .34 * sp.get("rosy", 1) * bump(ax, q.z, .064, -.055, .024, .014))
-            c = mix(c, blush, .22 * bump(ax, q.z, 0, -.0530, .009, .008))
-            c = mix(c, blush, .20 * bump(ax, q.z, 0, -.091, .015, .006))
-            c = mix(c, shade(skin, .70), .55 * bump(ax, q.z, .0046, -.0610, .0030, .0020))
+            if s.name in PORTRAIT_DETAILS:
+                # The cheek follows the lower lid. A thin warm plane under the
+                # eye socket keeps the contour when the head turns into shade.
+                p = PORTRAIT_DETAILS[s.name]
+                x, z, radius = h.eye
+                c = mix(c, blush, .36 * sp["rosy"] * bump(ax, q.z, x + .017, z - .032, .027, .011 + p.smile * .017))
+                c = mix(c, shade(skin, .68), .26 * h.socket * bump(ax, q.z, x, z + radius * .44, .026, .009))
+                c = mix(c, blush, .10 * bump(ax, q.z, .008, h.nose_z + .001, .027, .009))
+            else:
+                c = mix(c, blush, .40 * sp["rosy"] * bump(ax, q.z, .062, -.051, .027, .014))
+            c = mix(c, blush, .28 * bump(ax, q.z, 0, h.nose_z, .011, .008))
+            c = mix(c, blush, .26 * bump(ax, q.z, 0, sp["mouth"][0] - .006, .016, .006))
+            c = mix(c, shade(skin, .58), .65 * bump(ax, q.z, .0046 * h.tip, h.nose_z - .007, .0034, .0020))
             if sp.get("freckles"):
                 f = max(bump(q.x, q.z, x, z, .0034, .0030) for x, z in FRECKLES)
                 c = mix(c, sp["freckles"], .75 * f)
@@ -214,8 +249,8 @@ def hair_vima(s):
     for n, m in (("HairL", 1), ("HairR", -1)):
         s.chains[n] = ("Head", [o + Vector((x * m, y, z)) * k for x, y, z in ((.112, -.030, -.03), (.112, -.062, -.15), (.110, -.108, -.27), (.112, -.128, -.41))])
         s.chains[n + "B"] = ("Head", [o + Vector((x * m, y, z)) * k for x, y, z in ((.085, .095, -.03), (.100, .126, -.17), (.108, .136, -.33), (.106, .138, -.50), (.098, .136, -.66))])
-    H = Hair(s.hair, hd, s.sp["hair"], s.sp["hair_tip"], 5, whorl=(0, 78))
-    H.cap(4)
+    H = Hair(s.hair, hd, s.sp["hair"], s.sp["hair_tip"], 5, whorl=(12, 81))
+    H.cap(0)
     r = H.rnd
 
     def chain(names):
@@ -235,52 +270,101 @@ def hair_vima(s):
                     out[f"{n}{i + 1}"] = out.get(f"{n}{i + 1}", 0) + t * share * up * dn
             return top4(out)
         return w
-    # the long fall down the back, in two layers
+    # A long, loose S through the fall. Neighbouring locks share the bend,
+    # but separate again at the tips. Keep the two outside chains independent.
     H.weights = chain(["HairB", "HairLB", "HairRB"])
     for lay in range(2):
         n = 15 if lay == 0 else 12
         for i in range(n):
             a = lerp(98, 262, (i + .5 * lay) / (n - 1 + .5 * lay))
             side = (a - 180) / 82
-            pts = H.flow(a, 4, .017 + lay * .013, steps=4)
+            pts = H.flow(a, 4, .017 + lay * .013, steps=7)
             L = (.74 - .12 * abs(side)) * (1 - .13 * lay) + r.uniform(-.045, .045)
             x0, y0 = pts[-1].x, pts[-1].y
-            wav, ph = r.uniform(.006, .015), r.uniform(0, 6.28)
-            for j in range(1, 8):
-                t = j / 7
-                x = x0 * lerp(1, .84, t) + math.sin(t * 5.5 + ph) * wav
-                y = max(lerp(y0, o.y + .150 * k, smooth(0, .45, t)), o.y + (.128 + .012 * lay) * k) + math.sin(t * 4 + ph) * .006 + .012 * t
+            wav, ph = r.uniform(.008, .016), 3.6 * side + r.uniform(-.42, .42) + lay * 1.15
+            for j in range(1, 15):
+                t = j / 14
+                bend = smooth(0, .27, t)
+                x = x0 * (1 + .10 * math.sin(t * 5.3) - .08 * t)
+                x += k * bend * (.014 * math.sin(8.7 * t) + wav * math.sin(t * 12.5 + ph))
+                # Sweep around the ear before clearing the shoulder. An abrupt
+                # depth clamp at the first sample makes a shelf in profile.
+                y = lerp(y0, o.y + (.150 + lay * .014) * k, smooth(-.01, .265, t))
+                y += k * bend * (.013 * math.sin(t * 10 + ph * .6) + .014 * t)
                 pts.append(Vector((x, y, o.z + .010 * k - L * t)))
-            H.lock(pts, .030 - .003 * lay, .011, n=34, root=.40, taper=3.6, twist=r.uniform(-14, 14))
-    # locks in front of the shoulders: each one waves on its own
+            H.lock(pts, .028 - .004 * lay, .011, n=48, root=.40, taper=3.15, twist=r.uniform(-36, 36),
+                   tone=r.uniform(-.12, .015) + lay * .105)
+            if lay and i % 2:
+                # Moonlit hairs lying proud of the darker mass.
+                fine = [p + Vector((.006 * math.sin(j * .76 + ph), .012, .002)) * k for j, p in enumerate(pts)]
+                H.lock(fine, .0048, .002, n=48, root=.26, taper=2.8, tone=.15, bare=True)
+    # The loose front locks turn in towards the jaw, then spread over the dress.
     for m, nm in ((1, "HairL"), (-1, "HairR")):
         H.weights = chain([nm])
-        for i, (x, y, L, w, wave) in enumerate(((.106, -.070, .40, .0170, .013), (.116, -.052, .47, .0160, .016), (.098, -.086, .31, .0125, .010), (.122, -.034, .36, .0140, .012), (.108, -.062, .25, .0095, .008))):
-            pts = [hd.out(aim(m * 6, 72), .016), hd.out(aim(m * 38, 48), .024), hd.out(aim(m * 66, 18), .022), o + Vector((m * (x + .004), y + .014, -.045)) * k]
-            ph = i * 1.7 + (0 if m > 0 else .9)
-            for j in range(1, 7):
-                t = j / 6
-                pts.append(o + Vector((m * (x + .010 * math.sin(math.pi * t) - .014 * t + wave * math.sin(t * 6.0 + ph) * smooth(0, .3, t)), y - .062 * smooth(.05, .55, t) + wave * .6 * math.cos(t * 5.0 + ph), -.05 - L * t)) * k)
-            H.lock(pts, w, .0080, n=44, root=.5, taper=2.4, twist=m * r.uniform(-30, 30))
+        for i, (x, y, L, w, ph) in enumerate(((.110, -.064, .405, .015, .40), (.124, -.049, .46, .013, 1.1),
+                                              (.098, -.079, .31, .010, -.33), (.127, -.041, .34, .010, 2.4),
+                                              (.105, -.081, .218, .008, -.89), (.099, -.090, .38, .004, .63),
+                                              (.130, -.058, .29, .0035, 1.48))):
+            ph += .95 if m < 0 else .0
+            L *= 1 + .085 * m * math.sin(i + .6)
+            pts = [hd.out(aim(m * 6, 72), .016), hd.out(aim(m * 38, 48), .024),
+                   hd.out(aim(m * (59 + i * 1.5), 14), .020), o + Vector((m * (x + .009), y + .009, -.036)) * k]
+            for j in range(1, 13):
+                t = j / 12
+                a = t * (7.4 + L * 8) + ph
+                wave = (.009 + .009 * t) * math.sin(a) * smooth(0, .26, t)
+                dx = x - .013 * t + .008 * math.cos(t * 3.7) + wave
+                dy = y - .079 * smooth(.0, .57, t) + .010 * math.cos(a)
+                dy += .026 * (1 - smooth(.035, .165, L * t))
+                pts.append(o + Vector((m * dx, dy, -.036 - L * t)) * k)
+            H.lock(pts, w, w * .49, n=48, root=.42, taper=2.5, twist=m * (48 if i % 2 else -42),
+                   tone=(-.04, .02, .10, -.04, .065, .185, .135)[i], bare=i >= 5)
+        # A finer, unbraided tendril curls forward just below the cheekbone.
+        def q(x, y, z):
+            return o + Vector((m * x, y, z)) * k
+        curl = [hd.out(aim(m * 37, 46), .023), hd.out(aim(m * 51, 24), .028),
+                q(.112, -.068, -.018), q(.107, -.073, -.066), q(.094, -.081, -.112),
+                q(.091, -.099, -.150), q(.109, -.110, -.165 - m * .016)]
+        H.lock(curl, .006, .003, n=32, root=.22, twist=m * 54, taper=2.15, tone=.10)
+        H.lock([p + Vector((-m * .005, -.002, 0)) * k for p in curl[:-1]], .0025, .0014,
+               n=31, root=.14, twist=-m * 30, taper=2.0, tone=.18, bare=True)
     H.weights = lambda p: {"Head": 1}
     # crown: long locks from the parting, covering the top
     for m in (1, -1):
         for i in range(7):
-            a = lerp(30, 158, i / 6)
+            a = lerp(49, 158, i / 6)
             st = hd.out(aim(m * lerp(4, 170, i / 6), lerp(66, 80, i / 6)), .010).__sub__(hd.o)
             pts = H.flow(m * a, lerp(-2, -10, i / 6), .024, start=st.normalized(), steps=5)
             pts.append(pts[-1] + Vector((0, 0, -.045)) * k)
-            H.lock(pts, .030, .011, n=20, root=.35, taper=3.0)
-    # the fringe, parted in the middle, with loose wisps between the eyes
-    F = lambda m, *q: [hd.at(x * m, z, d) if z < .118 else hd.out(aim(m * x * 700, lerp(52, 78, smooth(.118, .145, z))), d) for x, z, d in q]
-    for m in (1, -1):
-        for q, w in ((((.004, .143, .012), (.014, .112, .022), (.026, .074, .028), (.030, .034, .024), (.021, -.004, .015)), .0125),
-                     (((.008, .143, .014), (.030, .112, .026), (.052, .070, .032), (.062, .026, .027), (.056, -.022, .017)), .0170),
-                     (((.012, .144, .014), (.044, .112, .028), (.074, .068, .034), (.088, .018, .028), (.086, -.042, .018)), .0185),
-                     (((.016, .145, .014), (.052, .115, .028), (.090, .072, .032), (.106, .018, .026), (.109, -.064, .018)), .0190)):
-            j = r.uniform(-.004, .004)
-            H.lock(F(m, *[(x + j * i / 4, z, d) for i, (x, z, d) in enumerate(q)]), w, .008, n=20, root=.42, taper=2.6, twist=m * 10)
-    H.lock(F(1, (.002, .143, .014), (-.006, .108, .026), (-.012, .066, .031), (-.006, .026, .026), (.004, -.012, .016)), .0075, .006, n=18, taper=2.2)
+            H.lock(pts, .027, .010, n=26, root=.35, taper=3.0, twist=m * (18 - i * 5))
+    # An off-centre part. Leave daylight above the outer lashes, with a
+    # single loose curl crossing back over the part between the brows.
+    def fringe(root, high, mid, bend, tip, width, twist, lift=.0, tone=None):
+        pts = [hd.out(aim(root * 390, 78), .002), hd.at(root, .119, .018 + lift),
+               hd.at(*high, .034 + lift), hd.at(*mid, .032 + lift),
+               hd.at(*bend, .025 + lift), hd.at(*tip, .014 + lift)]
+        H.lock(pts, width, width * .44, n=32, root=.28, taper=2.6, twist=twist, tone=tone)
+
+    fringe(-.045, (-.076, .092), (-.098, .049), (-.105, -.005), (-.095, -.076), .016, -30)
+    fringe(-.031, (-.062, .090), (-.084, .054), (-.094, .013), (-.084, -.042), .019, 22)
+    fringe(-.017, (-.043, .091), (-.066, .059), (-.087, .035), (-.106, -.008), .022, 17)
+    fringe(-.004, (-.023, .087), (-.047, .057), (-.072, .039), (-.092, .009), .021, -18)
+    fringe(.010, (-.002, .087), (-.019, .058), (-.040, .038), (-.067, .022), .018, 19, .003)
+    fringe(.018, (.020, .088), (.015, .059), (.004, .024), (-.012, -.012), .010, 16, .002)
+    fringe(.031, (.045, .087), (.060, .059), (.082, .039), (.098, -.002), .022, -21)
+    fringe(.044, (.071, .090), (.086, .050), (.091, .009), (.085, -.044), .019, 23)
+    fringe(.056, (.088, .085), (.101, .038), (.104, -.018), (.088, -.074), .012, -26)
+    fringe(.024, (.037, .085), (.045, .054), (.060, .030), (.077, .012), .009, -28, .009, .09)
+    fringe(.012, (.002, .087), (-.008, .048), (-.026, .023), (-.051, .009), .0045, 28, .012, .13)
+    fringe(.018, (.028, .077), (.022, .051), (.015, .022), (.012, -.004), .003, -21, .009, .17)
+    fringe(-.006, (-.029, .099), (-.068, .066), (-.092, .034), (-.101, -.013), .006, 33, .013, .12)
+    # Fine, lifted ribbons break up the part and pick up the sky.
+    for m in (-1, 1):
+        for i in range(6):
+            root = aim(12 + m * i * 6, 79 - 1.4 * i)
+            pts = H.flow(m * (47 + 11 * i), 8 + 1.7 * i, .033, start=root, steps=7, arc=m * .10)
+            pts = [p + (p - o).normalized() * k * .010 * math.sin(j * math.pi / 7) for j, p in enumerate(pts)]
+            H.lock(pts, .0034 + .0005 * (i % 3), .0015, n=30, root=.16, taper=2.2, tone=.12, bare=True)
     for i in range(8):        # flyaways
         m = 1 if i % 2 else -1
         pts = H.flow(m * (60 + i * 13), r.uniform(-4, 6), r.uniform(.026, .031), steps=5)
@@ -288,27 +372,62 @@ def hair_vima(s):
         H.lock(pts, .0040, .0028, n=24, taper=1.8)
     # two thin braids meeting at the back, held by a gold ring
     for m in (1, -1):
-        path = [hd.out(aim(m * a, e), .036) for a, e in ((58, 34), (84, 24), (112, 18), (140, 14), (166, 12))]
-        n_ = 30
+        # Rest on top of the second layer of hair, then tuck under the clasp.
+        path = [hd.out(aim(m * a, e), lift) for a, e, lift in
+                ((53, 34, .044), (78, 28, .043), (111, 21, .044), (140, 15, .047),
+                 (159, 13, .049), (175, 12, .046))]
+        n_ = 34
         path = catmull(path, n_)
         for i, p in enumerate(path[:-1]):          # plaited: strands cross left, right, left
             d = (path[i + 1] - p).normalized()
             nor = (p - hd.o).normalized()
             up = nor.cross(d).normalized()
             g = -1 if i % 2 else 1
-            size = lerp(1.0, .82, i / n_)
+            size = lerp(1.07, .94, i / n_)
             q = p + up * (.0034 * g * k)
             axis = (d + up * -.75 * g).normalized()
             n0 = len(s.hair.v)
-            col = mix(s.sp["hair"], s.sp["hair_tip"], .30 + .25 * (i % 2))
+            col = mix(s.sp["hair"], s.sp["hair_tip"], .51 + .29 * (i % 2))
             s.hair.tube([q - axis * .0078 * k * size, q, q + axis * .0078 * k * size], [(.0022 * k, .0018 * k), (.0058 * k * size, .0046 * k), (.0022 * k, .0018 * k)], col, 9, 6, "hair_core", up=nor, ws={"Head": 1})
             H.tuft(q - axis * .0084 * k * size, q + axis * .0084 * k * size, up, nor, .0061 * k * size, .0050 * k, {"Head": 1}, n0 + (len(s.hair.v) - n0) // 2)
             for v in range(n0, len(s.hair.v)):
                 e = s.hair.v[v] - q
                 s.hair.n[v] = (e - axis * e.dot(axis) + nor * .003).normalized()
                 s.hair.uv[v] = (i * .37 + e.dot(up) * 30, .5)
-    c = hd.out(aim(180, 12), .040)
-    gold(s.hair, c, .020 * k, .0045 * k, Y, {"Head": 1})
+    c = hd.out(aim(180, 12), .054)
+    gold(s.hair, c, .019 * k, .0034 * k, Y, {"Head": 1}, "#f8c763")
+    vima_pin(s, c, Y, .012)
+    vima_pin(s, hd.out(aim(-41, 28), .054), aim(-37, 24), .019)
+    # Two gold leaves stitch the pin into the start of the plait.
+    start = len(s.hair.v)
+    for a, el, length in ((-48, 34, .010), (-53, 31, .007)):
+        p = hd.out(aim(a, el), .052)
+        side = aim(a, 0).cross(Z)
+        d = (side + Z * (.55 if el == 34 else -.24)).normalized() * length * k
+        s.hair.tube([p - d, p, p + d], [.0007, length * .35, .0003], "#ffcf72",
+                    9, 6, "metal", flat=.38, up=aim(a, el), ws={"Head": 1})
+    solid(s.hair, start)
+
+
+def vima_pin(s, c, normal, radius):
+    """A small gold sun holding the plait, echoing the clasp at the waist."""
+    mb, k, fixed = s.hair, s.h.k, {"Head": 1}
+    across = normal.cross(Z).normalized()
+    up = across.cross(normal).normalized()
+    r = radius * k
+    first = len(mb.v)
+    for i in range(10):
+        a = TAU * i / 10 + .14
+        d = up * math.cos(a) + across * math.sin(a)
+        e = d.cross(normal)
+        tip = .73 if i % 2 else 1.0
+        mb.tube([c + r * d * .14, c + r * (d * .49 + e * .06 + normal * .08), c + r * d * tip],
+                [(r*.08, r*.055), (r*.141, r*.077), (r*.012, r*.014)],
+                "#ffe39b" if i % 2 else "#eda642", 8, 6, "metal", up=normal, ws=fixed)
+    mb.ball(c + normal * r * .12, r * .31, "#a9532b", 20, 10, mat="metal", w=fixed)
+    mb.ball(c + normal * r * .25 + up * r * .08, r * .185, "#ffcb5c", 16, 8, mat="metal", w=fixed)
+    solid(mb, first)
+    gold(mb, c + normal * r * .22, r * .294, r * .06, normal, fixed, "#fff0aa")
 
 
 def hair_sym(s):
@@ -333,30 +452,39 @@ def hair_sym(s):
             e, d = pts[-1], aim(m * a, 0)
             pts += [e + (d * .006 + Vector((0, -.004, -L * .55))) * k, e + (d * .012 + Vector((m * -.006, -.012, -L))) * k]
             H.lock(pts, .019, .009, n=20, root=.4, taper=2.3, twist=m * 14)
-    # fringe: thick, uneven, brushed to one side by a pillow
-    st = lambda x: hd.out(aim(x * 260, 66), .010)
-    for x0, mid, low, tip, w in ((-.085, (-.102, .066), (-.112, .010), (-.106, -.074), .0185), (-.062, (-.084, .074), (-.101, .024), (-.099, -.036), .0195),
-                                 (-.040, (-.056, .082), (-.078, .038), (-.084, -.008), .0205), (-.016, (-.026, .086), (-.051, .046), (-.064, .006), .0200),
-                                 (.004, (-.004, .088), (-.027, .050), (-.043, .010), .0190), (.016, (.014, .088), (-.003, .050), (-.020, .009), .0190),
-                                 (.026, (.030, .088), (.020, .050), (.006, .011), .0185), (.040, (.048, .085), (.048, .046), (.036, .007), .0195),
-                                 (.056, (.070, .079), (.079, .036), (.074, -.010), .0200), (.072, (.090, .072), (.102, .020), (.099, -.036), .0195),
-                                 (.088, (.103, .064), (.112, .010), (.107, -.076), .0180)):
-        j = lambda q: r.uniform(-q, q)
-        pts = [st(x0), hd.at(mid[0] + j(.003), mid[1], .036), hd.at(low[0] + j(.004), low[1], .033), hd.at(tip[0] + j(.005), tip[1] + j(.006), .017)]
-        H.lock(pts, w, .011, n=20, root=.45, taper=2.2, twist=r.uniform(-16, 16))
-    for x0, mid, tip, w in ((-.030, (-.040, .066), (-.056, .002), .0080), (.016, (.006, .066), (-.008, .006), .0075), (.060, (.076, .062), (.086, -.004), .0080)):
-        H.lock([st(x0), hd.at(mid[0], mid[1], .046), hd.at(tip[0], tip[1], .026)], w, .006, n=16, taper=2.0)
+    # Side part. Two fans sweep away from one another, then curl in at the
+    # temples. The long centre lock falls between the brows, clear of the eyes.
+    def sweep(x, arch, bend, tip, width, twist, lift=.0, tone=None):
+        root = hd.out(aim(x * 350, 78), -.002)
+        p = [root, hd.at(x, .118, .018 + lift), hd.at(*arch, .035 + lift),
+             hd.at(*bend, .029 + lift), hd.at(*tip, .014 + lift)]
+        H.lock(p, width, width * .50, n=26, root=.26, taper=2.7, twist=twist, tone=tone)
+
+    sweep(-.045, (-.085, .072), (-.100, .010), (-.089, -.062), .018, -25)
+    sweep(-.027, (-.067, .079), (-.089, .035), (-.109, -.010), .022, 19)
+    sweep(-.012, (-.048, .084), (-.065, .035), (-.084, -.018), .020, -22)
+    sweep(.001, (-.025, .078), (-.046, .044), (-.076, .005), .026, 18)
+    sweep(.019, (-.002, .088), (-.014, .041), (-.034, .012), .023, -12, .005)
+    sweep(.023, (.019, .085), (.013, .041), (-.009, -.017), .019, 24)
+    sweep(.031, (.045, .088), (.065, .050), (.079, -.016), .023, -21)
+    sweep(.044, (.076, .074), (.090, .024), (.086, -.053), .021, 16)
+    sweep(.052, (.086, .071), (.104, .035), (.110, -.012), .016, -10)
+    # Fine, lifted locks with warm edges break the heavy shapes at the hairline.
+    sweep(.016, (-.003, .079), (-.036, .042), (-.071, .018), .008, 22, .016, .13)
+    sweep(.025, (.026, .083), (.023, .039), (.004, -.006), .007, -15, .012, .075)
+    sweep(.032, (.063, .095), (.078, .048), (.101, .012), .009, 25, .011, .10)
+    sweep(-.023, (-.059, .082), (-.087, .040), (-.095, -.022), .008, -19, .013, .08)
     # crown tufts, and the one that never lies down
     for i in range(15):
-        a = 360 * i / 15 + r.uniform(-10, 10)
+        a = 45 + 270 * i / 14 + r.uniform(-7, 7)
         pts = H.flow(a, r.uniform(20, 34), .030, steps=4, arc=r.uniform(-.16, .16))
         d = (pts[-1] - pts[-2]).normalized()
         out = aim(a, 0)
         pts += [pts[-1] + (d * .020 + out * r.uniform(.002, .008)) * k, pts[-1] + (d * r.uniform(.034, .046) + out * r.uniform(.010, .022)) * k]
         H.lock(pts, r.uniform(.0150, .0195), .010, n=22, root=.40, taper=2.1, twist=r.uniform(-28, 28))
-    w = hd.out(H.whorl, .012)
-    for dx, dy, h_, wd in ((-.030, .010, .058, .0105), (.014, .030, .046, .0095), (-.006, -.016, .036, .0080)):
-        H.lock([w, w + Vector((dx * .25, dy * .2, h_ * .62)) * k, w + Vector((dx, dy, h_)) * k, w + Vector((dx * 2.1, dy * 1.5, h_ * .92)) * k], wd, .007, n=14, root=.7, taper=2.0)
+    w = hd.out(aim(151, 81), .009)
+    for dx, dy, h_, wd in ((-.030, -.006, .048, .0105), (.015, .016, .035, .007), (-.018, -.015, .037, .006)):
+        H.lock([w, w + Vector((dx * .25, dy * .2, h_ * .62)) * k, w + Vector((dx, dy, h_)) * k, w + Vector((dx * 2.1, dy * 1.5, h_ * .72)) * k], wd, .007, n=16, root=.45, taper=1.65)
 
 
 def gold(mb, c, r, t, axis, w, col="#f2c14e", segs=26, mat="metal"):
@@ -579,11 +707,19 @@ def wear_vima(s):
     # a small round mirror on a fine chain
     nk = J["neck"]
     c = Vector((0, nk.y, nk.z + .012))
-    R, dirs = wrap(mb, [b.tree], c, (0, -.92, 1), [(o + .0002, u) for o, u in cord(.0014)], "#f0b93e", near, "metal", 60, far=.16, calm=5)
-    c = c + dirs[0] * (R[0] + .004) - Z * .0150
-    gold(mb, c, .0125, .0019, (0, -1, .35), {"Chest": 1})
+    # Keep the pendant above the embroidered edge. Fit the bottom of the
+    # chain and the mirror to the same chest surface and skin them together.
+    R, dirs = wrap(mb, [b.tree], c, (0, -.61, 1), [(o + .0026, u) for o, u in cord(.0013)], "#f0b93e", near, "metal", 72, far=.16, calm=4)
+    hook = c + dirs[0] * (R[0] + .004)
+    c = hook - Z * .015
+    skin = b.tree.ray_cast(c - Y * .2, Y, .24)[0]
+    if skin is not None:
+        c.y = min(c.y, skin.y - .008)
+    w = near(hook)
+    gold(mb, hook - Z * .001, .0037, .0012, -Y, w)
+    gold(mb, c, .0125, .0019, (0, -1, .35), w)
     m0 = len(mb.v)
-    mb.ball(c, (.0118, .0024, .0118), "#e4f6ff", 20, 8, mat="metal", w={"Chest": 1}, rot=(-19, 0, 0))
+    mb.ball(c, (.0118, .0024, .0118), "#d0eeff", 24, 10, mat="metal", w=w, rot=(-19, 0, 0))
     solid(mb, m0)
     for n in ("_L", "_R"):
         wrap(mb, [b.tree], J["ankle" + n] + Vector((0, .004, .022)), (0, -.12, 1), [(o + .0002, u) for o, u in cord(.0024)], "#f0b93e", {"LowerLeg" + n: .7, "Foot" + n: .3}, "metal", 30, miss=.03, far=.055)
@@ -664,10 +800,10 @@ def wear_sym(s):
     a_, b_ = (skin_of(k * (gap(zt) + .004), zt, cover) + Vector((0, -.004, 0)) for k in (1, -1))
     mid = (a_ + b_) / 2 + Vector((0, -.004, -.004))
     solid(mb, m0)
-    strap(mb, [a_, mid, b_], .0030, .0022, "#a9713f", near, (0, -1, 0), "leather", 12)
+    strap(mb, [a_, mid, b_], .0030, .0022, "#a9713f", ribs, (0, -1, 0), "leather", 12)
     m0 = len(mb.v)
     for q in (a_, b_):
-        mb.ball(q + Vector((0, -.003, 0)), (.0085, .0050, .0085), "#e0a94a", 14, 7, mat="metal", w=near(q))
+        mb.ball(q + Vector((0, -.003, 0)), (.0085, .0050, .0085), "#e0a94a", 14, 7, mat="metal", w=ribs(q))
     solid(mb, m0)
     # cuffs
     for n in ("_L", "_R"):
@@ -822,6 +958,16 @@ def wear_sym(s):
     sc.warp = lambda q: .0022 * np.sin(np.arctan2(q[..., 0], -(q[..., 1] - nk.y)) * 9 + q[..., 2] * 150) * (q[..., 2] > nk.z - .02)
     sc.build(mb, "wool", lambda p: {"Chest": 1} if p.z < nk.z - .02 else {"Chest": .75, "Neck": .25})
 
+    # The same sprig as the one in his bag, set in brass at the knot.
+    pin = kn - Y * .014
+    gold(mb, pin, .014, .0018, -Y, {"Chest": 1}, "#f7c75a")
+    m0 = len(mb.v)
+    mb.ball(pin, (.013, .0035, .013), "#204855", 16, 8, mat="metal", w={"Chest": 1})
+    for dx, dz in ((-.008, .005), (.003, .010), (.009, .000)):
+        base = pin - Y * .004 - Z * .006
+        end = pin - Y * .004 + Vector((dx, 0, dz))
+        mb.blade([base, base.lerp(end, .55) - Y * .001, end], [.0007, .0032, .0002], "#ffe491", mat="metal", up=-Y, w={"Chest": 1}, fold=.3)
+    solid(mb, m0)
     boots(s, boot, "#84523a", "#46302a", "#b07c50")
     hide = nk.z - .030
     s.covered += [lambda p, v: bool(v & {CHEST, WAIST, THIGH, CALF, ANKLE, DELTOID, UPPER}) and p.z < hide, lambda p, v: bool(v & {CHEST, DELTOID, UPPER}),
@@ -836,7 +982,8 @@ def boots(s, top, col, sole, cuff, straps=True):
         A, B, T = J["ankle" + n], J["ball" + n], J["toe" + n]
         cs, rs = [], []
         for i in range(6):
-            z = lerp(top, .125, i / 5)
+            # Even a child's shoe needs a downward shaft or the cuff turns inside out.
+            z = lerp(top, min(.125, top - .026), i / 5)
             q = np.array([p for p, x in zip(b.v, b.vsets) if x & {CALF, ANKLE} and p[0] * sg > 0 and abs(p[2] - z) < .016])
             m = q.mean(0)
             cs.append(Vector((float(m[0]), float(m[1]), z)))
@@ -860,10 +1007,27 @@ def boots(s, top, col, sole, cuff, straps=True):
         rows = [[Vector((cx + (x - cx) * k, cy + (y - cy) * k, z + (.004 * (1 - heel(y)) if z == 0 else 0))) for x, y in ring] for z, k in ((0, .95), (.004, 1.015), (.017, 1.035), (.023, 1.0), (.023, .90))]
         m0 = len(mb.v)
         y0, y1 = B.y + .025, B.y - .015
-        mb.rings(rows, sole, "leather", True, True, lambda p, i=0: {"Toes" + n: smooth(y0, y1, p.y), "Foot" + n: 1 - smooth(y0, y1, p.y)})
+        mb.rings(rows, [sole, sole, shade(sole, 1.08), cuff, col], "leather", True, True, lambda p, i=0: {"Toes" + n: smooth(y0, y1, p.y), "Foot" + n: 1 - smooth(y0, y1, p.y)})
         solid(mb, m0)
         up = (cs[0] - cs[1]).normalized()
-        wrap(mb, [tree], cs[0] - up * .024, up, [(-.004, -.030), (.0075, -.030), (.0120, -.022), (.0135, .008), (.0110, .022), (.0040, .026), (-.0080, .018), (-.0140, -.004)], cuff, {"LowerLeg" + n: 1}, "leather", 44, far=.095)
+        depth = min(1.0, (top - A.z) / .16)
+        profile = [(-.004, -.030), (.0075, -.030), (.0120, -.022), (.0135, .008), (.0110, .022), (.0040, .026), (-.0080, .018), (-.0140, -.004)]
+        wrap(mb, [tree], cs[0] - up * (.024 * depth), up, [(o, z * depth) for o, z in profile], cuff, {"LowerLeg" + n: 1}, "leather", 44, far=.095)
+        if not straps:
+            # Follow the actual curved instep. Each lace keeps the weights of
+            # the leather underneath when the wearer rises onto their toes.
+            def on_boot(u, t):
+                p = A.lerp(B, t)
+                p.x += u * .017 * fs
+                p.z = .19
+                return tree.ray_cast(p, -Z, .18)[0]
+            m0 = len(mb.v)
+            for u in (-1, 1):
+                for t in (.48, .65):
+                    pts = [on_boot(u * (1 - 2 * a), t + .17 * a) for a in (0, .25, .5, .75, 1)]
+                    if all(p is not None for p in pts):
+                        mb.tube([p + Z * (.003 + u * .001) for p in pts], [.0024] * 5, cuff, 6, 8, "leather", ws=lambda p, i: s.near(p))
+            solid(mb, m0)
         if straps:
             for z, tilt in ((.112, .22), (.188, .10)):
                 i = min(range(6), key=lambda i: abs(cs[i].z - z))
@@ -902,10 +1066,15 @@ def resample(poly, n):
 
 
 CAST = {
-    "vima": dict(body=dict(male=0.0, leg=1.06, slim=.88), head=.915, face=dict(jaw=.94, chin=.006, wide=.97), skin="#fde0cd", flush="#ef8f78", hair="#463a60", hair_tip="#94719f",
-                 brow="#4a3a55", brows=dict(thick=.72, arch=1.2), style=hair_vima, wear=wear_vima, stand="soft"),
-    "sym": dict(body=dict(male=.62, leg=1.045, height=.985, slim=.93), head=.945, face=dict(jaw=.955, nose=.86, chin=.001, wide=.955, cheeks=1.2, full=.12, tip=1.1), skin="#fcdcc0", flush="#ec8f70", hair="#523833", hair_tip="#9c6a50",
-                brow="#5a3c36", brows=dict(thick=.92, arch=1.7, length=.92), eye=(.0465, -.0200, .0420), mouth=(-.0800, .0275), rosy=1.6, style=hair_sym, wear=wear_sym, stand="strap"),
+    "vima": dict(body=dict(male=0.0, leg=1.06, slim=.88), head=.915,
+                 face=dict(jaw=.958, chin=.006, cheeks=1.13, wide=.945, full=.18, bones=.54, square=.09, nose=.99, tip=.89),
+                 skin="#ffe1d1", flush="#ed8a7c", blush="#f58681", rosy=.82, hair="#493a62", hair_tip="#b69ace",
+                 brow="#50334e", brows=dict(thick=.91, arch=.98, length=1.04), eye=(.0463, -.0185, .0403), mouth=(-.0815, .0277),
+                 style=hair_vima, wear=wear_vima, stand="soft"),
+    "sym": dict(body=dict(male=.62, leg=1.045, height=.985, slim=.93), head=.937, face=dict(jaw=1.005, nose=1.04, chin=.006, wide=.962, bones=.32, square=.20, cheeks=1.1, tip=.94),
+                skin="#ffdfca", flush="#e9876a", hair="#492c30", hair_tip="#ae6543", brow="#55302a", brows=dict(thick=1.04, arch=.74, length=1.00),
+                eye=(.0465, -.0180, .0405), mouth=(-.0810, .0285), rosy=1.14,
+                style=hair_sym, wear=wear_sym, stand="strap"),
 }
 
 
@@ -925,6 +1094,7 @@ def build(name):
     bpy.data.objects.remove(tmp)
     tick("body")
     s.sp["style"](s)
+    portrait_hair(s)
     tick("hair")
     s.sp["wear"](s)
     tick("clothes")

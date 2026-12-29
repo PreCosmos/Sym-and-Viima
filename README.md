@@ -17,7 +17,7 @@ The year begins on the first morning of autumn and ends in the last night of sum
 | ![Sym and a deer called Pear](docs/screens/deer.jpg) | ![The garden in spring](docs/screens/garden.jpg) |
 | ![Sym beside the alphabet he has drawn in the mud, waiting for the light to choose a letter](docs/screens/letters.jpg) | ![The same village square in all four seasons](docs/screens/four_seasons.jpg) |
 
-![Five of the new neighbours: Calla, Saskia, Nessa, Lunet and Mirren, on the square in spring](docs/screens/neighbours.jpg)
+![Wren, Tamsin, Oona, Bram and Petra in the village square in spring](docs/screens/village.png)
 
 - **A story in fifty scenes**, and 1,886 conversations around it. Some chapters are Vima's, and then you hold the mirror.
 - **A garden**, fifteen crops, and a seed that nobody has labelled.
@@ -37,7 +37,8 @@ It is free software, made with free software: [Godot](https://godotengine.org) a
 ## Play it
 
 **On Windows, [download the game](https://github.com/PreCosmos/Sym-and-Viima/releases/latest/download/Sym-and-Vima-windows.zip)**
-(215 MB), unpack all of it, and double-click `Sym and Vima.exe`. Nothing gets installed.
+(533 MB), unpack all of it, and double-click `Sym and Vima.exe`. Allow 1.3 GB of free space for the download
+and the unpacked game. Nothing gets installed.
 
 Windows may say that it "protected your PC". It does that with programs it has never met, and this one has no paid
 certificate. Choose *More info*, then *Run anyway*.
@@ -45,7 +46,7 @@ certificate. Choose *More info*, then *Run anyway*.
 **On Linux and macOS**, or to look behind the scenes, play it with Godot:
 
 1. Install [Godot 4.8](https://godotengine.org/download). On Windows: `winget install GodotEngine.GodotEngine`
-2. [Download the project](https://github.com/PreCosmos/Sym-and-Viima/archive/refs/heads/main.zip) (830 MB) and open
+2. [Download the project](https://github.com/PreCosmos/Sym-and-Viima/archive/refs/heads/main.zip) and open
    `project.godot` with it. The first time, it reads all the pictures, models and music. That takes a few minutes.
 3. Press **F5**.
 
@@ -58,8 +59,9 @@ letters, strong contrast, help with colours, less movement, softer flashes).
 
 | | Keyboard and mouse | Gamepad |
 |---|---|---|
-| Walk, look around | `W` `A` `S` `D`, mouse | left stick, right stick |
-| Run, hop | `Shift`, `Space` | `RT`, `B` |
+| Move, look around | `W` `A` `S` `D`, mouse | left stick, right stick |
+| Stroll | hold `Ctrl` while moving | tilt the left stick gently |
+| Sprint, hop | `Shift`, `Space` | `RT`, `B` |
 | Talk, pick up, open | `E` | `A` |
 | Use what is in your hand, give it, eat it | left click or `F` | `X` |
 | Choose what is in your hand | `1` to `0`, wheel | `LB`, `RB` |
