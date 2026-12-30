@@ -14,12 +14,17 @@ uniform float gloss_size : hint_range(0.5, 0.999) = 0.93;
 uniform float dissolve : hint_range(0.0, 1.0) = 0.0;
 uniform float forward = 0.0;             // metres: seen from the front it shows through whatever is that close before it
 
+uniform sampler2D painting : source_color, hint_default_white, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform float painted : hint_range(0.0, 1.0) = 0.0;     // concept art laid over a person (art/blender/dressing.py); CUSTOM0.x < 0: no brush got there
+varying vec2 art_at;
+
 varying vec3 rest;
 varying float ao;
 
 void vertex() {
 	rest = vec3(UV, UV2.x);
-	ao = COLOR.a;
+	art_at = CUSTOM0.xy;
+	ao = mix(COLOR.a, 1.0, 0.35 * painted * step(0.0, CUSTOM0.x));
 	if (forward > 0.0) {
 		vec3 at = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		float front = smoothstep(0.25, 0.6, dot(normalize(MODELVIEW_NORMAL_MATRIX * NORMAL), -normalize(at)));
@@ -42,6 +47,7 @@ void fragment() {
 	}
 	EMISSION = BURN * here.y * here.y;
 	vec3 c = ink_free(COLOR.rgb) * tint.rgb;
+	c = mix(c, texture(painting, art_at).rgb * tint.rgb, painted * step(0.0, art_at.x));
 	if (weave_amount > 0.0) {
 		vec3 rn = cross(dFdx(rest), dFdy(rest));
 		rn = abs(rn) / max(length(rn), 1e-12);

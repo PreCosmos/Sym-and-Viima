@@ -20,5 +20,4 @@ shader_parameter/flatten_light = null
 shader_parameter/noise = ExtResource("3_c18lo")
 shader_parameter/shine = null
 shader_parameter/shine_amount = null
-shader_parameter/ring = null
 shader_parameter/strands = null

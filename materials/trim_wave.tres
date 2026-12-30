@@ -18,3 +18,4 @@ shader_parameter/flatten_light = null
 shader_parameter/motif = ExtResource("2_ldygo")
 shader_parameter/thread = Color(0.8745098, 0.9411765, 0.9490196, 1)
 shader_parameter/gloss = null
+shader_parameter/painted = null

@@ -18,3 +18,4 @@ shader_parameter/flatten_light = null
 shader_parameter/motif = ExtResource("2_3quox")
 shader_parameter/thread = Color(0.9019608, 0.8117647, 0.5254902, 1)
 shader_parameter/gloss = null
+shader_parameter/painted = null

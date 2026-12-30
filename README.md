@@ -116,6 +116,7 @@ A year you have begun to play isn't part of the project. It is in
 | `python tools/dev.py scene 7 "Letters in the Mud"` | film a conversation, all of it on one sheet of pictures |
 | `python tools/dev.py bot` | somebody plays the whole year by themselves and complains about whatever doesn't work |
 | `python tools/dev.py models people:sym` | build a model again after changing its script |
+| `python tools/dev.py paint village/home` | lay a painting on a model again after changing it |
 | `python tools/dev.py build` | a game for people who don't have Godot, in `build/`, also as a zip |
 
 | Where | What |
@@ -137,7 +138,7 @@ year. Linux and macOS builds come out of the same command, but nobody has tried 
 To publish a new version, raise the number in `project.godot` and `export_presets.cfg`, build, push, and then:
 
 ```powershell
-gh release create v0.5.0 "build/Sym-and-Vima-windows.zip" --title "Sym and Vima 0.5.0" --generate-notes
+gh release create v0.6.0 "build/Sym-and-Vima-windows.zip" --title "Sym and Vima 0.6.0" --generate-notes
 ```
 
 The download link at the top of this page always leads to the newest version, as long as the zip keeps its name.
@@ -148,6 +149,11 @@ project and can be deleted at any time.
 The models in `art/blend/` can be opened in Blender, to look at or to borrow from. But they are written by the scripts
 in `art/blender/`, and the next build writes them again. So change the script, or give your own version
 another name.
+
+Houses, things and clothes wear paintings, the `*_paint.webp` files next to the models. They can be painted over in any
+picture program. To have new ones made, change the words in `art/concept/designs.py`, start
+[ComfyUI](https://github.com/comfyanonymous/ComfyUI) with FLUX.2 klein, and run `python art/make_concepts.py` or
+`python art/make_costumes.py sym`. Nobody needs that to play, build or change anything else.
 
 ## Licences
 

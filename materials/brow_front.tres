@@ -20,3 +20,4 @@ shader_parameter/gloss = null
 shader_parameter/gloss_size = null
 shader_parameter/dissolve = null
 shader_parameter/forward = 0.075
+shader_parameter/painted = null

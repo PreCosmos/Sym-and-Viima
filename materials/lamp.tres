@@ -21,3 +21,6 @@ shader_parameter/room = null
 shader_parameter/sway = null
 shader_parameter/dissolve = null
 shader_parameter/withers = null
+shader_parameter/painted = null
+shader_parameter/skinned = null
+shader_parameter/skin_size = null

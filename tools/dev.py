@@ -12,6 +12,7 @@
 
     python tools/dev.py import                after adding or changing files
     python tools/dev.py models people:sym animals:pear village:forge items nature
+    python tools/dev.py paint [village/home]  lays the concept art on freshly built models (models does it by itself)
     python tools/dev.py materials             after changing tools/make_materials.gd
     python tools/dev.py textures [faces]      textures, faces, ui, visions, sky, world
     python tools/dev.py pictures              the icons in the satchel and the portraits in the songbook
@@ -237,6 +238,23 @@ def models(*groups):
         code, _ = game("--headless", "--script", "tools/make_materials.gd", "--", "faces")
         if code:
             return code
+    return paint(*{job.partition(":")[0] for job in jobs} & {"people", "village", "items", "nature"}) or int(any(broken))
+
+
+def paint(*which):
+    """art/concept/props has bodies made from pictures (Pixal3D on TRELLIS.2), *_paint.webp the paintings for everything else."""
+    b, root = need("Blender", blender()), os.path.join(HERE, "assets", "models")
+    names = [os.path.relpath(f, root).replace(os.sep, "/")[:-len("_paint.webp")] for f in glob.glob(os.path.join(root, "*", "*_paint.webp"))]
+
+    def one(name):
+        model, body = os.path.join(root, *name.split("/")) + ".glb", os.path.join(HERE, "art", "concept", "props", name.split("/")[1] + ".glb")
+        if os.path.exists(body):
+            shutil.copyfile(body, model)
+            return False
+        code, said = run([b, "-b", "--factory-startup", "-P", os.path.join("art", "blender", "dressing.py" if name.startswith("people/") else "painting.py"), "--", "lay", model, model, model[:-4] + "_paint.webp"], show=lambda l: trouble(l) or l.startswith("LAID"))
+        return code != 0 and not any("LAID already" in l for l in said)
+    with cf.ThreadPoolExecutor(max(1, min(6, (os.cpu_count() or 4) // 4))) as pool:
+        broken = list(pool.map(one, [n for n in names if not which or n in which or n.split("/")[0] in which] if which or len(sys.argv) < 3 else []))
     return import_() or int(any(broken))
 
 
@@ -319,7 +337,7 @@ def _papers(folder, platform):
             f.write(read("docs", "HOW-TO-PLAY.txt").replace("{version}", number))
 
 
-COMMANDS = {"play": play, "edit": edit, "import": import_, "check": check, "test": test, "bot": bot, "scene": scene, "film": film, "models": models, "materials": materials,
+COMMANDS = {"play": play, "edit": edit, "import": import_, "check": check, "test": test, "bot": bot, "scene": scene, "film": film, "models": models, "paint": paint, "materials": materials,
             "textures": textures, "pictures": pictures, "music": music, "sounds": sounds, "everything": everything, "build": build, "help": hello}
 
 if __name__ == "__main__":

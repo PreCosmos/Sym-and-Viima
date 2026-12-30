@@ -21,3 +21,5 @@ shader_parameter/weave_amount = null
 shader_parameter/gloss = 0.35
 shader_parameter/gloss_size = 0.9
 shader_parameter/dissolve = null
+shader_parameter/forward = null
+shader_parameter/painted = null

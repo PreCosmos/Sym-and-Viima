@@ -21,6 +21,11 @@ uniform float room : hint_range(0.0, 1.0) = 0.0;        // windows: the lamp sta
 uniform float sway : hint_range(0.0, 1.0) = 0.0;        // plants: how far the wind bends them, per metre of height
 uniform float dissolve : hint_range(0.0, 1.0) = 0.0;
 uniform float withers : hint_range(0.0, 1.0) = 0.0;     // wild things: brown and dry from the first frost until spring
+uniform sampler2D painting : source_color, hint_default_white, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform float painted : hint_range(0.0, 1.0) = 0.0;     // concept art laid over the model (art/paint); UV.x < 0: no brush got there
+uniform sampler2D skin : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;     // painted bark (art/make_skins.py): 0.5 leaves the colour as it is
+uniform float skinned : hint_range(0.0, 1.0) = 0.0;
+uniform float skin_size = 0.55;
 instance uniform float late : hint_range(0.0, 1.0) = 0.3;                // nobody lights their lamp at the same minute
 
 varying vec3 world_n;
@@ -43,20 +48,27 @@ void vertex() {
 		VERTEX += step_ * sway * h;
 	}
 	sky = cloud_at(world_p.xz);
-	ao = COLOR.a;
+	ao = mix(COLOR.a, 1.0, 0.55 * painted * step(0.0, UV.x));      // the painter has already put shade into the corners
 	on = lit > 0.0 ? smoothstep(late, late + 0.3, lamps) : 0.0;
 }
 
 void fragment() {
 	vec3 c = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2)) * tint.rgb;
+	float art = painted * step(0.0, UV.x);
+	c = mix(c, texture(painting, UV).rgb * 1.10 * tint.rgb, art);
 	vec3 n = world_n / max(length(world_n), 0.001);
 	vec3 k = pow(abs(n), vec3(4.0));
 	k /= max(k.x + k.y + k.z, 0.001);
 	vec3 q = world_p * stroke_size;
 	float s = texture(valley_noise, q.zy * vec2(1.0, 0.35)).g * k.x + texture(valley_noise, q.xz).g * k.y + texture(valley_noise, q.xy * vec2(1.0, 0.35)).g * k.z;
-	c *= 1.0 + (s - 0.5) * 2.0 * strokes;
+	c *= 1.0 + (s - 0.5) * 2.0 * strokes * (1.0 - 0.6 * art);
+	if (skinned > 0.0) {
+		vec3 b = world_p * skin_size;
+		vec3 hide = texture(skin, vec2(b.z, -b.y)).rgb * k.x + texture(skin, b.xz).rgb * k.y + texture(skin, vec2(b.x, -b.y)).rgb * k.z;
+		c *= mix(vec3(1.0), hide * 2.0, skinned);
+	}
 	brush = (s - 0.5) * smoothstep(0.0, 0.2, strokes);
-	if (grain > 0.0) {
+	if (grain > 0.0 && painted == 0.0) {
 		float g = texture(valley_noise, UV * vec2(0.10, 1.9)).r * 0.55 + texture(valley_noise, UV * vec2(0.34, 5.3) + 0.4).g * 0.45;
 		c *= 1.0 + (g - 0.5) * 1.6 * grain;
 		c = mix(c, c * vec3(0.66, 0.56, 0.56), smoothstep(0.56, 0.68, g) * grain);

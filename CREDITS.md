@@ -46,6 +46,12 @@ Everything in this list is in the public domain (CC0), so nobody has to be named
 [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans) by Huerta Tipográfica, and
 [Caveat](https://github.com/googlefonts/caveat) by Impallari Type.
 
+**The concept art** for houses, things and clothes was painted by an image model,
+[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) by Black Forest Labs (Apache 2.0), over
+pictures of the game's own models and from the words in `art/concept/designs.py`. The beehive, the toadstools, the log,
+the carved fox and the pinecone were turned from such a picture into a model by Pixal3D (MIT), which works with the
+pipeline and decoders of [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) by Microsoft (MIT).
+
 **The tools** are [Godot](https://godotengine.org), [Blender](https://www.blender.org) and
 [Python](https://www.python.org) with NumPy and Pillow. A finished game contains the Godot engine, whose own
 licence is in the file `GODOT-LICENSE.txt` next to it.

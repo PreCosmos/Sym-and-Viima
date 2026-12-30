@@ -27,6 +27,7 @@ python tools/dev.py film orders.txt       anything else
 python tools/dev.py bot 1 56              the whole year, about a quarter of an hour. Before publishing
 python tools/dev.py import                after adding files, and after adding a class_name
 python tools/dev.py models village:forge  after changing art/blender/village.py. Also people:sym, animals:pear, nature:oak_a, items
+python tools/dev.py paint village/home    lays a painting on a model again. `models` does that by itself
 python tools/dev.py materials             after changing tools/make_materials.gd, or materials of models look wrong
 python tools/dev.py build windows         a game to give away
 ```
@@ -47,6 +48,13 @@ python tools/dev.py build windows         a game to give away
 - `scripts/world/world.gd` builds the valley and lets time pass. The land itself is data from `art/make_world.py`.
 - Everything in `assets/models` and `materials` is generated. Change the script in `art/` or `tools/`, never the result.
   A Blender material called `toon` becomes `res://materials/toon.tres` while a model is being imported (`tools/toon_import.gd`).
+- Houses, things and clothes are painted with concept art. `art/concept/designs.py` says in words what everything looks like,
+  `art/make_concepts.py` (houses, things) and `art/make_costumes.py` (people) have FLUX.2 klein paint over pictures of the model from
+  all sides, and the result is `assets/models/*/<name>_paint.webp`. `art/blender/painting.py` and `dressing.py` lay it on the model:
+  they write where each corner lies on the painting, and the shaders `toon`, `cloth` and `trim` read it from there. A negative place means that no
+  brush reached it, and the old colour stays. The painter is only needed for new paintings, not to build or play.
+- Bodies made from a picture (Pixal3D on the pipeline of TRELLIS.2) lie in `art/concept/props`, made to measure by `art/blender/fit.py`. They replace the model of the same name.
+- Faces, skin and hair are never taken from a painting: the painter makes dark skin pale. The Invi aren't painted at all, apart from Vima.
 - People and houses face −Y in Blender, which is +Z in Godot: yaw 0 looks south, 90 east, 180 north.
 
 ## Things that have bitten before

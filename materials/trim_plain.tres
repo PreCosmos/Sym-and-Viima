@@ -18,3 +18,4 @@ shader_parameter/flatten_light = null
 shader_parameter/motif = ExtResource("2_xkhvs")
 shader_parameter/thread = Color(0.70980394, 0.5411765, 0.30588236, 1)
 shader_parameter/gloss = 0.0
+shader_parameter/painted = null

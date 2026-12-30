@@ -80,7 +80,7 @@ func _init() -> void:
 	var outline := _shader("outline", {"smooth_uv2": true})
 	_save(outline, "outline")
 	_inked("toon", {})
-	_inked("bark", {"strokes": 0.42, "stroke_size": 0.9, "rim": 0.12, "drift": 0.85})
+	_inked("bark", {"strokes": 0.42, "stroke_size": 0.9, "rim": 0.12, "drift": 0.85, "skin": load("res://assets/textures/skin_bark.webp"), "skinned": 0.85})
 	_inked("wall", {"strokes": 0.16, "stroke_size": 0.30, "rim": 0.0, "softness": 0.02})
 	_save(_shader("toon", {}), "toon_plain")
 	_inked("wood", {"strokes": 0.12, "grain": 0.42, "rim": 0.16})
@@ -121,7 +121,7 @@ func _init() -> void:
 		params.merge(LEAVES[id][2])
 		_save(_shader("leaves", params), id)
 
-	_save(_shader("ground", {}), "ground")
+	_save(_shader("ground", {"skin": load("res://assets/textures/skin_cliff.webp"), "skinned": 0.7}), "ground")
 	_save(_shader("grass", {"reach": 28.0}), "grass")
 	_save(_shader("grass", {"reach": 28.0}), "grass_near")
 	_save(_shader("grass", {"reach": 64.0, "starts": 25.0}), "grass_mid")

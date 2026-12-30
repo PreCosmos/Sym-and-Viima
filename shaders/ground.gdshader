@@ -11,6 +11,8 @@ uniform vec4 path_b : source_color = vec4(0.76, 0.62, 0.50, 1.0);
 uniform vec4 sand : source_color = vec4(0.93, 0.84, 0.64, 1.0);
 uniform vec4 rock_a : source_color = vec4(0.80, 0.76, 0.75, 1.0);
 uniform vec4 rock_b : source_color = vec4(0.63, 0.58, 0.65, 1.0);
+uniform sampler2D skin : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;     // painted stone (art/make_skins.py)
+uniform float skinned : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 litter : source_color = vec4(0.62, 0.42, 0.25, 1.0);
 
 varying vec3 at;
@@ -123,6 +125,12 @@ void fragment() {
 		float crack = max(smoothstep(0.075, 0.02, ledge), smoothstep(0.035, 0.008, min(split, 1.0 - split)) * 0.8);
 		stone = mix(stone, rock_b.rgb * 0.62, crack * near_rock);
 		stone *= mix(0.93, 1.05, smoothstep(0.48, 0.52, texture(valley_noise, vec2(along, at.y) * 0.5).g));
+		if (skinned > 0.0) {
+			vec2 side = pow(abs(n.xz), vec2(4.0)) + 0.0001;
+			side /= side.x + side.y;
+			vec3 face = texture(skin, vec2(p.y, -at.y) * 0.17).rgb * side.x + texture(skin, vec2(p.x, -at.y) * 0.17).rgb * side.y;
+			stone *= mix(vec3(1.0), face * 2.0, skinned);
+		}
 		vec3 turf = mix(c * 0.62, stone, smoothstep(0.012, 0.055, bone));                                 // a dark root line where grass ends
 		c = mix(c, turf, steep);
 	}

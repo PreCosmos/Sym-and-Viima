@@ -1,14 +1,17 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://shaders/ground.gdshader" id="1_xygne"]
+[ext_resource type="Shader" path="res://shaders/ground.gdshader" id="1_3c7dl"]
+[ext_resource type="Texture2D" path="res://assets/textures/skin_cliff.webp" id="2_bwv0d"]
 
 [resource]
 resource_name = "ground"
 render_priority = 0
-shader = ExtResource("1_xygne")
+shader = ExtResource("1_3c7dl")
 shader_parameter/path_a = null
 shader_parameter/path_b = null
 shader_parameter/sand = null
 shader_parameter/rock_a = null
 shader_parameter/rock_b = null
+shader_parameter/skin = ExtResource("2_bwv0d")
+shader_parameter/skinned = 0.7
 shader_parameter/litter = null

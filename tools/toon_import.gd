@@ -13,8 +13,18 @@ extends EditorScenePostImport
 
 const DIR := "res://materials/"
 
+## Surfaces of a painted model without the cuts, by material. See art/blender/painting.py
+var _far := {}
+
 
 func _post_import(scene: Node) -> Object:
+	_far = {}
+	var far := scene.find_child("painted_far*", true, false) as MeshInstance3D
+	if far:
+		for s in far.mesh.get_surface_count():
+			_far[far.mesh.surface_get_material(s).resource_name] = far.mesh.surface_get_arrays(s)
+		far.get_parent().remove_child(far)
+		far.free()
 	_visit(scene)
 	return scene
 
@@ -30,6 +40,8 @@ func _visit(node: Node) -> void:
 
 func _convert(mesh: ArrayMesh) -> ArrayMesh:
 	var out := ImporterMesh.new()
+	var art := get_source_file().get_basename() + "_paint.webp"
+	var painting: Texture2D = load(art) if ResourceLoader.exists(art) else null
 	var bodies := false
 	var strands := false
 	var leaves := false
@@ -50,18 +62,76 @@ func _convert(mesh: ArrayMesh) -> ArrayMesh:
 		var mat := source
 		if ResourceLoader.exists(path):
 			mat = load(path)
+			if painting and mat is ShaderMaterial and _is_painted(arrays, (mat as ShaderMaterial).shader.resource_path.get_file()):
+				mat = mat.duplicate()
+				(mat as ShaderMaterial).set_shader_parameter("painting", painting)
+				(mat as ShaderMaterial).set_shader_parameter("painted", 1.0)
 		else:
 			push_warning("No material %s, keeping the imported one" % path)
-		out.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays, [], _fewer_strands(arrays) if id == "strand" else {}, mat, id)
+		var simpler := {}
+		if id == "strand":
+			simpler = _fewer_strands(arrays)
+		elif not _far.is_empty():
+			simpler = _uncut(arrays, _far[id]) if id in _far else _simpler(arrays)
+		out.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays, [], simpler, mat, id, mesh.surface_get_format(s) & (Mesh.ARRAY_FORMAT_CUSTOM_MASK << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT))
 		strands = strands or id == "strand"
 	# Far away, everything gets simpler by itself. Only trees bring their own simple versions (*_far.glb).
-	if strands:
+	if strands or not _far.is_empty():
 		pass
 	elif bodies or corners > 1800 and not (leaves and "/nature/" in get_source_file()):
 		out.generate_lods(60.0, 25.0, [])
 	var baked := out.get_mesh()
 	baked.resource_name = mesh.resource_name
 	return baked
+
+
+func _simpler(arrays: Array) -> Dictionary:
+	var one := ImporterMesh.new()
+	one.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	one.generate_lods(60.0, 25.0, [])
+	var out := {}
+	for l in one.get_surface_lod_count(0):
+		out[one.get_surface_lod_size(0, l)] = one.get_surface_lod_indices(0, l)
+	return out
+
+
+## The uncut surface joins the cut one, and only shows from some steps away: when 15 mm are about a pixel.
+func _uncut(arrays: Array, far: Array) -> Dictionary:
+	far[Mesh.ARRAY_TEX_UV2] = _smooth_normals(far)
+	var before: int = arrays[Mesh.ARRAY_VERTEX].size()
+	var levels := _simpler(far)
+	var out := {0.015: far[Mesh.ARRAY_INDEX]}
+	for size: float in levels:
+		out[maxf(size, 0.016 + out.size() * 0.001)] = levels[size]
+	var most: int = arrays[Mesh.ARRAY_INDEX].size()
+	for size: float in out.keys():
+		if out[size].size() >= most:             # not simpler at all: this surface was hardly cut
+			out.erase(size)
+			continue
+		most = out[size].size()
+		var index: PackedInt32Array = out[size].duplicate()
+		for i in index.size():
+			index[i] += before
+		out[size] = index
+	for k in Mesh.ARRAY_MAX:
+		if k != Mesh.ARRAY_INDEX and arrays[k] != null:
+			var all: Variant = arrays[k]
+			all.append_array(far[k])
+			arrays[k] = all
+	return out
+
+
+## art/blender/painting.py marks what no side of the sheet can see with a negative UV.
+## People keep it in a set of its own, see art/blender/dressing.py.
+func _is_painted(arrays: Array, shader: String) -> bool:
+	if shader in ["cloth.gdshader", "trim.gdshader"]:
+		return arrays[Mesh.ARRAY_CUSTOM0] != null
+	if shader != "toon.gdshader" or arrays[Mesh.ARRAY_TEX_UV] == null:
+		return false
+	for uv: Vector2 in arrays[Mesh.ARRAY_TEX_UV]:
+		if uv.x < -0.5:
+			return true
+	return false
 
 
 func _smooth_normals(arrays: Array) -> PackedVector2Array:
